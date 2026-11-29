@@ -8,6 +8,8 @@
 
 ## Changes since the last gate (G1 → G2/G3, as of 2026-11-26)
 
+**Update 2026-11-28: PR #12 (and PRs #13 to #18) are merged into `main`; labels below that say "reviewed, not yet on `main`" are superseded.**
+
 Dated 2026-11-26 (task T10b). It covers Saad's decisions #31 to #118 and **supersedes the 2026-11-24 entry below wherever they differ**. The 2026-11-24 entry is kept as history; the statements in it that are now false are listed first. Sources: [`orchestration/DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md) (#1 to #25), [`orchestration/DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (#26 to #102; the file also holds 2026-11-25 and 2026-11-26 entries) and [`orchestration/DECISIONS-2026-11-26.md`](orchestration/DECISIONS-2026-11-26.md) (#103 to #118). Where the work lives: `main` (PR #11, a93d36a) holds the engine, runner, macros, PPO rival and weights, scenario suite, online server, web build and telemetry. The three-mode menu (T22), kneel-takes-uniform (T24) and online polish (T25) are on `orch/reviewed` dfe2d90 (PR #12, open), which is not on `main` until Saad merges it. Task and branch state: [`orchestration/STATUS.md`](orchestration/STATUS.md) and [`TRACKER.md`](TRACKER.md).
 
 **2026-11-24 statements now superseded:**

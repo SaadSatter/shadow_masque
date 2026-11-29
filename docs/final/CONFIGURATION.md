@@ -7,6 +7,8 @@
 
 ## Changes since the last gate (G1 → G2/G3, as of 2026-11-26)
 
+**Update 2026-11-28: PR #12 (and PRs #13 to #18) are merged into `main`; labels below that say "reviewed, not yet on `main`" are superseded.**
+
 Dated 2026-11-26 (task T10b). It covers Saad's decisions #31 to #118 and **supersedes the 2026-11-24 entry below wherever they differ**; that entry is kept as history. Sources: [`orchestration/DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md) (#1 to #25), [`orchestration/DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (#26 to #102, which also holds 2026-11-25 and 2026-11-26 entries), [`orchestration/DECISIONS-2026-11-26.md`](orchestration/DECISIONS-2026-11-26.md) (#103 to #118). `main` (PR #11, a93d36a) holds the rival, weights, macro layer, versus runner, evaluation suite, online server, web build and telemetry. The three-mode menu, kneel-takes-uniform and online polish (T22, T24, T25) are on `orch/reviewed` dfe2d90 (PR #12, open). Task state: [`TRACKER.md`](TRACKER.md), [`orchestration/STATUS.md`](orchestration/STATUS.md).
 
 **2026-11-24 statements now superseded:** "no PPO weights exist" (they do: `agents/rl/weights/ppo-run-1.json`, SHA-256 `80e4a110...ba4c`); "the rival, macro layer, versus runner and web build are on `orch/preview` (in review)" and "the evaluation suite is on `orch/wip-T08`" (all closed at Gate 3 and on `main`); "online human vs human deferred" and "no game server for G2/G3" (reversed by #35 to #38; the server is built); "no PPO weights ... nothing verified by a playtest" (still no external playtest, but the held-out comparison T09 was run once, below).
