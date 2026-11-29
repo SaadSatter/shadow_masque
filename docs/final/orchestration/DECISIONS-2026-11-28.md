@@ -51,3 +51,9 @@ Saad's written PPP, verbatim (his text replaces any agent draft):
 | # | Decision | Effect |
 |---|---|---|
 | 141 | Saad's PPP for the week of 2026-11-23, written and approved by him | `TRACKER.md` Weekly PPP carries it verbatim, attributed to Saad; the agent draft is not used. No new training or evaluation runs; no gameplay scope change |
+
+## Discussion-post deliverables (2026-11-28)
+
+| # | Decision | Effect |
+|---|---|---|
+| 142 | Saad gave the course's six discussion-post categories (verbatim in `tasks/AUDIT-G23-final.md`) and asked that existence **and completeness** be verified on official `main` after the final update | Audit AUDIT-G23-final (requirements-auditor) after the official update; replaces the orchestrator's inferred list |
