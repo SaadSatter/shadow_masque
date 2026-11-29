@@ -57,3 +57,4 @@ Saad's written PPP, verbatim (his text replaces any agent draft):
 | # | Decision | Effect |
 |---|---|---|
 | 142 | Saad gave the course's six discussion-post categories (verbatim in `tasks/AUDIT-G23-final.md`) and asked that existence **and completeness** be verified on official `main` after the final update | Audit AUDIT-G23-final (requirements-auditor) after the official update; replaces the orchestrator's inferred list |
+| 143 | Discussion post already published with links to the deliverables | "Preserve the existing document paths so that my published links remain valid." | No file under `game/` or `agent-team/` in the official repository may move or be renamed; T35 and the final refresh edit files in place only |
