@@ -23,3 +23,31 @@ Saad's request (pasted, his whole message), quoted verbatim:
 |---|---|---|---|
 | 139 | Tracker, PPP, risk register, Final G3 plan, README refresh | the request above | Task T35 (tech-lead → qa → Gate 3 → Saad approves the PPP and any new production decision → PR here → official refresh) |
 | 140 | Approve slide 7's Alpha/Beta/Gold checks (quoted in the question: Alpha Wed Dec 2: dev CI green on main; all three modes launch from the menu; a full 5-minute duel vs the AI ends with 0 aborted; the combat-balance question has a test plan. Beta Fri Dec 4: second external player, post-Alpha playtest, logged before interpretation; findings triaged, each approved fix verified by test or trace; fuller live suite within the approved budget. Gold Sat Dec 5: playable end to end with deterministic fallback, replay instructions and an archived runnable release; final GDD and Configuration update; Gold recording submitted) | "Approve as on slide 7" | These are the approved milestone acceptance checks, verbatim |
+
+## Saad's own weekly PPP and instructions (2026-11-28)
+
+Saad's instructions, verbatim:
+
+> Proceed with T35 as planned. Prioritize completing the documentation refresh and updating the official repository before tonight's deadline.
+>
+> Use my approved milestone acceptance checks from decision #140. Do not expand gameplay scope or initiate additional training or evaluation runs.
+>
+> Keep QA focused on factual accuracy, document completeness, consistency with approved decisions and working evidence links.
+>
+> Show me any remaining proposed production decisions together so I can approve them in one response. After approval and successful QA, prepare the final official repository update.
+>
+> Verify the final official main commit, push timestamp and all six discussion-post deliverable links. Report any remaining limitations explicitly.
+
+Saad's written PPP, verbatim (his text replaces any agent draft):
+
+> **Week: November 23–28, 2026**
+>
+> **Progress:** Completed the integrated first playable with the trained PPO rival, scripted baseline, disguise mechanics, traps and three playable modes. Conducted an external Human vs. AI playtest, completed the production-agent handoff, approved the scope lock, migrated the game to the official course repository and recorded the G2/G3 presentation.
+>
+> **Plans:** Complete Alpha, Beta and Gold according to the approved acceptance checks. Conduct further external playtesting, investigate combat balance, expand the evaluation and establish a third formal production agent based on documented production friction.
+>
+> **Problems:** The trained PPO rival fell short of its pre-registered evaluation threshold, winning 13 of 16 duels against a target of 14. The external playtest raised concerns about combat balance. Human comparisons between the PPO rival and scripted baseline remain untested, and the official repository's CI has experienced delays on the course runner.
+
+| # | Decision | Effect |
+|---|---|---|
+| 141 | Saad's PPP for the week of 2026-11-23, written and approved by him | `TRACKER.md` Weekly PPP carries it verbatim, attributed to Saad; the agent draft is not used. No new training or evaluation runs; no gameplay scope change |
