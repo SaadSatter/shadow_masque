@@ -23,7 +23,7 @@ written in his voice by anyone else.
 
 ## 1. Hypotheses (written and committed before the first session)
 
-Written by: Saad · Commit that froze them: ______ · Date: 2026-11-27
+Written by: Saad · Commit that froze them: `54445c2` (SaadSatter/shadow_masque `main`, last commit of 2026-11-27) · Date: 2026-11-27
 
 **Test question (Saad, decision #150):** Can a first-time player understand and complete the core gameplay loop against the trained AI rival without external assistance?
 
