@@ -60,7 +60,7 @@ State of each check on 2026-11-28 (T35 reads, not tests run for this table): see
 
 | ID | Acceptance check (verbatim, #140) | Owner (proposed) | Due | Depends on | Links and state (2026-11-28) |
 | --- | --- | --- | --- | --- | --- |
-| A1 | "dev CI green on main" | qa (reads the run); tech-lead fixes a red run | Wed 2026-12-02 | none | `Deterministic checks (dev)` push run [46076569276](https://github.com/SaadSatter/shadow_masque/actions/runs/46076569276) success on `main` 54445c2 (2026-11-27 22:25Z). A later run on 577a6bf was `in_progress` when T35 read it, so re-read the run for the head of `main` on the day. Met at 54445c2, to be re-checked |
+| A1 | "dev CI green on main" | qa (reads the run); tech-lead fixes a red run | Wed 2026-12-02 | none | `Deterministic checks (dev)` push run [46076569276](https://github.com/SaadSatter/shadow_masque/actions/runs/46076569276) success on `main` 54445c2 (2026-11-27 22:25Z). A later run on 577a6bf was `in_progress` when T35 read it, so re-read the run for the head of `main` on the day. Met at 54445c2, to be re-checked. **Dated note 2026-11-28 (T35-fix1, QA F1):** run 46210678040 on 577a6bf later completed `failure` on `tests/test_eval_t18_rooms.py::test_expired_baseline_rooms_stop_their_worker_threads` (a timing-sensitive test that passes locally per QA), so the head of `main` was red once. Latest successful dev run read with `gh`: 46210916708 (push, 504c083). Run 46211093016 (049f44f) shows `failure` and 46211135605 (9e6ef04) `cancelled`; their causes were not read. Re-read on Dec 2 (P6) |
 | A2 | "all three modes launch from the menu" | qa | Wed 2026-12-02 | none | The three-mode menu is on `main` (PR #12, 4e20b83; T22 reports, [T22-qa](orchestration/reports/T22-qa.md)). No check dated for Alpha: not started |
 | A3 | "a full 5-minute duel vs the AI ends with 0 aborted" | evaluation-specialist (run, count); tech-lead if a duel aborts | Wed 2026-12-02 | A1 (the build under test) | Not started. The duel limit is 3,600 frames (#5). No decision defines "aborted" or how many duels (see Proposed P2) |
 | A4 | "the combat-balance question has a test plan" | evaluation-specialist drafts; **Saad approves the plan** | Wed 2026-12-02 | none | Not started. The question is Saad's own entry in [`playtest/LOG.md`](playtest/LOG.md) section 6; no plan exists |
@@ -85,16 +85,18 @@ Dates outside #140 that frame the table (sources named, not new commitments): Br
 
 ### Proposed — for Saad's approval
 
+**Update 2026-11-28 (T35-fix1):** Saad approved P1, P2, P3, P4 and P6 (decisions #144 to #146; the rows below say so). **P5 stays Proposed.** The "Owner (proposed)" column headers above are kept unchanged so existing links stay valid; read them as approved (#144).
+
 These are proposed production decisions. None is in force until Saad approves it. The report `reports/T35-tech-lead.md` lists them too. Saad's own PPP (below) states plans of his own (further playtesting, combat balance, a larger evaluation, a third formal agent); those are his words and are not listed as proposals, but no task for them is created here.
 
 | # | Proposed | Why |
 | --- | --- | --- |
-| P1 | The "Owner (proposed)" column above | #140 gives checks, not owners |
-| P2 | Define for A3: "aborted" = a duel the runner ends by abort rather than by a win, a draw or time-up (#24, #5), and how many duels and which seeds count as "a full 5-minute duel vs the AI" | #140 says "a full 5-minute duel" and "0 aborted" without a count or a definition |
-| P3 | Confirm what "the approved budget" means for B3: decision #8 (under $1 total, smoke only; the PPO rival needs no paid call), or a new figure | A "fuller live suite" may not fit "smoke only"; no paid `--live` run is recorded for the final project, and a new figure needs Saad (CLAUDE.md, owner approval) |
-| P4 | The combat-balance test plan (A4) is drafted by the evaluation-specialist for Saad's approval, and any gameplay change it leads to follows the same approval rule as B2 | The build is frozen (#118); balance numbers are Saad's (OQ-2 to OQ-8) |
+| P1 | **Approved by Saad, #144 (2026-11-28).** The "Owner (proposed)" column above stands as the owners | #140 gives checks, not owners |
+| P2 | **Approved by Saad, #145.** For A3: "aborted" = the runner ends the duel by abort (not by a win, a draw or time-up); the check is one full duel, AI Model vs the scripted baseline on the other seat, seed 0, Alpha build, trace kept | #140 says "a full 5-minute duel" and "0 aborted" without a count or a definition |
+| P3 | **Approved by Saad, #146** ("Decision #8: under $1, smoke"). For B3, "fuller live suite" = the local deterministic + PPO suite; any paid `--live` smoke stays under $1 total and needs Saad's go | Budget in force is decision #8; no new figure |
+| P4 | **Approved by Saad, #144.** The combat-balance test plan (A4) is drafted by the evaluation-specialist for Saad's approval, and any gameplay change it leads to follows the same approval rule as B2 | The build is frozen (#118); balance numbers are Saad's (OQ-2 to OQ-8) |
 | P5 | Which date is the G4 deadline (Sat 5 Dec or Mon 7 Dec) and its exact time, to be confirmed by Saad against the course schedule | The two sources disagree |
-| P6 | Re-read dev CI and official CI with `gh` on each milestone day and record the run ids in this file | A1 is a moving target: `main` changes |
+| P6 | **Approved by Saad, #144.** Re-read dev CI and official CI with `gh` on each milestone day and record the run ids in this file | A1 is a moving target: `main` changes |
 
 ## Weekly PPP (Progress, Plans, Problems)
 
