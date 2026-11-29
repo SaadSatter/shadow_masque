@@ -29,6 +29,7 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 | Date | Agent or skill | Session | Output | Independent of the builder? |
 | --- | --- | --- | --- | --- |
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |
+| 2026-11-28 | `session-evidence` | S21 (`c612c020`) | `docs/agent-sessions/21-orchestrator-g23-submission.md` | Records the orchestrator's own session |
 | 2026-11-25 | `session-evidence` | S20 (`a45fface`) | `docs/agent-sessions/20-orchestrator-gameplay-telemetry.md` | Records the orchestrator's own session |
 | 2026-11-23 | `session-evidence` | S13 (`f4d83b8a`) | `docs/agent-sessions/13-flip-audit-review-fixes.md` | Records its own session (audit, review, then fixes) |
 | 2026-11-18 | `game-rules-audit` | [S13](../agent-sessions/13-flip-audit-review-fixes.md) (`f4d83b8a`) | [`docs/audits/AUDIT-2026-11-18-flip-r-v22.md`](../audits/AUDIT-2026-11-18-flip-r-v22.md) (flip, commits `8c2d9bd`, `05fe136`) | Yes: run in a session other than the one that built the flip |

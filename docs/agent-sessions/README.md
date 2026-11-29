@@ -6,6 +6,8 @@
 - [Session 13 — Flip audit, review and fixes](13-flip-audit-review-fixes.md): `game-rules-audit` and `rules-reviewer` on the flip (R-V22), then fixes and R-V23 "step in and settle"; commits `7b38b65`, `13c7488`.
 - [Session 20 — Orchestrator: gameplay clean-up, room codes, playtest telemetry, telemetry analyst](20-orchestrator-gameplay-telemetry.md): tasks T18–T21 through the gates; decisions #52–#86 (this session's rows); PR #11 refresh.
 
+- [Session 21 — Orchestrator: G2/G3 readiness through submission](21-orchestrator-g23-submission.md): readiness audit, official-repository move, scope lock, playtest kit and telemetry, presentation deck, tracker/PPP/plan refresh; official `main` 089285c, Final run 46212980254 success.
+
 ## Index of all committed session records (2026-11-26, task T10b)
 
 **Numbering clash, recorded rather than renamed.** Two records start `13-`
