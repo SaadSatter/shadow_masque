@@ -2,7 +2,7 @@
 
 **Read this block first; older sections below are history and partly stale.**
 
-- **G2/G3 submitted.** Official `columbia-university-ai-games/final-saadsatter` `main` = **089285c** (2026-11-29 01:50:00Z, 20:50 ET Sat), Final run 46212980254 success. **Frozen for 2026-11-28** (#148, #149): no official push without Saad.
+- **G2/G3 submitted.** Official `columbia-university-ai-games/final-saadsatter` `main` = **e0f7379** (2026-11-29 01:59:21Z, 20:59 ET Sat; #150 LOG.md §1), Final run 46213664659 success (previous: 089285c, run 46212980254). **Frozen for 2026-11-28** (#148, #149): no official push without Saad.
 - **Development `main`** (SaadSatter/shadow_masque) = a181bd8 plus orchestration records. Gameplay merged through PR #12 (T22–T25, T23, T29); docs PRs #13–#16, #18 and T37 merged.
 - **Open PR:** #17 (G2/G3 presentation deck, T33; Saad's to merge).
 - **Queued, not dispatched:** T36 (flaky `test_expired_baseline_rooms_stop_their_worker_threads`, pre-Alpha; needs Saad's go); T28 scrolling window (held, #118).
