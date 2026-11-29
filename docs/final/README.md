@@ -15,9 +15,9 @@ Working title: *Shadow Masque*. A two-player versus game built on this repositor
 | G2/G3 item | Link |
 | --- | --- |
 | Updated GDD and Configuration, dated "Changes since the last gate" (2026-11-26) | [`GDD.md`](GDD.md), [`CONFIGURATION.md`](CONFIGURATION.md) |
-| Task tracker (tasks T01 to T29, gates, evidence) | [`TRACKER.md`](TRACKER.md) |
-| Scope lock (draft, not approved by Saad) | [`SCOPE_LOCK.md`](SCOPE_LOCK.md) |
-| Playtest kit and log (no external session yet) | [`playtest/LOG.md`](playtest/LOG.md), [`playtest/PROTOCOL.md`](playtest/PROTOCOL.md) |
+| Task tracker (tasks T01 to T35, gates, evidence, tasks through Gold, Saad's weekly PPP; refreshed 2026-11-28) | [`TRACKER.md`](TRACKER.md) |
+| Scope lock (approved by Saad 2026-11-27, decision #127; amended by #137) | [`SCOPE_LOCK.md`](SCOPE_LOCK.md) |
+| Playtest kit (approved, #126) and log (one external session, 2026-11-27, player P01) | [`playtest/LOG.md`](playtest/LOG.md), [`playtest/PROTOCOL.md`](playtest/PROTOCOL.md) |
 | Evaluation of the AI rival | [`evaluation/RESULTS-T09.md`](evaluation/RESULTS-T09.md), [`RL_POLICY.md`](RL_POLICY.md) |
 | Modes, online play, hosted build, versus runner | [`GAME_MODES.md`](GAME_MODES.md), [`ONLINE_PLAY.md`](ONLINE_PLAY.md), [`WEB_BUILD.md`](WEB_BUILD.md), [`VERSUS_RUNNER.md`](VERSUS_RUNNER.md) |
 | First playable recording | Saad's, not yet linked |
@@ -33,8 +33,10 @@ Working title: *Shadow Masque*. A two-player versus game built on this repositor
 
 Agent configuration: [`AGENTS.md`](../../AGENTS.md) (shared invariants, Claude and Codex), [`agent-config.json`](../../agent-config.json) (course manifest for the in-game rival and the agent team), [`orchestration/README.md`](orchestration/README.md) (the native orchestrator and named workers, file-based handoffs, review gates), `.claude/agents/rules-reviewer.md` and `.codex/agents/pop-rule-reviewer.toml` (independent reviewers), `.claude/skills/game-rules-audit/` and `.claude/skills/session-evidence/` (skills).
 
+*Coverage map (2026-11-28 note):* an earlier G1 text in `CONFIGURATION.md` B2 says the formal coverage map is not written yet. It is decided (#121, #124) and lives in the official repository's `agent-team/other-roles.md`.
+
 Open questions are marked `OQ-n` (design) and `CQ-n` (configuration) in each document.
 
-The midterm documents in [`docs/`](../) still describe the Level 1 reconstruction. The final project's changes are recorded here: [`GDD.md`](GDD.md) and [`CONFIGURATION.md`](CONFIGURATION.md) each open with "Changes since the last gate (G1 → G2/G3, as of 2026-11-26)", which supersedes the 2026-11-24 entry kept below it. The orchestration state, Saad's decisions and review log are in [`orchestration/`](orchestration/) ([`STATUS.md`](orchestration/STATUS.md), [`DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md), [`DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md), which also holds the entries of 2026-11-25 and 2026-11-26 up to #102, and [`DECISIONS-2026-11-26.md`](orchestration/DECISIONS-2026-11-26.md)). The rival, traps, web build, online server and evaluation are on `main` (PR #11); the three-mode menu, kneel-takes-uniform and online polish are on `orch/reviewed` (PR #12, open).
+The midterm documents in [`docs/`](../) still describe the Level 1 reconstruction. The final project's changes are recorded here: [`GDD.md`](GDD.md) and [`CONFIGURATION.md`](CONFIGURATION.md) each open with "Changes since the last gate (G1 → G2/G3, as of 2026-11-26)", which supersedes the 2026-11-24 entry kept below it. The orchestration state, Saad's decisions and review log are in [`orchestration/`](orchestration/) ([`STATUS.md`](orchestration/STATUS.md), [`DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md), [`DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md), which also holds the entries of 2026-11-25 and 2026-11-26 up to #102, and [`DECISIONS-2026-11-26.md`](orchestration/DECISIONS-2026-11-26.md)). The rival, traps, web build, online server and evaluation are on `main` (PR #11); the three-mode menu, kneel-takes-uniform and online polish reached `main` with PR #12 (2026-11-27). The official course repository holds the graded copy (official PR #2 and PR #3 merged; `main` 3e6c769 on 2026-11-27); its agent team and course role coverage map were decided by Saad (#121, #122, #124) and are in its `agent-team/` folder.
 
 Videos are never committed; the recording is linked only.

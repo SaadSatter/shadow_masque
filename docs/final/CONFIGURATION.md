@@ -225,7 +225,7 @@ Work passes between agents as committed report files, not chat. A feature closes
 
 ### B2. Role coverage map (reader Section 3.3)
 
-*G1 text. The formal course coverage map (every role one line) is not written yet; it is Saad's call and part of the official-repository move (`orchestration/COURSE_ROLE_MAP.md`).*
+*G1 text, superseded. **Decided 2026-11-27 (#121); see `agent-team/coverage-map.md` in the official repository** (decisions #121, #122, #124; `orchestration/COURSE_ROLE_MAP.md`).*
 
 | Development role | Covered by | Coverage at G1 |
 |---|---|---|
