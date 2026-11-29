@@ -3,7 +3,7 @@
 > **Proposal for Saad (answers CQ-6, "Playtest log format").** Drafted by the
 > Evaluation Specialist subagent for task T11. Status: Approved by Saad 2026-11-27 (decision #126); frozen from this date — a change is a new version. Saad decides the
 > format, writes or approves the hypotheses, and writes every interpretation.
-> No session has been run: every table below is empty on purpose.
+> Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
 
 This log is the course's playtest log (FINAL_REQUIREMENTS section 5,
 [R]: hypotheses, consent, anonymous observations before interpretation,
