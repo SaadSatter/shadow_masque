@@ -59,6 +59,8 @@ tallies in section 5 are written; then recorded here with who sealed it.
 |---|---|---|---|---|---|---|---|---|---|
 | 2026-11-27 XGJT | 2026-11-27 | G2/G3 | A1 (Human vs AI, trained PPO rival) | P01 | yes | yes; option (b) read and agreed (decision #130) | no (telemetry recorded to remake the recording) | yes | 1 duel (XGJT-001) |
 
+Note on session 2026-11-27 XGJT: Session type A1 — tests H3 (core loop without help); H3 not assessed in this session. (Added 2026-11-28, decision #147.)
+
 **Distinct external players across G2–G4** (course requires at least two):
 
 | Player code | First session | Later sessions | External |
@@ -99,7 +101,7 @@ Written by: Saad · Date: 2026-11-27
 
 | Finding (section 4/6 reference) | Decision (Saad, date) | Change | Commit / PR | Task |
 |---|---|---|---|---|
-| | | | | |
+| Combat balance (section 6, 2026-11-27 XGJT) | #147 (2026-11-28) | No change yet; the finding is an open question (§9) | | |
 
 ## 8. Verification of changes
 
@@ -111,7 +113,7 @@ Written by: Saad · Date: 2026-11-27
 
 | Recommendation | Source (row) | For (gate or after the course) |
 |---|---|---|
-| | | |
+| Open question: "the PPO rival demonstrates strong combat abilities, but its disarming and attack sequences may create a combat balance issue. Further testing should investigate whether effective counterstrategies exist." (Saad's wording, `orchestration/inputs/G23_PRESENTATION_REQUEST.md`) | Section 6, 2026-11-27 XGJT | Beta (Alpha check A4: test plan) |
 
 ## 10. Protocol versions
 
