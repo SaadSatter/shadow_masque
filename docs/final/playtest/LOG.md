@@ -23,7 +23,9 @@ written in his voice by anyone else.
 
 ## 1. Hypotheses (written and committed before the first session)
 
-Written by: Saad · Commit that froze them: ______ · Date: ______
+Written by: Saad · Commit that froze them: ______ · Date: 2026-11-27
+
+**Test question (Saad, decision #150):** Can a first-time player understand and complete the core gameplay loop against the trained AI rival without external assistance?
 
 Drafts for Saad to accept, change or reject (from the G1 configuration A7
 and the GDD section 2 motivations; the AI rival is now the trained PPO
