@@ -1,3 +1,18 @@
+# Orchestration status: 2026-11-28 (G2/G3 submitted; official main frozen)
+
+**Read this block first; older sections below are history and partly stale.**
+
+- **G2/G3 submitted.** Official `columbia-university-ai-games/final-saadsatter` `main` = **089285c** (2026-11-29 01:50:00Z, 20:50 ET Sat), Final run 46212980254 success. **Frozen for 2026-11-28** (#148, #149): no official push without Saad.
+- **Development `main`** (SaadSatter/shadow_masque) = a181bd8 plus orchestration records. Gameplay merged through PR #12 (T22–T25, T23, T29); docs PRs #13–#16, #18 and T37 merged.
+- **Open PR:** #17 (G2/G3 presentation deck, T33; Saad's to merge).
+- **Queued, not dispatched:** T36 (flaky `test_expired_baseline_rooms_stop_their_worker_threads`, pre-Alpha; needs Saad's go); T28 scrolling window (held, #118).
+- **Milestones (approved, #140; owners #144; A3 #145; B3 budget #146):** Alpha Wed 2026-12-02, Beta Fri 2026-12-04, Gold Sat 2026-12-05. P5 (G4 date) open.
+- **Not authorised without Saad:** G4 implementation, retraining, more evaluation, gameplay changes (#149).
+- **Saad-only open items:** Drive links shared with graders; LOG.md §1 test question and freeze date; a second external player by G4; third formal production agent with an origin note for G4.
+- Decisions this round: `DECISIONS-2026-11-26.md` (#103–#138) and `DECISIONS-2026-11-28.md` (#139–#149).
+
+---
+
 # Orchestration status: 2026-11-24 (native agent hierarchy)
 
 The first file a new orchestrator session reads. Branches are the facts; if
