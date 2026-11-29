@@ -4,6 +4,7 @@
 **Owner:** Saad Satter, as Producer
 **Drafted by:** the implementation agent (Claude Code). Saad reviews and owns it.
 **Current plan (2026-11-24):** this G1 plan is kept for the record. The plan in force is [`orchestration/PLAN-2026-11-23-v2.md`](orchestration/PLAN-2026-11-23-v2.md) with [`orchestration/PLAN-2026-11-23-v3-delta.md`](orchestration/PLAN-2026-11-23-v3-delta.md) (hosting by G2/G3). Task state is in [`orchestration/STATUS.md`](orchestration/STATUS.md). Where this file disagrees with them, they win; the changes that matter are in the risk notes below and in [`GDD.md`](GDD.md) and [`CONFIGURATION.md`](CONFIGURATION.md), "Changes since the last gate". Gate dates are unchanged. **Dates corrected 2026-11-26:** the G2/G3 deliverables, the official-repository move and the first playable recording are due **Sat 28 Nov 2026, 11:59 p.m.** (`orchestration/inputs/FINAL_REQUIREMENTS.md` section 6, the newer course announcement). The Mon 30 Nov dates below are the G1 syllabus text and are marked superseded; Mon 30 Nov, 11:59 p.m. is the date for the three Braintrust replies.
+**Update 2026-11-28 (T35):** see "Risk Register update, 2026-11-28" and "Final G3 production plan (2026-11-28)" below the 2026-11-26 risk notes. They supersede the dates and statements they name; nothing above is rewritten.
 **Next step (G1 text):** after the G1 decision, this plan moves into Asana, with owners, acceptance criteria and dependencies per task. The full Risk Register follows at G2/G3.
 
 ## Gate dates
@@ -81,6 +82,47 @@ Dated notes that supersede the 2026-11-24 table above where they differ. Ratings
 | Hosting (new) | The GitHub Pages deploy returned 404 (Pages not enabled). No hosted URL exists; the fallback in the cut order is two computers on one local network | #12, #13, #36; [`WEB_BUILD.md`](WEB_BUILD.md) |
 | Spending | Unchanged: under $1 total, smoke only; no paid call is needed by the PPO rival | #8 |
 | IP / Concept | Unchanged | #12 |
+
+## Risk Register update, 2026-11-28
+
+Dated note (task T35, decision #139). It supersedes the 2026-11-26 table where they differ. The G1 history above and below is kept. Ratings are not re-scored here; Saad owns them. Any new rating is written as "Proposed — for Saad's approval". Sources are REVIEW_LOG and the DECISIONS files on `main` (577a6bf), and GitHub read with `gh` on 2026-11-28.
+
+| Risk row | What changed | Source | Rating |
+|---|---|---|---|
+| Genre / Mechanics, Business / Audience (external playtest) | One external session was run on 2026-11-27: player P01, Human vs the trained AI, room XGJT, one duel, build `main` cca7002. Saad's entry in LOG.md section 6 raises a combat-balance question; it is open and no test plan exists yet. Only one external player has played; the course needs at least two distinct players across G2 to G4, so a second is needed (planned as the Beta check, #140). An online Human vs Human session (room XUKM, two duels) ran on one machine only (#136) | [`playtest/LOG.md`](playtest/LOG.md) sections 3, 4, 6; #130, #132, #136, #137 | Proposed: keep Genre / Mechanics at High until the second player and the balance test plan exist |
+| Timeline (official repository) | The official migration is complete. Official PR #2 merged into official `main` a251335 on 2026-11-27 19:38Z (Saad #131); official PR #3 (SCOPE_LOCK.md playtest row, #137) merged into official `main` 3e6c769 at 22:25Z. The task "official-repository move is due Sat 28 Nov" is done. Remaining at this date: the discussion-post links and the refresh of the official `TRACKER.md` and README (T35 and the step after it) | REVIEW_LOG T03, T03-fix1, T34 rows; `gh pr list -R columbia-university-ai-games/final-saadsatter` | Proposed: Timeline stays Medium |
+| Technology (development CI) | Development CI on `main` is green: `Deterministic checks (dev)` push run 46076569276 success on 54445c2 (2026-11-27 22:25Z); earlier run 46040129893 success on 271d1ee. A later run, 46210678040 on 577a6bf, was `in_progress` when read, so its result is not claimed. CI had been red on `main` from a93d36a until the T29 fix reached `main` with PR #12 | `gh run list` (this repository); REVIEW_LOG T29, PR #12/#13 rows | Not re-scored |
+| Technology (official CI) | The earlier text "queued on the course runner" is out of date. Re-read with `gh run list -R columbia-university-ai-games/final-saadsatter` on 2026-11-28: the `Final` workflow completed with **success** on official `main` a251335 (push run 46058158697, 2026-11-27 19:38Z) and on 3e6c769 (push run 46076565357, 22:25Z), and on the pull-request runs 46057961937 (9caa5a1) and 46076546183 (0182a63). Six earlier pull-request runs (for example 46044541653, 46047660306) show `cancelled`; the cause is not recorded in REVIEW_LOG. The only `failure` in the last 30 official runs is run 44949063621 (push, 32fa606, 2026-11-21), before the migration. The official run uses a fast deterministic subset (574 tests, `timeout-minutes: 10`; #125) while the full suite runs in this repository's CI | `gh run list -R ...`; T31 QA report; #125, #128 | Not re-scored |
+| Technology (PPO evaluation limits) | The one held-out run is NOT SUPPORTED: 13 W, 2 D, 1 L of 16, bar 14 (T09, #77); the bar was not changed afterwards (#123). The 16 duels are not independent: the controllers are deterministic, the three trials of a cell are identical, and the two seat orders of a start share a layout, so the effective n is nearer 8. PPO rival stale actions were not 0 on H6 (PPO 21, baseline 18; the relaxed check applied to the step-1 health check only, #80). The rival's own inference errors were not recorded in the held-out rows (#84). Hypotheses H1 and H2 (human identification and tension, policy rival vs scripted rival) are untested: no Session B has been run. No paid live evaluation run is recorded for the final project in REVIEW_LOG or the decisions (decision #8: under $1 total, smoke only); the PPO rival needs none. The rival never rigs traps (`RIG_TRAP` masked, #43) | [`evaluation/RESULTS-T09.md`](evaluation/RESULTS-T09.md); `playtest/LOG.md` section 1; #8, #43, #77, #80, #84, #123 | Proposed: keep the Technology (AI rival) concern; add that no claim of "beats the baseline" is made |
+| Hosting | The Pages deploy now runs from GitHub Actions (`pages.yml` run 46040177615 success); custom domain `shadowmasque.com` still has no public DNS records (registrar, Saad) | REVIEW_LOG 2026-11-27 "Pages, PR #6" row | Not re-scored |
+| Scope | The scrolling-window line (T28) stays held (#118); retraining, AI trap use and movement changes are deferred items needing Saad's approval (#123). The graded build is frozen | `SCOPE_LOCK.md` | Not re-scored |
+| Process (new) | `STATUS.md` was not updated after 2026-11-24 in places (it still says gameplay on `main` is unchanged since 721b3e6). REVIEW_LOG and the DECISIONS files are the source of truth | `orchestration/STATUS.md` header | Proposed: Team (review capacity) stays Medium; refresh STATUS.md as part of orchestration records |
+
+## Final G3 production plan (2026-11-28)
+
+Dated section (task T35, decisions #139, #140). It is aligned with the approved [`SCOPE_LOCK.md`](SCOPE_LOCK.md) (#127, amended by #137) and the milestone checks Saad approved in #140. It adds no commitment. Where it differs from the G1 text of this file, this section wins; the G1 text is kept.
+
+**Baseline and freeze.** The current playable build on `main` is the scope baseline (#123). The graded build is frozen (#118). Evidence-driven improvements before Gold stay possible, each with Saad's approval; the deferred items are retraining the PPO rival, the AI rival rigging traps, movement adjustments including a side-scrolling view, and other gameplay improvements (`SCOPE_LOCK.md`, "Deferred"). Documentation, CI and the official-repository copy may still change.
+
+**Milestones and acceptance checks.** Alpha Wed 2026-12-02, Beta Fri 2026-12-04, Gold Sat 2026-12-05, each with the checks quoted verbatim from #140. Per-check owner role, due date, dependencies and links are in [`TRACKER.md`](TRACKER.md), "Tasks through Gold". The owner roles there are proposals.
+
+| Milestone | Checks (verbatim, #140) |
+|---|---|
+| Alpha, Wed 2026-12-02 | "dev CI green on main"; "all three modes launch from the menu"; "a full 5-minute duel vs the AI ends with 0 aborted"; "the combat-balance question has a test plan" |
+| Beta, Fri 2026-12-04 | "second external player, post-Alpha playtest, logged before interpretation"; "findings triaged, each approved fix verified by test or trace"; "fuller live suite within the approved budget" |
+| Gold, Sat 2026-12-05 | "playable end to end with deterministic fallback, replay instructions and an archived runnable release"; "final GDD and Configuration update"; "Gold recording submitted" |
+
+**Fallbacks (from `SCOPE_LOCK.md`, unchanged).** Cut order if time runs out: rooms 6 to 3; suspicion meter to a yes/no rule; one trap type (already the case); AI vs AI test-only; public hosting to two computers on one local network (already the case for online play, #36). Never cut the duel or the disguise.
+
+**Constraints that stay.** Paid model calls under $1 total, smoke only (#8); no new training or evaluation runs without Saad's approval (#141); the PPO result and its NOT SUPPORTED label are not changed (#123); the hosted page and the LAN server stay distinct (#123).
+
+**Dated notes that supersede stale statements above (history kept).**
+
+- "Goal through G2" and the first-tasks table ("Sat 28 Nov first playable recording", "Sun 29 Nov update documents"): the G2/G3 deliverables fell on Sat 28 Nov (note of 2026-11-26); Saad wrote on 2026-11-28 that the recording is completed (`DECISIONS-2026-11-28.md`). The Mon 30 Nov date remains only for the Braintrust replies.
+- "Next step (G1 text): this plan moves into Asana": superseded by decision #10; the tracker is [`TRACKER.md`](TRACKER.md).
+- "G4 Final / Pre-Launch Review Mon 7 Dec" in the gate-dates table is the G1 syllabus text. `orchestration/inputs/FINAL_REQUIREMENTS.md` section 6 lists G4 as Saturday Dec 5 and says to confirm the exact deadline time. Which date applies is Proposed P5 in `TRACKER.md`; this file does not choose.
+- "Host the server (OQ-10)", "Two testers on different computers reach one duel": not met; online play was run on one machine only (#136) and no hosted public server is required (#123).
+- Task rows naming the $5 cap, a WebSocket server on a hosted machine, Asana or a live model call: superseded by #8, #123, #10 and #3.
 
 ## Initial Risk Register
 
