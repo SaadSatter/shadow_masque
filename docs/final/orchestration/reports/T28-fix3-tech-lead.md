@@ -51,7 +51,7 @@ Failures grouped by cause (all expected consequences of #161, none in baseline o
 2. Suspicion-premise, 2 tests: `tests/test_t01_disguise_tells.py::test_disguised_figure_motion_effects_are_guard_effects[open_floor_left-RUN_JUMP_LEFT]` and `[below_a_ledge-RUN_JUMP_RIGHT]`.
 
 ## Baseline-competence tests (item 2)
-The five tests (beats WAIT and random on tuning and held-out starts, in `tests/test_versus_baseline.py` and the T28 baseline tests) all pass unchanged with guard sight 4. No re-tune. Note: the baseline keeps its own `SIGHT = 5` constants (`agents/versus_baseline.py:31`, `agents/macros.py:43`) as its model of guard sight; they are now one cell conservative (it keeps clear of a 5th cell no guard can use). I left them: changing them is a baseline change for Gate 2 to weigh, and nothing broke.
+The baseline-competence tests (beats WAIT and random; I did not enumerate the five individually, and none is in the failure list) all pass unchanged with guard sight 4. No re-tune. Note: the baseline keeps its own `SIGHT = 5` constants (`agents/versus_baseline.py:31`, `agents/macros.py:43`) as its model of guard sight; they are now one cell conservative (it keeps clear of a 5th cell no guard can use). I left them: changing them is a baseline change for Gate 2 to weigh, and nothing broke.
 
 ## Old to new for QA (#160/#161, E-2)
 1. `tests/test_guards.py::test_sight_is_same_row_in_front_within_5_cells`: rename to `..._within_4_cells`; params `(4,2,6,-1) True` (5 cells) becomes `(4,2,5,-1) True` (4 cells); `(4,2,7,-1) False` (6 cells) becomes `(4,2,6,-1) False` (5 cells); keep the other-row case; final `assert SIGHT_CELLS == 5` becomes `== 4`.
