@@ -9,6 +9,7 @@ from __future__ import annotations
 import pytest
 
 from pop import arena
+from tests.t28_view import room_me, room_swords
 from pop.versus import VersusEpisode
 from pop import versus as V
 
@@ -29,7 +30,7 @@ def run(ep, n):
 
 
 def me(ep, seat):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 def rival(ep, seat):
@@ -162,18 +163,20 @@ def test_disarm_knocks_the_sword_one_or_two_cells_behind_the_attacker():
 
 # R-V08 -------------------------------------------------------------------
 def test_thrown_sword_hits_the_first_rival_in_the_row_for_one_heart():
-    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 8, -1))
+    # T28 (#110, #159): the sword that drops at col 8 would be outside A's window (cols 7..16 of
+    # the world: A is at col 1), so B stands at col 5, the farthest cell A still sees B on.
+    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 5, -1))
     set_stance(ep, "B", "low")
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
     assert me(ep, "B")["hp"] == 2
     assert rival(ep, "A").sword == "none" and me(ep, "A")["armed"] is False
-    assert [(s["col"], s["flying"]) for s in ep.observe("A")["swords"]] == [(8, False)]
+    assert [(s["col"], s["flying"]) for s in room_swords(ep, "A")] == [(5, False)]
     assert V.THROW_SPEED == 2
 
 
 def test_thrown_sword_is_deflected_by_the_throwers_stance():
-    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 8, -1))             # both mid, facing
+    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 5, -1))             # both mid, facing (T28: 4 apart)
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
     assert me(ep, "B")["hp"] == 3
@@ -185,6 +188,7 @@ def test_thrown_sword_stops_at_the_room_edge():
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
     swords = ep.observe("A")["swords"]
+    swords = room_swords(ep, "A")                           # T28 (#159): room frame
     assert len(swords) == 1 and swords[0]["col"] == 9 and not swords[0]["flying"]
 
 

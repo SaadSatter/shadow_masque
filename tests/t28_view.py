@@ -76,3 +76,9 @@ def room_traps(ep, seat="A"):
     """`obs["my_traps"]` with row and col in the seat's own room frame (pre-T28 reading)."""
     obs, dx, dy = _frame(ep, seat)
     return [dict(t, row=t["row"] + dy, col=t["col"] + dx) for t in obs["my_traps"]]
+
+
+def room_swords(ep, seat="A"):
+    """`obs["swords"]` with row and col in the seat's own room frame."""
+    obs, dx, dy = _frame(ep, seat)
+    return [dict(s, row=s["row"] + dy, col=s["col"] + dx) for s in obs["swords"]]
