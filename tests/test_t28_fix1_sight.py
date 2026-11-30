@@ -56,14 +56,14 @@ def test_an_unseen_rival_changes_nothing_i_observe_or_may_do():
     base = cols_apart(5)
     moved = cols_apart(5)
     moved._duel.rivals["B"].disguised = True
-    moved._duel.rivals["B"].armed = True
+    moved._duel.rivals["B"].sword = "drawn"
     assert base.observe("A") == moved.observe("A")
     assert base.legal_actions("A") == moved.legal_actions("A")
 
 
 def test_an_unseen_rivals_sword_is_not_shown():
     ep = cols_apart(5)
-    ep._duel.rivals["B"].armed = True
+    ep._duel.rivals["B"].sword = "drawn"
     assert ep.observe("A")["figures"] == [] and ep.observe("A")["swords"] == []
 
 

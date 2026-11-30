@@ -95,6 +95,7 @@ BREAKS_DISGUISE = ("DRAW", "LUNGE", "THROW", "KICK", "SWEEP")  # R-V21
 DIRECTIONAL = {d: (d, "STEP_" + d, "JUMP_" + d, "RUN_JUMP_" + d) for d in ("LEFT", "RIGHT")}
 HOPS = ("none", "bumped_ceiling")      # UP on open floor: a hop straight up (pop/engine.py _up)
 HOP_FLIPS = {"_HOP_FLIP_LEFT": -1, "_HOP_FLIP_RIGHT": +1}       # R-V22, started by the duel
+RIVAL_SIGHT_COLS, RIVAL_SIGHT_ROWS = 4, 1   # #155: the other rival, mutual
 GRACE_TICKS = 2                       # R-V35, Saad #54 (2026-11-24): direction + jump window
 # R-V18 (T01, AUDIT-B F1): every motion a guard can show (pop/guards.py Guard.motion),
 # as (effect, frames). A disguised rival's move outside this set is shown to the
@@ -159,8 +160,11 @@ class Rival(Game):
         if not isinstance(where, tuple) or not self.duel.sees(self.seat, where):
             return False
         d = self.duel
-        return (d.standing_at(where, other_than=self.seat) or d.guard_at(where) is not None
-                or d.claimed(where, other_than=self.seat))
+        # #155: the other rival (body or landing cell) counts only inside rival sight.
+        return (d.guard_at(where) is not None
+                or (d.sees_rival(self.seat, where)
+                    and (d.standing_at(where, other_than=self.seat)
+                         or d.claimed(where, other_than=self.seat))))
 
     def _can_vault(self, where: Cell | str) -> bool:
         """R-V22 (Saad, 2026-11-17): a jump flies over the other rival or a standing
@@ -168,7 +172,9 @@ class Rival(Game):
         room: one in the next room is out of sight, and flipping over it would
         reveal it, so it still stops the jump as before. T28: "own room" is this
         rival's view window."""
-        return (isinstance(where, tuple) and self.duel.sees(self.seat, where)
+        d = self.duel
+        return (isinstance(where, tuple) and d.sees(self.seat, where)
+                and (d.guard_at(where) is not None or d.sees_rival(self.seat, where))
                 and not Game.blocks(self, where))
 
     def _jump_look(self, running: bool, vaulted: bool) -> str:
@@ -477,6 +483,21 @@ class Duel:
         """THE visibility predicate (T28): is `cell` inside `seat`'s window? Every
         seat-facing output and every "out of sight" rule asks this and nothing else."""
         return self.view(seat).contains(cell)
+
+    def sees_rival(self, seat: str, cell: object) -> bool:
+        """Rival sight (#155): is `cell` where `seat` may see the OTHER rival? Inside
+        the window, within 4 columns either way and 1 row either way of its own
+        rival. The test is on the distance between the two cells alone, so it is
+        the same for both seats (mutual) even where a window is clamped at a world
+        edge. The window is 10 wide, so it shows 5 columns to the right but a rival
+        5 columns off is not seen. Guards and loose swords use `sees`."""
+        if not self.sees(seat, cell):
+            return False
+        mine = self.world.to_world(self.rivals[seat].kid.cell)
+        there = self.world.to_world(cell)
+        return (mine is not None and there is not None
+                and abs(there[0] - mine[0]) <= RIVAL_SIGHT_COLS
+                and abs(there[1] - mine[1]) <= RIVAL_SIGHT_ROWS)
 
     def floor_below_in_view(self, seat: str, cell: Cell) -> bool:
         """The tile at `cell` would fall onto a floor `seat` can see (the landing
@@ -1167,8 +1188,11 @@ def _motion_view(duel: Duel, seat: str, viewer: str) -> dict | None:
     m = duel.motion(seat)
     if m is None:
         return None
+    end = m["to"]
+    if seat != viewer and not duel.sees_rival(viewer, end):
+        end = None          # #155: the other rival's end cell is shown only in rival sight
     return {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-            "to": _local(duel.view(viewer), m["to"]),
+            "to": _local(duel.view(viewer), end),
             "to_posture": m["posture"],
             "to_facing": "right" if m["facing"] > 0 else "left"}
 
@@ -1194,7 +1218,7 @@ def observe(duel: Duel, seat: str) -> dict:
     figures = []
     for other, r in duel.rivals.items():
         at = view.local(r.kid.cell)
-        if other == seat or at is None:
+        if other == seat or at is None or not duel.sees_rival(seat, r.kid.cell):
             continue
         # R-V18: a disguised rival is observed exactly as a guard (same kind and
         # fields; sheathed, so stance None and armed False, like a patrolling guard).
