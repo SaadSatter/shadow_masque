@@ -97,7 +97,7 @@ def test_an_unseen_guard_changes_nothing_i_observe():
     base = scene(5, False)
     other = scene(5, False)
     g = _guard(other)
-    g.armed, g.stance = True, "drawn"
+    g.sword = "drawn"
     assert base.observe("A") == other.observe("A")
     assert base.legal_actions("A") == other.legal_actions("A")
 

@@ -160,11 +160,12 @@ class Rival(Game):
         if not isinstance(where, tuple) or not self.duel.sees(self.seat, where):
             return False
         d = self.duel
-        # #155: the other rival (body or landing cell) counts only inside rival sight.
+        # #155/#157: a body or landing cell counts only inside figure sight.
+        if not d.sees_figure(self.seat, where):
+            return False        # #157: a guard or rival beyond 4 columns is out of sight
         return (d.guard_at(where) is not None
-                or (d.sees_rival(self.seat, where)
-                    and (d.standing_at(where, other_than=self.seat)
-                         or d.claimed(where, other_than=self.seat))))
+                or d.standing_at(where, other_than=self.seat)
+                or d.claimed(where, other_than=self.seat))
 
     def _can_vault(self, where: Cell | str) -> bool:
         """R-V22 (Saad, 2026-11-17): a jump flies over the other rival or a standing
@@ -174,7 +175,7 @@ class Rival(Game):
         rival's view window."""
         d = self.duel
         return (isinstance(where, tuple) and d.sees(self.seat, where)
-                and (d.guard_at(where) is not None or d.sees_rival(self.seat, where))
+                and d.sees_figure(self.seat, where)
                 and not Game.blocks(self, where))
 
     def _jump_look(self, running: bool, vaulted: bool) -> str:
@@ -484,13 +485,15 @@ class Duel:
         seat-facing output and every "out of sight" rule asks this and nothing else."""
         return self.view(seat).contains(cell)
 
-    def sees_rival(self, seat: str, cell: object) -> bool:
-        """Rival sight (#155): is `cell` where `seat` may see the OTHER rival? Inside
+    def sees_figure(self, seat: str, cell: object) -> bool:
+        """Figure sight (#155, #157): is `cell` where `seat` may see a FIGURE (the other
+        rival, disguised or not, or a guard) and anything derived from it? Inside
         the window, within 4 columns either way and 1 row either way of its own
         rival. The test is on the distance between the two cells alone, so it is
         the same for both seats (mutual) even where a window is clamped at a world
-        edge. The window is 10 wide, so it shows 5 columns to the right but a rival
-        5 columns off is not seen. Guards and loose swords use `sees`."""
+        edge. The window is 10 wide, so it shows 5 columns to the right but a figure
+        5 columns off is not seen, so a disguised rival and a guard look alike at
+        every distance (R-V25). Tiles, traps and loose swords use `sees`."""
         if not self.sees(seat, cell):
             return False
         mine = self.world.to_world(self.rivals[seat].kid.cell)
@@ -1189,7 +1192,7 @@ def _motion_view(duel: Duel, seat: str, viewer: str) -> dict | None:
     if m is None:
         return None
     end = m["to"]
-    if seat != viewer and not duel.sees_rival(viewer, end):
+    if seat != viewer and not duel.sees_figure(viewer, end):
         end = None          # #155: the other rival's end cell is shown only in rival sight
     return {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
             "to": _local(duel.view(viewer), end),
@@ -1218,7 +1221,7 @@ def observe(duel: Duel, seat: str) -> dict:
     figures = []
     for other, r in duel.rivals.items():
         at = view.local(r.kid.cell)
-        if other == seat or at is None or not duel.sees_rival(seat, r.kid.cell):
+        if other == seat or at is None or not duel.sees_figure(seat, r.kid.cell):
             continue
         # R-V18: a disguised rival is observed exactly as a guard (same kind and
         # fields; sheathed, so stance None and armed False, like a patrolling guard).
@@ -1239,7 +1242,7 @@ def observe(duel: Duel, seat: str) -> dict:
                         "motion": motion})
     for g in duel.guards.values():
         at = view.local(g.cell)
-        if at is None:
+        if at is None or not duel.sees_figure(seat, g.cell):
             continue
         m = g.motion()
         figures.append({"kind": "guard", "row": at[0], "col": at[1],
@@ -1249,7 +1252,7 @@ def observe(duel: Duel, seat: str) -> dict:
                         "stance": g.stance, "armed": g.armed,
                         "motion": None if m is None else {
                             "effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-                            "to": _local(view, m["to"]),
+                            "to": _local(view, m["to"] if duel.sees_figure(seat, m["to"]) else None),
                             "to_posture": m["posture"],
                             "to_facing": "right" if m["facing"] > 0 else "left"}})
     # Every observed field, so a tie never falls back to insertion order (rivals
@@ -1270,7 +1273,8 @@ def observe(duel: Duel, seat: str) -> dict:
     obs["suspicion"] = [{"row": at[0], "col": at[1], "level": lvl}
                         for (name, s), lvl in sorted(duel.suspicion.items())
                         if s == seat and lvl > 0 and not (g := duel.guards[name]).downed
-                        and (at := view.local(g.cell)) is not None]
+                        and (at := view.local(g.cell)) is not None
+                        and duel.sees_figure(seat, g.cell)]
     return obs
 
 
