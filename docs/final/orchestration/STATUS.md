@@ -6,7 +6,7 @@
 - **Development `main`** (SaadSatter/shadow_masque) = a181bd8 plus orchestration records. Gameplay merged through PR #12 (T22–T25, T23, T29); docs PRs #13–#16, #18 and T37 merged.
 - **Open PR:** #17 (G2/G3 presentation deck, T33; Saad's to merge).
 - **Queued, not dispatched:** T36 (flaky `test_expired_baseline_rooms_stop_their_worker_threads`, pre-Alpha; needs Saad's go).
-- **Active:** T28 scrolling window, dispatched 2026-11-29 to tech-lead from main 43784bb (#152, #153); isolated line `experiment/scroll`.
+- **T28 closed (Gate 3, 2026-11-30):** scrolling window on `experiment/scroll` = d35c2ca (#152–#162). Not in `main`. PPO invalid on that line; retraining awaits Saad. Open notes: sword-resting tell, baseline SIGHT const vs MACROS.md, timing flake, VERSUS_SPEC R-V14.
 - **Milestones (approved, #140; owners #144; A3 #145; B3 budget #146):** Alpha Wed 2026-12-02, Beta Fri 2026-12-04, Gold Sat 2026-12-05. P5 (G4 date) open.
 - **Not authorised without Saad:** G4 implementation, retraining, more evaluation, gameplay changes (#149).
 - **Saad-only open items:** Drive links shared with graders; LOG.md §1 test question and freeze date; a second external player by G4; third formal production agent with an origin note for G4.
