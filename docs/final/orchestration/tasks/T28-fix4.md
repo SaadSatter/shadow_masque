@@ -1,0 +1,29 @@
+# T28-fix4: cleanup, retraining proposal, then browser validation (decision #163)
+
+Handoff id: HO-T28-fix4-orchestrator. Assigned: tech-lead; then qa (Gate 1, incl. automated browser checks); evaluation-specialist (Gate 2, incl. proposal review); Gate 3; then Saad's own playtest.
+Base: `experiment/scroll` at d35c2ca. Branch `task/T28-fix4`. Read: `reports/T28-fix3-qa.md`@235ee76, `reports/T28-fix3-eval.md`@d35c2ca, `reports/T28-tech-lead.md`@038789a (training plan).
+
+## Saad's request (#163, verbatim summary)
+
+Cleanup: (1) fix the sword-landing discrepancy between guards and disguised rivals; failing regression test first; equivalent outcomes under equivalent conditions. (2) Baseline sight assumption → 4 columns; keep the 5-column evaluation results as historical evidence; document new results separately. (3) Investigate the timing-sensitive test: real performance requirement or thread scheduling? Prefer deterministic synchronisation over wall-clock assertions; do not simply loosen the threshold. (4) Update VERSUS_SPEC.md and directly affected docs to the approved visibility rules (#154–#161).
+Browser validation after independent QA acceptance. Retraining proposal prepared, not executed. No training, paid calls or merge into `main`. Preserve the existing build and trained rival.
+
+## Build (tech-lead)
+
+1. Sword tell (QA-N1, `evaluation/t28fix3/n1_sword_tell.py`): a sword thrown at a disguised rival and at a guard under the same conditions gives byte-identical observations to every seat at all gaps 2–8; failing test first; rule-map row if a rule changes.
+2. `SIGHT = 4` in `agents/versus_baseline.py` and `agents/macros.py`; `MACROS.md` consistent. Keep the five baseline-competence tests passing.
+3. Timing test `test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent[ai]`: report what it measures (the 0.04 s live AI budget, #45, vs scheduling). Propose a deterministic version (e.g. injected clock or event) in your report as old→new; QA applies test edits. If production code needs an injectable clock, make that change.
+4. Docs: `docs/final/VERSUS_SPEC.md` (R-V14 and visibility), `docs/final/GDD.md` §"what a player sees" only where it states the room rule for the scrolling line, clearly marked as `experiment/scroll` (main's one-room text stays true for `main`), `docs/RULE_SOURCE_MAP.md`.
+5. Retraining proposal `docs/final/orchestration/proposals/T28-retrain.md`: observation/action interface changes (exact encoder diff), whether existing PPO weights can be reused, scratch vs fine-tune with reasoning, runtime/compute/cost estimates from a short timing measurement (no training), train/validation/held-out separation (new held-out set sealed by SHA-256 before any run), evaluation against the 4-column baseline, acceptance criteria and rollback conditions (the shipped rival on `main` stays untouched).
+
+## Permitted writes
+
+`pop/**`, `agents/**` except weights, `server/**`, `web/**`, `render/**`, `play.py`, the docs named above, `docs/final/MACROS.md`, new tests `tests/test_t28_fix4*.py`, the proposal, `reports/T28-fix4-tech-lead.md`. No existing-test edits (list old→new).
+
+## Gate 1 (qa)
+
+Verify 1–4 independently; apply test edits; full suite `--all-extras`. Then automated browser checks against the web build of this branch (headless, e.g. Playwright if available; otherwise say what was used): camera continuity across former room seams, independent cameras for two seats, 4-col/1-row mutual visibility, disguised rival vs guard indistinguishable, sword throw/land/retrieve, trap placement and visibility, combat at viewport edges, and no layout/opponent-state leakage in any client payload or bundle. Label these automated, not playtests. Report exact launch commands for Saad's human playtest.
+
+## Gate 2 (evaluation-specialist)
+
+Hidden information after 1–2; baseline results at sight 4 (new file, 5-column results kept); review the retraining proposal for soundness (split separation, criteria, rollback). No H6, no training.
