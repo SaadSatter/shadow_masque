@@ -27,3 +27,7 @@ Verify 1–4 independently; apply test edits; full suite `--all-extras`. Then au
 ## Gate 2 (evaluation-specialist)
 
 Hidden information after 1–2; baseline results at sight 4 (new file, 5-column results kept); review the retraining proposal for soundness (split separation, criteria, rollback). No H6, no training.
+
+## Gate 1 dispatch note (2026-11-30)
+
+Verify `task/T28-fix4` at ad005a6 (report a1ff8c1). Branch `gate/T28-fix4-qa` from a1ff8c1. Specific points: (a) the Tech Lead found no engine defect for the sword tell and attributes the Gate 2 N1 gap-4 difference to the guard drawing and stepping when it sees B; check that independently against `evaluation/t28fix3/n1_sword_tell.py` and say whether an exploitable tell remains (drawn guard deflects vs sheathed disguised rival); (b) `AVOID_MARGIN = 1` added to keep baseline tests passing at sight 4 (cause of failures at 4 not found); (c) apply the timing-test old→new, keeping `_assert_own_seat`; (d) `agents/rl/encoder.py` keeps `SIGHT = 5` (shipped rival) — confirm it is correctly left alone.
