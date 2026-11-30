@@ -7,6 +7,20 @@ numbers were drafted by the agent. Implementation follows Section 9. Each rule g
 id; it becomes a `design` row in `docs/RULE_SOURCE_MAP.md` when it is
 implemented, with its failing test written first.
 
+> **Branch note (T28-fix4, Saad #154 to #163).** This file describes the six-room
+> rules as built on `main`. On `experiment/scroll` (the scrolling line, T28) the
+> room rules below are replaced by a **view window**: the seat sees tiles in a
+> 10 x 3 window centred on its own rival (R-V38), and sees **figures** (the other
+> rival, any guard, a disguised rival) and everything derived from them only
+> within **4 columns either way and 1 row either way** of its own rival
+> (R-V43, one predicate, `Duel.sees_figure`). A guard sees by the same 4 columns
+> (R-V14, #161). A flying sword follows the figure rule, a landed sword the
+> window (R-V44, #160 and #158). Where a row below says "room", read "window"
+> (tiles, loose swords, own traps) or "figure sight" (bodies, guards, sword
+> flight) on that branch. The row ids and the rule-map rows
+> (`docs/RULE_SOURCE_MAP.md`, R-V37 to R-V44) are the live record. The text
+> below stays true for `main`.
+
 ## 1. Decisions in force
 
 | Decision (Saad) | Value |
@@ -113,7 +127,8 @@ them (R-V23).
 | R-V23 | **Step in and settle** (Saad, 2026-11-23, after the independent review of 2026-11-18): a standing body or landing cell **in another room** never stops a move, so a move never reveals someone out of sight. A rival that ends a frame standing on someone (a body it could not see when it started, or one that arrived after its move began) moves to the nearest free cell **of the room it arrived in**, on the same row: back toward where it came from first, then forward, never past a wall or closed gate, never onto spikes, a hole or a claimed landing cell. Walking into someone standing in a doorway cell therefore puts the mover just past them. A move it had just started from the cell it was moved off is planned again from the new cell. Two rivals that arrive in one cell in the same frame both go back where they were (R-V00); so do two whose settle cells would be the same. Only if the row has no free cell does a mover go back where it was | Nearest free cell: 1 back, 1 forward, 2 back, … |
 
 Swords dropped in a room stay there; they are visible to whoever is in that
-room.
+room. (`experiment/scroll`: a loose sword is visible to whoever has its cell in
+the window; a flying one to whoever has it within 4 columns and 1 row.)
 
 ## 4. Guards (R-V13 to R-V16)
 
@@ -122,7 +137,7 @@ Scripted, not AI (GDD). Hostile to both rivals equally.
 | Id | Rule | Proposed numbers |
 | --- | --- | --- |
 | R-V13 | Patrol: each guard walks its post's cells (arena `GUARD_POSTS`) back and forth at step speed, turning at the ends | Pause 12 frames at each end |
-| R-V14 | Sight: a guard sees a rival in its room, same row, in front of it, within range, with no wall or closed gate between | 5 cells |
+| R-V14 | Sight: a guard sees a rival in its room, same row, in front of it, within range, with no wall or closed gate between | 5 cells on `main`; **4 cells on `experiment/scroll`** (Saad #161, 2026-11-30: a guard sees what a seat sees) |
 | R-V15 | Attack: on seeing an undisguised rival (or one whose disguise broke) a guard draws, advances and lunges when adjacent. It copies the rival's stance after a reaction delay, so a quick stance change can beat it | Reaction 6 frames; lunge at most every 16 frames |
 | R-V16 | Downed: one clean hit (lunge, thrown sword) or a trap downs a guard for the rest of the duel. A downed guard keeps its uniform until a rival takes it (once) | — |
 
@@ -143,7 +158,7 @@ Scripted, not AI (GDD). Hostile to both rivals equally.
 Each seat's observation is today's (room tiles, gates, plates, loose floors,
 its own rival) plus:
 
-- `figures`: everyone else **in the same room**, each as
+- `figures`: everyone else **in the same room** (on `experiment/scroll`: within 4 columns and 1 row of the seat's own rival, R-V43), each as
   `{kind: "rival"|"guard", row, col, facing, posture, stance, armed}`,
   sorted by position. A disguised rival appears with `kind: "guard"`, a
   guard's posture set and no extra field. There are no ids, seats or
@@ -154,7 +169,8 @@ its own rival) plus:
   same room (`to` is `null` otherwise, so up/down links stay hidden). A
   client needs it to animate a move while it runs; it shows nothing a player
   watching the screen would not see. Not a seat's pending input.
-- `swords`: dropped swords in the room, as cells.
+- `swords`: dropped swords in the room, as cells (on `experiment/scroll`: loose swords on the 10 x 3 window, R-V38 and #158; a sword in flight only within 4 columns and 1 row, `flying: true`, R-V44 and #160).
+- `view` (`experiment/scroll` only, R-V42, #154): `{left, top}`, the window's absolute position on the world grid. The seat's own position; the world's size and layout are never sent.
 - `me`: the seat's own rival, adding `stance`, `armed`, `disguised`,
   `knocked_down_frames`.
 - `suspicion`: a list of `{row, col, level}` for guards **in view** whose
@@ -167,7 +183,7 @@ its own rival) plus:
 
 Never in a seat's observation: the other seat's suspicion meters, which
 figure is the disguised rival, guard scripts or posts, trap ownership, other
-rooms, the seed, or the other seat's inputs.
+rooms (on `experiment/scroll`: anything outside the window, and any figure outside 4 columns and 1 row), the seed, or the other seat's inputs.
 
 Leak tests, failing first: (1) seat B's observation with a disguised A is
 identical, field for field, to the observation where that figure is a real

@@ -194,7 +194,7 @@ No score beyond win, draw or loss is planned.
 *[Status 2026-11-26: the online server and one-browser-per-rival design in the text below is built (T13). The hosted static page (Pyodide) is separate: it has no server, so devtools can read hidden state there, which is accepted for human vs AI only (#12). Key map: see the first bullet.]*
 
 - **Controls:** each player uses their own keyboard. Online and against an AI, either WASD (with F, G, T and left Shift) or the arrow keys (with `.`, `/`, `'` and right Shift) drives the player's own seat (#55, #89). Local two-player on one keyboard keeps A = WASD, B = arrows. Inputs map to the same actions an AI seat sends, as in the midterm; the server validates them. A direction and a jump pressed within 2 ticks become one directional jump (#54).
-- **Own screen:** each browser shows only its own rival's current room and HUD. There is no shared screen to look at, so a disguise cannot be seen through by watching the other player's view.
+- **Own screen:** each browser shows only its own rival's current room (**on `experiment/scroll`: its own scrolling window, T28; `main` keeps the room**) and HUD. There is no shared screen to look at, so a disguise cannot be seen through by watching the other player's view.
 - **HUD:** three hearts, the suspicion icon, a disguised/undisguised marker.
 - **Reveal:** a short flash and sound-free animation when a disguise breaks. No sound: excluded, as in the midterm.
 
@@ -204,7 +204,7 @@ No score beyond win, draw or loss is planned.
 
 - **World state (engine only):** both rivals' true positions and uniforms, every guard's patrol and suspicion, which tiles are rigged and by whom, all rooms, and the RNG seed.
 - **What the server sends a client:** that seat's observation only. The browser never holds the `GameState`, the other seat's observation or the arena layout, so reading the page's network traffic reveals nothing a player could not see on screen.
-- **What a player or AI seat sees:** its own room only; figures in view, with a disguised rival drawn as a guard; a rigged tile drawn as normal unless you rigged it; its own health and suspicion; its legal actions.
+- **What a player or AI seat sees:** its own room only (**on `experiment/scroll`, T28: a 10 x 3 window centred on its own rival, and figures only within 4 columns and 1 row, #154 to #161; `main` keeps the one-room rule**); figures in view, with a disguised rival drawn as a guard; a rigged tile drawn as normal unless you rigged it; its own health and suspicion; its legal actions.
 
 The midterm's hidden-information tests (`observe` and `legal_actions` reveal nothing outside the current room) carry over. New tests must check that disguise identity and trap ownership never leak.
 
