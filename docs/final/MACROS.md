@@ -68,9 +68,9 @@ over 50, or one heart: `BLEND`; (7) `SEARCH` (`prefer: down`).
 Tells (all visible to a human): a "guard" that jumps, climbs or flips; one
 that runs unarmed (real guards run only chasing, sword drawn); one motionless
 over 24 frames while unarmed (a patrol pause is 12); one facing me in its
-5-cell sight line that has not drawn within 12 frames while I am not
+4-cell sight line that has not drawn within 12 frames while I am not
 disguised (a real guard draws within 3). Weak tell: motionless 12 frames or
-in sight and unreacting. The sight range 5 is a published rule (R-V14), not
+in sight and unreacting. The sight range 4 is a published rule (R-V14), not
 hidden state. The baseline never receives the other seat's observation, the
 episode or the seed.
 

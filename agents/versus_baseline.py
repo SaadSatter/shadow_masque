@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from agents.macros import MacroController, note_rival, pursued
 
-SIGHT = 5                     # a guard sees 5 cells ahead (VERSUS_SPEC R-V14, a published rule)
+SIGHT = 4                     # a guard sees 4 cells ahead (VERSUS_SPEC R-V14, #161)
 STILL_SUSPECT = 24            # frames motionless: a guard pauses 12
 STILL_MAYBE = 12
 NOREACT_SUSPECT = 12          # frames in sight without drawing: a guard draws within 3
@@ -196,7 +196,7 @@ class VersusBaseline:
 
     @staticmethod
     def _in_sight(obs: dict, g: dict) -> bool:
-        """Would this guard see me now (R-V14: its row, in front, within 5, no wall)?"""
+        """Would this guard see me now (R-V14: its row, in front, within 4, no wall)?"""
         me = obs["me"]
         ahead = (me["col"] - g["col"]) * (1 if g["facing"] == "right" else -1)
         return (g["row"] == me["row"] and 1 <= ahead <= SIGHT
