@@ -27,7 +27,7 @@ from __future__ import annotations
 import heapq
 from dataclasses import dataclass, field
 
-from agents.baseline import (COLS, F_CLIMB, HURT_COST, LEAVE, LOOSE, SPIKES, SUNKEN,
+from agents.baseline import (COLS, ROWS, F_CLIMB, HURT_COST, LEAVE, LOOSE, SPIKES, SUNKEN,
                              SUNKEN_COST, Pose, RoomView)
 
 from pop.seats import WAIT
@@ -232,6 +232,9 @@ class MacroExecutor:
         self.decisions = 0                   # since reset (all macros)
         self.tried: set[tuple[str, int, int]] = set()   # downed cells whose uniform failed
         self.rooms: dict[str, dict] = {}     # memory of rooms visited: label -> visits, last, sides
+        self.seen_cells: dict[tuple[int, int], int] = {}   # T28: world cell seen -> decision last seen
+        self.world_right: int | None = None   # T28: where the window stopped scrolling right
+        self.world_bottom: int | None = None  # T28: ... and down (the rival off-centre = clamped)
         self.up_good: dict[str, set[tuple[int, int]]] = {}    # label -> (column, facing) of a climb out that worked
         self.up_tried: dict[str, set[tuple[int, int]]] = {}   # label -> (column, facing) tried that did nothing
         self._room: str | None = None
@@ -287,6 +290,7 @@ class MacroExecutor:
         self.n += 1
         ctx = self._context(obs, legal)
         self._note_room(obs)
+        self._note_view(obs)
         action = self._expand(ctx)
         return self._valid(action, ctx)
 
@@ -354,6 +358,49 @@ class MacroExecutor:
             rec = self.rooms.setdefault(label, {"visits": 0, "last": 0, "sides": {}})
             rec["visits"] += 1
         self.rooms[label]["last"] = self.decisions
+
+    def _note_view(self, obs: dict) -> None:
+        """T28: remember which cells of the scrolling world this seat has had in its
+        window, by the scroll position its own observation reports (`view`). SEARCH
+        reads it to head for what it has not seen, or seen longest ago."""
+        v = obs.get("view")
+        if v is None:
+            return
+        for r in range(ROWS):
+            for c in range(COLS):
+                self.seen_cells[(v["left"] + c, v["top"] + r)] = self.decisions
+        if not obs["edges"]["right"]:
+            self.world_right = v["left"] + COLS          # the window cannot scroll further right
+        if obs["me"]["row"] == ROWS - 1:
+            self.world_bottom = v["top"] + ROWS          # off-centre in the bottom row: clamped
+
+    def _strip_age(self, obs: dict, key) -> float | None:
+        """T28: how recently the cells just beyond the window in direction `key` (+1
+        right, -1 left, "up", "down") were seen: -1 if any never were (the seat cannot
+        know where the world ends, so a strip off its edge reads as unseen until the
+        window stops scrolling that way), else the mean decision they were last seen
+        at. None without a scroll position (the single-room view)."""
+        v = obs.get("view")
+        if v is None:
+            return None
+        left, top = v["left"], v["top"]
+        if key == +1:
+            cells = [(left + COLS + i, top + r) for i in range(COLS) for r in range(ROWS)]
+        elif key == -1:
+            cells = [(left - 1 - i, top + r) for i in range(COLS) for r in range(ROWS)]
+        elif key == "up":
+            cells = [(left + c, top - 1 - i) for i in range(ROWS) for c in range(COLS)]
+        else:
+            cells = [(left + c, top + ROWS + i) for i in range(ROWS) for c in range(COLS)]
+        if key == "up" and top <= 0:
+            return None                                 # the window is at the top: nothing above
+        cells = [c for c in cells if c[0] >= 0 and c[1] >= 0
+                 and (self.world_right is None or c[0] < self.world_right)
+                 and (self.world_bottom is None or c[1] < self.world_bottom)]
+        if not cells:
+            return None                                 # beyond the world as far as this seat knows
+        seen = [self.seen_cells.get(c) for c in cells]
+        return -1 if any(t is None for t in seen) else sum(seen) / len(seen)
 
     # --- dispatch -------------------------------------------------------------------
     def _expand(self, ctx: Context) -> str:
@@ -552,6 +599,12 @@ class MacroExecutor:
         out = [("down", lambda p: p == LEAVE_DOWN)]
         if ctx.view.up_cols and (blind or self.up_good.get(ctx.obs["room"])):
             out.append(("up", lambda p: p == LEAVE_UP))
+        if blind and "view" in ctx.obs:
+            # T28: the window shows the floors above and below, so a climb to a visible
+            # higher floor, or a drop to a visible lower one, is an exit too.
+            row = ctx.pose.row
+            out = [("down", lambda p, r=row: p == LEAVE_DOWN or (isinstance(p, Pose) and p.row > r)),
+                   ("up", lambda p, r=row: p == LEAVE_UP or (isinstance(p, Pose) and p.row < r))]
         return out
 
     def _do_climb(self, ctx: Context) -> str:
@@ -610,6 +663,11 @@ class MacroExecutor:
                             if key == "down" else 4))
 
         def age(key):
+            scrolled = self._strip_age(ctx.obs, key)       # T28: by what the window has shown
+            if scrolled is not None:
+                return scrolled
+            if "view" in ctx.obs:
+                return 1 << 20                              # nothing that way: the world's top
             nb = rec["sides"].get(key)
             return -1 if nb is None else self.rooms[nb]["last"]
 

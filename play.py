@@ -191,7 +191,7 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
-    from render.scroll import Scroller
+    from render.draw_list import Scroller
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -337,7 +337,7 @@ def versus_main(args, rival=None) -> int:
             for entry in obs["suspicion"]:
                 draw_meter(scene, entry)
             # T28: the window's own picture, eased by under a cell as the window scrolls
-            # (render/scroll.py); the strip it uncovers stays black. The hearts stay put.
+            # (render/draw_list.py); the strip it uncovers stays black. The hearts stay put.
             panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
             sdx, sdy = scrollers[seat].offset(obs["view"], tick)
             panel.set_clip(pygame.Rect(0, 0, draw.ROOM_W, draw.ROOM_H))

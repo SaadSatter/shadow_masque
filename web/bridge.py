@@ -38,7 +38,7 @@ from pop import physics as P
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode, arena_episode
 from pop.seats import WAIT
 from render import draw_list
-from render.scroll import Scroller
+from render.draw_list import Scroller
 
 MODES = ("human_vs_ai", "local_two_players")
 LOCAL_LABEL = ("Local test mode: both players share one keyboard and see both panels. "
