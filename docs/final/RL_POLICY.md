@@ -7,6 +7,15 @@ weights are committed as `agents/rl/weights/ppo-run-1.json` (constants
 (follows T19). Awaiting QA and the Evaluation Specialist re-check; no held-out (H6)
 result exists yet.
 
+> **Not valid on the scrolling line (T28-fix1, decisions #155, #156).** The shipped
+> weights `ppo-run-1` were trained on the one-room view. On `experiment/scroll` the
+> tile block is a 3 x 10 scrolling window, `me_row`/`me_col` are window-relative,
+> the other rival is seen only within 4 columns and 1 row, and `rooms_seen` /
+> `in_room` change meaning. The 251-feature shape is unchanged, so the weights still
+> load and run, but their behaviour there is unmeasured and no claim, evaluation or
+> pinned result about them holds on this line. No retraining, no new weights (#111,
+> #152). Retraining needs Saad's approval and a re-tuned baseline first.
+
 Decisions followed: DECISIONS #3 (small PPO policy we train, PR #64 pattern),
 #23 (macro vocabulary), #24 (6-frame cadence, labelled `WAIT` fallback);
 PLAN v2 (numpy for training only, stdlib inference, no game dependency);

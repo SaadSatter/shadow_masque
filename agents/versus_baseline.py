@@ -37,6 +37,7 @@ AVOID_FOR = 8                 # decisions to leave a failed macro alone
 FLEE_RANGE = 4
 BLEND_SUSPICION = 50
 FAVOUR_HP = 3                 # full hearts (hearts are 3): a lone-guard fight must not cost one
+FOLLOW_HP = 2                 # T28-fix1: following, waiting for a patrol and going down to a guard need 2 hearts
 DANGER_RANGE = 3              # an armed guard this close in my row has come for me
 ENGAGED = 2                   # closer than this, fleeing costs more hearts than fighting
 WAIT_FOR_BACK = 40            # decisions to wait for a patrolling guard to turn its back
@@ -154,7 +155,7 @@ class VersusBaseline:
                 return "CLIMB", {"direction": "up" if off[0]["row"] < me["row"] else "down"}
             return "WAIT"                       # cannot reach it just now: let it come
         maybes = self.tracker.maybes()
-        if maybes and self._ok("FOLLOW"):
+        if maybes and (me["hp"] >= FOLLOW_HP or me["disguised"]) and self._ok("FOLLOW"):
             return "FOLLOW", {"suspects": maybes}
         if not me["disguised"]:
             if any(f["posture"] == "downed" for f in obs["figures"]) and self._ok("DISGUISE"):
@@ -174,12 +175,12 @@ class VersusBaseline:
                         return "FLEE", {"suspects": [(g["row"], g["col"])]}
                     if self._ok("STRIKE"):
                         return "STRIKE", {"suspects": [(g["row"], g["col"])]}
-                if (self.waits < WAIT_FOR_BACK and me["hp"] >= FAVOUR_HP and not g["armed"]
+                if (self.waits < WAIT_FOR_BACK and me["hp"] >= FOLLOW_HP and not g["armed"]
                         and g["row"] == me["row"] and not self._in_sight(obs, g)):
                     # Not favourable yet, and it cannot see me: let a patrol turn its back.
                     self.waits += 1
                     return "WAIT"
-                if (me["hp"] >= FAVOUR_HP and g["row"] > me["row"] and not g["armed"]
+                if (me["hp"] >= FOLLOW_HP and g["row"] > me["row"] and not g["armed"]
                         and self._ok("CLIMB")):
                     # A uniform comes from a downed guard, and a guard is fought on its own
                     # row: go down to it (a drop of one row at a time, hearts kept).
