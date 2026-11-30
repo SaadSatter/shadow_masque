@@ -74,3 +74,6 @@ Saad's written PPP, verbatim (his text replaces any agent draft):
 | 157 | T28-fix1 finding: #155 lets a seat tell a disguised rival from a guard at 5 columns | "4-column rule for all figures (Recommended)" | Every figure (rival, guard, disguised rival) is visible only within 4 columns either way and 1 row; tiles stay 10x3. Task T28-fix2 |
 | 158 | Loose swords: window rule or #157 figure rule? | "Keep window rule (Recommended)" | Loose swords stay on the 10x3 window, like tiles and own traps |
 | 159 | Send T28 line (task/T28-fix2 d64336b) to QA, incl. updating room-rule tests and the online-boundary test to 4 columns | "Go to QA (Recommended)" | Task T28-QA (Gate 1); then Gate 2; FLEE ending change reviewed by QA and Eval |
+| 160 | Flying swords (Gate 2 N1 extension): figure rule or window rule? | "Figure rule (4 col) (Recommended)" | A flying sword is visible only within 4 columns and 1 row; once landed it is a loose sword on the window (#158) |
+| 161 | Guard sight 5 vs seat sight 4 | "Guards see 4 too (Recommended)" | Guard sight becomes 4 columns on the scrolling line; rule-map row, failing test first |
+| 162 | Final T28 round, then integrate | "Go ahead (Recommended)" | T28-fix3 (#160, #161, E-1, E-2, R-V23 text), short QA and Gate 2, Gate 3, then create `experiment/scroll`. Nothing into `main` |
