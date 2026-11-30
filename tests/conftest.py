@@ -27,8 +27,6 @@ SKIPS = {
     "tests/test_eval_t19.py::test_planner_still_models_jump_against_facing_as_a_turn_but_the_engine_jumps_at_once": SHIPPED_PPO,
     "tests/test_eval_t19.py::test_shipped_rival_on_tuning_starts_matches_the_pre_t19_result_with_no_fallbacks": SHIPPED_PPO,
     "tests/test_eval_t19.py::test_surcharge_is_invisible_to_the_other_seat_and_adds_no_tell_beyond_the_flip": SHIPPED_PPO,
-    "tests/test_rl_policy.py::test_pure_python_logits_equal_the_numpy_forward_pass_on_200_observations": SHIPPED_PPO,
-    "tests/test_gate_w3_qa_T07_rl.py::test_parity_holds_over_200_observations_collected_across_several_seeds": SHIPPED_PPO,
     "tests/test_eval_T07run1_rerun.py::test_final_check_rerun_matches_summary": SHIPPED_PPO,
 }
 

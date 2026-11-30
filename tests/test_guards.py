@@ -63,15 +63,15 @@ def test_patrol_walks_at_step_speed_and_pauses_at_each_end():
 
 # R-V14 -------------------------------------------------------------------
 @pytest.mark.parametrize("a,seen", [
-    ((4, 2, 6, -1), True),                       # 5 cells in front
-    ((4, 2, 7, -1), False),                      # 6 cells: too far
+    ((4, 2, 5, -1), True),                       # 4 cells in front (#161)
+    ((4, 2, 6, -1), False),                      # 5 cells: too far (#161)
     ((4, 1, 3, -1), False),                      # another row
 ])
-def test_sight_is_same_row_in_front_within_5_cells(a, seen):
+def test_sight_is_same_row_in_front_within_4_cells(a, seen):
     ep = episode(a=a)
     run(ep, 1)
     assert (guard(ep).target == "A") is seen
-    assert SIGHT_CELLS == 5
+    assert SIGHT_CELLS == 4
 
 
 def test_a_guard_does_not_see_behind_itself():

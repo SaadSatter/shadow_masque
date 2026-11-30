@@ -111,7 +111,11 @@ def test_disguised_figure_motion_effects_are_guard_effects(scenario, act):
             m = fig["motion"]
             if fig["kind"] == "guard" and m is not None:
                 shown = (m["effect"], m["frames"])
-                assert shown in GUARD_MOTIONS or level > before, (act, shown, level)
+                # T28-fix3 (#161): the engine's own masking condition (R-V25) is
+                # suspicious_rise; a rise in that guard's suspicion counts only while it sees A.
+                guard = d.guards["watch"]
+                assert (shown in GUARD_MOTIONS or d.suspicious_rise("A") > 0
+                        or (d.in_sight(guard, d.rivals["A"]) and level > before)), (act, shown, level)
         before = level
         if not d.busy("A") and d.pending["A"] is None:
             break
