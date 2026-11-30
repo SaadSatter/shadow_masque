@@ -5,7 +5,8 @@
 - **G2/G3 submitted.** Official `columbia-university-ai-games/final-saadsatter` `main` = **1e24720** (2026-11-29 02:05:08Z, 21:05 ET Sat; #150, #151 LOG.md §1), Final run 46214127397 success (earlier: e0f7379 run 46213664659; 089285c run 46212980254). **Frozen for 2026-11-28** (#148, #149): no official push without Saad.
 - **Development `main`** (SaadSatter/shadow_masque) = a181bd8 plus orchestration records. Gameplay merged through PR #12 (T22–T25, T23, T29); docs PRs #13–#16, #18 and T37 merged.
 - **Open PR:** #17 (G2/G3 presentation deck, T33; Saad's to merge).
-- **Queued, not dispatched:** T36 (flaky `test_expired_baseline_rooms_stop_their_worker_threads`, pre-Alpha; needs Saad's go); T28 scrolling window (held, #118).
+- **Queued, not dispatched:** T36 (flaky `test_expired_baseline_rooms_stop_their_worker_threads`, pre-Alpha; needs Saad's go).
+- **Active:** T28 scrolling window, dispatched 2026-11-29 to tech-lead from main 43784bb (#152, #153); isolated line `experiment/scroll`.
 - **Milestones (approved, #140; owners #144; A3 #145; B3 budget #146):** Alpha Wed 2026-12-02, Beta Fri 2026-12-04, Gold Sat 2026-12-05. P5 (G4 date) open.
 - **Not authorised without Saad:** G4 implementation, retraining, more evaluation, gameplay changes (#149).
 - **Saad-only open items:** Drive links shared with graders; LOG.md §1 test question and freeze date; a second external player by G4; third formal production agent with an origin note for G4.
