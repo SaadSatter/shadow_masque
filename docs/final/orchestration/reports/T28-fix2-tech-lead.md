@@ -84,8 +84,8 @@ beyond 4 columns; that is a macro-semantics change Saad may want to see (the mac
 ## Skip count: 11 -> 48
 
 Cause: this environment, not the code. 48 skips: 6 are "original Level 1 not fetched", 1 "images not bundled", and the
-rest are `importorskip` of packages missing from the venv built by `--extra train --extra online`: `pygame` (about 36
-skips over 16 files), `PIL` 1, `anthropic` 1, `yaml` 1. The T28 run with 11 skips must have had pygame etc. installed
+rest are `importorskip` of packages missing from the venv built by `--extra train --extra online`: `pygame` (24 skips in the first 30 lines of the sorted skip list that I counted, the
+remainder not tallied; 12 files), `PIL` 1, `anthropic` 1, `yaml` 1. The T28 run with 11 skips must have had pygame etc. installed
 (for example another environment or the dev extra). Nothing in this task changed any skip. Gate runs that need pygame
 tests should say how pygame was installed; I did not install anything (no dependency changes).
 
