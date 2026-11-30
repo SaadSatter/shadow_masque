@@ -24,7 +24,7 @@ from . import physics as P
 from . import tiles as T
 from .physics import Cell
 
-SIGHT_CELLS = 5                  # R-V14
+SIGHT_CELLS = 4                  # R-V14 (5 before T28-fix3; Saad #161: a seat's figure sight)
 PATROL_PAUSE = 12                # R-V13
 REACTION_FRAMES = 6              # R-V15
 LUNGE_COOLDOWN = 16              # R-V15

@@ -601,7 +601,7 @@ class Duel:
 
     def guard_sees(self, g: Guard) -> str | None:
         """R-V14: the nearest rival in the guard's room and row, in front, within
-        5 cells, with no wall or closed gate between."""
+        4 cells (SIGHT_CELLS, #161), with no wall or closed gate between."""
         best = None
         for seat in sorted(self.rivals):
             r = self.rivals[seat]
@@ -913,8 +913,10 @@ class Duel:
         room it arrived in, back toward where it came from first, then forward.
         It never goes back to a room it has left, so a body out of sight is only
         found by entering its room and seeing it. Only if that row has no free
-        cell does it go back where it was. T28: "the room it arrived in" is the
-        arriving rival's view window."""
+        cell does it go back where it was. T28: a body is "out of sight" by the
+        figure-sight rule (R-V43, `sees_figure`: 4 columns, 1 row), and the settle
+        cell is the nearest free one on the row inside the arriving rival's view
+        window, not "the room it arrived in"."""
         a, b = self.rivals["A"].kid, self.rivals["B"].kid
         movers = [seat for seat in SEATS if self.rivals[seat].kid.cell != before[seat]]
         if len(movers) == 2 and a.cell == b.cell and a.posture == b.posture == "standing":
@@ -1262,7 +1264,10 @@ def observe(duel: Duel, seat: str) -> dict:
         [{"row": at[0], "col": at[1], "flying": False}
          for c in duel.swords if (at := view.local(c)) is not None]
         + [{"row": at[0], "col": at[1], "flying": True}
-           for f in duel.flying if (at := view.local(f["cell"])) is not None],
+           # #160: a sword in flight is a figure's doing, so it follows the figure
+           # rule (4 columns, 1 row); once landed it is a loose sword on the window.
+           for f in duel.flying
+           if duel.sees_figure(seat, f["cell"]) and (at := view.local(f["cell"])) is not None],
         key=lambda s: (s["row"], s["col"], s["flying"]))
     # R-V34: this seat's own unsprung rigs in its window; never the other seat's.
     obs["my_traps"] = sorted(

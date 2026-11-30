@@ -58,7 +58,7 @@ downed guard in view: `DISGUISE`; (5) not disguised, exactly one standing
 guard in view (T05-fix1; an armed guard wins too often to fight at will):
 `STRIKE` only when the matchup favours it, that is full hearts and the guard
 knocked down, or unarmed with its back to me; if it is armed or sees me (its row,
-in front, within 5, no wall) within 3 cells, `FLEE` the room when it is more
+in front, within 4, no wall; #161) within 3 cells, `FLEE` the room when it is more
 than 2 cells away and `STRIKE` when closer (running from an engaged guard costs
 more hearts than the fight); if it is unarmed and cannot see me, `WAIT` up to 40
 decisions for its patrol to turn its back; if it is on a lower row and I have full
@@ -88,7 +88,9 @@ clears all of it.
 | Keeps | Lives | Used for |
 | --- | --- | --- |
 | Figure tracks in the current room: per standing guard-looking figure, frames motionless, frames in sight without drawing, whether it ever leapt or ran unarmed | until the room changes | tells (rules 2, 3) |
-| Rooms visited, by opaque label: visit count, the decision it was last seen, which neighbour each exit led to | whole duel | `SEARCH` order (never-seen first, then least recently seen) |
+| Rooms visited, by opaque label: visit count, the decision it was last seen, which neighbour each exit led to | whole duel | room bookkeeping for `FLEE` and exits; no longer the `SEARCH` memory (see the next two rows) |
+| `seen_cells` (T28): every world cell this seat has had in its 10 x 3 window, as scroll origin plus window cell, with the decision it was last in the window (`agents/macros.py`) | whole duel | `SEARCH` order: head for never-seen cells first, then the least recently seen |
+| `rival_seen` (T28-fix1): the other rival's last world cell and the decision it was seen, from `figures` only; cleared when this seat is within 4 columns and 1 row of the spot and the rival is not there | up to 30 decisions (`PURSUE_FOR`) | chase a rival that has stepped out of the 4-column sight; `STRIKE` and `FOLLOW` head for the spot |
 | Rooms fled from: the decision and the hearts it fled at | 120 decisions (about 12 s), or the whole duel if it fled on its last heart | `SEARCH` tries them last |
 | Top-row (column, facing) pairs that climbed out of a room, and pairs tried that did nothing | whole duel | blind shaft search, `CLIMB up` |
 | Downed bodies whose uniform was already taken | whole duel | `DISGUISE` does not retry them |

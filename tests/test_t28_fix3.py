@@ -35,7 +35,7 @@ def test_a_sword_thrown_from_beyond_figure_sight_shows_no_flying_sword(gap):
             break
     # the sword started 5+ columns off, so no frame may list it before it is within 4
     ep2 = ep_at((1, 1, gap), (1, 1, 0), a_dir=-1, b_dir=+1)
-    ep2._duel.flying.append({"cell": (1, 1, gap - 1), "dir": -1, "height": "high", "owner": "A"})
+    ep2._duel.flying.append({"cell": (1, 1, gap), "dir": -1, "height": "high", "owner": "A"})
     assert flying(ep2, "B") == []
 
 
