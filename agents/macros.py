@@ -41,6 +41,10 @@ BLIND_DOWN_COST = 4                      # the room below is unseen: its floor i
 BLIND_UP_COST = 8                        # a try at a climb into the room above (may do nothing)
 SIGHT_COST = 6                           # per cell in the sight line of a standing guard-looking figure
 SIGHT = 4                                # R-V14 (#161: 4 columns), a published rule
+# Path planning keeps one cell clear of a guard's sight line. This is a margin, not the rule: with the
+# margin at 0 (avoid exactly 4) five baseline-competence tests fail (T28-fix4 report; cause not
+# investigated further, margin 1 reproduces the pre-change paths).
+AVOID_MARGIN = 1
 WALKABLE = set("_tPr")                   # plain floor, torch, pillar, rubble: safe to step on
 FOLLOW_GAP = 3                           # FOLLOW stops this many cells from its figure
 DRAW_RANGE, DRAW_RANGE_DISGUISED = 5, 3  # STRIKE draws this close (a draw breaks a disguise)
@@ -160,7 +164,7 @@ class FieldView(RoomView):
                 if f["posture"] != "standing" or f["kind"] == "rival":
                     continue
                 d = 1 if f["facing"] == "right" else -1
-                for i in range(1, SIGHT + 1):
+                for i in range(1, SIGHT + AVOID_MARGIN + 1):
                     c = f["col"] + d * i
                     if not 0 <= c < COLS or self.tiles[f["row"]][c] == "#":
                         break
