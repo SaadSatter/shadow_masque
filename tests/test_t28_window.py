@@ -79,9 +79,11 @@ def test_the_window_depends_only_on_the_own_rival():
 
 # --- one predicate: figures, swords, rigs, meters ---------------------------------------
 def test_a_rival_in_the_next_room_is_seen_inside_the_window_and_not_outside_it():
-    inside = episode(b=(2, 1, 0, -1))                  # A at world (5, 1): window is 1..10; B is 10
-    outside = episode(b=(2, 1, 1, -1))                 # world 11: one column past the edge
-    assert [f["col"] for f in figs(inside)] == [9]     # window-relative
+    # T28-QA (#157, #159): was 4 left / 5 right; now a figure is seen only within 4 columns.
+    # A at world (6, 1): window 2..11; B at 10 is 4 away (window col 8); B at 11 is 5 away: unseen.
+    inside = episode(a=(1, 1, 6, +1), b=(2, 1, 0, -1))
+    outside = episode(a=(1, 1, 6, +1), b=(2, 1, 1, -1))
+    assert [f["col"] for f in figs(inside)] == [8]     # window-relative
     assert figs(outside) == []
 
 
@@ -150,10 +152,11 @@ def test_a_rival_in_the_next_room_inside_the_window_stops_a_move_into_its_cell()
 
 # --- R-V25: a disguised rival and a guard look the same at the window edge --------------
 def test_a_disguised_rival_stepping_out_of_the_window_is_shown_as_a_guard_would_be():
-    ep = episode(a=(1, 0, 5, +1), b=(2, 0, 0, +1))       # A's window is 1..10; B stands at 10
+    # T28-QA (#157, #159): A at world 6 (was 5): B at 10 is 4 away; 11 is 5 away, out of sight.
+    ep = episode(a=(1, 0, 6, +1), b=(2, 0, 0, +1))
     r = ep._duel.rivals["B"]
     r.disguised, r.sword, r.stance = True, "sheathed", None
-    # B steps right to world 11, outside the window: a guard's step would show `to: None`.
+    # B steps right to world 11, out of sight: a guard's step would show `to: None`.
     ep.step("B", "STEP_RIGHT")
     run(ep, 1)
     f = figs(ep)[0]
@@ -163,14 +166,15 @@ def test_a_disguised_rival_stepping_out_of_the_window_is_shown_as_a_guard_would_
 
 # --- leaks at the window edge ------------------------------------------------------------
 def test_a_rival_is_seen_only_on_arriving_inside_the_window():
-    ep = episode(b=(2, 1, 1, -1))                        # world 11: just outside (window 1..10)
-    quiet = episode(b=(5, 2, 9, -1))
+    # T28-QA (#157, #159): A at world 6; B at 11 is 5 away (unseen), at 10 is 4 away (seen).
+    ep = episode(a=(1, 1, 6, +1), b=(2, 1, 1, -1))
+    quiet = episode(a=(1, 1, 6, +1), b=(5, 2, 9, -1))
     assert ep.observe("A") == quiet.observe("A")
     ep.step("B", "LEFT")
     run(ep, 3)                                           # mid-run: still on its old cell
     assert figs(ep) == []
     run(ep, 2)                                           # arrived at world 10
-    assert [f["col"] for f in figs(ep)] == [9]
+    assert [f["col"] for f in figs(ep)] == [8]
 
 
 def test_the_seat_payload_carries_only_the_window():

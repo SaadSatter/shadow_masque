@@ -12,8 +12,9 @@ from tests.test_t28_window import episode, figs
 
 
 def test_a_disguised_rival_on_the_window_edge_looks_exactly_like_a_guard_there():
-    guard = episode(a=(1, 0, 5, +1), posts={"watch": (2, 0, (0, 0), +1)})
-    disguised = episode(a=(1, 0, 5, +1), b=(2, 0, 0, +1))
+    # T28-QA (#157, #159): A at col 6 (was 5): the figure at world 10 is 4 away, not 5.
+    guard = episode(a=(1, 0, 6, +1), posts={"watch": (2, 0, (0, 0), +1)})
+    disguised = episode(a=(1, 0, 6, +1), b=(2, 0, 0, +1))
     r = disguised._duel.rivals["B"]
     r.disguised, r.sword, r.stance = True, "sheathed", None
     assert figs(disguised) == figs(guard) and len(figs(guard)) == 1
@@ -36,7 +37,7 @@ def test_the_other_seats_observation_is_untouched_by_my_window():
 
 
 def test_a_move_ending_outside_the_window_is_never_shown_as_a_cell():
-    ep = episode(a=(1, 0, 5, +1), b=(2, 0, 0, +1))
+    ep = episode(a=(1, 0, 6, +1), b=(2, 0, 0, +1))       # T28-QA (#157): 4 away, steps to 5 away
     ep.step("B", "STEP_RIGHT")
     ep.tick()
     f = figs(ep)[0]

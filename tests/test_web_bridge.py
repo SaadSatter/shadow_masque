@@ -17,6 +17,7 @@ import play
 from pop import versus
 from pop.versus import arena_episode
 from render import draw_list
+from tests.t28_view import local
 from web import bridge
 
 FORBIDDEN_KEYS = {"seed", "_duel", "duel", "snapshot", "suspicion_of", "owner", "trap_owner",
@@ -85,7 +86,7 @@ def disguised_duel(seed=0):
     d = ep._duel
     a, b = d.rivals["A"], d.rivals["B"]
     g = next(iter(d.guards.values()))
-    a.kid.room, a.kid.row, a.kid.col = g.room, g.row, 1
+    a.kid.room, a.kid.row, a.kid.col = g.room, g.row, 4        # T28 (#157): 4 columns from B (was col 1)
     b.kid.room, b.kid.row, b.kid.col, b.kid.facing = g.room, g.row, 8, g.facing
     b.disguised = True
     d.suspicion[(g.name, "B")] = 40
@@ -99,8 +100,10 @@ def test_payload_is_derivable_from_the_human_seats_observation_only():
         g.press({"d": t % 7 < 4, "w": t % 11 == 0, "f": t % 13 == 0})
         payload = roundtrip(g.tick())
         obs = g.episode.observe("A")
+        # T28 (#159): the picture is eased by the seat's Scroller (display only); the same
+        # scroller, asked for the same tick, gives the same offset.
         expect = draw_list.seat_payload(obs, "indigo", "crimson", g.display_tick,
-                                        g.art, cache=None)
+                                        g.art, cache=None, scroller=g._scrollers["A"])
         assert payload["seat_view"] == roundtrip(obs)
         assert payload["draw"] == roundtrip(expect["draw"])
         assert payload["hud"] == roundtrip(expect["hud"])
@@ -147,13 +150,15 @@ def test_a_disguised_rival_is_drawn_exactly_as_a_guard():
     d2 = ep2._duel
     a2, b2 = d2.rivals["A"], d2.rivals["B"]
     g2 = next(iter(d2.guards.values()))
-    a2.kid.room, a2.kid.row, a2.kid.col = g2.room, g2.row, 1
+    a2.kid.room, a2.kid.row, a2.kid.col = g2.room, g2.row, 4   # T28 (#157): 4 from col 8 (was col 1)
     g1 = next(iter(ep1._duel.guards.values()))
     g2.col, g2.facing = 8, ep1._duel.rivals["B"].kid.facing
     assert b2.kid.room != g2.room
     obs1, obs2 = ep1.observe("A"), ep2.observe("A")
-    fig1 = next(f for f in obs1["figures"] if f["col"] == 8)
-    fig2 = next(f for f in obs2["figures"] if f["col"] == 8)
+    c1 = local(obs1, (g2.room, g2.row, 8))                      # T28 (#159): window cell of col 8
+    c2 = local(obs2, (g2.room, g2.row, 8))
+    fig1 = next(f for f in obs1["figures"] if (f["row"], f["col"]) == c1)
+    fig2 = next(f for f in obs2["figures"] if (f["row"], f["col"]) == c2)
     assert fig1 == fig2 and fig1["kind"] == "guard"
     j1, j2 = obs1["figures"].index(fig1), obs2["figures"].index(fig2)
 

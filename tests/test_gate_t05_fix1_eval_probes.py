@@ -17,7 +17,8 @@ from pop.versus import VersusEpisode
 from pop.versus_runner import VersusLimits, VersusRunner
 from tests.test_gate_t05_eval_baseline import ALLOWED_FIGURE, _Logged, _Spy
 
-ALLOWED_TOP = {"room", "edges", "tiles", "state", "kid", "me", "figures", "suspicion", "last_result"}
+ALLOWED_TOP = {"room", "edges", "tiles", "state", "kid", "me", "figures", "suspicion", "last_result",
+               "view"}      # T28 #154: the scroll origin is part of the observation
 
 
 def _episode():

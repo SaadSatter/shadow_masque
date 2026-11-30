@@ -72,9 +72,12 @@ def test_a_rival_five_away_does_not_block_my_move_but_one_four_away_does():
     assert far._duel.rivals["A"].blocks((1, 1, 8)) is False
     near = episode(a=(1, 1, 3, +1), b=(1, 1, 7, -1))
     assert near._duel.rivals["A"].blocks((1, 1, 7)) is True
-    # a standing guard is not a rival: the window rule still shows it 5 columns away
+    # T28-QA (#157, #159): a guard is a figure like a rival: 5 columns away it does not block
+    # (the old line asserted the window rule, True); 4 away it does.
     g = episode(a=(1, 1, 3, +1), posts={"w": (1, 1, (1, 8), -1)})
-    assert g._duel.rivals["A"].blocks((1, 1, 8)) is True
+    assert g._duel.rivals["A"].blocks((1, 1, 8)) is False
+    g4 = episode(a=(1, 1, 3, +1), posts={"w": (1, 1, (1, 7), -1)})
+    assert g4._duel.rivals["A"].blocks((1, 1, 7)) is True
 
 
 def test_a_rivals_move_ending_five_columns_off_is_not_shown_as_a_cell():
