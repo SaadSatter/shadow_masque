@@ -26,7 +26,7 @@ view while I am not disguised.
 
 from __future__ import annotations
 
-from agents.macros import MacroController
+from agents.macros import MacroController, note_rival, pursued
 
 SIGHT = 5                     # a guard sees 5 cells ahead (VERSUS_SPEC R-V14, a published rule)
 STILL_SUSPECT = 24            # frames motionless: a guard pauses 12
@@ -108,12 +108,14 @@ class VersusBaseline:
         self.n = 0
         self.avoid: dict[str, int] = {}
         self.waits = 0
+        self.rival_seen = None
 
     def reset(self, seed: int) -> None:
         self.tracker = FigureTracker(self.tracker.every)
         self.n = 0
         self.avoid = {}
         self.waits = 0
+        self.rival_seen = None
 
     def _ok(self, macro: str) -> bool:
         return self.n - self.avoid.get(macro, -AVOID_FOR) >= AVOID_FOR
@@ -123,6 +125,7 @@ class VersusBaseline:
         if status["state"] == "failed" and status["macro"]:
             self.avoid[status["macro"]] = self.n
         self.tracker.update(obs)
+        self.rival_seen = note_rival(self.rival_seen, obs, self.n)
         me = obs["me"]
         figs = [f for f in obs["figures"] if f["posture"] not in ("downed", "dead")]
         if not figs:
@@ -144,6 +147,11 @@ class VersusBaseline:
         if rivals or sus:
             if self._ok("STRIKE"):
                 return "STRIKE", {"suspects": sus}
+            # T28-fix1: the window shows a rival on another floor; it cannot be walked
+            # to, so change floor toward it before waiting for it to come.
+            off = [f for f in rivals if f["row"] != me["row"]]
+            if off and self._ok("CLIMB"):
+                return "CLIMB", {"direction": "up" if off[0]["row"] < me["row"] else "down"}
             return "WAIT"                       # cannot reach it just now: let it come
         maybes = self.tracker.maybes()
         if maybes and self._ok("FOLLOW"):
@@ -180,6 +188,9 @@ class VersusBaseline:
             level = max([s["level"] for s in obs.get("suspicion", [])] or [0])
             if (level > BLEND_SUSPICION or me["hp"] <= 1) and self._ok("BLEND"):
                 return "BLEND"
+        if (pursued(self.rival_seen, obs, self.n) is not None
+                and self._ok("STRIKE")):
+            return "STRIKE", {"suspects": []}          # chase it where it was last seen
         return "SEARCH", {"prefer": "down"}
 
     @staticmethod

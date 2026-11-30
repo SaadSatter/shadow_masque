@@ -51,6 +51,38 @@ RETRY_AFTER = 5                          # decisions before a failed macro may b
 STUCK_AFTER = 5                          # decisions with no change of pose and no motion
 
 
+PURSUE_FOR = 30                       # decisions a rival last seen is still chased
+
+
+def note_rival(seen, obs: dict, now: int):
+    """T28-fix1: where this seat last saw the other rival, as a world cell
+    (scroll origin + window cell) and when. The window shows a rival only within 4
+    columns and a row either way (#155), so a chase would otherwise forget its target
+    one step after starting it. Cleared when the seat is in sight range of the spot
+    and the rival is not there. Reads only this seat's own observation."""
+    v = obs.get("view")
+    if v is None:
+        return None
+    for f in obs["figures"]:
+        if f["kind"] == "rival" and f["posture"] not in ("downed", "dead"):
+            return (v["left"] + f["col"], v["top"] + f["row"], now)
+    if seen is not None:
+        me = obs["me"]
+        if (abs(seen[0] - (v["left"] + me["col"])) <= 4
+                and abs(seen[1] - (v["top"] + me["row"])) <= 1):
+            return None                  # it was here; it is not now
+    return seen
+
+
+def pursued(seen, obs: dict, now: int):
+    """The remembered rival as a window cell (row, col), clamped to the window, if it
+    is still worth chasing; else None."""
+    v = obs.get("view")
+    if seen is None or v is None or now - seen[2] > PURSUE_FOR:
+        return None
+    return (max(0, min(ROWS - 1, seen[1] - v["top"])), max(0, min(COLS - 1, seen[0] - v["left"])))
+
+
 def _facing(text: str) -> int:
     return +1 if text == "right" else -1
 
@@ -233,6 +265,7 @@ class MacroExecutor:
         self.tried: set[tuple[str, int, int]] = set()   # downed cells whose uniform failed
         self.rooms: dict[str, dict] = {}     # memory of rooms visited: label -> visits, last, sides
         self.seen_cells: dict[tuple[int, int], int] = {}   # T28: world cell seen -> decision last seen
+        self.rival_seen: tuple[int, int, int] | None = None   # T28-fix1: (world col, row, decision)
         self.world_right: int | None = None   # T28: where the window stopped scrolling right
         self.world_bottom: int | None = None  # T28: ... and down (the rival off-centre = clamped)
         self.up_good: dict[str, set[tuple[int, int]]] = {}    # label -> (column, facing) of a climb out that worked
@@ -369,6 +402,7 @@ class MacroExecutor:
         for r in range(ROWS):
             for c in range(COLS):
                 self.seen_cells[(v["left"] + c, v["top"] + r)] = self.decisions
+        self.rival_seen = note_rival(self.rival_seen, obs, self.decisions)
         if not obs["edges"]["right"]:
             self.world_right = v["left"] + COLS          # the window cannot scroll further right
         if obs["me"]["row"] == ROWS - 1:
@@ -529,6 +563,13 @@ class MacroExecutor:
         t = self._suspected(ctx)
         me = ctx.me
         if t is None:
+            ghost = pursued(self.rival_seen, ctx.obs, self.decisions)
+            if ghost is not None and not self._struck:
+                # Out of sight (#155): head for where it was last seen, on its floor.
+                a = self._go(ctx, lambda p, g=ghost: isinstance(p, Pose) and p.row == g[0]
+                             and p.col + p.facing == g[1])
+                return a if a else self._fail("unreachable")
+        if t is None:
             return self._done(WAIT, "target_gone") if self._struck else self._fail("no_target")
         face_me = _facing(me["facing"])
         same_row = t["row"] == me["row"]
@@ -615,18 +656,21 @@ class MacroExecutor:
         reading of the G1 word "climb": both ways (decision #23, pending Saad).*"""
         me = ctx.me
         label = ctx.obs["room"]
+        # T28-fix1: the window re-centres on the rival as it changes floor, so a window
+        # row says nothing about having climbed; the floor is the scroll origin plus the row.
+        floor = ctx.obs.get("view", {}).get("top", 0) + me["row"]
         if self._start_row is None:
-            self._start_row, self._start_room = me["row"], label
+            self._start_row, self._start_room = floor, label
         if label != self._start_room:
             return self._done(WAIT, "new_room")
         if me["posture"] == "standing":
-            if me["row"] < self._start_row:
+            if floor < self._start_row:
                 return self._done(WAIT, "climbed")
-            if me["row"] > self._start_row:
+            if floor > self._start_row:
                 return self._done(WAIT, "dropped")
         if me["posture"] == "hanging":
             return "UP"
-        row, want = self._start_row, self.params.get("direction")
+        row, want = ctx.pose.row, self.params.get("direction")      # planned in this window
         up_here = lambda p: isinstance(p, Pose) and p.row < row                    # noqa: E731
         down_any = lambda p: (isinstance(p, Pose) and p.row > row) or p == LEAVE_DOWN   # noqa: E731
         blind_up = lambda p: p == LEAVE_UP                                          # noqa: E731
