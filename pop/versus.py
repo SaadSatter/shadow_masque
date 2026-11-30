@@ -43,13 +43,15 @@ from .guards import (ALERT_DRAW_FRAMES, CHASE_FRAMES, PATROL_FRAMES, SIGHT_CELLS
 from .mechanics import Mechanics
 from .physics import Cell, Geometry
 from .situations import Situation
+from .window import View, build_world, view_around
 
 SEATS = ("A", "B")
 TICKS_PER_SECOND = 12                 # R-D26 display rate; VERSUS_SPEC 2.1
 DUEL_FRAMES = 5 * 60 * TICKS_PER_SECOND   # OQ-3, Saad 2026-11-23: "Make the duel time limit 5min"
 TASK = ("Duel: bring the other rival's hearts to 0. Both rivals act at the same "
         "time; the duel ends on a death, a double death, or the time limit.")
-OBSERVATION_KEYS = observation.OBSERVATION_KEYS | {"me", "figures", "swords", "suspicion", "my_traps"}
+OBSERVATION_KEYS = observation.OBSERVATION_KEYS | {"me", "figures", "swords", "suspicion", "my_traps",
+                                                   "view"}
 FIGURE_KEYS = {"kind", "row", "col", "facing", "posture", "stance", "armed", "motion"}
 ME_EXTRA_KEYS = {"stance", "armed", "disguised", "knocked_down_frames", "motion", "traps_left"}
 
@@ -146,15 +148,15 @@ class Rival(Game):
         self._react(self.duel.events)
 
     def blocks(self, where: Cell | str) -> bool:
-        """Walls and gates, as before; in this rival's own room, also the other
+        """Walls and gates, as before; inside this rival's view window, also the other
         rival standing there, a standing guard, and the other rival's landing
         cell: rivals cannot pass through either (VERSUS_SPEC 3); a downed guard
-        can be crossed. R-V23 (Saad, 2026-11-23): a body or landing cell in
-        another room is out of sight and never stops a move; a mover that
-        arrives on someone settles beside them (Duel._settle_arrivals)."""
+        can be crossed. R-V23 (Saad, 2026-11-23; window, T28 #110): a body or
+        landing cell outside the window is out of sight and never stops a move; a
+        mover that arrives on someone settles beside them (Duel._settle_arrivals)."""
         if super().blocks(where):
             return True
-        if not isinstance(where, tuple) or where[0] != self.kid.room:
+        if not isinstance(where, tuple) or not self.duel.sees(self.seat, where):
             return False
         d = self.duel
         return (d.standing_at(where, other_than=self.seat) or d.guard_at(where) is not None
@@ -164,8 +166,9 @@ class Rival(Game):
         """R-V22 (Saad, 2026-11-17): a jump flies over the other rival or a standing
         guard, never over a wall or closed gate. Only a body in this rival's own
         room: one in the next room is out of sight, and flipping over it would
-        reveal it, so it still stops the jump as before."""
-        return (isinstance(where, tuple) and where[0] == self.kid.room
+        reveal it, so it still stops the jump as before. T28: "own room" is this
+        rival's view window."""
+        return (isinstance(where, tuple) and self.duel.sees(self.seat, where)
                 and not Game.blocks(self, where))
 
     def _jump_look(self, running: bool, vaulted: bool) -> str:
@@ -238,17 +241,18 @@ class Rival(Game):
 
     def rig_target(self) -> Cell | None:
         """R-V27: the cell a RIG would rig, or None if RIG is not legal now. Reads
-        only this seat's own state and what it sees in its own room: never the
+        only this seat's own state and what it sees in its view window: never the
         other seat's rigs (a refusal there would reveal them, TRAPS_SPEC 2), and
-        never a link to a room below, which no observation shows (so the floor
-        the tile falls to must lie in this room)."""
+        never a link or floor the window does not show (so the floor the tile
+        falls to must lie inside the window, T28 #110)."""
         d, k = self.duel, self.kid
         cell = self.ahead()
-        if (not isinstance(cell, tuple) or cell[0] != k.room or k.posture != "standing"
+        if (not isinstance(cell, tuple) or not d.sees(self.seat, cell)
+                or k.posture != "standing"
                 or d.traps_left[self.seat] <= 0 or self.seat in d.rigs.get(cell, {})
                 or self.geom.tile(cell) != T.FLOOR or not self.geom.supported(cell)
                 or d.body_in(cell) or d.claimed(cell, other_than=self.seat)
-                or not d.floor_below_in_room(cell)):
+                or not d.floor_below_in_view(self.seat, cell)):
             return None
         return cell
 
@@ -414,6 +418,7 @@ class Duel:
         self.seed = seed
         self.rng = random.Random(seed)
         self.geom = Geometry(situation.rooms, situation.links)
+        self.world = build_world(situation.links)      # T28: the rooms on one grid (#109)
         self.mech = Mechanics(self.geom, situation.plate_links, situation.exits_open,
                               situation.gates_open)
         self.time_limit = time_limit_frames
@@ -462,6 +467,30 @@ class Duel:
         """A living rival, or any guard (downed too), in `cell`."""
         return (any(r.alive and r.kid.cell == cell for r in self.rivals.values())
                 or any(g.cell == cell for g in self.guards.values()))
+
+    def view(self, seat: str) -> View:
+        """The window `seat` sees through: 10 x 3 centred on its own rival (#110). A
+        function of that rival's cell alone."""
+        return view_around(self.world, self.rivals[seat].kid.cell)
+
+    def sees(self, seat: str, cell: object) -> bool:
+        """THE visibility predicate (T28): is `cell` inside `seat`'s window? Every
+        seat-facing output and every "out of sight" rule asks this and nothing else."""
+        return self.view(seat).contains(cell)
+
+    def floor_below_in_view(self, seat: str, cell: Cell) -> bool:
+        """The tile at `cell` would fall onto a floor `seat` can see (the landing
+        `Mechanics._drop_loose` finds), judged from the window's tiles only."""
+        view = self.view(seat)
+        for n in range(1, P.ROWS + 1):
+            below = self.geom.offset(cell, n, 0)
+            if not view.contains(below):
+                return False
+            if self.geom.tile(below) == T.WALL:
+                return False
+            if self.geom.supported(below):
+                return True
+        return False
 
     def floor_below_in_room(self, cell: Cell) -> bool:
         """The tile at `cell` would fall onto a floor in the same room (the landing
@@ -520,18 +549,19 @@ class Duel:
                 and cell not in self.landings()
                 and all(o is g or o.downed or o.cell != cell for o in self.guards.values()))
 
-    def claims(self) -> dict[str, Cell]:
-        """Each rival in mid-jump: the cell it will land in, when that cell is in
-        its own room. A jumper keeps its cell until it lands, so nobody may step
-        into its landing cell meanwhile (R-V22: a flip ends right beside whoever
-        it passed). Only in its own room, where every seat and guard that could
-        step in sees `motion.to`; a landing in the next room is out of their
-        sight and settles on arrival instead (R-V23, reviewer 2026-11-18)."""
+    def claims(self, anywhere: bool = False) -> dict[str, Cell]:
+        """Each rival in mid-jump: the cell it will land in. A jumper keeps its cell
+        until it lands, so nobody may step into its landing cell meanwhile (R-V22: a
+        flip ends right beside whoever it passed). Guards (landings) keep the
+        original rule, the jumper's own room. `anywhere` (rivals, T28): any landing;
+        a rival is stopped by it only if its own window shows the cell (`blocks`),
+        and a landing the window does not show settles on arrival instead (R-V23,
+        reviewer 2026-11-18)."""
         out = {}
         for seat, r in self.rivals.items():
             to = (r.plan or {}).get("to")
             if (self.busy(seat) and r.plan["effect"] in JUMPS
-                    and isinstance(to, tuple) and to[0] == r.kid.room):
+                    and isinstance(to, tuple) and (anywhere or to[0] == r.kid.room)):
                 out[seat] = to
         return out
 
@@ -542,7 +572,7 @@ class Duel:
         """`cell` is the other rival's landing cell (as at frame start while the
         rivals advance, like standing_at)."""
         claims = ({s: v["claim"] for s, v in self._view.items()} if self._view is not None
-                  else self.claims())
+                  else self.claims(anywhere=True))
         return any(c == cell for s, c in claims.items() if s != other_than)
 
     def guard_sees(self, g: Guard) -> str | None:
@@ -704,7 +734,7 @@ class Duel:
                 if not g.downed and g.cell in (fell, landed):
                     g.knock_out()
         before = {seat: r.kid.cell for seat, r in self.rivals.items()}
-        claims = self.claims()
+        claims = self.claims(anywhere=True)
         self._view = {seat: {"cell": r.kid.cell, "posture": r.kid.posture,
                              "claim": claims.get(seat)} for seat, r in self.rivals.items()}
         try:
@@ -859,7 +889,8 @@ class Duel:
         room it arrived in, back toward where it came from first, then forward.
         It never goes back to a room it has left, so a body out of sight is only
         found by entering its room and seeing it. Only if that row has no free
-        cell does it go back where it was."""
+        cell does it go back where it was. T28: "the room it arrived in" is the
+        arriving rival's view window."""
         a, b = self.rivals["A"].kid, self.rivals["B"].kid
         movers = [seat for seat in SEATS if self.rivals[seat].kid.cell != before[seat]]
         if len(movers) == 2 and a.cell == b.cell and a.posture == b.posture == "standing":
@@ -889,7 +920,7 @@ class Duel:
         for n in range(1, 10):
             for d in (back * n, -back * n):
                 c = self.geom.offset(k.cell, 0, d)
-                if (isinstance(c, tuple) and c[0] == k.room and self._settles_in(seat, c)
+                if (isinstance(c, tuple) and self.sees(seat, c) and self._settles_in(seat, c)
                         and not blocked_between(self.geom, self.mech, k.cell, c)):
                     return c
         return came_from
@@ -1129,81 +1160,93 @@ class Duel:
 
 
 # --- what one seat sees (VERSUS_SPEC 6) ----------------------------------
-def _motion_view(duel: Duel, seat: str, room: int) -> dict | None:
-    """A move as it looks on screen: its effect, progress and, if it ends in this
-    room, where. An end in another room is not shown (up/down links stay hidden)."""
+def _motion_view(duel: Duel, seat: str, viewer: str) -> dict | None:
+    """A move as it looks on screen to `viewer`: its effect, progress and, if it ends
+    inside the viewer's window, where (window-relative). An end outside the window is
+    not shown."""
     m = duel.motion(seat)
     if m is None:
         return None
-    to = m["to"]
     return {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-            "to": [to[1], to[2]] if to[0] == room else None,
+            "to": _local(duel.view(viewer), m["to"]),
             "to_posture": m["posture"],
             "to_facing": "right" if m["facing"] > 0 else "left"}
 
 
+def _local(view: View, cell: object) -> list[int] | None:
+    """[row, col] of `cell` inside `view`, or None if the window does not show it."""
+    at = view.local(cell) if isinstance(cell, tuple) else None
+    return None if at is None else list(at)
+
+
 def observe(duel: Duel, seat: str) -> dict:
     me = duel.rivals[seat]
-    room = me.kid.room
-    obs = observation.build(me, None, duel.last_result[seat])
+    view = duel.view(seat)
+    obs = observation.build(me, None, duel.last_result[seat], view)
     obs["task"] = TASK
+    # The scroll position, as a player sees the screen move. Not the world's size.
+    obs["view"] = view.origin()
     # The duel's own clock, not the single-player one observation.build reads.
     obs["minutes_left"] = max(0, (duel.time_limit - duel.frames) // (TICKS_PER_SECOND * 60))
     obs["me"] = {**obs["kid"], "stance": me.stance, "armed": me.armed,
                  "disguised": me.disguised, "knocked_down_frames": me.knocked_down,
-                 "motion": _motion_view(duel, seat, room), "traps_left": duel.traps_left[seat]}
+                 "motion": _motion_view(duel, seat, seat), "traps_left": duel.traps_left[seat]}
     figures = []
     for other, r in duel.rivals.items():
-        if other == seat or r.kid.room != room:
+        at = view.local(r.kid.cell)
+        if other == seat or at is None:
             continue
         # R-V18: a disguised rival is observed exactly as a guard (same kind and
         # fields; sheathed, so stance None and armed False, like a patrolling guard).
-        motion = _motion_view(duel, other, room)
-        # A move that ends in another room is masked too (GATE-T01 QA1): a guard's
-        # move never does, and the figure still leaves the room on arrival.
+        motion = _motion_view(duel, other, seat)
+        # A move outside a guard's own repertoire is masked (T01 / AUDIT-B F1). T28: a
+        # move ending outside the window is shown with `to: None`, as a guard's step
+        # off the window's edge is (a guard can now leave the window), so it is no
+        # longer masked for that reason alone.
         if (r.disguised and motion is not None
-                and ((motion["effect"], motion["frames"]) not in GUARD_MOTIONS
-                     or motion["to"] is None)
+                and (motion["effect"], motion["frames"]) not in GUARD_MOTIONS
                 and not duel.suspicious_rise(other)):
             motion = None           # T01 / AUDIT-B F1: shown as a paused guard is
         figures.append({"kind": "guard" if r.disguised else "rival",
-                        "row": r.kid.row, "col": r.kid.col,
+                        "row": at[0], "col": at[1],
                         "facing": "right" if r.kid.facing > 0 else "left",
                         "posture": "knocked_down" if r.knocked_down else r.kid.posture,
                         "stance": r.stance, "armed": r.armed,
                         "motion": motion})
     for g in duel.guards.values():
-        if g.room != room:
+        at = view.local(g.cell)
+        if at is None:
             continue
         m = g.motion()
-        figures.append({"kind": "guard", "row": g.row, "col": g.col,
+        figures.append({"kind": "guard", "row": at[0], "col": at[1],
                         "facing": "right" if g.facing > 0 else "left",
                         "posture": "downed" if g.downed else
                         "knocked_down" if g.knocked_down else "standing",
                         "stance": g.stance, "armed": g.armed,
                         "motion": None if m is None else {
                             "effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-                            "to": [m["to"][1], m["to"][2]] if m["to"][0] == room else None,
+                            "to": _local(view, m["to"]),
                             "to_posture": m["posture"],
                             "to_facing": "right" if m["facing"] > 0 else "left"}})
     # Every observed field, so a tie never falls back to insertion order (rivals
     # before guards), which would tell a disguised rival from a guard (GATE-T01 L2).
     obs["figures"] = sorted(figures, key=lambda f: (f["row"], f["col"], f["kind"], json.dumps(f, sort_keys=True)))
     obs["swords"] = sorted(
-        [{"row": c[1], "col": c[2], "flying": False} for c in duel.swords if c[0] == room]
-        + [{"row": f["cell"][1], "col": f["cell"][2], "flying": True}
-           for f in duel.flying if f["cell"][0] == room],
+        [{"row": at[0], "col": at[1], "flying": False}
+         for c in duel.swords if (at := view.local(c)) is not None]
+        + [{"row": at[0], "col": at[1], "flying": True}
+           for f in duel.flying if (at := view.local(f["cell"])) is not None],
         key=lambda s: (s["row"], s["col"], s["flying"]))
-    # R-V34: this seat's own unsprung rigs in its room; never the other seat's.
+    # R-V34: this seat's own unsprung rigs in its window; never the other seat's.
     obs["my_traps"] = sorted(
-        ({"row": c[1], "col": c[2], "kind": kinds[seat]}
-         for c, kinds in duel.rigs.items() if c[0] == room and seat in kinds),
+        ({"row": at[0], "col": at[1], "kind": kinds[seat]}
+         for c, kinds in duel.rigs.items() if seat in kinds and (at := view.local(c)) is not None),
         key=lambda t: (t["row"], t["col"]))
-    # R-V19: each guard's meter for THIS rival only, for guards in its room.
-    obs["suspicion"] = [{"row": g.row, "col": g.col, "level": lvl}
+    # R-V19: each guard's meter for THIS rival only, for guards in its window.
+    obs["suspicion"] = [{"row": at[0], "col": at[1], "level": lvl}
                         for (name, s), lvl in sorted(duel.suspicion.items())
-                        if s == seat and lvl > 0 and (g := duel.guards[name]).room == room
-                        and not g.downed]
+                        if s == seat and lvl > 0 and not (g := duel.guards[name]).downed
+                        and (at := view.local(g.cell)) is not None]
     return obs
 
 

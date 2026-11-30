@@ -38,6 +38,7 @@ from pop import physics as P
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode, arena_episode
 from pop.seats import WAIT
 from render import draw_list
+from render.scroll import Scroller
 
 MODES = ("human_vs_ai", "local_two_players")
 LOCAL_LABEL = ("Local test mode: both players share one keyboard and see both panels. "
@@ -250,6 +251,7 @@ class WebGame:
         self.released: list[str] = []
         self._keys: dict[str, bool] = {}
         self._caches = {seat: {} for seat in SEATS}
+        self._scrollers = {seat: Scroller() for seat in SEATS}     # T28: display only
         self.display_tick = 0
         self.neutral = False                   # make_game: label the rival just "Rival"
         self.rival_label: str | None = None    # make_game (T22): the honest mode label, if any
@@ -275,6 +277,8 @@ class WebGame:
         if hasattr(self.rival, "reset"):
             self.rival.reset(self.seed)
         self._caches = {seat: {} for seat in SEATS}
+        for sc in self._scrollers.values():
+            sc.reset()
         self.display_tick = 0
 
     # --- one frame ----------------------------------------------------------
@@ -311,7 +315,8 @@ class WebGame:
         other = next(s for s in SEATS if s != seat)
         obs = self.episode.observe(seat)
         p = draw_list.seat_payload(obs, draw_list.COLOURS[seat], draw_list.COLOURS[other],
-                                   self.display_tick, self.art, self._caches[seat])
+                                   self.display_tick, self.art, self._caches[seat],
+                                   self._scrollers[seat])
         p["outcome"] = self._outcome(seat)
         return p
 

@@ -27,6 +27,7 @@ from __future__ import annotations
 from pop import tiles as T
 
 from . import genart, versus_view
+from .scroll import shift_draws
 from .anim import COL_W, FEET, HANG_DROP, ROOM_H, ROOM_W, ROW_H, TOP, Pose, stand_point
 from .webart import IRON, IRON_DK, IRON_HI, IRON_LT, RUST, SHADOW, SPIKE_H, SPIKE_W
 
@@ -371,8 +372,12 @@ def hud(obs: dict) -> dict:
 
 
 def seat_payload(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
-                 cache: dict | None = None) -> dict:
+                 cache: dict | None = None, scroller=None) -> dict:
     """{"seat_view", "draw", "hud"} for one seat: a function of `obs` (and the
-    display tick and art sizes) only."""
-    return {"seat_view": obs, "draw": seat_draws(obs, colour, other_colour, tick, art, cache),
-            "hud": hud(obs)}
+    display tick, art sizes and, for smooth scrolling, the scroller's memory of this
+    seat's earlier windows) only. T28: the picture is the window's own content, eased
+    by less than a cell as the window moves; nothing outside the window is drawn."""
+    draws = seat_draws(obs, colour, other_colour, tick, art, cache)
+    if scroller is not None:
+        draws = shift_draws(draws, *scroller.offset(obs["view"], tick))
+    return {"seat_view": obs, "draw": draws, "hud": hud(obs)}

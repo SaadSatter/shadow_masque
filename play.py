@@ -191,6 +191,7 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
+    from render.scroll import Scroller
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -216,6 +217,7 @@ def versus_main(args, rival=None) -> int:
     font = pygame.font.Font(None, 9 * scale)
     clock = pygame.time.Clock()
     caches = {seat: {} for seat in SEATS}
+    scrollers = {seat: Scroller() for seat in SEATS}      # T28: display only
     scripted = [k for k in args.keys.split(",") if k]       # "A:RIGHT" tokens, one per frame
     frames_left = None if not args.screenshot else max(60, 2 * len(scripted) + 40)
     tick = 0
@@ -320,20 +322,27 @@ def versus_main(args, rival=None) -> int:
         window.fill((0, 0, 0))
         for i, seat in enumerate(shown_seats):
             obs = ep.observe(seat)
-            panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
-            renderer.draw_room(panel, obs, tick)
-            draw_swords(panel, obs["swords"])
+            scene = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
+            renderer.draw_room(scene, obs, tick)
+            draw_swords(scene, obs["swords"])
             for j, fig in enumerate(obs["figures"]):
                 if fig["kind"] == "rival":
-                    draw_actor(panel, fig, obs["room"], colours[other[seat]], ("fig", j), caches[seat])
+                    draw_actor(scene, fig, obs["room"], colours[other[seat]], ("fig", j), caches[seat])
                 else:
-                    draw_guard(panel, fig, obs["room"], caches[seat], ("guard", j))
+                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j))
             if obs["me"]["disguised"]:
-                draw_guard(panel, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
+                draw_guard(scene, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
             else:
-                draw_actor(panel, obs["me"], obs["room"], colours[seat], "me", caches[seat])
+                draw_actor(scene, obs["me"], obs["room"], colours[seat], "me", caches[seat])
             for entry in obs["suspicion"]:
-                draw_meter(panel, entry)
+                draw_meter(scene, entry)
+            # T28: the window's own picture, eased by under a cell as the window scrolls
+            # (render/scroll.py); the strip it uncovers stays black. The hearts stay put.
+            panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
+            sdx, sdy = scrollers[seat].offset(obs["view"], tick)
+            panel.set_clip(pygame.Rect(0, 0, draw.ROOM_W, draw.ROOM_H))
+            panel.blit(scene, (round(sdx), round(sdy)))
+            panel.set_clip(None)
             renderer.draw_hud(panel, obs)
             x = i * (panel_w + gap)
             window.blit(pygame.transform.scale(panel, (panel_w, panel_h)), (x, 0))

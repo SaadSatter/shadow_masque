@@ -150,7 +150,7 @@ def test_a_rival_in_the_next_room_inside_the_window_stops_a_move_into_its_cell()
 
 # --- R-V25: a disguised rival and a guard look the same at the window edge --------------
 def test_a_disguised_rival_stepping_out_of_the_window_is_shown_as_a_guard_would_be():
-    ep = episode(a=(1, 1, 5, +1), b=(2, 1, 0, +1))       # A's window is 1..10; B stands at 10
+    ep = episode(a=(1, 0, 5, +1), b=(2, 0, 0, +1))       # A's window is 1..10; B stands at 10
     r = ep._duel.rivals["B"]
     r.disguised, r.sword, r.stance = True, "sheathed", None
     # B steps right to world 11, outside the window: a guard's step would show `to: None`.
