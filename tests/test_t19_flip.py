@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from pop import arena
 from pop import physics as P
+from tests.t28_view import room_me
 from pop.versus import VersusEpisode
 
 
@@ -24,7 +25,7 @@ def run(ep, n):
 
 
 def me(ep, seat="A"):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 FAR = (3, 2, 7, -1)           # B, out of the way
@@ -105,7 +106,8 @@ def test_a_running_jump_is_still_a_flip():
 
 
 def test_the_other_seat_sees_the_flip_in_its_own_room():
-    ep = episode((2, 0, 1, +1), (2, 0, 8, -1))
+    # T28 (#157): B sees A only within 4 columns, so B stands 4 columns from A (was 7).
+    ep = episode((2, 0, 1, +1), (2, 0, 5, -1))
     ep.step("A", "JUMP_RIGHT")
     run(ep, 3)
     (fig,) = ep.observe("B")["figures"]

@@ -14,6 +14,8 @@ from pop import arena
 from pop import physics as P
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import room_col
+
 
 FAR = (3, 2, 7, -1)
 
@@ -32,7 +34,7 @@ def drive(ep, script, ticks):
         m = ep.observe("A")["me"]["motion"]
         seen.append(m["effect"] if m else None)
     me = ep.observe("A")["me"]
-    return seen, (me["col"], me["posture"])
+    return seen, (room_col(ep), me["posture"])       # T28 (#159): window col -> room col
 
 
 def test_the_window_is_two_ticks():

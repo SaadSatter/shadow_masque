@@ -16,6 +16,7 @@ from pop import versus as V
 from pop.guards import (ALERT_DRAW_FRAMES, PATROL_PAUSE, REACTION_FRAMES, SIGHT_CELLS,
                         LUNGE_COOLDOWN)
 from pop.versus import VersusEpisode
+from tests.t28_view import room_col
 
 AWAY = {"A": (1, 2, 2, +1), "B": (3, 2, 7, -1)}       # both rivals far from any guard
 
@@ -172,16 +173,18 @@ def test_rivals_cannot_walk_through_a_standing_guard_but_can_cross_a_downed_one(
     ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 1)
-    assert ep.observe("A")["me"]["col"] == 4
+    assert room_col(ep) == 4              # T28 (#159): room column, not window column
     ep._duel.guards["g"].downed = True
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 1)
-    assert ep.observe("A")["me"]["col"] == 5
+    assert room_col(ep) == 5
 
 
 # observation -------------------------------------------------------------
 def test_guards_are_figures_only_in_their_room_and_look_like_any_figure():
-    ep = episode(a=(4, 0, 2, +1))
+    # T28 (#157, #159): a guard is a figure only within 4 columns and 1 row, so A stands one
+    # row below (was row 0, two rows above the barracks guard's row).
+    ep = episode(a=(4, 1, 2, +1))
     figs = ep.observe("A")["figures"]
     assert len(figs) == 1 and set(figs[0]) == V.FIGURE_KEYS
     assert figs[0]["kind"] == "guard" and figs[0]["armed"] is False and figs[0]["stance"] is None

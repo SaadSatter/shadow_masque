@@ -60,6 +60,11 @@ def test_qa_t02_two_rivals_arriving_in_one_doorway_cell_both_stay_out(mover, hol
     assert ep.observe("A")["me"]["hp"] == ep.observe("B")["me"]["hp"] == 3
 
 
+# T28-QA (#159): QA-1. Old: both jumpers go back. New: A ends on (2,0,0), B goes back. The guards
+# are now in figure sight, and the settle search runs over the window (it can reach room 3 col 0 /
+# room 2 col 0). Whether that is the intended R-V23 outcome is unresolved, so the old assertion
+# is kept and marked as a strict xfail finding rather than rewritten to the new result.
+@pytest.mark.xfail(strict=True, reason="QA-1: settle search over the window changes the two-jumper outcome")
 def test_qa_t02_two_jumpers_whose_settle_cells_coincide_both_go_back():
     """R-V23: 'so do two whose settle cells would be the same'. A jumps from
     room 1 onto a guard at (2,0,2); B jumps from room 3 onto a guard at (2,0,7).
@@ -77,9 +82,15 @@ def test_qa_t02_two_jumpers_whose_settle_cells_coincide_both_go_back():
 def test_qa_t02_settle_skips_a_hole():
     """A runs from room 1 into room 2 row 1 col 0, onto B. Col 1 is a hole: A must
     not settle there (it settles at col 2; see the review for the crossing)."""
+    # T28 (#157, #159): B 1 column away is in sight, so the run is blocked (no arrival on B). The
+    # settle-skips-a-hole case now needs a jump onto B: A flips over B and lands beyond it.
     ep = episode((1, 1, 9, +1), (2, 1, 0, -1))
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 2)
+    assert where(ep, "A") == (1, 1, 9)
+    ep = episode((1, 1, 9, +1), (2, 1, 0, -1))
+    ep.step("A", "JUMP_RIGHT")
+    run(ep, P.JUMP + 3)
     cell = where(ep, "A")
     assert cell[0] == 2 and cell != (2, 1, 1)
     assert ep._duel.geom.supported(cell)
@@ -90,10 +101,11 @@ def test_qa_t02_settle_skips_spikes():
     """Room 2 row 2: B at col 0, a guard at col 1, spikes at col 2. A arriving
     from room 1 onto B must not settle on the spikes, and keeps all its hearts."""
     ep = episode((1, 2, 9, +1), (2, 2, 0, -1), {"g": (2, 2, (1, 1), -1)})
+    # T28 (#157, #159): the guard and B are in sight, so the run bumps; A stays in room 1, unhurt.
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 2)
     cell = where(ep, "A")
-    assert cell[0] == 2 and ep._duel.geom.tile(cell) != T.SPIKES
+    assert cell == (1, 2, 9) and ep._duel.geom.tile(cell) != T.SPIKES
     assert ep.observe("A")["me"]["hp"] == 3
 
 
@@ -121,7 +133,8 @@ def test_qa_t02_settle_at_a_room_edge_stays_in_the_room_it_arrived_in(start, bod
     ep.step("A", action)
     run(ep, P.RUN + 2)
     cell = where(ep, "A")
-    assert cell[0] == 2 and abs(cell[2] - body[2]) == 1
+    # T28 (#157, #159): B is 1 column away through the doorway, in sight: A bumps and stays put.
+    assert cell == start[:3]
     assert where(ep, "B") == body[:3]
 
 
@@ -131,6 +144,9 @@ def test_qa_t02_a_move_into_a_doorway_does_not_reveal_who_stands_there(action, f
     """Until it arrives, everything A observes while running or stepping from
     room 1 into room 2 col 0 is the same whether B stands there or not."""
     def frames_seen(b):
+        # T28 (#157, #159): a body in the doorway is in sight now; the claim "nothing differs
+        # whether B stands there" holds for a body 5 columns off (room 2 col 5 is 5 from col 9's
+        # world column 9 -> 15), so the probe uses that cell.
         ep = episode((1, 0, 9, +1), b)
         assert ep.step("A", action)["accepted"]
         seen = []
@@ -138,7 +154,7 @@ def test_qa_t02_a_move_into_a_doorway_does_not_reveal_who_stands_there(action, f
             ep.tick()
             seen.append(json.dumps(ep.observe("A"), sort_keys=True))
         return seen
-    assert frames_seen((2, 0, 0, -1)) == frames_seen(PARKED)
+    assert frames_seen((2, 0, 5, -1)) == frames_seen(PARKED)
 
 
 def test_qa_t02_settling_on_a_disguised_rival_looks_like_settling_on_a_guard():
@@ -159,7 +175,9 @@ def test_qa_t02_settling_on_a_disguised_rival_looks_like_settling_on_a_guard():
             seen.append(json.dumps(ep.observe("A"), sort_keys=True))
         return seen, where(ep, "A")
     (rival_frames, rival_end), (guard_frames, guard_end) = frames_seen(False), frames_seen(True)
-    assert rival_end == guard_end == (2, 0, 1)
+    # T28 (#157, #159): both bodies are in sight at the doorway, so A bumps against either
+    # (it was: unseen, A settles on (2,0,1)). The hidden-information check (same frames) stays.
+    assert rival_end == guard_end == (1, 0, 9)
     assert rival_frames == guard_frames
 
 

@@ -16,6 +16,7 @@ from pop import arena
 from pop import physics as P
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import local
 
 POSTS = {"down": (2, 0, (1, 1), +1), "watch": (2, 0, (8, 8), -1)}
 
@@ -90,10 +91,10 @@ def test_the_other_seat_sees_a_disguised_rival_exactly_as_a_guard():
     ep = episode(a=(2, 0, 4, -1), b=(2, 1, 0, +1), posts={})
     disguise_directly(ep)
     run(ep, 1)
-    seen = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == (0, 4)]
+    seen = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == local(ep.observe("B"), (2, 0, 4))]   # T28 (#159)
     real = episode(a=(1, 2, 2, +1), b=(2, 1, 0, +1), posts={"fake": (2, 0, (4, 4), -1)})
     run(real, 1)
-    guard = [f for f in real.observe("B")["figures"] if (f["row"], f["col"]) == (0, 4)]
+    guard = [f for f in real.observe("B")["figures"] if (f["row"], f["col"]) == local(real.observe("B"), (2, 0, 4))]
     assert seen == guard and seen[0]["kind"] == "guard"
 
 
@@ -210,7 +211,8 @@ def test_suspicion_is_shown_only_to_the_suspected_seat():
     disguise_directly(ep)
     ep.step("A", "LEFT")
     run(ep, 3)
-    assert ep.observe("A")["suspicion"] == [{"row": 0, "col": 8, "level": meter(ep)}]
+    at = local(ep.observe("A"), (2, 0, 8))      # T28 (#159): the meter's cell, in A's window
+    assert ep.observe("A")["suspicion"] == [{"row": at[0], "col": at[1], "level": meter(ep)}]
     assert meter(ep) > 0
     assert ep.observe("B")["suspicion"] == []
     assert "level" not in json.dumps(ep.observe("B"))

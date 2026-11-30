@@ -15,6 +15,7 @@ from pop import versus as V
 from pop.guards import Guard
 from pop.mechanics import LOOSE_DELAY
 from pop.versus import VersusEpisode
+from tests.t28_view import local, room_traps
 
 X = (2, 0, 2)                      # the cell A rigs from (2, 0, 1) facing right
 
@@ -36,7 +37,7 @@ def rig(ep, seat="A"):
 
 
 def mine(ep, seat):
-    return ep.observe(seat)["my_traps"]
+    return room_traps(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 def hearts(ep, seat):
@@ -50,11 +51,15 @@ def test_rig_is_legal_on_plain_floor_ahead():
 
 def test_rig_is_refused_on_anything_but_plain_floor_with_a_floor_below():
     assert "RIG" not in episode(a=(2, 0, 2, +1)).legal_actions("A")     # torch ahead (col 3)
-    assert "RIG" not in episode(a=(2, 0, 9, +1)).legal_actions("A")     # room edge ahead
+    # T28 (#110, #159): a room edge is no longer an edge (the next room is in the window and its
+    # floor is rigged normally); the refusal is kept for a wall ahead (room 3 col 9).
+    assert "RIG" not in episode(a=(3, 0, 8, +1)).legal_actions("A")     # wall ahead
     assert "RIG" not in episode(a=(2, 1, 0, +1)).legal_actions("A")     # hole ahead (col 1)
     assert "RIG" not in episode(a=(2, 1, 2, +1)).legal_actions("A")     # drop plate ahead (col 3)
     assert "RIG" not in episode(a=(1, 1, 5, +1)).legal_actions("A")     # loose tile ahead
-    assert "RIG" not in episode().legal_actions("B")                    # B is on the bottom row
+    # T28 (#110, #159): the window shows the room below room 3, so B there may rig; the refusal
+    # (no floor below) holds on the world's bottom row (room 5 row 2).
+    assert "RIG" not in episode(b=(5, 2, 5, -1)).legal_actions("B")     # B is on the bottom row
     # Bottom row: the floor below would be in a room the seat cannot see.
     assert "RIG" not in episode(a=(2, 2, 0, +1)).legal_actions("A")
 
@@ -140,10 +145,11 @@ def b_in_room(posts=None):
 def test_a_rig_springs_when_a_body_steps_onto_it_then_the_floor_falls():
     ep = b_in_room()
     rig(ep)
-    assert [0, 2] not in ep.observe("B")["state"]["loose_shaking"]
+    assert list(local(ep.observe("B"), (2, 0, 2))) not in ep.observe("B")["state"]["loose_shaking"]
     walk_onto(ep, "B", ["STEP_LEFT", "STEP_LEFT"])                      # col 4 -> 3 -> 2
-    assert [0, 2] in ep.observe("B")["state"]["loose_shaking"]
-    assert ep.observe("B")["tiles"][0][2] == "_"                        # still a floor while it shakes
+    at = local(ep.observe("B"), (2, 0, 2))                              # T28 (#159): window cell
+    assert list(at) in ep.observe("B")["state"]["loose_shaking"]
+    assert ep.observe("B")["tiles"][at[0]][at[1]] == "_"                # still a floor while it shakes
     run(ep, LOOSE_DELAY + 2)
     assert ep.observe("B")["me"]["hp"] == 2                             # a sprung trap costs 1 heart
     assert ep._duel.rivals["B"].kid.row == 1                            # it fell to the middle floor
@@ -245,7 +251,9 @@ def test_both_seats_have_the_same_observation_keys_and_my_traps_in_the_schema():
     rig(ep)
     assert set(ep.observe("A")) == set(ep.observe("B"))
     assert set(ep.observe("A")["me"]) == set(ep.observe("B")["me"])
-    assert ep.observe("A")["tiles"] == ep.observe("B")["tiles"]         # no new tile glyph for anyone
+    # T28 (#159): the windows differ now; the rigged cell (2, 0, 2) shows the same glyph to both.
+    ga, gb = local(ep.observe("A"), (2, 0, 2)), local(ep.observe("B"), (2, 0, 2))
+    assert ep.observe("A")["tiles"][ga[0]][ga[1]] == ep.observe("B")["tiles"][gb[0]][gb[1]] == "_"
 
 
 def test_both_seats_use_the_same_rig_interface():

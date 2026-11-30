@@ -13,6 +13,7 @@ import re
 from pop import arena
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import room_traps
 
 X = (0, 2)                                    # row, col rigged by A from (2, 0, 1) facing right
 
@@ -64,11 +65,12 @@ def test_the_owner_sees_a_normal_tile_too():
 def test_each_seat_lists_only_its_own_rigs():
     ep = episode(b=(2, 0, 8, -1))
     rig(ep, "A")
-    assert ep.observe("A")["my_traps"] == [{"row": 0, "col": 2, "kind": "loose"}]
+    # T28 (#159): my_traps is window-relative; compare in the seat's room frame.
+    assert room_traps(ep, "A") == [{"row": 0, "col": 2, "kind": "loose"}]
     assert ep.observe("B")["my_traps"] == []
     rig(ep, "B")                                                        # B rigs col 7 ahead of it
-    assert ep.observe("B")["my_traps"] == [{"row": 0, "col": 7, "kind": "loose"}]
-    assert ep.observe("A")["my_traps"] == [{"row": 0, "col": 2, "kind": "loose"}]
+    assert room_traps(ep, "B") == [{"row": 0, "col": 7, "kind": "loose"}]
+    assert room_traps(ep, "A") == [{"row": 0, "col": 2, "kind": "loose"}]
 
 
 def test_a_rig_is_listed_only_while_its_owner_is_in_that_room():

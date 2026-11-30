@@ -16,6 +16,7 @@ from pop import guards as G
 from pop import physics as P
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import local, world
 
 # Every motion a guard can show (pop/guards.py Guard.motion): (effect, frames).
 GUARD_MOTIONS = {("moved", G.PATROL_FRAMES), ("moved", G.CHASE_FRAMES),
@@ -38,7 +39,9 @@ def disguise(ep, seat="A"):
 
 
 def figure_at(obs, cell):
-    found = [f for f in obs["figures"] if (f["row"], f["col"]) == cell]
+    """T28 (#159): `cell` is an engine cell (room, row, col); the observation is window-relative."""
+    at = local(obs, cell)
+    found = [f for f in obs["figures"] if (f["row"], f["col"]) == at]
     assert len(found) == 1
     return found[0]
 
@@ -52,20 +55,22 @@ def test_disguised_rival_waiting_is_observed_like_a_paused_guard():
     for _ in range(P.WAIT + 2):
         ep.tick()
         real.tick()
-        seen = figure_at(ep.observe("B"), (0, 4))
-        guard = figure_at(real.observe("B"), (0, 4))
+        seen = figure_at(ep.observe("B"), (2, 0, 4))
+        guard = figure_at(real.observe("B"), (2, 0, 4))
         assert real._duel.guards["fake"].motion() is None
         assert seen == guard
 
 
 # Scenarios: (A's start, B's start, a guard watching A from the same row, frozen).
+# T28 (#157): the watching seat B sees a figure only within 4 columns and 1 row, so B now
+# stands inside that range of A (before, B stood in the room's far corner).
 SCENARIOS = {
-    "open_floor_left": ((2, 0, 5, -1), (2, 1, 0, +1), (2, 0, (9, 9), -1)),
-    "open_floor_right": ((2, 0, 5, +1), (2, 1, 0, +1), (2, 0, (9, 9), -1)),
-    "facing_the_guard": ((2, 0, 6, +1), (2, 1, 0, +1), (2, 0, (8, 8), -1)),
-    "edge_of_a_hole": ((1, 0, 7, +1), (1, 2, 1, +1), (1, 0, (3, 3), +1)),
-    "against_a_wall": ((1, 0, 1, -1), (1, 2, 1, +1), (1, 0, (4, 4), -1)),
-    "below_a_ledge": ((1, 1, 8, +1), (1, 2, 1, +1), (1, 1, (4, 4), +1)),
+    "open_floor_left": ((2, 0, 5, -1), (2, 1, 1, +1), (2, 0, (9, 9), -1)),
+    "open_floor_right": ((2, 0, 5, +1), (2, 1, 1, +1), (2, 0, (9, 9), -1)),
+    "facing_the_guard": ((2, 0, 6, +1), (2, 1, 2, +1), (2, 0, (8, 8), -1)),
+    "edge_of_a_hole": ((1, 0, 7, +1), (1, 1, 4, +1), (1, 0, (3, 3), +1)),
+    "against_a_wall": ((1, 0, 1, -1), (1, 1, 3, +1), (1, 0, (4, 4), -1)),
+    "below_a_ledge": ((1, 1, 8, +1), (1, 2, 5, +1), (1, 1, (4, 4), +1)),
 }
 
 
@@ -94,7 +99,15 @@ def test_disguised_figure_motion_effects_are_guard_effects(scenario, act):
         k = d.rivals["A"].kid
         level = d.suspicion.get(("watch", "A"), 0)
         if k.room == a[0] and k.posture == "standing":
-            fig = figure_at(ep.observe("B"), (k.row, k.col))
+            # T28 (#157): once A is more than 4 columns or 1 row from B, B no longer
+            # sees it at all (nothing to compare); inside that range it must be shown.
+            bw, aw = world(d.rivals["B"].kid.cell), world(k.cell)
+            if abs(bw[0] - aw[0]) > 4 or abs(bw[1] - aw[1]) > 1:
+                assert not ep.observe("B")["figures"] or all(
+                    f["kind"] == "guard" for f in ep.observe("B")["figures"])
+                before = level
+                continue
+            fig = figure_at(ep.observe("B"), (k.room, k.row, k.col))
             m = fig["motion"]
             if fig["kind"] == "guard" and m is not None:
                 shown = (m["effect"], m["frames"])
@@ -141,7 +154,7 @@ def test_undisguised_rival_motion_is_unchanged():
     ep = episode((2, 0, 4, -1), (2, 1, 0, +1), {})
     ep.step("A", "WAIT")
     ep.tick()
-    fig = figure_at(ep.observe("B"), (0, 4))
+    fig = figure_at(ep.observe("B"), (2, 0, 4))
     assert fig["kind"] == "rival" and fig["motion"]["effect"] == "waited"
 
 

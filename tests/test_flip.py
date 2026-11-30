@@ -17,6 +17,7 @@ import math
 
 from pop import arena
 from pop import physics as P
+from tests.t28_view import room_figures, room_me
 from pop.versus import VersusEpisode
 from render import versus_view
 
@@ -31,7 +32,7 @@ def run(ep, n):
 
 
 def me(ep, seat):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 def jump_and_land(ep, seat, action, frames):
@@ -149,11 +150,14 @@ def test_a_rival_in_the_next_room_does_not_stop_the_jump():
     ep = episode((1, 0, 9, +1), (2, 0, 0, -1))
     room = ep.observe("A")["room"]
     motion = jump_and_land(ep, "A", "JUMP_RIGHT", P.JUMP)
-    assert motion["effect"] == "flipped" and motion["to"] is None   # T19 #53: was "jumped"
+    # T28 (#157, #159): B, 1 column from A across the doorway, is inside figure sight, so
+    # the flip is seen to land (to = room-1 frame col 12, i.e. room 2 col 2) instead of
+    # `to: None`; the jump is still not stopped by B (vaulted, R-V22).
+    assert motion["effect"] == "flipped" and motion["to"] == [0, 12]
     run(ep, 1)
     assert (me(ep, "A")["row"], me(ep, "A")["col"]) == (0, 2)
     assert ep.observe("A")["room"] != room
-    assert [f["col"] for f in ep.observe("A")["figures"]] == [0]
+    assert [f["col"] for f in room_figures(ep, "A")] == [0]
 
 
 def test_a_dive_kick_is_legal_during_a_flip():

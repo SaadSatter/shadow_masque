@@ -25,6 +25,7 @@ import pytest
 
 from pop import arena
 from pop import physics as P
+from tests.t28_view import room_me
 from pop.versus import VersusEpisode
 from render import versus_view
 
@@ -41,7 +42,7 @@ def run(ep, n):
 
 
 def me(ep, seat):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 def where(ep, seat):
@@ -65,35 +66,45 @@ def test_a_body_out_of_sight_does_not_change_the_jump():
             ep.tick()
             seen.append(json.dumps(ep.observe("A"), sort_keys=True))
         return seen, ep
-    hidden, ep = frames((2, 0, 0, -1))
+    # T28 (#157, #159): "out of sight" is now beyond 4 columns (or 2 rows), not "the next
+    # room". B stands 5 columns past A's landing cell (room 2 col 7, landing is col 2).
+    hidden, ep = frames((2, 0, 7, -1))
     empty, _ = frames(PARKED)
     assert hidden == empty
     run(ep, 2)
     assert where(ep, "A") == (2, 0, 2)                        # landed beyond, in room 2
-    assert [(f["kind"], f["col"]) for f in ep.observe("A")["figures"]] == [("rival", 0)]
+    assert ep.observe("A")["figures"] == []                   # B is 5 columns off: still unseen
 
 
 def test_running_into_someone_out_of_sight_steps_in_and_settles():
     """A runs from room 1 col 9 into room 2 col 0, where B stands unseen. A is not
     bumped back; it enters room 2 (now seeing B) on the nearest free cell: none
     behind it in room 2, so just past B."""
+    # T28 (#157, #159): B in the next room 1 column away IS in sight now, so it blocks the run
+    # (the old "unseen, settles beside" case needs a body 5+ columns away, which a one-cell
+    # run cannot reach). Same checks with B unseen: nothing to bump into.
     ep = episode((1, 0, 9, +1), (2, 0, 0, +1))
     assert ep.step("A", "RIGHT")["accepted"]
     ep.tick()
-    assert me(ep, "A")["motion"]["effect"] == "moved"         # not "bumped"
+    assert me(ep, "A")["motion"]["effect"] == "bumped"
     run(ep, P.RUN + 1)
-    assert where(ep, "A") == (2, 0, 1) and where(ep, "B") == (2, 0, 0)
-    assert [f["col"] for f in ep.observe("A")["figures"]] == [0]
+    assert where(ep, "A") == (1, 0, 9) and where(ep, "B") == (2, 0, 0)
+    assert len(ep.observe("A")["figures"]) == 1
+    far = episode((1, 0, 9, +1), (2, 0, 7, +1))               # 6 columns away: unseen, no effect
+    far.step("A", "RIGHT")
+    far.tick()
+    assert me(far, "A")["motion"]["effect"] == "moved" and far.observe("A")["figures"] == []
 
 
 def test_running_into_a_guard_out_of_sight_steps_in_and_settles():
     ep = episode((1, 0, 9, +1), PARKED, posts={"g": (2, 0, (0, 0), +1)})
     hold(ep, "g")
+    # T28 (#157, #159): the guard 1 column away is in sight and blocks (was unseen across the room edge).
     ep.step("A", "RIGHT")
     ep.tick()
-    assert me(ep, "A")["motion"]["effect"] == "moved"
+    assert me(ep, "A")["motion"]["effect"] == "bumped"
     run(ep, P.RUN + 1)
-    assert where(ep, "A") == (2, 0, 1) and ep._duel.guards["g"].cell == (2, 0, 0)
+    assert where(ep, "A") == (1, 0, 9) and ep._duel.guards["g"].cell == (2, 0, 0)
 
 
 def test_a_body_in_sight_still_blocks():
@@ -128,11 +139,13 @@ def test_a_jumper_landing_on_someone_from_another_room_settles_beside_them():
     ep = episode((2, 0, 3, -1), (1, 0, 9, +1))
     ep.step("A", "JUMP_LEFT")
     ep.tick()
+    # T28 (#157, #159): B (4 columns from A's take-off, 1 from the landing) sees the claimed
+    # landing cell, so B is refused it and A lands where it aimed.
     assert me(ep, "A")["motion"]["to"] == [0, 0]
     ep.step("B", "RIGHT")
     run(ep, P.JUMP + 2)
-    assert where(ep, "B") == (2, 0, 0)
-    assert where(ep, "A") == (2, 0, 1)
+    assert where(ep, "B") == (1, 0, 9)
+    assert where(ep, "A") == (2, 0, 0)
 
 
 def test_a_move_started_on_the_landing_frame_is_planned_from_the_settled_cell():
@@ -150,7 +163,9 @@ def test_a_move_started_on_the_landing_frame_is_planned_from_the_settled_cell():
         ep.tick()
         if me(ep, "A")["motion"]:
             seen.append(me(ep, "A")["motion"]["effect"])
-    assert where(ep, "A") == (2, 0, 1)
+    # T28 (#157, #159): A lands on col 0 (B is kept out of it); the queued step left then runs
+    # into B in sight at room 1 col 9 and bumps, from the landing cell.
+    assert where(ep, "A") == (2, 0, 0)
     assert seen and seen[-1] == "bumped" and "moved" not in seen
 
 
