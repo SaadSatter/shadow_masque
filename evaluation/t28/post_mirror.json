@@ -1,0 +1,28 @@
+{
+ "kind": "mirror",
+ "episodes": 320,
+ "fallbacks": 0,
+ "mean_frames": 402.2,
+ "distinct_final_states": 14,
+ "wins": 160,
+ "draws": 0,
+ "losses": 160,
+ "aborted": 0,
+ "reasons": {
+  "won:A": 160,
+  "won:B": 160
+ },
+ "by_seat_wdl": {
+  "A": [
+   80,
+   0,
+   80
+  ],
+  "B": [
+   80,
+   0,
+   80
+  ]
+ },
+ "wall_s": 25.4
+}
