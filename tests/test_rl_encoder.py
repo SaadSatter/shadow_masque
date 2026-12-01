@@ -15,7 +15,7 @@ from pop import arena
 from pop.versus import VersusEpisode
 
 HIDDEN_TOP = {"minutes_left", "task", "kid", "last_result", "state", "actions_left"}
-SHOWN_TOP = {"room", "tiles", "edges", "me", "figures", "swords", "suspicion"}
+SHOWN_TOP = {"room", "tiles", "edges", "me", "figures", "swords", "suspicion", "view"}
 
 
 class Spy(dict):

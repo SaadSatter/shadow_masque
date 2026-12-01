@@ -61,7 +61,7 @@ def _expected(w, d, l, ref_wl, errors=0, aborted=0):
     lo, hi = _wilson(w + 0.5 * d, 16)
     if hi < 0.5:
         return "FAIL"
-    if (w - l) >= ref_wl and lo >= 0.25:
+    if (w - l) >= ref_wl and lo >= 0.25 and w >= 4:
         return "ACCEPT"
     return "INCONCLUSIVE"
 
@@ -100,8 +100,8 @@ def test_the_boundaries_in_wins_and_draws():
     assert D.decide(_games(2, 4, 10), ref)["outcome"] == "FAIL"          # 4.0 win-equivalents
     assert D.decide(_games(5, 0, 11), ref)["outcome"] == "INCONCLUSIVE"  # 5.0, below the reference
     assert D.decide(_games(8, 0, 8), ref)["outcome"] == "ACCEPT"
-    assert D.decide(_games(0, 16, 0), ref)["outcome"] == "ACCEPT"        # draws only: see PROTOCOL note
-    assert D.decide(_games(1, 14, 1), _games(0, 15, 1))["outcome"] == "ACCEPT"
+    assert D.decide(_games(0, 16, 0), ref)["outcome"] == "INCONCLUSIVE"  # draws only: #185 needs >= 4 wins
+    assert D.decide(_games(1, 14, 1), _games(0, 15, 1))["outcome"] == "INCONCLUSIVE"
 
 
 def test_below_the_reference_is_never_accept_and_a_low_lower_bound_is_never_accept():
