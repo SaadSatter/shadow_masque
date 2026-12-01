@@ -47,7 +47,8 @@ def parse_config(config: str) -> tuple[str, str]:
     return config[0], config[2]
 
 
-LEDGER_FILES = ("evaluation/heldout/ledger.jsonl", "evaluation/heldout/refusals.jsonl")
+LEDGER_FILES = ("evaluation/heldout/ledger.jsonl", "evaluation/heldout/refusals.jsonl",
+                "evaluation/heldout/h7_ledger.jsonl", "evaluation/heldout/h7_ledger.refusals.jsonl")
 EVALUATOR_DIRS = ("evaluation/", "tools/eval/")
 
 

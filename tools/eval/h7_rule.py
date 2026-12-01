@@ -4,7 +4,8 @@
 
     python3 tools/eval/h7_rule.py              # prints counts and set relations ONLY
 
-THIS FILE GENERATES NO REAL START WHEN RUN. `main` prints the inputs, the pool and its size. The
+THIS FILE GENERATES NO REAL START WHEN RUN WITHOUT `--write-sealed` (T41-fix3: T42's one sealing
+run, which refuses to overwrite; no test calls it). `main` prints the inputs, the pool and its size. The
 function `generate` is the rule (tags `h7|` then `v7|`); it is exercised in tests on a synthetic
 world only. `real_generate` feeds it the real inputs and is called by nothing in this repository:
 the Evaluation Specialist runs it once, after the rule commit, writes the files and seals them
@@ -291,8 +292,91 @@ def _scenario_posts() -> set[tuple[int, int, int]]:
     return out
 
 
+# ---------------------------------------------------------------------------- the seal format
+HELDOUT = ROOT / "evaluation" / "heldout"
+DEFAULT_H7 = HELDOUT / "H7.json"                      # the paths tools/eval/run_h7.py reads
+DEFAULT_MANIFEST = HELDOUT / "H7.manifest.json"
+DEFAULT_BATCH_B = ROOT / "evaluation" / "scenarios" / "validation_b.json"
+DUEL_FRAMES = 3600                                    # decision #5: the 5-minute duel limit
+_FILES = {"h7": ("H7", "heldout", "H7 held-out duel starts (selection rule PROTOCOL.md 3.2)"),
+          "v7": ("V7", "tuning", "Validation batch (b) duel starts (selection rule PROTOCOL.md 3.2)")}
+
+
+def _room_post(floor: dict, post: tuple[int, int, int], face: int) -> list:
+    """World post (row, c0, c1) to the engine's [room, row, [c0, c1], facing]."""
+    row, c0, c1 = post
+    (r0, w0, k0), (r1, _, k1) = floor[(c0, row)], floor[(c1, row)]
+    if r0 != r1:
+        raise RuleError(f"post {post} crosses a room boundary")
+    return [r0, w0, [k0, k1], face]
+
+
+def to_scenario_file(starts: list[dict], tag: str, floor: dict | None = None) -> dict:
+    """Turn one `generate` list (`out["h7"]` or `out["v7"]`) into a scenario-schema dict: one
+    `duel` scenario of 8 starts, hearts 3, no disguise, `other_controller` unset (both seats are
+    the controllers under test), guards named `<tag><k>-g1` and `-g2`. H7 is split `heldout`;
+    batch (b) is `tuning` (validation, like tuning_ledge.json). Strata are not stored: the CLI
+    derives them from the rival rows (room row 2 for both = ground, else ledge). Pure."""
+    floor = R.floor if floor is None else floor
+    sid, split, name = _FILES[tag]
+    if len(starts) != 8:
+        raise RuleError(f"{tag}: need 8 starts, got {len(starts)}")
+    out = []
+    for k, s in enumerate(starts, 1):
+        out.append({
+            "id": f"{sid}-{k}",
+            "rivals": {seat: [*floor[c], f] for seat, c, f in zip("AB", s["cells"], s["facing"])},
+            "hearts": {"A": 3, "B": 3}, "disguised": {"A": False, "B": False},
+            "guards": {f"{s['id']}-g{j}": _room_post(floor, p, gf)
+                       for j, (p, gf) in enumerate(zip(s["posts"], s["guard_facing"]), 1)}})
+    return {"schema": SCHEMA_VERSION + "/scenarios", "split": split,
+            "scenarios": [{"id": sid, "name": name, "kind": "duel", "duration_frames": DUEL_FRAMES,
+                           "params": {}, "definition": f"{name}. Outcome only: win, draw or loss by "
+                           "controller slot, with seats swapped. FROZEN once sealed.",
+                           "starts": out}]}
+
+
+def _bytes(raw: dict) -> bytes:
+    return (json.dumps(raw, indent=1) + "\n").encode("utf-8")
+
+
+def write_sealed(gen: dict, *, h7_path=DEFAULT_H7, manifest_path=DEFAULT_MANIFEST,
+                 batch_b_path=DEFAULT_BATCH_B, floor: dict | None = None) -> list[Path]:
+    """Write H7, `H7.manifest.json` ({file, sha256 of the raw bytes}) and batch (b) from a
+    `generate` output. Refuses, writing nothing, if any of the three paths exists: a sealed set
+    is never overwritten. TESTED ONLY ON A TEMP DIR WITH SYNTHETIC INPUT; the real call is T42's."""
+    h7_path, manifest_path, batch_b_path = Path(h7_path), Path(manifest_path), Path(batch_b_path)
+    taken = [p for p in (h7_path, manifest_path, batch_b_path) if p.exists()]
+    if taken:
+        raise RuleError(f"refusing to overwrite sealed files: {[str(p) for p in taken]}")
+    h7_raw = _bytes(to_scenario_file(gen["h7"], "h7", floor))
+    b_raw = _bytes(to_scenario_file(gen["v7"], "v7", floor))
+    manifest = (json.dumps({"file": h7_path.name, "sha256": hashlib.sha256(h7_raw).hexdigest()}) + "\n")
+    for p in (h7_path, manifest_path, batch_b_path):
+        p.parent.mkdir(parents=True, exist_ok=True)
+    h7_path.write_bytes(h7_raw)
+    manifest_path.write_text(manifest)
+    batch_b_path.write_bytes(b_raw)
+    return [h7_path, manifest_path, batch_b_path]
+
+
+def build_parser():
+    import argparse
+    p = argparse.ArgumentParser(description="H7 selection rule: counts, or (T42 only) --write-sealed")
+    p.add_argument("--write-sealed", action="store_true",
+                   help="generate H7 and batch (b) with the rule and write them with the manifest "
+                        "at the default paths. THE EVALUATION SPECIALIST'S ONE RUN (T42); refuses "
+                        "if any file exists; never used in tests")
+    return p
+
+
 # ---------------------------------------------------------------------------- counts only
 def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    if args.write_sealed:
+        for p in write_sealed(real_generate()):
+            print("wrote", p)
+        return 0
     pl = pool()
     left = [c for c in pl if c[0] <= 10]
     right = [c for c in pl if c[0] >= 19]
