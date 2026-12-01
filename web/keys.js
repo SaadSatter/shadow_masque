@@ -12,14 +12,19 @@
   // KeyboardEvent.code (a physical key) -> the key name play.py --versus uses
   // (web/bridge.py KEY_MAP maps names to each seat's controls).
   const CODE_TO_KEY = Object.freeze({
-    KeyA: "a", KeyD: "d", KeyW: "w", KeyS: "s", KeyF: "f", KeyG: "g", KeyT: "t", KeyE: "e",
+    KeyA: "a", KeyD: "d", KeyW: "w", KeyS: "s", KeyF: "f", KeyG: "g", KeyT: "t",
     ShiftLeft: "lshift",
     ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
-    Period: ".", Slash: "/", Quote: "'", Semicolon: ";", ShiftRight: "rshift",
+    Period: ".", Slash: "/", Quote: "'", ShiftRight: "rshift",
     KeyR: "r",
   });
 
+  // T38 (decision #170): the trap key of each seat (E, seat A; ;, seat B), apart from the
+  // sixteen keys above (web/bridge.py RIG_KEYS).
+  const RIG_CODE_TO_KEY = Object.freeze({ KeyE: "e", Semicolon: ";" });
+
   function keyName(code) {
+    if (Object.prototype.hasOwnProperty.call(RIG_CODE_TO_KEY, code)) { return RIG_CODE_TO_KEY[code]; }
     return Object.prototype.hasOwnProperty.call(CODE_TO_KEY, code) ? CODE_TO_KEY[code] : null;
   }
 
@@ -32,7 +37,7 @@
   // sends this; the server steers the sender's own seat with either set).
   function gameKeys(held) {
     return Object.keys(held).filter(function (k) {
-      return held[k] && Object.values(CODE_TO_KEY).indexOf(k) >= 0 && k !== "r";
+      return held[k] && (Object.values(CODE_TO_KEY).indexOf(k) >= 0 || Object.values(RIG_CODE_TO_KEY).indexOf(k) >= 0) && k !== "r";
     }).sort();
   }
 
@@ -99,8 +104,8 @@
 
   // The key hints for the seat actually played (text only; the keys themselves
   // are mapped by KEY_MAP in web/bridge.py). Outside local two-player both sets work.
-  const EITHER_A = " The ←↑↓→ keys, . / ' ; and right Shift work too (the WASD set is shown above).";
-  const EITHER_B = " WASD, F, G, T, E and left Shift work too (the arrow set is shown above).";
+  const EITHER_A = " The ←↑↓→ keys, . / ' and right Shift work too (the WASD set is shown above). The ; key rigs a trap too.";
+  const EITHER_B = " WASD, F, G, T and left Shift work too (the arrow set is shown above). The E key rigs a trap too.";
   const HINT_A = "A/D run (Shift: careful step), W up / jump, S down, F attack " +
     "(with W: throw, with S: sweep; in the air: dive kick), G draw or sheathe, T take a uniform, E rig a trap (the floor ahead).";
   const HINT_B = "Arrow keys move (right Shift: careful step; up: jump), . attack " +
@@ -138,6 +143,7 @@
     currentPlay: currentPlay,
     needsChooser: needsChooser,
     CODE_TO_KEY: CODE_TO_KEY,
+    RIG_CODE_TO_KEY: RIG_CODE_TO_KEY,
     gameKeys: gameKeys,
     keyName: keyName,
     shouldPrevent: shouldPrevent,
