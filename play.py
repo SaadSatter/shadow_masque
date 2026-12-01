@@ -205,7 +205,7 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
-    from render.draw_list import Scroller
+    from render.draw_list import FollowCamera
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -231,7 +231,7 @@ def versus_main(args, rival=None) -> int:
     font = pygame.font.Font(None, 9 * scale)
     clock = pygame.time.Clock()
     caches = {seat: {} for seat in SEATS}
-    scrollers = {seat: Scroller() for seat in SEATS}      # T28: display only
+    cameras = {seat: FollowCamera() for seat in SEATS}    # T39 (#173): display only
     scripted = [k for k in args.keys.split(",") if k]       # "A:RIGHT" tokens, one per frame
     frames_left = None if not args.screenshot else max(60, 2 * len(scripted) + 40)
     tick = 0
@@ -244,6 +244,10 @@ def versus_main(args, rival=None) -> int:
               if renderer.dungeon else {})
     guard_counts = ({k: v["n"] for k, v in renderer.dungeon.meta["guard"].items()}
                     if renderer.dungeon else {})
+
+    # The camera needs the rival's drawn point, from the same strips the panel draws with
+    # (none under --placeholder: then the pose alone, as draw_actor does).
+    sprite_meta = renderer.dungeon.meta if renderer.dungeon else None
 
     def draw_guard(s, view, room="", cache=None, key=None):
         """Anything observed as a guard: guard looks from guard_sprite; any other
@@ -351,10 +355,11 @@ def versus_main(args, rival=None) -> int:
                 draw_actor(scene, obs["me"], obs["room"], colours[seat], "me", caches[seat])
             for entry in obs["suspicion"]:
                 draw_meter(scene, entry)
-            # T28: the window's own picture, eased by under a cell as the window scrolls
-            # (render/draw_list.py); the strip it uncovers stays black. The hearts stay put.
+            # T39 (#173): the window's own picture, moved so this seat's rival stays at its
+            # resting spot (render/draw_list.py FollowCamera); the strip it uncovers stays
+            # black and the panel clip cuts what leaves the room. The hearts stay put.
             panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
-            sdx, sdy = scrollers[seat].offset(obs["view"], tick)
+            sdx, sdy = cameras[seat].shift(obs, sprite_meta, caches[seat])
             panel.set_clip(pygame.Rect(0, 0, draw.ROOM_W, draw.ROOM_H))
             panel.blit(scene, (round(sdx), round(sdy)))
             panel.set_clip(None)

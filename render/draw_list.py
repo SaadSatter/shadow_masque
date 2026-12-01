@@ -410,6 +410,168 @@ def shift_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
     return out
 
 
+# --- the follow camera (T39, decision #173) -------------------------------------------
+# Display only, and the same function in all three front ends (play.py, the hosted page's
+# bridge, the online server's bridge). It replaces the T28 `Scroller` there, which kept the
+# picture near its old spot and eased it home over a few frames, so a run read as steps.
+#
+# The window's own tiles are drawn exactly as before. The picture is then moved so the
+# seat's own rival is drawn where a resting rival is in an unclamped window (4 columns from
+# the left, the middle row), at whatever fraction of a cell it has moved. So the camera moves
+# by exactly the rival's own drawn move each frame. At the world's edge the window cannot
+# scroll, and neither does the camera: `obs["edges"]` and `obs["view"]["top"]` say so
+# (the bottom edge is when the rival stands in the window's last row, which an unclamped
+# window never does). That is all this reads: one seat's own observation and its own
+# rival's drawn point. The strip the move uncovers at a screen edge holds no tile the
+# observation does not carry, so it stays the black background; whatever the move pushes past
+# the room picture is clipped away, so nothing outside the window is ever drawn.
+VIEW_CENTRE_COL, VIEW_ROWS = 4, 3        # pop/window.py: 4 columns left of the rival, 3 rows
+REST_X, REST_Y = stand_point(1, VIEW_CENTRE_COL)       # a resting rival in an unclamped window
+
+
+def me_anchor(obs: dict, sprites: dict, cache: dict | None = None) -> tuple[float, float]:
+    """The point (window pixels) this seat's own rival is drawn at this frame, in-cell
+    animation offset included: the same pose or strip frame `seat_draws` draws."""
+    me = obs["me"]
+    room = obs["room"]
+    if not sprites:                                  # play.py --placeholder: poses only
+        spr = None
+    elif me["disguised"]:
+        counts = {k: v["n"] for k, v in sprites["guard"].items()}
+        spr = versus_view.guard_sprite(me, counts)
+    else:
+        counts = {k: v["n"] for k, v in sprites["rival"].items()}
+        spr = versus_view.sprite(me, counts)
+    if spr is None:
+        p = versus_view.pose(me, room, cache, "me")
+        return (p.x, p.y)
+    return (spr.x, spr.y)
+
+
+def _follow_axis(point: float, rest: float, low_pinned: bool, high_pinned: bool) -> float:
+    shift = rest - point
+    if low_pinned:
+        shift = min(0.0, shift)         # cannot reveal before the world's first cell
+    if high_pinned:
+        shift = max(0.0, shift)         # nor after its last
+    return shift
+
+
+def follow_shift(obs: dict, anchor: tuple[float, float]) -> tuple[float, float]:
+    """Pixels to move this frame's picture by so the rival's drawn point `anchor` sits at
+    the resting spot. Continuous in the rival's own drawn move across a window change
+    (the origin moves a whole cell exactly as the rival's window-relative point jumps back).
+    Clamped at the world's edges."""
+    edges = obs["edges"]
+    dx = _follow_axis(anchor[0], REST_X, not edges["left"], not edges["right"])
+    dy = _follow_axis(anchor[1], REST_Y, obs["view"]["top"] == 0, obs["me"]["row"] == VIEW_ROWS - 1)
+    return (dx, dy)
+
+
+class FollowCamera:
+    """Per seat (kept on the bridge as `_scrollers`, where the T28 Scroller was). It holds no
+    memory: the shift is a pure function of the seat's observation and drawn rival point."""
+
+    def reset(self) -> None:
+        pass
+
+    def shift(self, obs: dict, sprites: dict, cache: dict | None = None) -> tuple[float, float]:
+        return follow_shift(obs, me_anchor(obs, sprites, cache))
+
+
+def fixed_draw(d: dict) -> bool:
+    """The black background and the hearts do not move with the camera."""
+    if d["layer"] == L["hud"]:
+        return True
+    return d["layer"] == L["back"] and d.get("rect") == [0, 0, SCREEN_W, SCREEN_H]
+
+
+def _clip_span(lo: float, size: float, limit: float) -> tuple[float, float, float, float] | None:
+    """Keep [lo, lo+size) inside [0, limit): (new lo, new size, cut at the low end, cut at the
+    high end), or None when nothing is left."""
+    a, b = max(lo, 0), min(lo + size, limit)
+    if b <= a:
+        return None
+    return a, b - a, a - lo, (lo + size) - b
+
+
+def _clip_line(x1, y1, x2, y2, w, h):
+    """Liang-Barsky: the part of a one-pixel line inside [0, w-1] x [0, h-1], or None."""
+    t0, t1 = 0.0, 1.0
+    dx, dy = x2 - x1, y2 - y1
+    for p, q in ((-dx, x1), (dx, w - 1 - x1), (-dy, y1), (dy, h - 1 - y1)):
+        if p == 0:
+            if q < 0:
+                return None
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    if t0 > t1:
+        return None
+    return [round(x1 + t0 * dx), round(y1 + t0 * dy), round(x1 + t1 * dx), round(y1 + t1 * dy)]
+
+
+def clip_draws(draws: list[dict], w: int = ROOM_W, h: int = ROOM_H) -> list[dict]:
+    """Everything but the fixed layers cut to the room picture [0, w) x [0, h), so a moved
+    picture never draws over the hearts, the gap between two panels or the other panel.
+    Images keep their scale (the source rectangle is cut in step); a turning figure is
+    kept whole unless it is wholly outside."""
+    out = []
+    for d in draws:
+        if fixed_draw(d):
+            out.append(d)
+        elif "rect" in d:
+            x, y, rw, rh = d["rect"]
+            cx, cy = _clip_span(x, rw, w), _clip_span(y, rh, h)
+            if cx and cy:
+                out.append(dict(d, rect=[round(cx[0]), round(cy[0]), round(cx[1]), round(cy[1])]))
+        elif "line" in d:
+            ln = _clip_line(*d["line"], w, h)
+            if ln is not None:
+                out.append(dict(d, line=ln))
+        else:
+            cx, cy = _clip_span(d["x"], d["w"], w), _clip_span(d["y"], d["h"], h)
+            if not (cx and cy):
+                continue
+            if d["rot"] or (cx[2] == 0 and cx[3] == 0 and cy[2] == 0 and cy[3] == 0):
+                out.append(d)
+                continue
+            sx, sy, sw, sh = d["src"]
+            kx, ky = sw / d["w"], sh / d["h"]
+            lo, hi = round(cx[2] * kx), round(cx[3] * kx)
+            if d["flip"]:
+                lo, hi = hi, lo
+            top, bot = round(cy[2] * ky), round(cy[3] * ky)
+            src = [sx + lo, sy + top, max(1, sw - lo - hi), max(1, sh - top - bot)]
+            out.append(dict(d, src=src, x=round(cx[0]), y=round(cy[0]),
+                            w=round(cx[1]), h=round(cy[1])))
+    return out
+
+
+def follow_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
+    """The draw list moved by the camera's shift, then clipped to the room picture."""
+    mx, my = round(dx), round(dy)
+    out = []
+    for d in draws:
+        if fixed_draw(d) or not (mx or my):
+            out.append(d)
+            continue
+        d = dict(d)
+        if "rect" in d:
+            x, y, w, h = d["rect"]
+            d["rect"] = [x + mx, y + my, w, h]
+        elif "line" in d:
+            x1, y1, x2, y2 = d["line"]
+            d["line"] = [x1 + mx, y1 + my, x2 + mx, y2 + my]
+        else:
+            d["x"], d["y"] = d["x"] + mx, d["y"] + my
+        out.append(d)
+    return clip_draws(out)
+
+
 # --- one seat's payload ---------------------------------------------------------
 def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
                cache: dict | None = None) -> list[dict]:
@@ -453,6 +615,8 @@ def seat_payload(obs: dict, colour: str, other_colour: str, tick: int, art: dict
     seat's earlier windows) only. T28: the picture is the window's own content, eased
     by less than a cell as the window moves; nothing outside the window is drawn."""
     draws = seat_draws(obs, colour, other_colour, tick, art, cache)
-    if scroller is not None:
+    if isinstance(scroller, FollowCamera):            # T39 (#173): follow the rival continuously
+        draws = follow_draws(draws, *scroller.shift(obs, art["sprites"], cache))
+    elif scroller is not None:                         # the T28 stepped ease, kept for its tests
         draws = shift_draws(draws, *scroller.offset(obs["view"], tick))
     return {"seat_view": obs, "draw": draws, "hud": hud(obs)}

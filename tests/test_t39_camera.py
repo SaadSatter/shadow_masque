@@ -103,9 +103,9 @@ def test_edge_clamp_right_edge_and_top_edge():
     obs = ep.observe("A")
     clamped = dict(obs, edges={"left": True, "right": False})
     sx, sy = stand_point(1, 4)
-    assert D.follow_shift(clamped, (sx - 20, sy))[0] == 0     # a rival left of rest: pinned
-    assert D.follow_shift(clamped, (sx + 20, sy))[0] == 0
-    both = dict(obs, edges={"left": False, "right": True})
+    assert D.follow_shift(clamped, (sx + 20, sy))[0] == 0     # right edge: never reveals past it
+    assert D.follow_shift(clamped, (sx - 20, sy))[0] == 20    # (it may still follow back left)
+    both = dict(obs, edges={"left": False, "right": True})     # left edge pinned
     assert D.follow_shift(both, (sx - 20, sy))[0] == 0
     assert D.follow_shift(both, (sx + 20, sy))[0] == -20      # can reveal the right side
     top = dict(obs, view={"left": 0, "top": 0})
@@ -130,23 +130,19 @@ def test_vertical_follow_is_continuous_through_a_row_change():
 def test_payload_is_the_observation_windows_own_draws_only_translated():
     ep = arena_episode(3)
     cam = D.FollowCamera()
-    cache: dict = {}
     for i in range(40):
         hold(ep, "A", "RIGHT")
         ep.tick()
         obs = ep.observe("A")
         base = D.seat_draws(obs, "indigo", "crimson", i, ART, {})
-        p = D.seat_payload(obs, "indigo", "crimson", i, ART, cache, cam)
-        dx, dy = (round(v) for v in D.follow_shift(obs, D.me_anchor(obs, ART["sprites"], {})))
-        fixed = D.fixed_draw
-        assert len(p["draw"]) <= len(base)           # clipping may only remove draws
-        # every figure's draws came from the observation's own figures
-        n_fig = sum(1 for d in p["draw"] if d["layer"] == D.L["figures"])
-        n_base = sum(1 for d in base if d["layer"] == D.L["figures"])
-        assert n_fig <= n_base
+        p = D.seat_payload(obs, "indigo", "crimson", i, ART, {}, cam)
+        shift = D.follow_shift(obs, D.me_anchor(obs, ART["sprites"], {}))
+        assert p["draw"] == D.follow_draws(base, *shift)
         assert p["seat_view"] == obs
-        assert all(fixed(d) or True for d in p["draw"])
-        del dx, dy
+        # only the observation's own figures are drawn: never more figure draws than unshifted
+        count = lambda draws, name: sum(1 for d in draws if d["layer"] == D.L[name])
+        assert count(p["draw"], "figures") <= count(base, "figures")
+        assert count(p["draw"], "me") == count(base, "me") or count(p["draw"], "me") == 0
 
 
 def test_nothing_is_drawn_outside_the_room_picture_except_the_hud():
@@ -157,7 +153,7 @@ def test_nothing_is_drawn_outside_the_room_picture_except_the_hud():
         ep.tick()
         obs = ep.observe("A")
         for d in D.seat_payload(obs, "indigo", "crimson", i, ART, {}, cam)["draw"]:
-            if d["layer"] == D.L["hud"]:
+            if D.fixed_draw(d):
                 continue
             if "rect" in d:
                 x, y, w, h = d["rect"]

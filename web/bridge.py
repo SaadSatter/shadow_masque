@@ -38,7 +38,7 @@ from pop import physics as P
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode, arena_episode
 from pop.seats import WAIT
 from render import draw_list
-from render.draw_list import Scroller
+from render.draw_list import FollowCamera
 
 MODES = ("human_vs_ai", "local_two_players")
 LOCAL_LABEL = ("Local test mode: both players share one keyboard and see both panels. "
@@ -257,7 +257,7 @@ class WebGame:
         self.released: list[str] = []
         self._keys: dict[str, bool] = {}
         self._caches = {seat: {} for seat in SEATS}
-        self._scrollers = {seat: Scroller() for seat in SEATS}     # T28: display only
+        self._scrollers = {seat: FollowCamera() for seat in SEATS}     # T39 (#173): display only
         self.display_tick = 0
         self.neutral = False                   # make_game: label the rival just "Rival"
         self.rival_label: str | None = None    # make_game (T22): the honest mode label, if any
