@@ -26,14 +26,14 @@ def test_seat_b_ledge_mirrors_are_documented_as_a_screening_limitation():
 
 def test_final_proposal_defines_cap_floor_and_success_separately():
     for needle in ("Wall-clock cap: 5,100 s", "Minimum useful progress", "Successful completion",
-                   "A normal end before the cap is not a", "stop_reason"):
+                   "A normal end before the cap is not a", "`stopped`"):
         assert needle in FINAL, needle
     assert "failure if the floor is met" in FINAL
 
 
 def test_final_proposal_no_longer_asks_for_the_encoder_diff_and_policy_doc_describes_it():
     assert "done in T41" in FINAL
-    for needle in ("view_left", "view_top", "INVALID_FOR_ENCODER", "encoder_valid", "stop_reason"):
+    for needle in ("view_left", "view_top", "INVALID_FOR_ENCODER", "encoder_valid", "`stopped`"):
         assert needle in POLICY, needle
 
 

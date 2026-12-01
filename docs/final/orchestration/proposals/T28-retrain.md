@@ -311,9 +311,9 @@ Numbers here are proposals. None changes an approved value.
 3. **Held-out H7, once, for one arm; the frozen rule is PROTOCOL.md 3.3** (T41, decision #182, which
    replaces the T28-prep step 0 wording that had two readings and a wrong cut-off). Run a single time
    for the arm chosen on validation, on the sealed engine commit (section 5.3). Unit of analysis: 8
-   independent start configurations; 16 total games (each start in both seat orders); the effective n
-   is between 8 and 16. Reference: baseline-4 (path margin 1) against itself on the same 16 games,
-   run after the seal in the same CLI call. Score: W = 1, D = 0.5, L = 0; the share `s` and its 95 %
+   independent start configurations; 16 total games (each start played twice with the seats swapped);
+   the effective n is between 8 and 16. Reference: baseline-4 (path margin 1) against itself on the same 16 games,
+   run after the seal in the same CLI call. Score: W = 1, D = 0.5, L = 0 (a draw counts as half a win); the share `s` and its 95 %
    Wilson interval over the 16 games. **FAIL**: any policy error or aborted game, or the Wilson upper
    bound below 0.5 (4.0 win-equivalents of 16 or fewer). **ACCEPT**: not FAIL, wins minus losses at
    least the reference's, and the Wilson lower bound at least 0.25 (7.5 or more). **INCONCLUSIVE**:
@@ -330,8 +330,8 @@ Numbers here are proposals. None changes an approved value.
    policy that waits (WAIT share and fallbacks reported).
 5. **Time and completion (decision #183):** the 5,100 s cap is a ceiling, not a target. A run is a
    successful completion when the integrity checks pass and the minimum useful progress is met,
-   whether it stopped at the cap (`stop_reason: time_cap`) or ended normally before it
-   (`stop_reason: max_iters`); definitions and numbers in `T28-prep-final.md` section 5.1,
+   whether it stopped at the cap (`stopped: time_cap`) or ended normally before it
+   (`stopped: max_iters`); definitions and numbers in `T28-prep-final.md` section 5.1,
    `tools/rl/completion.py`. A result needs `summary.json` with commit, SHA-256, stop reason and
    wall seconds, recorded in `RL_POLICY.md` the way `ppo-run-1` is.
 

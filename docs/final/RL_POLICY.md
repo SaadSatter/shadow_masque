@@ -32,8 +32,9 @@ result exists yet.
 > *Completion.* The wall-clock cap (5,100 s) is a ceiling, not a target. Minimum useful progress is
 > at least 100 updates, 50,000 macro decisions and a rising win rate against the baseline in the
 > logs; successful completion is integrity checks passing plus that floor, whether the run stopped
-> at the cap or ended normally before it. `summary.json` records `stop_reason`, `wall_cap_seconds`
-> and `cap_reached`; `python -m tools.rl.completion <run>` reads a finished run and says which.
+> at the cap or ended normally before it. `summary.json` already records the stop reason in `stopped` (`time_cap`, `max_iters`,
+> `policy_error`, `final_check_policy_error`; T41 changed no key); `python -m tools.rl.completion <run>`
+> reads `summary.json`, `log.jsonl` and `config.json` of a finished run and says which case it was.
 > Details and the exact command: `docs/final/orchestration/proposals/T28-prep-final.md` section 5.
 
 Decisions followed: DECISIONS #3 (small PPO policy we train, PR #64 pattern),

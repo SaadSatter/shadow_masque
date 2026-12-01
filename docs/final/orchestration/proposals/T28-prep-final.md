@@ -121,7 +121,7 @@ COMPLETION_SIGNAL_WINDOW = 20
   about a tenth of the estimated 0.5 to 1.5 million decisions; they are fixed here and frozen with
   the seal.
 - **Successful completion** = the integrity checks pass **and** the floor is met, whether the run
-  stopped at the cap (`stop_reason: time_cap`) or ended normally before it (`stop_reason:
+  stopped at the cap (`stopped: time_cap`) or ended normally before it (`stopped:
   max_iters`; the final command sets no `max_iters`, so the cap is the usual stop, and the record
   exists so that an earlier ordinary end is classed correctly). A normal end before the cap is not a
   failure if the floor is met. Integrity: stop reason is one of those two, `policy_errors` is 0 in
@@ -130,9 +130,11 @@ COMPLETION_SIGNAL_WINDOW = 20
   pure-Python outputs on at least 150 observations stays a separate test (criterion 1).
 - A crash, a policy error, a failed final check, or a missed floor is **not** a successful completion:
   report it as it is and keep it as a result; a second run needs a new decision from you.
-- `summary.json` now records `stop_reason` (`time_cap`, `max_iters` or `policy_error`),
-  `wall_cap_seconds` and `cap_reached`, next to the older `stopped` field (which can also read
-  `final_check_policy_error`).
+- The trainer's `summary.json` already records which stop reason occurred, in its `stopped` field
+  (`time_cap`, `max_iters`, `policy_error`, or `final_check_policy_error` when the final check
+  fails). T41 left `tools/rl/train.py` as it was: a Gate 1 test pins the summary's key set, and the
+  field already answers the question. The cap itself is `total_seconds` in `config.json`;
+  `tools/rl/completion.py` reads both.
 
 **Acceptance criteria** (PROTOCOL.md 3.2 and 3.3; `T28-retrain.md` section 7):
 1. Integrity: as above, plus pure-Python and numpy parity on at least 150 observations, determinism

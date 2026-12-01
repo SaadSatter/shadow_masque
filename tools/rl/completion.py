@@ -1,6 +1,6 @@
 """What counts as a finished training run (decision #183; T28-prep-final.md section 5).
 
-Read-only: it reads `summary.json` and `log.jsonl` of a finished run and says whether the run
+Read-only: it reads `summary.json`, `log.jsonl` and `config.json` of a finished run and says whether the run
 completed successfully. It changes nothing and never starts a run.
 
   python -m tools.rl.completion tools/rl/logs/scroll-run-1
@@ -11,6 +11,8 @@ Three different things:
   * minimum useful progress is the floor below, fixed before the run;
   * successful completion = the integrity checks pass AND the floor is met, whether the run
     stopped at the cap or ended normally before it.
+The stop reason is the trainer's existing `stopped` field in `summary.json` (`time_cap`,
+`max_iters`, `policy_error`, `final_check_policy_error`); the cap is `total_seconds` in `config.json`.
 The floor is about progress, not about strength: no win-rate threshold, no checkpoint picked by
 score. Whether the weights are good is the validation and H7 question, not this one.
 """
@@ -44,11 +46,12 @@ def _window_mean(rows: list[dict]) -> float | None:
     return sum(rates) / len(rates) if rates else None
 
 
-def assess(summary: dict, log: list[dict]) -> dict:
-    stop = summary.get("stop_reason")
+def assess(summary: dict, log: list[dict], config: dict | None = None) -> dict:
+    stop = summary.get("stopped")      # the trainer's own record: time_cap, max_iters, policy_error,
+    #                                     or final_check_policy_error (a failed final check overwrites it)
     final = summary.get("final_check_vs_baseline_tuning_pure_python")
     checks = {
-        "stopped_without_error": stop in OK_STOPS and summary.get("stopped") in OK_STOPS,
+        "stopped_without_error": stop in OK_STOPS,
         "no_policy_errors": summary.get("policy_errors") == 0
                             and all(r.get("policy_errors", 0) == 0 for r in log),
         "weights_exported": bool(summary.get("weights_sha256")) and not summary.get("weights_failed"),
@@ -61,9 +64,9 @@ def assess(summary: dict, log: list[dict]) -> dict:
     progress = {"updates_ok": summary.get("updates", 0) >= MIN_UPDATES,
                 "steps_ok": summary.get("steps", 0) >= MIN_STEPS, "learning_signal": signal}
     integrity_ok, floor_met = all(checks.values()), all(progress.values())
-    return {"stop_reason": stop, "cap_reached": bool(summary.get("cap_reached")),
-            "wall_seconds": summary.get("wall_seconds"),
-            "wall_cap_seconds": summary.get("wall_cap_seconds"),
+    cap = (config or {}).get("total_seconds")
+    return {"stop_reason": stop, "cap_reached": stop == "time_cap",
+            "wall_seconds": summary.get("wall_seconds"), "wall_cap_seconds": cap,
             "updates": summary.get("updates"), "steps": summary.get("steps"),
             "integrity": checks, "integrity_ok": integrity_ok, "progress": progress,
             "floor_met": floor_met, "learning_signal": signal,
@@ -81,7 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     run = Path(args[0])
     summary = json.loads((run / "summary.json").read_text())
     log = [json.loads(l) for l in (run / "log.jsonl").read_text().splitlines() if l.strip()]
-    result = assess(summary, log)
+    cfg = run / "config.json"
+    result = assess(summary, log, json.loads(cfg.read_text()) if cfg.exists() else None)
     print(json.dumps(result, indent=1))
     return 0 if result["successful"] else 1
 

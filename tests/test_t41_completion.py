@@ -35,8 +35,7 @@ def _log(n=120, start=0.1, end=0.4):
 
 def _summary(**kw):
     s = {"commit": "abc", "seed": 0, "updates": 120, "episodes": 1920, "steps": 84000,
-         "wall_seconds": 5101.0, "stopped": "time_cap", "stop_reason": "time_cap",
-         "wall_cap_seconds": 5100.0, "cap_reached": True, "policy_errors": 0,
+         "wall_seconds": 5101.0, "stopped": "time_cap", "policy_errors": 0,
          "weights_sha256": "f" * 64, "checkpoint_chosen_by_score": False,
          "weights_file": "weights.json", "weights_failed": False,
          "final_check_vs_baseline_tuning_pure_python": {"failed": False, "policy_errors": 0}}
@@ -72,19 +71,25 @@ def _tiny(tmp_path, **kw):
 
 def test_summary_records_a_cap_stop(tmp_path):
     s = _tiny(tmp_path, total_seconds=0.0)
-    assert s["stop_reason"] == "time_cap" and s["cap_reached"] is True and s["wall_cap_seconds"] == 0.0
-    assert json.loads((tmp_path / "summary.json").read_text())["stop_reason"] == "time_cap"
+    assert s["stopped"] == "time_cap"
+    assert json.loads((tmp_path / "summary.json").read_text())["stopped"] == "time_cap"
+    assert json.loads((tmp_path / "config.json").read_text())["total_seconds"] == 0.0
+    a = completion.assess(s, [], json.loads((tmp_path / "config.json").read_text()))
+    assert a["stop_reason"] == "time_cap" and a["cap_reached"] is True and a["wall_cap_seconds"] == 0.0
 
 
 def test_summary_records_a_normal_end_before_the_cap(tmp_path):
     s = _tiny(tmp_path, total_seconds=600.0, max_iters=0)
-    assert s["stop_reason"] == "max_iters" and s["cap_reached"] is False
-    assert s["wall_cap_seconds"] == 600.0 and s["wall_seconds"] < 600.0
+    assert s["stopped"] == "max_iters" and s["wall_seconds"] < 600.0
+    a = completion.assess(s, [], json.loads((tmp_path / "config.json").read_text()))
+    assert a["stop_reason"] == "max_iters" and a["cap_reached"] is False and a["wall_cap_seconds"] == 600.0
 
 
-def test_existing_summary_keys_are_kept(tmp_path):
-    s = _tiny(tmp_path, total_seconds=600.0, max_iters=0)
-    assert {"stopped", "policy_errors", "weights_sha256", "checkpoint_chosen_by_score"} <= set(s)
+def test_trainer_summary_keys_are_unchanged_by_t41():
+    """The T17 QA test pins the key set; the stop reason is the existing `stopped` field."""
+    import inspect
+    src = inspect.getsource(train.train)
+    assert "stop_reason" not in src and "cap_reached" not in src
 
 
 # ---- the assessment ------------------------------------------------------------------------------
@@ -94,7 +99,7 @@ def test_cap_stop_with_the_floor_met_is_a_success():
 
 
 def test_normal_end_before_the_cap_is_not_a_failure_if_the_floor_is_met():
-    s = _summary(stopped="max_iters", stop_reason="max_iters", cap_reached=False, wall_seconds=3000.0)
+    s = _summary(stopped="max_iters", wall_seconds=3000.0)
     a = completion.assess(s, _log())
     assert a["successful"] and not a["cap_reached"] and a["stop_reason"] == "max_iters"
 
@@ -138,7 +143,7 @@ def test_a_policy_error_anywhere_fails_integrity_even_when_the_floor_is_met():
 
 
 @pytest.mark.parametrize("kw", [
-    dict(stopped="policy_error", stop_reason="policy_error"),
+    dict(stopped="policy_error"),
     dict(stopped="final_check_policy_error", weights_failed=True, weights_file="weights.failed.json"),
     dict(weights_sha256=None),
     dict(final_check_vs_baseline_tuning_pure_python={"failed": True, "policy_errors": 3}),

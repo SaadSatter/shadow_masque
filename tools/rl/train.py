@@ -236,13 +236,9 @@ def train(cfg: TrainConfig) -> dict:
         log_f.close()
         if pw:
             pw.close(); pw.join()
-    # #183: record why the loop ended (the cap is a ceiling; a normal end before it is not a failure).
-    stop_info = {"stop_reason": stopped, "wall_cap_seconds": cfg.total_seconds,
-                 "cap_reached": stopped == "time_cap"}
     if stopped == "policy_error":
         summary = {"commit": _git_head(), "seed": cfg.seed, "updates": update, "episodes": episodes,
                    "steps": steps, "wall_seconds": round(time.time() - t0, 1), "stopped": stopped,
-                   **stop_info,
                    "policy_errors": policy_errors, "weights_sha256": None,
                    "checkpoint_chosen_by_score": False,
                    "final_check_vs_baseline_tuning_pure_python": None}
@@ -260,7 +256,6 @@ def train(cfg: TrainConfig) -> dict:
     failed = stopped == "final_check_policy_error"
     summary = {"commit": _git_head(), "seed": cfg.seed, "updates": update, "episodes": episodes,
                "steps": steps, "wall_seconds": round(time.time() - t0, 1), "stopped": stopped,
-               **stop_info,
                "policy_errors": policy_errors, "weights_sha256": sha, "checkpoint_chosen_by_score": False,
                "weights_file": "weights.failed.json" if failed else "weights.json",
                "weights_failed": failed,
