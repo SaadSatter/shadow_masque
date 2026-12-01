@@ -47,7 +47,7 @@ def drift(text: str) -> list[str]:
         if consts.get(k) != float(v):
             out.append(f"{k}: document {consts.get(k)} module {v}")
     # The prose states the minimum as well; it must say the same number as the block.
-    said = {int(n) for n in re.findall(r"at least \*\*(\d+) wins\*\*", section(text))}
+    said = {int(n) for n in re.findall(r"\*\*at least (\d+) wins\*\*", section(text))}
     if said != {D.ACCEPT_MIN_WINS}:
         out.append(f"prose minimum wins {said} != {D.ACCEPT_MIN_WINS}")
     return out
@@ -61,7 +61,7 @@ def test_the_block_lists_the_win_minimum_and_every_constant_equals_the_module():
 
 def test_a_prose_only_change_to_the_four_is_caught():
     text = PROTOCOL_PATH.read_text()
-    mutated = text.replace("at least **4 wins**", "at least **3 wins**")
+    mutated = text.replace("**at least 4 wins**", "**at least 3 wins**")
     assert mutated != text
     assert any("prose minimum" in d for d in drift(mutated))
 

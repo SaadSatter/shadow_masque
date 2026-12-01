@@ -245,6 +245,7 @@ H7_N_STARTS = 8
 H7_N_GAMES = 16
 H7_FAIL_UPPER_BELOW = 0.5
 H7_ACCEPT_LOWER_AT_LEAST = 0.25
+H7_ACCEPT_MIN_WINS = 4   (wins; #185, Gate 2 N1)
 H7_STRATUM_MIN_STARTS = 4
 ```
 
@@ -290,6 +291,12 @@ with the same numbers, and nothing stronger is said of any outcome. A draws-only
 (0 W, 16 D, 0 L) is INCONCLUSIVE, not ACCEPT, by the 4-win minimum (#185, which replaces the earlier
 tech-lead note that such a result was accepted by arithmetic). The passive-play check is still
 criterion 4 (WAIT share and fallbacks, QA); the 4-win minimum is a floor, not a replacement for it.
+
+**Claim wording (Gate 2 N3).** The one sentence that may be said of an ACCEPT is: the policy is
+"not collapsing relative to baseline-4 on 8 unseen start configurations of the known map". The
+policy sees its window position (`view_left`, `view_top`) and the map is fixed, so it can learn
+the map by position. Never say it "beats" baseline-4, "navigates", or "reads the screen", and never
+claim generalisation to other maps.
 
 **Strata.** A start is `ground` if both rivals start on the ground floor (room row 2) and
 `ledge` otherwise. Ground and ledge are reported separately **only where the stratum has at least

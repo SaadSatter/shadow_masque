@@ -146,7 +146,10 @@ COMPLETION_SIGNAL_WINDOW = 20
 3. H7, once, for the one arm: the **frozen rule of PROTOCOL.md 3.3** (FAIL, ACCEPT, INCONCLUSIVE; 8
    independent starts, 16 total games, matched baseline-4 reference in the same CLI call, strata only
    at 4 or more starts). ACCEPT does not establish statistical superiority over the baseline. Claim:
-   unseen starting configurations on a known, fixed map.
+   unseen starting configurations on a known, fixed map. The one sentence for an ACCEPT:
+   "not collapsing relative to baseline-4 on 8 unseen start configurations of the known map".
+   Never "beats", "navigates" or "reads the screen" (the policy sees `view_left` and `view_top` on a
+   fixed map, so it can learn the map by position), and never generalisation to other maps.
 4. Behaviour: QA reviews a recorded sample for walking into the next guard, fleeing past an edge,
    and a policy that waits; WAIT share and fallbacks are reported (a draws-only result passes the
    H7 arithmetic, so this check is what catches it).

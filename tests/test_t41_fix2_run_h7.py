@@ -38,7 +38,7 @@ def synthetic_h7(frames: int = 60, n_ground: int = 3) -> dict:
     starts = []
     for k in range(8):
         if k < n_ground:
-            a, b = (5, 2, 0 + k, 1), (1, 2, 2 + k, -1)
+            a, b = (5, 2, (0, 1, 2, 4, 5, 6, 7, 8)[k], 1), (1, 2, (1, 2, 3, 4, 5, 6, 8, 9)[k], -1)
         else:
             a, b = (*ledge[k][:3], 1), (1, 2, 1 + k % 5, -1)
         starts.append({"id": f"h7-{k + 1}", "rivals": {"A": list(a), "B": list(b)},
@@ -81,7 +81,7 @@ class Stub:
 
 
 def kwargs(tmp_path, **over):
-    f, m = seal(tmp_path)
+    f, m = (over.pop("h7_path"), over.pop("manifest_path")) if "h7_path" in over else seal(tmp_path)
     base = dict(h7_path=f, manifest_path=m, ledger_path=tmp_path / "ledger.jsonl",
                 out_dir=tmp_path / "run", policy_key="k" * 64, policy_factory=Stub,
                 seed_key=suite.DRY_RUN_KEY, key_id=suite.DRY_RUN_KEY_ID, git=CLEAN)
@@ -310,7 +310,7 @@ def test_a_dirty_or_unknown_tree_is_refused_and_recorded_without_using_the_claim
         with pytest.raises(R.H7Error):
             R.run_h7(**kw, trial_runner=fake_runner({}))
         assert not kw["ledger_path"].exists()
-    assert len((tmp_path / "refusals.jsonl").read_text().splitlines()) == 2
+    assert len((tmp_path / "ledger.refusals.jsonl").read_text().splitlines()) == 2
 
 
 # ---- the real engine on the synthetic file --------------------------------------------------------
