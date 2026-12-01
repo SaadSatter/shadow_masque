@@ -1,0 +1,60 @@
+[
+ {
+  "name": "both seats got state frames",
+  "ok": true,
+  "detail": "A=true B=true"
+ },
+ {
+  "name": "online: E (seat A) places a trap for A (left -1, 1 rigged)",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: seat B payload shows no trap, traps_left unchanged",
+  "ok": true,
+  "detail": "{\"traps\":[],\"left\":4,\"pos\":[1,7],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: B's state message has the same key set as before",
+  "ok": true
+ },
+ {
+  "name": "online: no B frame after the rig carries a my_traps entry",
+  "ok": true,
+  "detail": "leaking frames 0; A trap [{\"row\":1,\"col\":3,\"kind\":\"loose\"}]"
+ },
+ {
+  "name": "online: no rig/owner/seed top-level field in B frames",
+  "ok": true
+ },
+ {
+  "name": "online: ; (seat B) places a trap for B",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":6,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,7],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: seat A unchanged by B's rig",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: seat A pressing ; rigs A's own seat (a second trap)",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":1,\"kind\":\"loose\"},{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":2,\"pos\":[1,2],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: seat B still unchanged",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":6,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,7],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "online: never more than 4 spent (rigged + left <= 4, left >= 0; a sprung trap leaves the list)",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":0,\"col\":3,\"kind\":\"loose\"}],\"left\":2,\"pos\":[1,1],\"keys\":[\"draw\",\"hud\",\"outcome\",\"seat\",\"seat_view\",\"type\"]}"
+ },
+ {
+  "name": "no console/page errors",
+  "ok": true,
+  "detail": ""
+ }
+]

@@ -1,0 +1,52 @@
+[
+ {
+  "name": "local2p: E rigs seat A (left -1, 1 rigged cell)",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null}"
+ },
+ {
+  "name": "local2p: E leaves seat B untouched",
+  "ok": true,
+  "detail": "{\"traps\":[],\"left\":4,\"pos\":[1,7],\"facing\":\"left\",\"stance\":null}"
+ },
+ {
+  "name": "local2p: ; rigs seat B only",
+  "ok": true,
+  "detail": "{\"a2\":{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null},\"b2\":{\"traps\":[{\"row\":1,\"col\":6,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,7],\"facing\":\"left\",\"stance\":null}}"
+ },
+ {
+  "name": "vs-AI: E rigs own seat A",
+  "ok": true,
+  "detail": "{\"s0\":{\"traps\":[],\"left\":4,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null},\"s1\":{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null}}"
+ },
+ {
+  "name": "vs-AI: holding E on the same cell does not rig it twice",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null}"
+ },
+ {
+  "name": "vs-AI: never more than 4 spent (rigged + left <= 4, left >= 0; a sprung trap leaves the list)",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":0,\"col\":3,\"kind\":\"loose\"}],\"left\":2,\"pos\":[1,1],\"facing\":\"left\",\"stance\":null}"
+ },
+ {
+  "name": "vs-AI: ; rigs own seat A",
+  "ok": true,
+  "detail": "{\"s0\":{\"traps\":[],\"left\":4,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null},\"s1\":{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null}}"
+ },
+ {
+  "name": "vs-AI: holding ; on the same cell does not rig it twice",
+  "ok": true,
+  "detail": "{\"traps\":[{\"row\":1,\"col\":3,\"kind\":\"loose\"}],\"left\":3,\"pos\":[1,2],\"facing\":\"right\",\"stance\":null}"
+ },
+ {
+  "name": "page text mentions E and ; rig hints",
+  "ok": true,
+  "detail": "a trap (the floor ahead). S kneel: sword or uniform (sheathe first if your sword is drawn). Seat B: Arrow keys move (right Shift: careful step; up: jump), . attack (with up: throw, with down: sweep; in the air: dive kick), / draw or sheathe, ' take a uniform, ; rig a trap (the floor ahead). Down kneel: sword or uniform (sheathe first if your sword is drawn). R or Enter: rematch when the duel ends.\n\nTest rivals: idle placeholder · random placeholder · Two players on separate machines: online play"
+ },
+ {
+  "name": "no console/page errors",
+  "ok": true,
+  "detail": ""
+ }
+]
