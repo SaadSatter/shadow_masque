@@ -25,6 +25,10 @@ uv run --extra play python play.py                  # start menu: AI Model, Base
 uv run --extra online python -m server               # online play on your LAN; prints the URL to share
 ```
 
+Trap key (local play, `play.py ARENA --versus` and against an AI): seat A rigs a trap with
+**E**, seat B with **;**. It sends the same `RIG` as an AI seat, with the same limits: 4 traps per
+rival, standing and free, on a plain floor cell ahead (see [`VERSUS_SPEC.md`](docs/final/VERSUS_SPEC.md)).
+
 Art and rights: [`docs/ASSET_PROVENANCE.md`](docs/ASSET_PROVENANCE.md) and
 [`docs/final/ART_PROVENANCE.md`](docs/final/ART_PROVENANCE.md). *Prince of
 Persia* is Ubisoft's franchise; the reference source's README grants no rights in it.
