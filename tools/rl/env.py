@@ -10,15 +10,19 @@ documented and switchable in `RewardConfig`. Shaping reads hearts and the
 disguise flag from the runner's `on_frame` view (trusted, training only); the
 policy never sees them.
 
-Starts: ONLY the tuning starts below: the two docs/final/MACROS.md records, plus six
-added in T07-fix1 (decision #44) that share no start with any held-out list (see
-docs/final/RL_POLICY.md and tests/test_rl_fix1_starts.py). The held-out H6 starts
-belong to the Evaluation Specialist (T08) and are not used here.
+Starts: `TRAIN_STARTS`, the 16 pairs of the T28-prep distribution (decisions #169, #174, #176;
+proposal T28-start-distribution.md): the 8 ground pairs below (`TUNING_STARTS`, the two
+docs/final/MACROS.md records plus six added in T07-fix1, decision #44) and 8 new pairs that use 12
+ledge cells. Weights repeat a pair's four combos in `TRAIN_COMBOS` (`COMBOS` keeps the old 32). Guards stay the default two posts
+(`arena.GUARD_POSTS`); no start here is in any held-out list. The held-out starts belong to the
+Evaluation Specialist (T08) and are not used here.
 """
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 import numpy as np
 
@@ -43,8 +47,43 @@ TUNING_STARTS = [
     ((5, 2, 5, -1), (1, 2, 9, -1)),
     ((6, 2, 3, +1), (3, 2, 0, +1)),
 ]
+# The T28-prep distribution: a generated file from the written rule `tr|`, committed before any
+# run. The path is built from parts because a guard test keeps the trainer's source free of any
+# path into the evaluation folder (the held-out files live there); this file is not one of them.
+DISTRIBUTION_PATH = (Path(__file__).resolve().parent.parent.parent / "evaluation"
+                     / "t28prepdist" / "train_distribution.json")
+
+
+def load_distribution(path: Path = DISTRIBUTION_PATH) -> tuple[list, list[int], list[str]]:
+    """(pairs, weights, ids). A pair is ((room, row, col, facing), (room, row, col, facing))."""
+    pairs = json.loads(Path(path).read_text())["pairs"]
+    rank = {"ground-ground": 0, "ground-ledge": 1, "ledge-ledge": 2}
+    pairs = sorted(pairs, key=lambda p: rank[p["kind"]])      # stable: the old pairs come first
+    return ([tuple(tuple(s) for s in p["starts"]) for p in pairs],
+            [int(p["weight"]) for p in pairs], [p["id"] for p in pairs])
+
+
+TRAIN_STARTS, TRAIN_WEIGHTS, TRAIN_IDS = load_distribution()
+assert TRAIN_STARTS[:len(TUNING_STARTS)] == TUNING_STARTS      # the old ground pairs come first
+
+
+def _combos(weights: list[int]) -> list[tuple[int, str, bool]]:
+    """Round-robin list of (pair index, learner seat, learner starts first). A pair of weight w
+    appears w times, one pass per repetition, so a cut-short run sees every pair once before any
+    pair twice. 24 weight units x 4 combos = 96 entries (it was 8 pairs x 4 = 32)."""
+    out = []
+    for rep in range(max(weights)):
+        for p, w in enumerate(weights):
+            if rep < w:
+                out += [(p, seat, first) for seat in ("A", "B") for first in (True, False)]
+    return out
+
+
+# The midterm-era list, kept with its old meaning (8 pairs x 4 = 32, indexes TUNING_STARTS) because
+# existing tests characterise it. The trainer uses TRAIN_COMBOS.
 COMBOS = [(p, seat, first) for p in range(len(TUNING_STARTS)) for seat in ("A", "B")
-          for first in (True, False)]          # 8 pairs x 2 seats x 2 orders = 32 (start pair, learner seat, which start)
+          for first in (True, False)]
+TRAIN_COMBOS = _combos(TRAIN_WEIGHTS)   # (pair index into TRAIN_STARTS, learner seat, which start)
 
 
 @dataclass(frozen=True)

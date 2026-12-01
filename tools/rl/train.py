@@ -4,7 +4,7 @@
 
 Opponents per episode: the scripted baseline, or an earlier snapshot of the
 learner (a 50/50 mix once a snapshot exists). The learner's seat, start pair
-and which start it takes cycle every episode. Only the tuning starts are used.
+and which start it takes cycle every episode. Starts: env.TRAIN_STARTS (T28-prep, 16 pairs).
 Every update is logged to `<out>/log.jsonl`. Training stops at the time cap or
 `max_iters`; the final weights are exported as they are (no checkpoint is
 picked by score). Rollouts run on 1..N forked worker processes.
@@ -55,7 +55,8 @@ class TrainConfig:
     snapshot_pool: int = 6
     snapshot_prob: float = 0.5
     eval_episodes: int = 8                 # greedy episodes vs the baseline per update
-    final_eval_seeds: int = 4              # seeds per combo for the pure-Python final check
+    final_eval_seeds: int = 2              # seeds per distinct combo, pure-Python final check
+    #   (T28-prep: 64 distinct combos x 2 seeds = 128 episodes, the cost of the old 32 x 4)
     shaping: bool = True
     fail_on_policy_error: bool = True      # decision #47; False only for diagnosis
 
@@ -65,8 +66,8 @@ def _run(task):
 
 
 def _combo(i):
-    p, seat, first = env.COMBOS[i % len(env.COMBOS)]
-    return env.TUNING_STARTS[p], seat, first
+    p, seat, first = env.TRAIN_COMBOS[i % len(env.TRAIN_COMBOS)]
+    return env.TRAIN_STARTS[p], seat, first
 
 
 def _git_head() -> str:
@@ -116,8 +117,13 @@ def final_check(path, sha, seeds: int) -> dict:
     from pop import arena
     w = d = l = 0
     errors = 0
-    for i in range(len(env.COMBOS)):
-        (starts, seat, first) = _combo(i)
+    # Every DISTINCT combo once per seed (a repeated combo would replay one game): the 32 combos of
+    # the 8 midterm-era pairs, then the combos of the 8 T28-prep ledge pairs.
+    plan = [(env.TUNING_STARTS[p], seat, first)
+            for i in range(len(env.COMBOS)) for (p, seat, first) in [env.COMBOS[i]]]
+    plan += [(env.TRAIN_STARTS[p], seat, first)
+             for (p, seat, first) in dict.fromkeys(env.TRAIN_COMBOS) if p >= len(env.TUNING_STARTS)]
+    for starts, seat, first in plan:
         for s in range(seeds):
             a, b = starts
             mine, theirs = (a, b) if first else (b, a)
@@ -200,7 +206,7 @@ def train(cfg: TrainConfig) -> dict:
                 for k in range(cfg.eval_episodes):
                     starts, seat, first = _combo(k)
                     etasks.append(dict(params=params, opponent=env.baseline_opponent(),
-                                       starts=starts, seed=900_000 + k // len(env.COMBOS),
+                                       starts=starts, seed=900_000 + k // len(env.TRAIN_COMBOS),
                                        learner_seat=seat, rng_seed=0, max_frames=cfg.max_frames,
                                        learner_first=first, reward=env.RewardConfig(shaping=False),
                                        greedy=True))

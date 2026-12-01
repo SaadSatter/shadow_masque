@@ -1,0 +1,310 @@
+{
+ "schema": "shadow-masque/t28prep-train-distribution/1",
+ "rule": "evaluation/t28prepdist/propose_training_set.py (tag tr|)",
+ "pairs": [
+  {
+   "id": "tr-LL1",
+   "kind": "ledge-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     3,
+     0,
+     0,
+     1
+    ],
+    [
+     6,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-LL2",
+   "kind": "ledge-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     4,
+     1,
+     9,
+     -1
+    ],
+    [
+     3,
+     1,
+     5,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-LL3",
+   "kind": "ledge-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     2,
+     0,
+     0,
+     1
+    ],
+    [
+     5,
+     1,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-LL4",
+   "kind": "ledge-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     6,
+     1,
+     4,
+     -1
+    ],
+    [
+     5,
+     0,
+     6,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GL1",
+   "kind": "ground-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     2,
+     1,
+     9,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GL2",
+   "kind": "ground-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     3,
+     2,
+     6,
+     -1
+    ],
+    [
+     4,
+     0,
+     8,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GL3",
+   "kind": "ground-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     2,
+     2,
+     6,
+     -1
+    ],
+    [
+     1,
+     0,
+     4,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GL4",
+   "kind": "ground-ledge",
+   "weight": 2,
+   "starts": [
+    [
+     6,
+     2,
+     6,
+     -1
+    ],
+    [
+     1,
+     1,
+     5,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG1",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     1,
+     2,
+     2,
+     1
+    ],
+    [
+     3,
+     2,
+     7,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG2",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     1,
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     2,
+     6,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG3",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     1,
+     2,
+     8,
+     -1
+    ],
+    [
+     4,
+     2,
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG4",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     2,
+     2,
+     6,
+     -1
+    ],
+    [
+     5,
+     2,
+     4,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG5",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     3,
+     2,
+     1,
+     1
+    ],
+    [
+     6,
+     2,
+     6,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG6",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     4,
+     2,
+     9,
+     -1
+    ],
+    [
+     2,
+     2,
+     1,
+     1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG7",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     5,
+     2,
+     5,
+     -1
+    ],
+    [
+     1,
+     2,
+     9,
+     -1
+    ]
+   ]
+  },
+  {
+   "id": "tr-GG8",
+   "kind": "ground-ground",
+   "weight": 1,
+   "starts": [
+    [
+     6,
+     2,
+     3,
+     1
+    ],
+    [
+     3,
+     2,
+     0,
+     1
+    ]
+   ]
+  }
+ ]
+}

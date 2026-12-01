@@ -1,0 +1,19 @@
+eligible new ledge cells (floor, upper/mid, strong, not in U_old, out of default guard sight): 91 {'upper': 50, 'mid': 41}
+new ledge cells: 12 | pairs: 16
+  tr-LL1   ledge-ledge   w=2 A=[3, 0, 0, 1] B=[6, 0, 0, 1] sep=10 strata=upper/upper
+  tr-LL2   ledge-ledge   w=2 A=[4, 1, 9, -1] B=[3, 1, 5, -1] sep=16 strata=mid/mid
+  tr-LL3   ledge-ledge   w=2 A=[2, 0, 0, 1] B=[5, 1, 0, 1] sep=10 strata=upper/mid
+  tr-LL4   ledge-ledge   w=2 A=[6, 1, 4, -1] B=[5, 0, 6, -1] sep=12 strata=mid/upper
+  tr-GL1   ground-ledge  w=2 A=[1, 2, 2, 1] B=[2, 1, 9, -1] sep=17 strata=ground/mid
+  tr-GL2   ground-ledge  w=2 A=[3, 2, 6, -1] B=[4, 0, 8, -1] sep=18 strata=ground/upper
+  tr-GL3   ground-ledge  w=2 A=[2, 2, 6, -1] B=[1, 0, 4, -1] sep=12 strata=ground/upper
+  tr-GL4   ground-ledge  w=2 A=[6, 2, 6, -1] B=[1, 1, 5, 1] sep=11 strata=ground/mid
+  tr-GG1   ground-ground w=1 A=[1, 2, 2, 1] B=[3, 2, 7, -1] sep=25 strata=ground/ground
+  tr-GG2   ground-ground w=1 A=[1, 2, 3, 1] B=[3, 2, 6, -1] sep=23 strata=ground/ground
+  tr-GG3   ground-ground w=1 A=[1, 2, 8, -1] B=[4, 2, 4, 1] sep=4 strata=ground/ground
+  tr-GG4   ground-ground w=1 A=[2, 2, 6, -1] B=[5, 2, 4, 1] sep=8 strata=ground/ground
+  tr-GG5   ground-ground w=1 A=[3, 2, 1, 1] B=[6, 2, 6, -1] sep=5 strata=ground/ground
+  tr-GG6   ground-ground w=1 A=[4, 2, 9, -1] B=[2, 2, 1, 1] sep=2 strata=ground/ground
+  tr-GG7   ground-ground w=1 A=[5, 2, 5, -1] B=[1, 2, 9, -1] sep=16 strata=ground/ground
+  tr-GG8   ground-ground w=1 A=[6, 2, 3, 1] B=[3, 2, 0, 1] sep=7 strata=ground/ground
+wrote evaluation/t28prepdist/train_distribution.json
