@@ -19,6 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import warnings
 from pathlib import Path
 
 from agents.macros import MacroController
@@ -31,6 +32,14 @@ NEG = -1e9
 # The weights shipped with the game (PPO run 1, decision #51; docs/final/RL_POLICY.md).
 SHIPPED_WEIGHTS = Path(__file__).resolve().parent / "weights" / "ppo-run-1.json"
 SHIPPED_SHA256 = "80e4a1100fddbdbbb8a4504fc8f7a2aa1b6d8a28bb4b053519634d742b5aba4c"
+
+
+# Weights trained on an older encoder. Same 251-feature shape, so they still load and run, but
+# their inputs mean something else on the scrolling line (T41, decisions #156, #179: SIGHT 4,
+# window-relative tiles, `view_left` / `view_top` in place of `rooms_seen` / `in_room`). Loading
+# one warns and marks the net `encoder_valid = False`; nothing is refused, because the shipped
+# rival must still load for the history rows and the existing tests. The file itself is unchanged.
+INVALID_FOR_ENCODER = frozenset({SHIPPED_SHA256})
 
 
 class WeightsError(ValueError):
@@ -47,6 +56,7 @@ class Net:
     def __init__(self, sizes, layers) -> None:
         self.sizes = tuple(sizes)
         self.layers = [([list(r) for r in w], list(b)) for w, b in layers]
+        self.encoder_valid = True              # False: trained on an older encoder (load_net sets it)
 
     def logits(self, x) -> list[float]:
         h = list(x)
@@ -86,7 +96,13 @@ def load_net(path, sha256: str | None) -> Net:
     for (w, b), n_in, n_out in zip(layers, sizes, sizes[1:]):
         if len(w) != n_in or any(len(r) != n_out for r in w) or len(b) != n_out:
             raise WeightsError("layer shape does not match sizes")
-    return Net(sizes, layers)
+    net = Net(sizes, layers)
+    if got in INVALID_FOR_ENCODER:
+        net.encoder_valid = False
+        warnings.warn(f"weights {got[:8]} are not valid for this encoder: trained on the one-room "
+                      "encoder (sight 5, room counters); no claim about them holds on the scrolling "
+                      "line (decisions #156, #179)", UserWarning, stacklevel=2)
+    return net
 
 
 class PolicyMacro:
