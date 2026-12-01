@@ -39,3 +39,7 @@ Review `gate/T28-fix4-qa` at 584bf39 (code ad005a6, QA tests 4e7239d). Branch `g
 ## Proposal amendment (T28-fix4-prop, 2026-11-30)
 
 Tech-lead amends `docs/final/orchestration/proposals/T28-retrain.md` on branch `task/T28-fix4-prop` from `experiment/scroll` 31522d7, per `reports/T28-fix4-eval.md`@31522d7 "Retrain proposal": (1) a written H7 start-selection rule for the 30x6 world (replacing PROTOCOL.md §3.1's room keys), to be committed before any start is generated; (2) mandatory extra full-duel validation batch if two arms run, pre-registered tie-break; (3) criterion 3 with interval and effective n; H7 runs once, one arm, engine frozen between seal and run; plus the smaller points (exact training opponent mix, absolute-position memorisation disclosure, 0.5–1.5 M step cost range, D1 "on screen" definition). Use the label "baseline-4 (path margin 1)". Docs only. Then evaluation-specialist re-reviews the proposal only.
+
+## Proposal re-review dispatch (2026-11-30)
+
+Evaluation-specialist re-reviews `proposals/T28-retrain.md` at `task/T28-fix4-prop` 0e63b4a against `reports/T28-fix4-eval.md`@31522d7. Includes: check the H7 rule is satisfiable on the actual 30x6 world (count candidate floor cells, seat pairs >= 9 columns, guard spans) without generating or sealing any start; flag Saad's open choices (9-column separation, tie-break margin 2, D1 definition, 50/50 opponent mix). Branch `gate/T28-fix4-prop-eval` from 0e63b4a. Docs and read-only scripts only.
