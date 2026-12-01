@@ -38,11 +38,13 @@ def test_first_legitimate_run_is_not_blocked_by_its_own_claim(tmp_path):
     f, m = seal(tmp_path)
     rep = R.run_h7(**_kw(root, f, m, suite.git_state(root)))
     assert rep["decision"]["n_games"] == 16
-    # afterwards the untracked ledger does make the tree dirty (a later run is refused anyway as "already run")
-    assert suite.git_state(root)["dirty"] is True
+    # T41-fix3 (QA-F1): the h7 ledger is exempt, so the tree stays clean; a repeat run is still
+    # refused, as "already run" (the ledger is read before the tree check)
+    assert suite.git_state(root)["dirty"] is False
+    with pytest.raises(R.H7Error, match="already run"):
+        R.run_h7(**_kw(root, f, m, suite.git_state(root)))
 
 
-@pytest.mark.xfail(strict=True, reason="QA-F1: h7_ledger*.jsonl are not in suite.LEDGER_FILES")
 def test_a_refusal_record_does_not_make_the_next_legitimate_attempt_dirty(tmp_path):
     """A refused attempt (here a hash mismatch) appends h7_ledger.refusals.jsonl; fixing the cause
     and retrying must not be refused as 'dirty' because of that record."""
