@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import threading
 import os
 import shutil
 import subprocess
@@ -287,27 +288,54 @@ def test_bridge_ai_game_spy_sees_only_seat_b_and_labels_honestly():
 def test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent(mode):
     m = smodes.make_match(mode, seed=7)
     m.join(None, 0.0)
-    ctrl = m.game.rival.inner.controller
+    rival = m.game.rival
+    ctrl = rival.inner.controller
     real = ctrl.decide
-    delay = {"s": 0.0}
+    started, release, finished = threading.Event(), threading.Event(), threading.Event()
+    gate, seen_bad = {"on": False}, []
 
     def decide(obs, legal):
-        _assert_own_seat(obs, legal, m.episode)
-        time.sleep(delay["s"])
-        return real(obs, legal)
+        try:
+            _assert_own_seat(obs, legal, m.episode)
+        except AssertionError as e:                      # a worker-thread assert would be swallowed
+            seen_bad.append(e)
+        if not gate["on"]:
+            return real(obs, legal)
+        started.set()
+        assert release.wait(10.0)                        # blocked until released; 10 s only ends a hung test
+        try:
+            return real(obs, legal)
+        finally:
+            finished.set()
     ctrl.decide = decide
     now = ticks(m, 0.0, 30)
-    assert m.trace()["fallbacks"] == []
-    delay["s"] = 0.30                                    # inject a slow policy
-    worst = 0.0
+    assert m.trace()["fallbacks"] == [] and not seen_bad
+    gate["on"] = True                                    # inject a policy that blocks
+    slow_before = rival.slow
     for _ in range(40):
         now += TICK_S
-        t = time.perf_counter()
         m.advance(now)
-        worst = max(worst, time.perf_counter() - t)
-    # The loop is bounded by the rival budget (about 0.04 s) plus scheduling noise, never by the
-    # policy's injected 0.30 s delay. A loaded full suite adds noise, so the bound is half the delay.
-    assert worst < delay["s"] / 2, f"worst advance() took {worst:.3f}s (injected delay {delay['s']}s)"
+        if started.is_set():
+            break
+    assert started.is_set(), "the rival was never asked"
+    # T28-fix4 item 3: advance() has returned while the policy is provably still blocked, so a tick
+    # never waits for it. No wall-clock bound (the old `worst < 0.15 s` failed under suite load).
+    assert not release.is_set() and not finished.is_set()
+    assert rival.slow > slow_before
+    for _ in range(5):
+        now += TICK_S
+        m.advance(now)
+        assert not finished.is_set()
+    release.set()
+    assert finished.wait(10.0)
+    deadline = time.monotonic() + 10.0
+    while rival._busy.is_set() and time.monotonic() < deadline:
+        time.sleep(0.001)
+    gate["on"] = False
+    for _ in range(3):
+        now += TICK_S
+        m.advance(now)
+    assert not seen_bad
     fb = m.trace()["fallbacks"]
     assert fb and all(f["source"] == "fallback" and f["seat"] == "B" for f in fb)
     assert any(f["reason"] == "slow_answer_replaced_by_wait" for f in fb)
