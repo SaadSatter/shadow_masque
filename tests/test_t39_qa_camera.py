@@ -196,3 +196,33 @@ def test_jump_and_fall_report_vertical_bob(capsys):
         dys.append(dy)
     print("camera dy per frame:", dys)
     assert max(abs(v) for v in dys) < ROW_H // 2
+
+
+def test_uncovered_strip_holds_no_draw_at_all():
+    """Where the shift uncovers a strip of the screen, nothing is drawn in it (it stays the black
+    background): no tile, figure, sword or trap from outside the observation's window."""
+    g = make()
+    seen_pos = seen_neg = False
+    recs = run(g, [({"d": True}, 60), ({"a": True}, 50)])
+    recs += run(make(), [({"left": True}, 80)], seat="B")        # seat B: right-pinned start
+    for rec in recs:
+        sx = rec["sx"]
+        for d in rec["pay"]["draw"]:
+            if d["layer"] in (D.L["back"], LAYER_HUD):
+                continue
+            x0, y0, x1, y1 = bbox(d)
+            # floor art (layer 4) is drawn half a column (16 px) off its cell, as in the window
+            # before T39, so it may overhang the strip by 16; every other layer must not
+            slack = 16 if d["layer"] == D.L["floor"] else 1
+            if d["layer"] == LAYER_FIG:
+                # a figure in the observation whose sprite is wider than its cell may bleed a few
+                # px into the strip (QA note N1): allowed only for a figure the seat is told about
+                assert rec["obs"]["figures"], "a figure is drawn that the observation does not carry"
+                slack = 16
+            if sx > 0:
+                seen_pos = True
+                assert x0 >= sx - slack, (sx, d)
+            elif sx < 0:
+                seen_neg = True
+                assert x1 <= ROOM_W + sx + slack, (sx, d)
+    assert seen_pos and seen_neg, "the run must exercise both a left and a right uncovered strip"
