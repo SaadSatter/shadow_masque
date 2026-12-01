@@ -31,3 +31,7 @@ Hidden information after 1–2; baseline results at sight 4 (new file, 5-column 
 ## Gate 1 dispatch note (2026-11-30)
 
 Verify `task/T28-fix4` at ad005a6 (report a1ff8c1). Branch `gate/T28-fix4-qa` from a1ff8c1. Specific points: (a) the Tech Lead found no engine defect for the sword tell and attributes the Gate 2 N1 gap-4 difference to the guard drawing and stepping when it sees B; check that independently against `evaluation/t28fix3/n1_sword_tell.py` and say whether an exploitable tell remains (drawn guard deflects vs sheathed disguised rival); (b) `AVOID_MARGIN = 1` added to keep baseline tests passing at sight 4 (cause of failures at 4 not found); (c) apply the timing-test old→new, keeping `_assert_own_seat`; (d) `agents/rl/encoder.py` keeps `SIGHT = 5` (shipped rival) — confirm it is correctly left alone.
+
+## Gate 2 dispatch note (2026-11-30)
+
+Review `gate/T28-fix4-qa` at 584bf39 (code ad005a6, QA tests 4e7239d). Branch `gate/T28-fix4-eval` from 584bf39. Read `reports/T28-fix4-tech-lead.md`@a1ff8c1 and `reports/T28-fix4-qa.md`@584bf39. Points: QA N1 (`AVOID_MARGIN = 1` makes path planning avoid 5 cells; is "baseline at sight 4" a fair label, and what do the numbers say, new results file separate from the 5-column history); QA N5 (guard draws when facing B within 4, disguised rival does not: pre-existing designed tell, rate it); encoder `SIGHT = 5` (N2); the retraining proposal `proposals/T28-retrain.md` (split separation, H7 seal, criteria, rollback, cost range). No H6, no training, no paid calls.
