@@ -316,7 +316,8 @@ Numbers here are proposals. None changes an approved value.
    run after the seal in the same CLI call. Score: W = 1, D = 0.5, L = 0 (a draw counts as half a win); the share `s` and its 95 %
    Wilson interval over the 16 games. **FAIL**: any policy error or aborted game, or the Wilson upper
    bound below 0.5 (4.0 win-equivalents of 16 or fewer). **ACCEPT**: not FAIL, wins minus losses at
-   least the reference's, and the Wilson lower bound at least 0.25 (7.5 or more). **INCONCLUSIVE**:
+   least the reference's, the Wilson lower bound at least 0.25 (7.5 or more), and at least 4 wins
+   (#185: a draws-only result, 0 W, 16 D, 0 L, is INCONCLUSIVE). **INCONCLUSIVE**:
    neither. The numbers are frozen at the seal. ACCEPT does not establish statistical superiority over
    the baseline, and a tie does not read as "the rival works". Strata (ground, ledge) are reported
    separately only where a stratum has at least 4 starts; below that, "insufficient sample, no claim";

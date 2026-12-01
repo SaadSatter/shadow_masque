@@ -271,7 +271,9 @@ The interval is the 95 % Wilson interval of `s` with n = 16 (`evaluation.stats.w
   (that is, 4.0 win-equivalents or fewer of 16; the upper bound is 0.495 at 4.0 and 0.526 at 4.5).
 - **ACCEPT**: not FAIL, and the policy's wins minus losses is at least baseline-4's own on the
   same 16 games, and the Wilson lower bound of `s` is at least 0.25 (7.5 win-equivalents or more;
-  the lower bound is 0.231 at 7.0 and 0.255 at 7.5).
+  the lower bound is 0.231 at 7.0 and 0.255 at 7.5), and the policy has **at least 4 wins** (#185,
+  a draw cap: 0 W, 16 D, 0 L has score 8.0 and wins minus losses 0 but is not ACCEPT; it is
+  INCONCLUSIVE).
 - **INCONCLUSIVE**: neither. No other reading exists, and no rerun changes it.
 
 Wilson 95 % interval at n = 16, by policy score (W + D/2):
@@ -284,9 +286,10 @@ Wilson 95 % interval at n = 16, by policy score (W + D/2):
 **Wording.** ACCEPT does not establish statistical superiority over the baseline. It means: on
 unseen starting configurations (start pairs and guard layouts) of a known, fixed map, the policy
 was not worse than baseline-4 (path margin 1) by this bar. INCONCLUSIVE and FAIL are reported
-with the same numbers, and nothing stronger is said of any outcome. A draws-only result is
-accepted by the arithmetic of this bar (wins minus losses 0, share 0.5); the passive-play check
-is criterion 4 (WAIT share and fallbacks, QA), not this rule.
+with the same numbers, and nothing stronger is said of any outcome. A draws-only result
+(0 W, 16 D, 0 L) is INCONCLUSIVE, not ACCEPT, by the 4-win minimum (#185, which replaces the earlier
+tech-lead note that such a result was accepted by arithmetic). The passive-play check is still
+criterion 4 (WAIT share and fallbacks, QA); the 4-win minimum is a floor, not a replacement for it.
 
 **Strata.** A start is `ground` if both rivals start on the ground floor (room row 2) and
 `ledge` otherwise. Ground and ledge are reported separately **only where the stratum has at least

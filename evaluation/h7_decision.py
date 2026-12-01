@@ -21,6 +21,7 @@ N_STARTS = 8
 N_GAMES = 16
 FAIL_UPPER_BELOW = 0.5          # FAIL if the Wilson 95 % upper bound of the score share is below this
 ACCEPT_LOWER_AT_LEAST = 0.25    # ACCEPT also needs the Wilson 95 % lower bound at or above this
+ACCEPT_MIN_WINS = 4             # ACCEPT also needs at least this many wins (#185: no draws-only ACCEPT)
 STRATUM_MIN_STARTS = 4          # a stratum is reported with an interval only from this many starts
 
 WORDING = ("ACCEPT does not establish statistical superiority over the baseline: it says the "
@@ -71,7 +72,8 @@ def decide(policy_games: list[dict], reference_games: list[dict],
 
     FAIL: any policy error, any aborted game, or a Wilson 95 % upper bound of the policy's
     score share below FAIL_UPPER_BELOW. ACCEPT: not FAIL, wins minus losses at least the
-    reference's on the same 16 games, and the Wilson lower bound at least ACCEPT_LOWER_AT_LEAST.
+    reference's on the same 16 games, the Wilson lower bound at least ACCEPT_LOWER_AT_LEAST, and
+    at least ACCEPT_MIN_WINS wins (#185).
     INCONCLUSIVE: neither. A reference over different games is a ProtocolError.
     """
     pol, ref = _validate(policy_games, "policy"), _validate(reference_games, "reference")
@@ -88,7 +90,8 @@ def decide(policy_games: list[dict], reference_games: list[dict],
     if hi < FAIL_UPPER_BELOW:
         reasons.append("upper_bound_below_0.5")
     checks = {"wins_minus_losses_ok": t["wins_minus_losses"] >= r["wins_minus_losses"],
-              "lower_bound_ok": lo >= ACCEPT_LOWER_AT_LEAST}
+              "lower_bound_ok": lo >= ACCEPT_LOWER_AT_LEAST,
+              "min_wins_ok": t["wins"] >= ACCEPT_MIN_WINS}
     if reasons:
         outcome = "FAIL"
     elif all(checks.values()):
