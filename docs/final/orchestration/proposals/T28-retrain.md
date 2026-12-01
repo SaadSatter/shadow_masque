@@ -1,5 +1,7 @@
 # T28 retraining proposal (prepared, not executed)
 
+**Superseded in part by `T28-prep-final.md` (T28-prep Step B, 2026-11-30): the rule is now PROTOCOL.md 3.2; section 5.2 below is kept as history; criterion 3 is corrected here.**
+
 **Amended 2026-11-30 (T28-fix4-prop)** after the Gate 2 review (`reports/T28-fix4-eval.md`@31522d7,
 "Retrain proposal"). Changes: a written H7 selection rule for the 30 x 6 world (section 5.2);
 validation split from the claim and a mandatory full-duel batch if two arms run (sections 3, 5);
@@ -306,19 +308,23 @@ Numbers here are proposals. None changes an approved value.
    PROTOCOL.md (with the D1 definition from section 6), judged as T09 judged them, and, if two
    arms ran, the section 3 tie-break on the 16 full-duel validation duels. Passing allows the H7
    run; it supports no claim.
-3. **Held-out H7, once, for one arm:** run a single time, for the arm chosen on validation, on the
-   sealed engine commit (section 5.3). Pre-registered statement: "the trained policy's wins
-   minus losses on H7 is not below baseline-4 (path margin 1)'s own wins minus losses on the
-   same starts, and no start is lost in both seat orders where the baseline wins both." Said
-   plainly, the reference is about zero: baseline-4 against itself with seats swapped splits
-   evenly (160 / 160 in the Gate 2 mirror), so "not worse" asks only that the policy is not net
-   negative against the baseline. **A tie does not read as "the rival works".** Reporting, fixed
-   in advance: wins, draws and losses over 16 duels with the Wilson 95 % interval, and the
-   effective n, which is below 16 (deterministic controllers and mirrored seats; the Gate 2
-   mirror had 14 distinct outcomes in 320 duels). At n near 16 the interval is wide (10 wins of
-   16 is about 39 % to 82 %). "Not worse" means the policy's interval is not wholly below the
-   baseline's, and nothing stronger is claimed. Claim wording: "unseen start pairs and guard
-   layouts on this arena", not "unseen cells" or "unseen maps".
+3. **Held-out H7, once, for one arm** (corrected in T28-prep step 0): run a single time, for the arm
+   chosen on validation, on the sealed engine commit (section 5.3). Pre-registered statement: "the
+   trained policy's wins minus losses on H7 is not below baseline-4 (path margin 1)'s own wins minus
+   losses on the same starts." The clause about starts "lost in both orders" is dropped: in a
+   baseline mirror neither side wins both orders except through a start-level advantage, so it had no
+   defined reference. The reference is about zero (baseline-4 against itself with seats swapped
+   splits evenly, 160 / 160 in the Gate 2 mirror), so "not worse" asks only that the policy is not net
+   negative. **A tie does not read as "the rival works".** Draws: a draw counts as half a win in the
+   Wilson 95 % interval over 16 duels; the report also gives wins, draws and losses unpooled. The
+   effective n is below 16 (deterministic controllers, mirrored seats; the Gate 2 mirror had 14
+   distinct outcomes in 320 duels), so 10 wins of 16 is about 39 % to 82 %. "Not worse" means the
+   policy's interval is not wholly below 50 %, which fails only at about 2 wins or fewer in 16; the
+   claim is "the policy is not collapsing", nothing stronger. **The baseline mirror on H7 runs after the seal,
+   in the same CLI call as the policy run**, so no baseline outcome on H7 exists earlier to
+   steer anything. Claim wording: "unseen starting configurations (start pairs and guard layouts) on
+   a known, fixed map", not "unseen cells" or "unseen maps". H7 is reported by stratum and is about
+   95 % ledge.
 4. **Behaviour, not only score:** a recorded sample of duels is checked by QA for the failure the
    scripted baseline had on the window (walking into the next guard, flee past the edge) and for a
    policy that waits (WAIT share and fallbacks reported).

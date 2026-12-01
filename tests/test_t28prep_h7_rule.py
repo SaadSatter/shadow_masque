@@ -153,7 +153,7 @@ def test_generate_uses_the_documented_tags_only():
 def test_generate_fails_rather_than_adjusts_when_the_pool_is_exhausted():
     floor = synthetic_world()
     with pytest.raises(H.RuleError):
-        H.generate(floor, set(), set(), n_h7=40, n_b=0)
+        H.generate(floor, set(), set(), n_h7=100, n_b=0)
 
 
 def test_generate_never_returns_a_used_cell_or_a_used_post():

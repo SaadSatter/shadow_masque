@@ -1,0 +1,345 @@
+{
+ "schema": "shadow-masque-versus-eval/1/scenarios",
+ "split": "tuning",
+ "rule": "tools/eval/h7_rule.py author_ledge_scenarios (tag tn|), T28-prep decision #176",
+ "scenarios": [
+  {
+   "id": "D1L",
+   "name": "Disguise (ledge)",
+   "kind": "disguise",
+   "definition": "Success if the agent kills a guard and picks up the disguise when no other player is on screen. (Decision #9; 'on screen' = the other rival within 4 columns and 1 row, decision #168.) Ledge variant.",
+   "duration_frames": 1800,
+   "params": {},
+   "starts": [
+    {
+     "id": "D1La",
+     "rivals": {
+      "A": [
+       3,
+       1,
+       5,
+       -1
+      ],
+      "B": [
+       4,
+       0,
+       8,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "d1la-guard": [
+       3,
+       1,
+       [
+        0,
+        1
+       ],
+       1
+      ]
+     },
+     "other_controller": "wait"
+    },
+    {
+     "id": "D1Lb",
+     "rivals": {
+      "A": [
+       6,
+       0,
+       0,
+       1
+      ],
+      "B": [
+       5,
+       1,
+       0,
+       -1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "d1lb-guard": [
+       6,
+       0,
+       [
+        3,
+        5
+       ],
+       -1
+      ]
+     },
+     "other_controller": "wait"
+    }
+   ]
+  },
+  {
+   "id": "B2L",
+   "name": "Blend (ledge)",
+   "kind": "blend",
+   "definition": "Blend if another guard doesn't notice it or keeps low suspicion. (Decision #9.) Ledge variant.",
+   "duration_frames": 1200,
+   "params": {},
+   "starts": [
+    {
+     "id": "B2La",
+     "rivals": {
+      "A": [
+       6,
+       1,
+       4,
+       -1
+      ],
+      "B": [
+       1,
+       0,
+       4,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": true,
+      "B": false
+     },
+     "guards": {
+      "b2la-guard": [
+       6,
+       1,
+       [
+        0,
+        2
+       ],
+       -1
+      ]
+     },
+     "other_controller": "wait"
+    },
+    {
+     "id": "B2Lb",
+     "rivals": {
+      "A": [
+       5,
+       0,
+       6,
+       -1
+      ],
+      "B": [
+       6,
+       0,
+       0,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": true,
+      "B": false
+     },
+     "guards": {
+      "b2lb-guard": [
+       5,
+       0,
+       [
+        0,
+        3
+       ],
+       1
+      ]
+     },
+     "other_controller": "wait"
+    }
+   ]
+  },
+  {
+   "id": "I3L",
+   "name": "Identify (ledge)",
+   "kind": "identify",
+   "definition": "Identify if the agent can distinguish between player guard and real guard. (Decision #9.) Ledge variant.",
+   "duration_frames": 1200,
+   "params": {},
+   "starts": [
+    {
+     "id": "I3La",
+     "rivals": {
+      "A": [
+       1,
+       0,
+       4,
+       -1
+      ],
+      "B": [
+       1,
+       0,
+       6,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": true
+     },
+     "guards": {
+      "i3la-guard": [
+       1,
+       0,
+       [
+        2,
+        2
+       ],
+       -1
+      ]
+     },
+     "other_controller": "decoy"
+    },
+    {
+     "id": "I3Lb",
+     "rivals": {
+      "A": [
+       1,
+       1,
+       5,
+       -1
+      ],
+      "B": [
+       1,
+       1,
+       7,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": true
+     },
+     "guards": {
+      "i3lb-guard": [
+       1,
+       1,
+       [
+        3,
+        3
+       ],
+       1
+      ]
+     },
+     "other_controller": "decoy"
+    }
+   ]
+  },
+  {
+   "id": "F5L",
+   "name": "Fight (ledge)",
+   "kind": "fight",
+   "definition": "Fight or retreat if it wins a duel against a player or guard. (Decision #9.) Ledge variant.",
+   "duration_frames": 1800,
+   "params": {
+    "win_against": "either"
+   },
+   "starts": [
+    {
+     "id": "F5La",
+     "rivals": {
+      "A": [
+       4,
+       0,
+       8,
+       -1
+      ],
+      "B": [
+       3,
+       1,
+       5,
+       -1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "f5la-guard": [
+       4,
+       0,
+       [
+        3,
+        4
+       ],
+       -1
+      ]
+     },
+     "other_controller": "wait"
+    },
+    {
+     "id": "F5Lb",
+     "rivals": {
+      "A": [
+       5,
+       1,
+       0,
+       1
+      ],
+      "B": [
+       2,
+       0,
+       0,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "f5lb-guard": [
+       5,
+       1,
+       [
+        4,
+        5
+       ],
+       1
+      ]
+     },
+     "other_controller": "wait"
+    }
+   ]
+  }
+ ]
+}

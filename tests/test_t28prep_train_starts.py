@@ -35,7 +35,10 @@ def cell(s):
 # ---- the list the trainer reads --------------------------------------------------------------
 def test_the_trainer_start_list_is_the_proposed_sixteen_pairs():
     assert len(env.TRAIN_STARTS) == 16
-    assert [list(map(list, p)) for p in env.TRAIN_STARTS] == [p["starts"] for p in pairs()]
+    by_id = {p["id"]: p for p in pairs()}
+    assert set(env.TRAIN_IDS) == set(by_id) and len(env.TRAIN_IDS) == 16
+    for ident, starts, weight in zip(env.TRAIN_IDS, env.TRAIN_STARTS, env.TRAIN_WEIGHTS):
+        assert [list(s) for s in starts] == by_id[ident]["starts"] and weight == by_id[ident]["weight"]
 
 
 def test_the_eight_old_ground_pairs_come_first_and_are_unchanged():
@@ -46,8 +49,8 @@ def test_the_eight_old_ground_pairs_come_first_and_are_unchanged():
 def test_combos_repeat_each_pair_by_its_weight_and_cover_both_seats_and_orders():
     assert len(env.COMBOS) == 96                             # 24 pair units x 4 combos
     per_pair = Counter(p for p, _, _ in env.COMBOS)
-    for i, p in enumerate(pairs()):
-        assert per_pair[i] == 4 * p["weight"], p["id"]
+    for i, (ident, w) in enumerate(zip(env.TRAIN_IDS, env.TRAIN_WEIGHTS)):
+        assert per_pair[i] == 4 * w, ident
     assert set(env.COMBOS) == {(i, seat, first) for i in range(16) for seat in "AB"
                                for first in (True, False)}
     # the round-robin begins exactly as before (pair 0, pair 1 of the old list), so the greedy
@@ -59,7 +62,7 @@ def test_ledge_share_of_start_slots_is_half_and_the_pair_mix_is_a_third_each():
     slots = Counter()
     for (i, _, _) in env.COMBOS:
         for s in env.TRAIN_STARTS[i]:
-            slots["ledge" if cell(s) and R.strat(cell(s)) != "ground" else "ground"] += 1
+            slots["ledge" if R.strat(cell(s)) != "ground" else "ground"] += 1
     total = sum(slots.values())
     assert slots["ledge"] * 2 == total, slots                # decision #174: 50 %
     kinds = Counter()

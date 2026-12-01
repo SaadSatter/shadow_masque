@@ -165,6 +165,72 @@ The rule is implemented in `tools/eval/select_heldout_starts.py` and tested in
 `tests/test_eval_t08fix1_h6.py`, which regenerates H6-5 to H6-8 from H6-1 to
 H6-4 and the lists above and compares them with the frozen file.
 
+### 3.2 Selection rule for H7 and validation batch (b) on the 30 x 6 world (T28-prep, step 0)
+
+Section 3.1 is defined on rooms 1 to 6 and "a different room", which mean nothing on the scrolling
+world, so it is not reused. **This section is committed before any H7 or validation start exists**,
+with its tool (`tools/eval/h7_rule.py`) and tests. It reads the world map and lists of used cells
+and posts only, never a policy, a baseline result, a checkpoint or a run log; no start is kept or
+dropped for how a controller plays it. Values: decisions #165 (9 columns, 5 columns), #169, #174,
+#175, #176. Nothing here authorises training (#172).
+
+**Claim.** H7 measures generalisation to unseen starting configurations (start pairs and guard
+layouts) on a known, fixed map. It does not measure generalisation to new maps. The result is
+reported by start stratum (upper, mid, ground); the pool is about 95 % ledge, so no ground-floor
+claim is made.
+
+**Definitions.** `H(s)` is the lowercase hex SHA-256 of the ASCII string `s`; candidates are ordered
+by `H` ascending. A world cell is `(col, row)` on the 30 x 6 grid. A *floor cell* is a cell for which
+`evaluation.spec._floor_ok(room, row, col)` is true (walkable tile `_tPr`; loose tiles, plates,
+spikes, gates, air and walls are not floor). This one test is used for rival cells and for guard
+spans alike. A cell is *strong* if it lies in the strongly connected component of default start A in
+the map-only movement graph with no jumps (`evaluation/t28prepdist/reach_counts.py`).
+
+**Inputs.** The world map; the eight `TUNING_STARTS`; the default `STARTS` and `GUARD_POSTS`; every
+start cell and post of every tuning scenario in `tuning.json` and `tuning_ledge.json`; H6-1 to H6-8
+as frozen (`HELDOUT_SHA256`), mapped to world cells; the 16 training pairs of
+`train_distribution.json` (tag `tr|`), including its 12 new ledge cells. They give the used cells
+`U` and the used posts `P` (tuples `(row, c0, c1)` in world columns). The S2 keep-out (#175) is the
+set of cells one column either way, on the same world row, of any training cell.
+
+**Rule.**
+1. Pool: every floor cell that is strong, not in `U`, and not in the S2 keep-out.
+2. **Order: H7 first.** Candidates are ordered by `H("h7|cell|<col>|<row>")`. For k = 1 to 8, seat A
+   takes the first candidate not yet taken; seat B takes the first not yet taken with
+   `|col_B - col_A| >= 9` (9 columns), whatever the row. Both cells are then taken. Facing is +1 if
+   `col < 15`, else -1. Hearts 3, no disguise.
+3. Guard post candidates: a world row and a span of 2 to 4 cells `(c0, c1)`, **every cell of a span a
+   floor cell and all in one room**. The engine's post is the room-local tuple
+   `(room, row, (c0, c1))`, so a span across a room boundary cannot be expressed and is never a
+   candidate. Its tuple is not in `P`; it contains neither rival cell of this start; and its nearest
+   cell is at least 5 columns (sight 4 plus margin 1) from both rival cells when the rows are the
+   same or adjacent. Ordered by `H("h7|post|<row>|<c0>|<c1>")`. Guard 1 takes the first; guard 2 takes
+   the first whose span is at least 9 columns from guard 1's. Both tuples join `P`. Facing is +1 if
+   the first byte of `H("h7|face|<row>|<c0>|<c1>")` is even, else -1.
+4. **Then validation batch (b)**, with `v7|` in place of `h7|`, over what is left: it **excludes**
+   every cell and post H7 took (and the S2 keep-out and `U`). Eight starts. H7 never depends on
+   batch (b): generating H7 alone gives the same eight starts.
+5. Facing and names follow the same pattern (`h7<k>-g1`, `v7<k>-g1`, and so on).
+6. Check, and fail the build rather than adjust: every new rival cell is outside `U`; no new post
+   tuple is in `P`; no new start repeats a training or tuning configuration; H7 and batch (b) share
+   no cell or post. A rule that cannot be satisfied raises an error; it never relaxes a value.
+
+The pool is counted by `python3 tools/eval/h7_rule.py` (counts only). The Evaluation Specialist
+generates and seals H7 and batch (b) in the commits after this one; the generator `real_generate` is
+called by nothing in this repository.
+
+**Ledge tuning scenarios (tag `tn|`, #176).** Eight validation starts, two per kind, in
+`evaluation/scenarios/tuning_ledge.json`, written by `author_ledge_scenarios`. Subject and other-rival
+cells are among the 12 new training cells, except the two I3 decoy cells (same room and floor, 2 to 3
+columns from the subject), which cost two pool cells and join `U`. Guard spans are new one-room spans
+and join `P`.
+
+**D1 "on screen" (decision #168).** The other rival is on screen at a frame if it is within 4
+columns and 1 row of the agent on the world grid (the figure-sight predicate, R-V43), not merely
+inside the 10 x 3 window. D1 fails if that holds at any frame. Seat observations are untouched:
+only the evaluator's monitor reads the true state. The older room reading (#59) stays only as the
+monitor class default for the history rows.
+
 ## 4. Freeze rule
 
 1. `H6.json` is committed once and never edited. The CLI recomputes its

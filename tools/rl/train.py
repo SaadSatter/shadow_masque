@@ -55,7 +55,8 @@ class TrainConfig:
     snapshot_pool: int = 6
     snapshot_prob: float = 0.5
     eval_episodes: int = 8                 # greedy episodes vs the baseline per update
-    final_eval_seeds: int = 4              # seeds per combo for the pure-Python final check
+    final_eval_seeds: int = 2              # seeds per distinct combo, pure-Python final check
+    #   (T28-prep: 64 distinct combos x 2 seeds = 128 episodes, the cost of the old 32 x 4)
     shaping: bool = True
     fail_on_policy_error: bool = True      # decision #47; False only for diagnosis
 
@@ -66,7 +67,7 @@ def _run(task):
 
 def _combo(i):
     p, seat, first = env.COMBOS[i % len(env.COMBOS)]
-    return env.TUNING_STARTS[p], seat, first
+    return env.TRAIN_STARTS[p], seat, first
 
 
 def _git_head() -> str:
@@ -116,8 +117,8 @@ def final_check(path, sha, seeds: int) -> dict:
     from pop import arena
     w = d = l = 0
     errors = 0
-    for i in range(len(env.COMBOS)):
-        (starts, seat, first) = _combo(i)
+    for p, seat, first in dict.fromkeys(env.COMBOS):    # a repeated combo would replay one game
+        starts = env.TRAIN_STARTS[p]
         for s in range(seeds):
             a, b = starts
             mine, theirs = (a, b) if first else (b, a)
