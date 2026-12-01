@@ -20,3 +20,7 @@ Propose the training and tuning start distribution covering ground-floor and val
 ## Step C — evaluation-specialist
 
 Review Step B; verdict READY FOR SAAD / NOT READY.
+
+## Step B dispatch note (2026-11-30)
+
+Step A done: `proposals/T28-start-distribution.md` and `reports/T28-prep-dist-eval.md` at 2029fff on `eval/T28-prep-dist`. Saad approved its defaults (#174–#176). Branch `task/T28-prep` from 2029fff. In addition to the Step B list: add the 12 new cells to the H7 rule inputs; wire `evaluation/t28prepdist/train_distribution.json` into the trainer start list; author the eight ledge tuning scenarios; the real-engine test loading every training pair (proposal §6) and the other failing-first tests of §6. Code changes allowed; **no training run**, no H7/validation start generation or seal.
