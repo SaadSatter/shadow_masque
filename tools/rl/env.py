@@ -13,7 +13,7 @@ policy never sees them.
 Starts: `TRAIN_STARTS`, the 16 pairs of the T28-prep distribution (decisions #169, #174, #176;
 proposal T28-start-distribution.md): the 8 ground pairs below (`TUNING_STARTS`, the two
 docs/final/MACROS.md records plus six added in T07-fix1, decision #44) and 8 new pairs that use 12
-ledge cells. Weights repeat a pair's four combos in `COMBOS`. Guards stay the default two posts
+ledge cells. Weights repeat a pair's four combos in `TRAIN_COMBOS` (`COMBOS` keeps the old 32). Guards stay the default two posts
 (`arena.GUARD_POSTS`); no start here is in any held-out list. The held-out starts belong to the
 Evaluation Specialist (T08) and are not used here.
 """
@@ -79,7 +79,11 @@ def _combos(weights: list[int]) -> list[tuple[int, str, bool]]:
     return out
 
 
-COMBOS = _combos(TRAIN_WEIGHTS)        # (pair index into TRAIN_STARTS, learner seat, which start)
+# The midterm-era list, kept with its old meaning (8 pairs x 4 = 32, indexes TUNING_STARTS) because
+# existing tests characterise it. The trainer uses TRAIN_COMBOS.
+COMBOS = [(p, seat, first) for p in range(len(TUNING_STARTS)) for seat in ("A", "B")
+          for first in (True, False)]
+TRAIN_COMBOS = _combos(TRAIN_WEIGHTS)   # (pair index into TRAIN_STARTS, learner seat, which start)
 
 
 @dataclass(frozen=True)

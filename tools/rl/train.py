@@ -66,7 +66,7 @@ def _run(task):
 
 
 def _combo(i):
-    p, seat, first = env.COMBOS[i % len(env.COMBOS)]
+    p, seat, first = env.TRAIN_COMBOS[i % len(env.TRAIN_COMBOS)]
     return env.TRAIN_STARTS[p], seat, first
 
 
@@ -117,8 +117,13 @@ def final_check(path, sha, seeds: int) -> dict:
     from pop import arena
     w = d = l = 0
     errors = 0
-    for p, seat, first in dict.fromkeys(env.COMBOS):    # a repeated combo would replay one game
-        starts = env.TRAIN_STARTS[p]
+    # Every DISTINCT combo once per seed (a repeated combo would replay one game): the 32 combos of
+    # the 8 midterm-era pairs, then the combos of the 8 T28-prep ledge pairs.
+    plan = [(env.TUNING_STARTS[p], seat, first)
+            for i in range(len(env.COMBOS)) for (p, seat, first) in [env.COMBOS[i]]]
+    plan += [(env.TRAIN_STARTS[p], seat, first)
+             for (p, seat, first) in dict.fromkeys(env.TRAIN_COMBOS) if p >= len(env.TUNING_STARTS)]
+    for starts, seat, first in plan:
         for s in range(seeds):
             a, b = starts
             mine, theirs = (a, b) if first else (b, a)
@@ -201,7 +206,7 @@ def train(cfg: TrainConfig) -> dict:
                 for k in range(cfg.eval_episodes):
                     starts, seat, first = _combo(k)
                     etasks.append(dict(params=params, opponent=env.baseline_opponent(),
-                                       starts=starts, seed=900_000 + k // len(env.COMBOS),
+                                       starts=starts, seed=900_000 + k // len(env.TRAIN_COMBOS),
                                        learner_seat=seat, rng_seed=0, max_frames=cfg.max_frames,
                                        learner_first=first, reward=env.RewardConfig(shaping=False),
                                        greedy=True))

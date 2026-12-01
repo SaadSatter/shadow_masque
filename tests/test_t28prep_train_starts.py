@@ -46,21 +46,25 @@ def test_the_eight_old_ground_pairs_come_first_and_are_unchanged():
     assert len(env.TUNING_STARTS) == 8                       # the old name keeps its old meaning
 
 
+def test_old_combos_keep_their_old_meaning():
+    assert len(env.COMBOS) == 32 and {c[0] for c in env.COMBOS} == set(range(8))
+
+
 def test_combos_repeat_each_pair_by_its_weight_and_cover_both_seats_and_orders():
-    assert len(env.COMBOS) == 96                             # 24 pair units x 4 combos
-    per_pair = Counter(p for p, _, _ in env.COMBOS)
+    assert len(env.TRAIN_COMBOS) == 96                             # 24 pair units x 4 combos
+    per_pair = Counter(p for p, _, _ in env.TRAIN_COMBOS)
     for i, (ident, w) in enumerate(zip(env.TRAIN_IDS, env.TRAIN_WEIGHTS)):
         assert per_pair[i] == 4 * w, ident
-    assert set(env.COMBOS) == {(i, seat, first) for i in range(16) for seat in "AB"
+    assert set(env.TRAIN_COMBOS) == {(i, seat, first) for i in range(16) for seat in "AB"
                                for first in (True, False)}
     # the round-robin begins exactly as before (pair 0, pair 1 of the old list), so the greedy
     # per-update evaluation still sees the two midterm starts first
-    assert [p for p, _, _ in env.COMBOS[:8]] == [0] * 4 + [1] * 4
+    assert [p for p, _, _ in env.TRAIN_COMBOS[:8]] == [0] * 4 + [1] * 4
 
 
 def test_ledge_share_of_start_slots_is_half_and_the_pair_mix_is_a_third_each():
     slots = Counter()
-    for (i, _, _) in env.COMBOS:
+    for (i, _, _) in env.TRAIN_COMBOS:
         for s in env.TRAIN_STARTS[i]:
             slots["ledge" if R.strat(cell(s)) != "ground" else "ground"] += 1
     total = sum(slots.values())
@@ -78,7 +82,8 @@ def test_the_trainer_reads_pairs_through_train_starts_not_the_old_list():
 
 def test_final_check_plays_each_distinct_combo_once_per_seed():
     src = inspect.getsource(train.final_check)
-    assert "dict.fromkeys(env.COMBOS)" in src                # repeats would replay identical games
+    assert "dict.fromkeys(env.TRAIN_COMBOS)" in src                # repeats would replay identical games
+    assert "for i in range(len(env.COMBOS))" in src                # the midterm-era 32, unchanged
 
 
 # ---- validity of every training cell ---------------------------------------------------------
