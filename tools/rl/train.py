@@ -4,7 +4,7 @@
 
 Opponents per episode: the scripted baseline, or an earlier snapshot of the
 learner (a 50/50 mix once a snapshot exists). The learner's seat, start pair
-and which start it takes cycle every episode. Only the tuning starts are used.
+and which start it takes cycle every episode. Starts: env.TRAIN_STARTS (T28-prep, 16 pairs).
 Every update is logged to `<out>/log.jsonl`. Training stops at the time cap or
 `max_iters`; the final weights are exported as they are (no checkpoint is
 picked by score). Rollouts run on 1..N forked worker processes.
