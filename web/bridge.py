@@ -53,18 +53,22 @@ KEY_MAP = {
           "draw": "/", "take": "'", "shift": "rshift"},
 }
 
+# T38 (decision #170): the trap key, one per seat, apart from KEY_MAP (play.py RIG_KEYS).
+RIG_KEYS = {"A": "e", "B": ";"}
 
 # T19, decision #55 (Saad, 2026-11-24): outside local two-player, both sets drive the
 # player's own seat. Logical key name -> the physical names of both sets.
-ALL_KEY_NAMES = frozenset(name for m in KEY_MAP.values() for name in m.values())
+ALL_KEY_NAMES = frozenset(name for m in KEY_MAP.values() for name in m.values()) | frozenset(
+    RIG_KEYS.values())
 _LOGICAL = {name: logical for m in KEY_MAP.values() for logical, name in m.items()}
+_LOGICAL.update({name: "rig" for name in RIG_KEYS.values()})
 
 
 def to_seat_keys(seat: str, names) -> set[str]:
     """Physical key names from either set, renamed into `seat`'s own set (the online
     server uses one two-seat game, whose seats read their own names). Unknown
     names, and anything that is not text, are dropped."""
-    mine = KEY_MAP[seat]
+    mine = {**KEY_MAP[seat], "rig": RIG_KEYS[seat]}
     return {mine[_LOGICAL[n]] for n in names if isinstance(n, str) and n in _LOGICAL}
 
 
@@ -81,6 +85,8 @@ def seat_input(held: set[str], shift: bool, armed: bool = False,
     """play.py versus_input: the action a held key set asks for this frame."""
     if "take" in held:
         return "TAKE"
+    if "rig" in held:
+        return "RIG"                  # T38 (#170)
     if "draw" in held:
         return "SHEATHE" if armed else "DRAW"
     if "attack" in held:
@@ -267,8 +273,10 @@ class WebGame:
         """The seat's logical keys. Human vs AI reads both sets (#55); local two-player
         keeps seat A on its set and seat B on its own."""
         maps = list(KEY_MAP.values()) if self.mode == "human_vs_ai" else [KEY_MAP[seat]]
+        rigs = list(RIG_KEYS.values()) if self.mode == "human_vs_ai" else [RIG_KEYS[seat]]
         held = sorted({k for m in maps for k, name in m.items()
-                       if k != "shift" and self._keys.get(name)})
+                       if k != "shift" and self._keys.get(name)}
+                      | ({"rig"} if any(self._keys.get(n) for n in rigs) else set()))
         return {"held": held, "shift": any(self._keys.get(m["shift"]) for m in maps)}
 
     def rematch(self) -> None:

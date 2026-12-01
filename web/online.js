@@ -16,7 +16,7 @@
   const MODE_KEY = "sm-room-mode";   // sessionStorage: the mode of that room (a refresh keeps the code hidden in AI rooms)
 
   // Decision #55: either control set steers the player's own seat; the server accepts
-  // the same 16 names (web/bridge.py ALL_KEY_NAMES) and renames them into the seat's set.
+  // the same 18 names (web/bridge.py ALL_KEY_NAMES) and renames them into the seat's set.
 
   const statusEl = document.getElementById("status");
   const hudEl = document.getElementById("hud");

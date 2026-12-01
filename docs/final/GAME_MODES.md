@@ -32,8 +32,8 @@ uv run --extra play python play.py ARENA --versus         # the same as --mode h
 A bare `play.py` opens the menu (#92). Naming a situation, or `--classic`, `--versus`,
 `--watch`, `--replay` (or scripted `--keys`/`--screenshot` without menu keys), keeps the
 single-player behaviour. The mode flags play the arena (`ARENA`); they cannot be combined with `--watch` or
-`--replay`. Against an AI (`ai`, `baseline`) you are seat A on **either** WASD/F/G/T/left
-Shift **or** the arrows, `.`, `/`, `'`, right Shift, and see only your own panel. R restarts
+`--replay`. Against an AI (`ai`, `baseline`) you are seat A on **either** WASD/F/G/T/E/left
+Shift **or** the arrows, `.`, `/`, `'`, `;`, right Shift, and see only your own panel. R restarts
 (one press). In `human` the keyboard is split as before and both panels show.
 A wrong or missing weights file stops `--mode ai` with an error (exit 2).
 

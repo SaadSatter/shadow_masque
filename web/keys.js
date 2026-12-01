@@ -12,10 +12,10 @@
   // KeyboardEvent.code (a physical key) -> the key name play.py --versus uses
   // (web/bridge.py KEY_MAP maps names to each seat's controls).
   const CODE_TO_KEY = Object.freeze({
-    KeyA: "a", KeyD: "d", KeyW: "w", KeyS: "s", KeyF: "f", KeyG: "g", KeyT: "t",
+    KeyA: "a", KeyD: "d", KeyW: "w", KeyS: "s", KeyF: "f", KeyG: "g", KeyT: "t", KeyE: "e",
     ShiftLeft: "lshift",
     ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down",
-    Period: ".", Slash: "/", Quote: "'", ShiftRight: "rshift",
+    Period: ".", Slash: "/", Quote: "'", Semicolon: ";", ShiftRight: "rshift",
     KeyR: "r",
   });
 
@@ -99,12 +99,12 @@
 
   // The key hints for the seat actually played (text only; the keys themselves
   // are mapped by KEY_MAP in web/bridge.py). Outside local two-player both sets work.
-  const EITHER_A = " The ←↑↓→ keys, . / ' and right Shift work too (the WASD set is shown above).";
-  const EITHER_B = " WASD, F, G, T and left Shift work too (the arrow set is shown above).";
+  const EITHER_A = " The ←↑↓→ keys, . / ' ; and right Shift work too (the WASD set is shown above).";
+  const EITHER_B = " WASD, F, G, T, E and left Shift work too (the arrow set is shown above).";
   const HINT_A = "A/D run (Shift: careful step), W up / jump, S down, F attack " +
-    "(with W: throw, with S: sweep; in the air: dive kick), G draw or sheathe, T take a uniform.";
+    "(with W: throw, with S: sweep; in the air: dive kick), G draw or sheathe, T take a uniform, E rig a trap (the floor ahead).";
   const HINT_B = "Arrow keys move (right Shift: careful step; up: jump), . attack " +
-    "(with up: throw, with down: sweep; in the air: dive kick), / draw or sheathe, ' take a uniform.";
+    "(with up: throw, with down: sweep; in the air: dive kick), / draw or sheathe, ' take a uniform, ; rig a trap (the floor ahead).";
 
   // Decision #98: with a drawn sword the stance key (down) does not kneel, so the hint says
   // to sheathe first (G or /), or press T to take the uniform.

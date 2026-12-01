@@ -224,7 +224,7 @@ def test_illegal_rig_is_refused_the_same_for_key_and_ai_seat_and_changes_nothing
 
 def test_rig_beyond_the_trap_limit_is_refused_for_the_key_too():
     ep = episode()
-    ep.duel.traps_left["A"] = 0
+    ep._duel.traps_left["A"] = 0
     assert "RIG" not in ep.legal_actions("A")
     g = bridge.WebGame(mode="local_two_players", seed=1, human_seat="A", art=art(), episode=ep)
     g.press({"e": True})
@@ -254,7 +254,7 @@ def test_other_seat_observation_and_payload_are_byte_equal_with_the_rig_removed(
         assert ep.step("A", "RIG")["accepted"]
         run(ep, V.RIG_FRAMES + 1)
     assert mine(with_rig, "A")
-    del without.duel.rigs[next(iter(without.duel.rigs))]     # same game minus the hidden trap
+    del without._duel.rigs[next(iter(without._duel.rigs))]     # same game minus the hidden trap
     assert not mine(without, "A")
     assert dump(with_rig, "B") == dump(without, "B")
     assert mine(with_rig, "B") == []
@@ -273,8 +273,8 @@ def test_online_other_seats_messages_are_the_same_with_and_without_the_hidden_tr
         for _ in range(V.RIG_FRAMES + 4):
             now += TICK_S
             m.advance(now)
-            if drop_trap and m.episode.duel.rigs:
-                m.episode.duel.rigs.clear()
+            if drop_trap and m.episode._duel.rigs:
+                m.episode._duel.rigs.clear()
             out += m.drain("B")
         return json.dumps(out, sort_keys=True)
     assert b_messages(False) == b_messages(True)

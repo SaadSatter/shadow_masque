@@ -58,8 +58,8 @@ a short **build hash** (`build`, from `manifest.json`: 8 hex digits over every
 file's SHA-256) so a playtest log can name the exact build.
 
 Keys are `play.py --versus`'s: seat A WASD, F attack, G draw/sheathe,
-T take, left Shift; seat B arrows, `.`, `/`, `'`, right Shift
-(VERSUS_SPEC 2.3, OQ-7).
+T take, E rig a trap, left Shift; seat B arrows, `.`, `/`, `'`, `;` rig a trap,
+right Shift (VERSUS_SPEC 2.3, OQ-7; trap key T38, decision #170).
 
 Labels on the page, the HUD line and the end screen are the honest names, "AI Model
 (trained)" and "Baseline (scripted)" (#88); `&label=neutral` still shows only "Rival". A

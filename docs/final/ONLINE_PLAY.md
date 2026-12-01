@@ -38,7 +38,7 @@ Many duels can run on one server at once, one per room.
 3. Player 2 types the code (any case) and presses **Join room**, and takes seat
    B. The duel starts.
    Either control set drives your own seat (decision #55, 2026-11-24): WASD, F,
-   G, T, left Shift **or** the arrows, `.`, `/`, `'`, right Shift, and keys from
+   G, T, E (rig a trap), left Shift **or** the arrows, `.`, `/`, `'`, `;` (rig a trap), right Shift, and keys from
    both sets held together combine. The page's key hints say so. Local
    two-player on one keyboard still gives seat A the WASD set and seat B the
    arrows.

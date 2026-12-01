@@ -18,6 +18,7 @@ Working directory: the project folder.
 Keys: Left/Right run (or turn), Shift+Left/Right careful step, Up climb /
 exit, Down crouch / hang / drop / drink, Up+Left/Right jump,
 Shift+Up+Left/Right running jump, Space wait, R restart, Esc quit.
+(--versus: E / ; rig the floor ahead as a trap, seat A / seat B.)
 
 Every mode goes through the same five operations and the same engine
 (R-D07). Each step is shown as one clip of the step's frames at 12 frames/s
@@ -88,6 +89,10 @@ VERSUS_KEYS = {
           "draw": "/", "take": "'", "shift": "rshift"},
 }
 
+# T38 (decision #170): one extra key per seat for RIG, kept apart from VERSUS_KEYS so the
+# eight-key sets of T19 stay as they were. E sits beside the WASD set; `;` beside `'`.
+RIG_KEYS = {"A": "e", "B": ";"}
+
 
 def running_dir(me: dict) -> str | None:
     """"left"/"right" while this seat's own rival is mid-run (a run's motion in
@@ -115,6 +120,8 @@ def versus_input(held: set[str], shift: bool, armed: bool = False,
     the hosted page and the online game accept either set for the player's own seat."""
     if "take" in held:
         return "TAKE"                                     # a downed guard's uniform (R-V17)
+    if "rig" in held:
+        return "RIG"                                      # T38 (#170): same legality as an AI seat's RIG
     if "draw" in held:
         return "SHEATHE" if armed else "DRAW"
     if "attack" in held:
@@ -147,6 +154,13 @@ def ai_key_names() -> dict:
     import pygame
     return {pygame.key.key_code(v): ("A", k) for m in VERSUS_KEYS.values()
             for k, v in m.items() if k != "shift"}
+
+
+def rig_key_names(ai: bool = False) -> dict:
+    """pygame key code -> (seat, "rig") for the T38 trap key: each seat its own key in the
+    local test, both keys for seat A against an AI (as the other keys, #55)."""
+    import pygame
+    return {pygame.key.key_code(v): ("A" if ai else seat, "rig") for seat, v in RIG_KEYS.items()}
 
 
 def new_recorder(args, ep, seats=None, kind="human"):
@@ -224,6 +238,7 @@ def versus_main(args, rival=None) -> int:
     names = ai_key_names() if rival is not None else {
         pygame.key.key_code(v): (seat, k) for seat, m in VERSUS_KEYS.items()
         for k, v in m.items() if k != "shift"}
+    names.update(rig_key_names(ai=rival is not None))
 
     counts = ({k: v["n"] for k, v in renderer.dungeon.meta["rival"].items()}
               if renderer.dungeon else {})
