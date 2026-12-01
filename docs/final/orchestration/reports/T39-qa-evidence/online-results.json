@@ -1,0 +1,62 @@
+[
+ {
+  "name": "both seats got state frames",
+  "ok": true,
+  "detail": "A=60 B=60"
+ },
+ {
+  "name": "online A: crossed window-column changes",
+  "ok": true,
+  "detail": "lefts 0,1,2,3,4,5,6,7,8,9,10"
+ },
+ {
+  "name": "online A: no camera step > 8 px per received frame",
+  "ok": true,
+  "detail": "max 8 deltas 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8"
+ },
+ {
+  "name": "online A: camera delta 0 after the rival stopped",
+  "ok": true,
+  "detail": "0,0,0,0,0,0,0,0,0,0,0"
+ },
+ {
+  "name": "online A: own rival drawn at constant screen x while unclamped",
+  "ok": true,
+  "detail": "n=66 spread=0"
+ },
+ {
+  "name": "online B (standing) camera never moves in A's run",
+  "ok": true,
+  "detail": "max 0"
+ },
+ {
+  "name": "online: no draw outside 320x192, either seat",
+  "ok": true,
+  "detail": "A 0 B 0"
+ },
+ {
+  "name": "online: state message key set is the established one (type,seat,rival,seat_view,draw,hud,outcome,...) and equal for both seats",
+  "ok": true,
+  "detail": "A draw,hud,outcome,seat,seat_view,type | B draw,hud,outcome,seat,seat_view,type"
+ },
+ {
+  "name": "online: no camera/world/seed/origin field in any message",
+  "ok": true,
+  "detail": ""
+ },
+ {
+  "name": "online B: crossed column changes, no step > 8 px, nothing outside picture",
+  "ok": true,
+  "detail": "lefts 20,19,18,17,16,15,14,13,12 max 8 oob 0"
+ },
+ {
+  "name": "online A (not moving) camera stays still while B runs",
+  "ok": true,
+  "detail": "max 0"
+ },
+ {
+  "name": "no console/page errors",
+  "ok": true,
+  "detail": ""
+ }
+]
