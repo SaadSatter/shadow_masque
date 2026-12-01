@@ -1,0 +1,22 @@
+# T28-prep: retraining preparation, no training (decisions #164–#172)
+
+Handoff id: HO-T28-prep-orchestrator.
+Step A (evaluation-specialist): start distribution. Step B (tech-lead): step-0 rule commit and final proposal. Step C (evaluation-specialist): review. Then Gate 3 and presentation to Saad. **No training, no H7 run, no paid calls (#172).**
+Base: `task/T28-fix4-prop` at 0e63b4a (proposal), review `reports/T28-fix4-prop-eval.md`@263ed10.
+
+## Step A — evaluation-specialist (branch `eval/T28-prep-dist` from 263ed10)
+
+Propose the training and tuning start distribution covering ground-floor and valid upper-ledge starts (#169): candidate sets, weights, reachability check (map-only connectivity from each start), and proof of strict separation from H6 and the H7 candidate pool (disjoint cells and configurations). Write `docs/final/orchestration/proposals/T28-start-distribution.md`; counts from read-only scripts. Do not generate or seal H7.
+
+## Step B — tech-lead (branch `task/T28-prep` from Step A's report commit)
+
+1. The five step-0 corrections from 263ed10: one-room guard spans; name `evaluation.spec._floor_ok`; criterion 3 wording (draws treatment, drop or define "both seat orders", baseline mirror after the seal in the same CLI call); H7 vs validation batch (b) generation order; encoder test that `view` is read only from `obs["view"]` (write it, failing first if the encoder change exists; otherwise specify it).
+2. Apply #164–#168: scratch only; 9/5 separations; tie-break 2 kept for completeness; 50/50 mix; D1 uses the 4-column/1-row figure-sight predicate (implement in the scenario evaluator with a failing test if needed).
+3. Wire Step A's distribution into the training/tuning start config (code change allowed, no training run).
+4. Consistency check: training, tuning and held-out protocols match the final gameplay rules (#152–#163, #170 trap key does not change RIG rules).
+5. State plainly that H7 measures generalisation to unseen starting configurations on a known, fixed map (not to new maps).
+6. Final section for Saad: exact training command, compute budget (steps, wall-clock cap, $0 API), acceptance criteria, rollback conditions (shipped rival on `main` untouched; new weights only on the experiment line).
+
+## Step C — evaluation-specialist
+
+Review Step B; verdict READY FOR SAAD / NOT READY.
