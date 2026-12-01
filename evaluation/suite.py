@@ -36,7 +36,7 @@ DRY_RUN_KEY_ID = "dry-run-public"
 MIN_KEY_BYTES = 32
 DECISIONS_IN_FORCE = {
     "B2_low_threshold": monitors.B2_LOW_THRESHOLD,            # decision #58
-    "D1_on_screen": "the other rival is in the agent's room at no frame",   # decision #59
+    "D1_on_screen": "the other rival is within 4 columns and 1 row (figure sight) at no frame",   # decision #168
     "H6_4_B_start": "moved off (1,2,3,+1) by the cell-set rule in PROTOCOL.md",   # decision #60
 }
 

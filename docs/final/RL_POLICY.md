@@ -16,6 +16,26 @@ result exists yet.
 > pinned result about them holds on this line. No retraining, no new weights (#111,
 > #152). Retraining needs Saad's approval and a re-tuned baseline first.
 
+> **Experiment line (`experiment/scroll`, T41, decisions #179 to #183), nothing trained yet.**
+> *Encoder.* `agents/rl/encoder.py` now matches the scrolling game: `SIGHT = 4` and `FIG_RANGE = 4`
+> (a figure is never farther than 4 columns, so figure `dx` is scaled by 4), figure tracks kept in
+> world columns and rows so a scroll does not reset the still and no-reaction counters, and the two
+> features `rooms_seen` / `in_room` replaced by `view_left` / `view_top` (the window origin over the
+> 30 x 6 world). Still 251 features and the same 9 macro slots. The window origin is read only from
+> `obs["view"]`, the seat's own observation, never from the engine, a seed or the other seat
+> (`tests/test_t41_encoder.py`). Disclosure: absolute position lets the policy memorise this one
+> fixed map; H7 tests unseen starting configurations on it, not unseen maps.
+> *Shipped weights.* `ppo-run-1.json` is unchanged and still loads, but `load_net` now raises a
+> `UserWarning` and sets `net.encoder_valid = False` for its hash (`INVALID_FOR_ENCODER` in
+> `agents/rl/policy.py`): it was trained on the one-room encoder and no claim about it holds on this
+> line. A warning rather than a refusal, so the history rows and existing tests can still run it.
+> *Completion.* The wall-clock cap (5,100 s) is a ceiling, not a target. Minimum useful progress is
+> at least 100 updates, 50,000 macro decisions and a rising win rate against the baseline in the
+> logs; successful completion is integrity checks passing plus that floor, whether the run stopped
+> at the cap or ended normally before it. `summary.json` records `stop_reason`, `wall_cap_seconds`
+> and `cap_reached`; `python -m tools.rl.completion <run>` reads a finished run and says which.
+> Details and the exact command: `docs/final/orchestration/proposals/T28-prep-final.md` section 5.
+
 Decisions followed: DECISIONS #3 (small PPO policy we train, PR #64 pattern),
 #23 (macro vocabulary), #24 (6-frame cadence, labelled `WAIT` fallback);
 PLAN v2 (numpy for training only, stdlib inference, no game dependency);

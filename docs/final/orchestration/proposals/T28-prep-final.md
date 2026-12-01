@@ -6,6 +6,10 @@ paid call; no H7 or validation start was generated or sealed. This file adds to
 `T28-retrain.md`@0e63b4a (still the long argument) and to `T28-start-distribution.md`@2029fff; where
 they differ, this file and PROTOCOL.md 3.2 win. Step C (Evaluation Specialist) reviews it.
 
+**Amended in T41 (2026-12-01, decisions #179 to #183):** section 5 is rewritten (final command,
+budget, completion definitions, criteria, rollback); section 6 lists what changed. The encoder diff is
+now implemented; the rest of this file is as Step B wrote it.
+
 ## 1. What H7 measures (stated plainly)
 
 H7 measures **generalisation to unseen starting configurations (start pairs and guard layouts) on a
@@ -67,57 +71,111 @@ decoys and the ledge scenarios' cells). The rule fails rather than adjusts if it
   counters; training on it would teach stale inputs (`T28-retrain.md` section 1). Approval of the
   encoder diff is a precondition to training, below.
 
-## 5. For Saad: what happens if you approve a run
+## 5. For Saad: what happens if you approve a run (rewritten in T41, decisions #179 to #183)
 
-**Preconditions, in order** (each is a separate step; none is done):
-1. You approve the encoder diff (`T28-retrain.md` section 1, including `view_left` / `view_top` as
-   inputs) under CQ-1. A Tech Lead task applies it with its tests (`tests/test_t28prep_encoder_view.py`
-   already guards the one allowed read).
-2. Step C review READY FOR SAAD, then your explicit training approval (#172).
-3. The Evaluation Specialist generates H7 and batch (b) with `real_generate`, seals H7 (hash in
-   `evaluation/manifest.py`, PROTOCOL.md and a note, one commit), all before the training command.
-4. `git log` shows the seal commit earlier than the training start commit.
+**Status of the preconditions.**
+1. Encoder diff (#179): **done in T41**, awaiting QA and Gate 2. `SIGHT = 4`, `FIG_RANGE = 4`, tracks in
+   world coordinates, `view_left` / `view_top` in place of `rooms_seen` / `in_room`, 251 features,
+   action interface unchanged. Position is read only from `obs["view"]`. The shipped `ppo-run-1.json`
+   is untouched; on this line it loads with a `UserWarning` and `encoder_valid = False`.
+2. H7 margin (#180): accepted (62-cell pool, 19 disjoint pairs for 16 needed); the rule still fails
+   rather than relaxes.
+3. Frozen H7 decision rule (#182): PROTOCOL.md 3.3 and `evaluation/h7_decision.py`, test-checked.
+4. **Not done, and not authorised (#182, #183):** sealing H7 and batch (b) (T42), then your explicit
+   word for step 3, the run. Nothing is generated, sealed or trained before that.
 
-**Exact command** (from the repository root, on the experiment line, after the above):
+**Exact command** (from the repository root, on the experiment line, after the seal commit):
 
 ```
-uv run --frozen --extra play --extra train python -m tools.rl.train \
-  --out tools/rl/logs/scroll-run-1 --seed 0 --seconds 5100 --workers 2
+uv run --frozen --extra play --extra train python -m tools.rl.train --out tools/rl/logs/scroll-run-1 --seed 0 --seconds 5100 --workers 2
 ```
 
-**Compute budget.** One arm, from scratch (#164). Wall-clock cap 5,100 s (85 minutes) on a laptop,
-2 workers; the run stops at the cap (`stopped: time_cap`) and exports the last weights, not a
-score-picked checkpoint. Steps: an estimate of 0.5 to 1.5 million macro decisions, not measured on a
-training run; ledge starts lengthen episodes and the real step rate is unknown (the first logged
-updates show `elapsed_s`). The final pure-Python check adds about 128 full-length games after the
-cap. API cost: **$0**, no keys, no provider, no `--live`.
+This is decision #183's configuration: seed 0, two workers, 5,100-second wall-clock budget, no API
+call, the approved 50/50 mix (baseline-4 or an earlier snapshot, `snapshot_prob = 0.5`), one arm from
+scratch (#164). No additional attempt without your approval.
 
-**Acceptance criteria** (PROTOCOL.md 3.2 and `T28-retrain.md` section 7, with criterion 3 as corrected):
-1. Integrity: `policy_errors` 0 throughout and in the final check; no `weights.failed.json`;
-   pure-Python and numpy parity on at least 150 observations; deterministic for a fixed seed; no
-   hidden-information test fails.
-2. Screening on validation (not a claim): D1 (sight reading), B2, I3, F5 on `tuning.json` and
-   `tuning_ledge.json`, and the 16 validation duels of batch (b).
-3. H7, once, for the one arm: wins minus losses not below baseline-4's own on the same starts,
-   draws as half a win in the interval, reported by stratum, baseline mirror run after the seal in
-   the same CLI call. A tie is not "the rival works". Claim: unseen starting configurations on a
-   known, fixed map.
+**Budget.** Wall-clock cap 5,100 s (85 minutes) on a laptop, 2 workers. Steps: an estimate of 0.5 to
+1.5 million macro decisions, not measured on a training run (ledge starts lengthen episodes; the
+first logged updates show `elapsed_s`). The final pure-Python check adds about 128 full-length games
+after the loop. API cost: **$0**, no keys, no provider, no `--live`.
+
+### 5.1 Cap, minimum useful progress, successful completion (decision #183)
+
+Three different things. Defined here, before any run; implemented read-only in
+`tools/rl/completion.py` (`python -m tools.rl.completion tools/rl/logs/scroll-run-1`), which reads
+`summary.json` and `log.jsonl` and changes nothing.
+
+```
+COMPLETION_WALL_CAP_SECONDS = 5100
+COMPLETION_MIN_UPDATES = 100
+COMPLETION_MIN_STEPS = 50000
+COMPLETION_SIGNAL_WINDOW = 20
+```
+
+- **Wall-clock cap: 5,100 s.** A ceiling, not a target. The loop checks it between updates, so a run
+  may overshoot it by one update plus the final check. Reaching it is a normal stop, not a failure.
+- **Minimum useful progress** (a floor on what was done, not on how strong the policy is):
+  at least 100 PPO updates (1,600 episodes), at least 50,000 macro decisions, and a learning signal
+  in the logs: the mean `train_win_rate_vs_baseline` over the last 20 updates is greater than over
+  the first 20 (updates that played no baseline episode are ignored). The numbers are my proposal,
+  about a tenth of the estimated 0.5 to 1.5 million decisions; they are fixed here and frozen with
+  the seal.
+- **Successful completion** = the integrity checks pass **and** the floor is met, whether the run
+  stopped at the cap (`stop_reason: time_cap`) or ended normally before it (`stop_reason:
+  max_iters`; the final command sets no `max_iters`, so the cap is the usual stop, and the record
+  exists so that an earlier ordinary end is classed correctly). A normal end before the cap is not a
+  failure if the floor is met. Integrity: stop reason is one of those two, `policy_errors` is 0 in
+  every logged update and in the summary, weights were exported and are not `weights.failed.json`,
+  the pure-Python final check passed, and every logged number is finite. Parity of numpy and
+  pure-Python outputs on at least 150 observations stays a separate test (criterion 1).
+- A crash, a policy error, a failed final check, or a missed floor is **not** a successful completion:
+  report it as it is and keep it as a result; a second run needs a new decision from you.
+- `summary.json` now records `stop_reason` (`time_cap`, `max_iters` or `policy_error`),
+  `wall_cap_seconds` and `cap_reached`, next to the older `stopped` field (which can also read
+  `final_check_policy_error`).
+
+**Acceptance criteria** (PROTOCOL.md 3.2 and 3.3; `T28-retrain.md` section 7):
+1. Integrity: as above, plus pure-Python and numpy parity on at least 150 observations, determinism
+   for a fixed seed, and no hidden-information test failing (the encoder tests of T41 included).
+2. Screening on validation (not a claim): D1 (sight reading, #168), B2, I3, F5 on `tuning.json` and
+   `tuning_ledge.json`, and the 16 validation duels of batch (b). Screening limitation (#181): the
+   eight ledge scenarios have **no seat-B ledge mirrors**, so seat-B behaviour on ledges is not
+   screened; both seat orders are kept in H7.
+3. H7, once, for the one arm: the **frozen rule of PROTOCOL.md 3.3** (FAIL, ACCEPT, INCONCLUSIVE; 8
+   independent starts, 16 total games, matched baseline-4 reference in the same CLI call, strata only
+   at 4 or more starts). ACCEPT does not establish statistical superiority over the baseline. Claim:
+   unseen starting configurations on a known, fixed map.
 4. Behaviour: QA reviews a recorded sample for walking into the next guard, fleeing past an edge,
-   and a policy that waits; WAIT share and fallbacks are reported.
-5. Time: `summary.json` with commit, SHA-256 and wall seconds, recorded in `RL_POLICY.md`.
+   and a policy that waits; WAIT share and fallbacks are reported (a draws-only result passes the
+   H7 arithmetic, so this check is what catches it).
+5. Time: `summary.json` with commit, SHA-256, stop reason and wall seconds, recorded in
+   `RL_POLICY.md`.
 
 **Rollback.** The shipped rival on `main` (`agents/rl/weights/ppo-run-1.json`, SHA-256
 `80e4a110...5aba4c`) and `agents/rl/**` on `main` are not touched. New weights get a new name
 (`agents/rl/weights/ppo-scroll-run-1.json`) and live only on the experiment line. Do not ship them
-if any of: a policy error, parity failure, divergence or crash; the run does not reach its cap;
-criterion 2 or 3 fails; QA finds a leak or an out-of-observation read; H7 was read before the seal
-or the seal does not precede the run. One run, no second try on H7; a failed run is reported and
+if any of: a policy error, parity failure, divergence or crash; the run is not a successful
+completion (5.1); criterion 2 fails or H7 is FAIL; QA finds a leak or an out-of-observation read;
+H7 was read before the seal or the seal does not precede the run. INCONCLUSIVE is reported as
+inconclusive; whether to ship on it is your decision, not this rule's. One run, no second try on H7; a failed run is reported and
 kept; a second run needs a new decision from you.
 
 ## 6. Open items and honest limits
 
-- Needs you: the encoder diff (precondition 1); whether the cost of two lost pool cells and 19 (not
-  21) disjoint pairs is acceptable (the rule still has room for 16).
+- Settled by you in this task: the encoder diff (#179), the 19-pair margin (#180), no seat-B ledge
+  mirrors (#181, a screening limitation), the H7 criteria to be frozen before the seal (#182).
+  Still needs you: the numbers I propose in PROTOCOL.md 3.3 (the 0.5 and 0.25 Wilson bounds, 4 starts
+  per stratum) and in 5.1 (100 updates, 50,000 decisions, a 20-update window), which freeze at the
+  seal, and the explicit go for step 3.
+- The encoder keeps its tracks in world rows as well as world columns (the proposal said columns
+  only): the window also scrolls vertically, and a row in window coordinates would break the track
+  the same way. Reads are still only `obs["view"]["left"]` and `["top"]`.
+- Reuse of the old weights is blocked by a warning and a flag, not a refusal: the shipped file must
+  still load for the history rows and for tests that run it.
+- One existing test, `tests/test_rl_encoder.py::test_encoder_reads_only_what_a_human_sees`, now fails:
+  its allow-list of observation keys (`SHOWN_TOP`) lacks `"view"`, which decision #179 makes a
+  legitimate read. It needs a one-word edit (see the T41 report); I did not make it (no existing-test
+  edits).
 - The movement graph that defines "strong" is the baseline's room model, not the engine. Every
   training pair was loaded in the real engine (both seats, both orders, 120 frames, no policy error),
   which is the only engine evidence; trap and guard-sight interactions on routes are unchecked.

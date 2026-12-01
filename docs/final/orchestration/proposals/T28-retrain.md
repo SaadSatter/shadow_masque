@@ -1,6 +1,6 @@
 # T28 retraining proposal (prepared, not executed)
 
-**Superseded in part by `T28-prep-final.md` (T28-prep Step B, 2026-11-30): the rule is now PROTOCOL.md 3.2; section 5.2 below is kept as history; criterion 3 is corrected here.**
+**Superseded in part by `T28-prep-final.md` (T28-prep Step B, 2026-11-30): the rule is now PROTOCOL.md 3.2; section 5.2 below is kept as history. T41 (2026-12-01): the encoder diff of section 1 is applied (decision #179) and criterion 3 below is the frozen rule of PROTOCOL.md 3.3 (decision #182).**
 
 **Amended 2026-11-30 (T28-fix4-prop)** after the Gate 2 review (`reports/T28-fix4-eval.md`@31522d7,
 "Retrain proposal"). Changes: a written H7 selection rule for the 30 x 6 world (section 5.2);
@@ -308,28 +308,32 @@ Numbers here are proposals. None changes an approved value.
    PROTOCOL.md (with the D1 definition from section 6), judged as T09 judged them, and, if two
    arms ran, the section 3 tie-break on the 16 full-duel validation duels. Passing allows the H7
    run; it supports no claim.
-3. **Held-out H7, once, for one arm** (corrected in T28-prep step 0): run a single time, for the arm
-   chosen on validation, on the sealed engine commit (section 5.3). Pre-registered statement: "the
-   trained policy's wins minus losses on H7 is not below baseline-4 (path margin 1)'s own wins minus
-   losses on the same starts." The clause about starts "lost in both orders" is dropped: in a
-   baseline mirror neither side wins both orders except through a start-level advantage, so it had no
-   defined reference. The reference is about zero (baseline-4 against itself with seats swapped
-   splits evenly, 160 / 160 in the Gate 2 mirror), so "not worse" asks only that the policy is not net
-   negative. **A tie does not read as "the rival works".** Draws: a draw counts as half a win in the
-   Wilson 95 % interval over 16 duels; the report also gives wins, draws and losses unpooled. The
-   effective n is below 16 (deterministic controllers, mirrored seats; the Gate 2 mirror had 14
-   distinct outcomes in 320 duels), so 10 wins of 16 is about 39 % to 82 %. "Not worse" means the
-   policy's interval is not wholly below 50 %, which fails only at about 2 wins or fewer in 16; the
-   claim is "the policy is not collapsing", nothing stronger. **The baseline mirror on H7 runs after the seal,
-   in the same CLI call as the policy run**, so no baseline outcome on H7 exists earlier to
-   steer anything. Claim wording: "unseen starting configurations (start pairs and guard layouts) on
-   a known, fixed map", not "unseen cells" or "unseen maps". H7 is reported by stratum and is about
-   95 % ledge.
+3. **Held-out H7, once, for one arm; the frozen rule is PROTOCOL.md 3.3** (T41, decision #182, which
+   replaces the T28-prep step 0 wording that had two readings and a wrong cut-off). Run a single time
+   for the arm chosen on validation, on the sealed engine commit (section 5.3). Unit of analysis: 8
+   independent start configurations; 16 total games (each start in both seat orders); the effective n
+   is between 8 and 16. Reference: baseline-4 (path margin 1) against itself on the same 16 games,
+   run after the seal in the same CLI call. Score: W = 1, D = 0.5, L = 0; the share `s` and its 95 %
+   Wilson interval over the 16 games. **FAIL**: any policy error or aborted game, or the Wilson upper
+   bound below 0.5 (4.0 win-equivalents of 16 or fewer). **ACCEPT**: not FAIL, wins minus losses at
+   least the reference's, and the Wilson lower bound at least 0.25 (7.5 or more). **INCONCLUSIVE**:
+   neither. The numbers are frozen at the seal. ACCEPT does not establish statistical superiority over
+   the baseline, and a tie does not read as "the rival works". Strata (ground, ledge) are reported
+   separately only where a stratum has at least 4 starts; below that, "insufficient sample, no claim";
+   no ground-floor claim is made from an insufficient sample. Claim wording: "unseen starting
+   configurations (start pairs and guard layouts) on a known, fixed map", not "unseen cells" or
+   "unseen maps". H7 is about 95 % ledge. Implementation: `evaluation/h7_decision.py`, tested by
+   `tests/test_t41_h7_decision.py`. Screening limitation (#181): no seat-B ledge mirrors in the eight
+   ledge tuning scenarios.
 4. **Behaviour, not only score:** a recorded sample of duels is checked by QA for the failure the
    scripted baseline had on the window (walking into the next guard, flee past the edge) and for a
    policy that waits (WAIT share and fallbacks reported).
-5. **Time:** the run stops at the cap (`stopped: time_cap`); a result needs `summary.json` with
-   commit, SHA-256 and wall seconds, recorded in `RL_POLICY.md` the way `ppo-run-1` is.
+5. **Time and completion (decision #183):** the 5,100 s cap is a ceiling, not a target. A run is a
+   successful completion when the integrity checks pass and the minimum useful progress is met,
+   whether it stopped at the cap (`stop_reason: time_cap`) or ended normally before it
+   (`stop_reason: max_iters`); definitions and numbers in `T28-prep-final.md` section 5.1,
+   `tools/rl/completion.py`. A result needs `summary.json` with commit, SHA-256, stop reason and
+   wall seconds, recorded in `RL_POLICY.md` the way `ppo-run-1` is.
 
 ## 8. Rollback conditions
 
