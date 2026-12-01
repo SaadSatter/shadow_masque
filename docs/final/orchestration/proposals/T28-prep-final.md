@@ -27,10 +27,10 @@ keep-out (#175) removes the cells one column from a training cell.
 
 ## 3. What changed in code (no run)
 
-- `tools/rl/env.py`: `TRAIN_STARTS` (16 pairs), `TRAIN_WEIGHTS`, `TRAIN_IDS`, `COMBOS` (96 entries,
-  was 32) loaded from `evaluation/t28prepdist/train_distribution.json`; the 8 old ground pairs come
+- `tools/rl/env.py`: `TRAIN_STARTS` (16 pairs), `TRAIN_WEIGHTS`, `TRAIN_IDS`, `TRAIN_COMBOS` (96 entries;
+  `COMBOS` keeps its old 32 because existing tests pin it) loaded from `evaluation/t28prepdist/train_distribution.json`; the 8 old ground pairs come
   first; `TUNING_STARTS` (8) keeps its meaning, so no existing test changed. `tools/rl/train.py`
-  reads `env.TRAIN_STARTS`. The final pure-Python check plays each distinct combo once per seed;
+  reads `env.TRAIN_STARTS` and `TRAIN_COMBOS`. The final pure-Python check plays each distinct combo once per seed;
   its default seeds went from 4 to 2 so its cost stays 128 episodes (64 distinct combos x 2; it was
   32 x 4). Training keeps the default two guard posts (#176).
 - `evaluation/monitors.py`, `evaluation/spec.py`: D1 reading `on_screen="sight"` (#168), the engine's
