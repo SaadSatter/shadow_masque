@@ -15,8 +15,17 @@ Refuses, before any game and without using the run:
     older encoder; Gate 2 N3);
   * a second run for the same (policy key, sealed file): the ledger line is written BEFORE the
     first game, so an aborted run still used its claim, and no rerun changes an outcome (3.3);
-  * an unknown commit or a dirty tree (decision #64).
+  * an unknown commit or a dirty tree (decision #64);
+  * a HEAD that differs from the frozen commit (`evaluation/heldout/H7.frozen_commit`, written at
+    the seal) by anything but the sealed data files, the ledgers, that file and the two seal-commit
+    test files (T41-fix4 F2).
+The ledger key is the lower-case SHA-256 the loader computes from the weights bytes, never the
+operator's string, so an upper-case copy of the hash is the same policy (F1).
 Every refusal is appended to `<ledger stem>.refusals.jsonl` beside the ledger.
+
+The real run uses the defaults for --h7, --manifest and --ledger (so does T42); any other value is
+refused unless --test-paths is given, which exists for the tests and skips the frozen-commit check
+unless --frozen-commit-file is also given.
 
 THIS FILE GENERATES AND SEALS NOTHING. The tests run it on a synthetic file in a temp directory.
 """
@@ -26,6 +35,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import sys
 import time
 import warnings
@@ -34,6 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
+from agents.rl.policy import file_sha256  # noqa: E402
 from evaluation import h7_decision, spec, suite  # noqa: E402
 from pop.versus_runner import VersusLimits  # noqa: E402
 
@@ -41,6 +52,13 @@ HELDOUT = ROOT / "evaluation" / "heldout"
 DEFAULT_H7 = HELDOUT / "H7.json"
 DEFAULT_MANIFEST = HELDOUT / "H7.manifest.json"
 DEFAULT_LEDGER = HELDOUT / "h7_ledger.jsonl"
+FROZEN_REL = "evaluation/heldout/H7.frozen_commit"
+DEFAULT_FROZEN = ROOT / FROZEN_REL
+# What may differ between the frozen commit and the run commit: the sealed data files, the ledgers,
+# the frozen-commit file and the two existing tests that assert the data files are absent (Gate 2 F3).
+SEAL_DATA_FILES = ("evaluation/heldout/H7.json", "evaluation/heldout/H7.manifest.json",
+                   "evaluation/scenarios/validation_b.json")
+SEAL_TEST_FILES = ("tests/test_t28prep_h7_rule.py", "tests/test_t41_fix3.py")
 POLICY_CONFIG = {"A": "MvS", "B": "SvM"}      # the policy in seat A, then in seat B (#181)
 REFERENCE_CONFIG = "SvS"                      # baseline-4 against itself
 TIMEOUT_S = 5.0                               # decision #24
@@ -74,6 +92,41 @@ def verify_sealed(h7_path: Path, manifest_path: Path) -> tuple[str, list]:
         raise H7Error(f"other_controller must be unset on every H7 start (both seats are the "
                       f"controllers under test): {forced}")
     return got, pairs
+
+
+# ---------------------------------------------------------------------------- the frozen commit
+def allowed_after_seal() -> frozenset:
+    return frozenset(SEAL_DATA_FILES + SEAL_TEST_FILES + tuple(suite.LEDGER_FILES) + (FROZEN_REL,))
+
+
+def check_frozen(frozen_path, repo_root) -> str:
+    """The frozen commit named by the committed file, if HEAD differs from it only by allowed
+    files; else H7Error."""
+    frozen_path, repo_root = Path(frozen_path), Path(repo_root)
+
+    def git(*args):
+        done = subprocess.run(["git", *args], cwd=repo_root, capture_output=True, text=True, timeout=30)
+        if done.returncode != 0:
+            raise H7Error(f"git {' '.join(args)} failed: {done.stderr.strip()}")
+        return done.stdout
+
+    try:
+        frozen = frozen_path.read_text().strip().lower()
+    except OSError as exc:
+        raise H7Error(f"no frozen commit file ({frozen_path}): the seal did not write it ({exc!r})") from exc
+    if len(frozen) != 40 or any(c not in "0123456789abcdef" for c in frozen):
+        raise H7Error(f"the frozen commit file does not hold a 40-hex commit: {frozen!r}")
+    try:
+        git("cat-file", "-e", frozen + "^{commit}")
+        git("merge-base", "--is-ancestor", frozen, "HEAD")
+    except (H7Error, OSError, subprocess.SubprocessError) as exc:
+        raise H7Error(f"the frozen commit {frozen[:12]} is unknown or not an ancestor of HEAD ({exc})") from exc
+    changed = [n for n in git("diff", "--name-only", f"{frozen}..HEAD").splitlines() if n]
+    extra = sorted(set(changed) - allowed_after_seal())
+    if extra:
+        raise H7Error(f"HEAD differs from the frozen commit {frozen[:12]} outside the sealed data, "
+                      f"ledgers and seal tests: {', '.join(extra)}")
+    return frozen
 
 
 def stratum_of(start) -> str:
@@ -149,8 +202,10 @@ def _game(start_id: str, seat: str, row: dict | None, policy: bool) -> dict:
 
 def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, policy_factory,
            seed_key: bytes, key_id: str, git: dict, trial_runner=suite.run_trial,
-           seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY) -> dict:
+           seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY,
+           frozen_commit_path=None, repo_root=ROOT) -> dict:
     ledger_path, out_dir = Path(ledger_path), Path(out_dir)
+    policy_key = str(policy_key).strip().lower()      # one canonical key (F1)
     info = {"policy_key": policy_key, "commit": git.get("commit")}
     try:
         h7_sha, pairs = verify_sealed(Path(h7_path), Path(manifest_path))
@@ -165,6 +220,8 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
         if not commit or commit == "unknown" or git.get("dirty") is not False:
             raise H7Error("an H7 run needs a known commit and a clean tree (decision #64); "
                           f"git says commit {commit!r}, dirty {git.get('dirty')!r}")
+        if frozen_commit_path is not None:
+            info["frozen_commit"] = check_frozen(frozen_commit_path, repo_root)
     except H7Error as exc:
         _append(refusals_path(ledger_path), {"status": "refused", "reason": str(exc),
                                              "refused_at_unix": int(time.time()), **info})
@@ -200,7 +257,8 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
                                          policy=False))
 
     header = {"run_id": run_id, "h7_sha256": h7_sha, "policy_key": policy_key,
-              "commit": git["commit"], "dirty": git["dirty"], "seed": seed,
+              "commit": git["commit"],
+              "frozen_commit": info.get("frozen_commit"), "dirty": git["dirty"], "seed": seed,
               "decision_every": decision_every, "timeout_s": TIMEOUT_S, "seed_key_id": key_id,
               "policy_configs": POLICY_CONFIG, "reference_config": REFERENCE_CONFIG,
               "decisions_in_force": suite.DECISIONS_IN_FORCE}
@@ -218,29 +276,51 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--weights", required=True, help="the frozen candidate's weights file")
-    p.add_argument("--sha256", required=True, help="its SHA-256 (also the ledger key)")
+    p.add_argument("--sha256", required=True, help="its SHA-256, checked against the file (the ledger key is the "
+                                                   "hash computed from the file's bytes)")
     p.add_argument("--seed-key-file", required=True)
     p.add_argument("--h7", default=str(DEFAULT_H7))
     p.add_argument("--manifest", default=str(DEFAULT_MANIFEST))
     p.add_argument("--ledger", default=str(DEFAULT_LEDGER))
     p.add_argument("--out", help="output directory (default evaluation/runs/<run id>)")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--frozen-commit-file", default=None, help="tests only (needs --test-paths)")
+    p.add_argument("--test-paths", action="store_true",
+                   help="allow non-default --h7/--manifest/--ledger (tests only; the real run and "
+                        "T42 use the defaults)")
     return p
+
+
+def non_default_paths(args) -> list[str]:
+    pairs = {"--h7": (args.h7, DEFAULT_H7), "--manifest": (args.manifest, DEFAULT_MANIFEST),
+             "--ledger": (args.ledger, DEFAULT_LEDGER)}
+    if args.frozen_commit_file is not None:
+        pairs["--frozen-commit-file"] = (args.frozen_commit_file, DEFAULT_FROZEN)
+    return [flag for flag, (got, want) in pairs.items() if Path(got).resolve() != Path(want).resolve()]
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    bad = non_default_paths(args)
+    if bad and not args.test_paths:
+        print(f"error: {', '.join(bad)} differ from the defaults; the real run uses the defaults "
+              f"(--test-paths is for tests only)", file=sys.stderr)
+        return 2
     try:
         factory = load_policy(Path(args.weights), args.sha256)
+        policy_key = file_sha256(args.weights)    # the loader has just checked it equals --sha256
         key = suite.load_seed_key(args.seed_key_file)
     except (H7Error, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    frozen_path = (Path(args.frozen_commit_file) if args.frozen_commit_file
+                   else None if args.test_paths else DEFAULT_FROZEN)
     out = Path(args.out) if args.out else ROOT / "evaluation" / "runs" / (suite.new_run_id() + "-h7")
     try:
         report = run_h7(h7_path=args.h7, manifest_path=args.manifest, ledger_path=args.ledger,
-                        out_dir=out, policy_key=args.sha256, policy_factory=factory, seed_key=key,
-                        key_id=suite.seed_key_id(key), git=suite.git_state(), seed=args.seed)
+                        out_dir=out, policy_key=policy_key, policy_factory=factory, seed_key=key,
+                        key_id=suite.seed_key_id(key), git=suite.git_state(), seed=args.seed,
+                        frozen_commit_path=frozen_path)
     except H7Error as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2

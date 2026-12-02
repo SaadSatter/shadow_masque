@@ -164,6 +164,7 @@ def test_run_h7_refuses_before_claiming_and_records_the_frozen_commit(repo, tmp_
     rep = R.run_h7(**kw, trial_runner=fake_runner(all_results()))
     assert rep["header"]["frozen_commit"] == frozen
     commit(root, {"tools/eval/run_h7.py": "x = 3\n"}, "tamper")
+    (tmp_path / "b").mkdir()
     kw2 = kwargs(tmp_path / "b", policy_key="z" * 64, frozen_commit_path=root / R.FROZEN_REL, repo_root=root)
     with pytest.raises(R.H7Error, match="frozen"):
         R.run_h7(**kw2, trial_runner=fake_runner({}))
