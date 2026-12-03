@@ -1,0 +1,5 @@
+# E1-P: revised E1 protocol proposal (evaluation-specialist; #198, #200)
+
+handoff_id: HO-E1-P-orchestrator. Base `main`. Branch `eval/E1-P`. Consume first: `reports/T44-eval.md@c4d56d6` (section "Arena"), `reports/M4-eval.md@8e1e447`, `reports/M3-eval.md@4dc8609`, `reports/M2-eval.md@df61fc8`, and the current E1 / evaluation-suite docs on `experiment/scroll`.
+
+Write `proposals/E1-revised.md`: what counts as an independent trial given that the engine RNG only affects disarm drops (starts × seats as units; seeds only for sampling policies or disarming rivals); correct interval method; opponent set (baseline-4, disguise, weapon, snapshots); greedy vs sampled reporting (M3/M4); stalemate counting via `ends.time_up`; how H7 is read once per frozen candidate; options for adding real variation (each with cost, risk, and the approval it needs — engine changes need Saad). Proposal only: no engine, evaluation-code or held-out changes, no runs on H7/heldout, no training. Commit the proposal and `reports/E1-P-eval.md` (v2 header, student_decision_required: yes); push; open an issue.

@@ -355,3 +355,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - Arena seed-independence explained: engine RNG read only in drop_sword on stance-change disarm (pop/versus.py:426, 992, 1128, 1141); scripted bots never disarm, so seed sweeps are one trial replicated. Evaluation-design implication for Saad.
 - fetch on FOLLOW: not CQ-1, but a capability PPO cannot express (fairness note for PPO-vs-weapon).
 - Gate 3 HELD pending Saad on M1.
+
+## 2026-12-03 M2 Gate 3 (orchestrator): ACCEPT WITH NOTES, CLOSED
+- Read M2-ml-agent@a9ece55, M2-qa@c1cb653, M2-eval@df61fc8; chain unbroken. Full suite at df61fc8: 2867 passed, 33 skipped, 6 xfailed, 21 warnings in 781.44s.

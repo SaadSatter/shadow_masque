@@ -211,3 +211,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M2: Gate 1 ACCEPT WITH NOTES (c1cb653). IN_EVAL gate/M2-eval.
 - M2: Gate 2 ACCEPT WITH NOTES (df61fc8). Gate 3 suite running.
 - T44: Gate 2 ACCEPT WITH NOTES (c4d56d6). Gate 3 BLOCKED_ON_SAAD: M1 sword-loss loop, Bug Fix or known limit.
+- M2: CLOSED (Gate 3, df61fc8; PR #36 ready).
+- #199: T44-c1 BRIEFED (bug-fix). #200: E1-P BRIEFED (evaluation-specialist proposal).
