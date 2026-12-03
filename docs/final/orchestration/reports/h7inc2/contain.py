@@ -31,6 +31,14 @@ Classes (rule, applied per text line of the target):
     the context or below 100, a cell tuple with no context word, a pair of
     strings with no accompanying cell/seed (common words and role names).
 Single small integers are not counted as cell matches at all.
+  CONTROL (v2): the tree at 58b6115 (the frozen commit, the parent of the seal
+    aa2c0dd) cannot contain H7, because H7 was first committed in aa2c0dd. Every
+    seed value or cell tuple that also matches somewhere in that tree is a
+    demonstrated coincidence; a match on such an identifier is class CONTROL
+    and is never MEANINGFUL, whatever the context. (run 1 of this script,
+    149c2ff, did not have this class; its output is kept in the report.)
+Also printed: shape census of what was loaded (type counts, tuple-length
+histogram), never values.
 """
 import json
 import re
@@ -137,6 +145,28 @@ for name in ("H7.json", "H7.manifest.json"):
 print("identifiers loaded (counts only): seeds=%d cells=%d pairs=%d digests=%d records=%d"
       % (len(seeds), len(cells), len(pairs), len(digests), len(records)))
 
+# shape census (counts only)
+def census(o, d, acc):
+    acc["maxdepth"] = max(acc["maxdepth"], d)
+    if isinstance(o, dict):
+        acc["dict"] += 1
+        for v in o.values():
+            census(v, d + 1, acc)
+    elif isinstance(o, list):
+        acc["list"] += 1
+        for v in o:
+            census(v, d + 1, acc)
+    else:
+        acc[type(o).__name__] += 1
+
+
+for name in ("H7.json", "H7.manifest.json"):
+    acc = collections.Counter()
+    census(json.loads(b.get(f"{SEAL}:evaluation/heldout/{name}")[1].decode("utf-8")), 0, acc)
+    print("shape %s: %s" % (name.split(".")[1], dict(acc)))
+print("loaded cell-tuple length histogram: %s"
+      % dict(sorted(collections.Counter(len(c) for c in cells).items())))
+
 # ---------------------------------------------------------------- match
 INT = re.compile(r"(?<!\d)\d+(?!\d)")
 CTX_CELL = re.compile(r"cell|start|coord|pos|room|tile|h7|x\s*=|y\s*=", re.I)
@@ -167,33 +197,57 @@ def cell_hits(line):
     return found
 
 
-def scan(text):
+def scan(text, ctrl=None):
+    """Return (Counter, set of matched keys). ctrl: control key set or None."""
     cnt = collections.Counter()
+    keys = set()
     for line in text.splitlines():
         low = line.lower()
         if dig_re and dig_re.search(line):
             cnt["digest/meaningful"] += len(dig_re.findall(line))
         ints = [int(m.group()) for m in INT.finditer(line)]
         sh = {v for v in ints if v in seeds}
-        if sh:
-            if len(sh) >= 3 or ("seed" in low and any(v >= 100 for v in sh)):
+        for v in sh:
+            keys.add(("s", v))
+        if ctrl is not None:
+            shc = {v for v in sh if ("s", v) in ctrl}
+            sh_live = sh - shc
+            if shc:
+                cnt["seed/control"] += 1
+        else:
+            sh_live = sh
+        if sh_live:
+            if len(sh_live) >= 3 or ("seed" in low and any(v >= 100 for v in sh_live)):
                 cnt["seed/meaningful"] += 1
             else:
                 cnt["seed/incidental"] += 1
         ch = cell_hits(line) if len(ints) >= 2 else set()
-        if ch:
+        for c in ch:
+            keys.add(("c", c))
+        if ctrl is not None:
+            chc = {c for c in ch if ("c", c) in ctrl}
+            ch_live = ch - chc
+            if chc:
+                cnt["cell/control"] += 1
+        else:
+            ch_live = ch
+        if ch_live:
             cnt["cell/meaningful" if CTX_CELL.search(line) else "cell/incidental"] += 1
-        for c, s, p in pair_by_rec:
+            for c in ch_live:
+                lens["len%d" % len(c)] += 1
+        for c, s_, p in pair_by_rec:
             if all(x in low for x in p):
-                full = (c is not None and c in ch) or bool(s and (s & sh))
+                full = (c is not None and c in ch_live) or bool(s_ and (s_ & sh_live))
                 cnt["pair/meaningful" if full else "pair/incidental"] += 1
-    return cnt
+    return cnt, keys
 
 
+lens = collections.Counter()
 cache = {}
+CONTROL = set()
 
 
-def scan_blob(spec):
+def scan_blob(spec, ctrl=True):
     sha, data = b.get(spec)
     if sha is None:
         return None, None
@@ -202,16 +256,17 @@ def scan_blob(spec):
     if b"\0" in data[:8000]:
         cache[sha] = None
         return sha, None
-    cache[sha] = scan(data.decode("utf-8", "replace"))
+    cache[sha] = scan(data.decode("utf-8", "replace"), CONTROL if ctrl else None)[0]
     return sha, cache[sha]
 
 
 KINDS = ("seed", "cell", "pair", "digest")
+CTRL_TREE = "58b6115"
 
 
 def fmt(c):
-    return " ".join("%s=%d/%d" % (k, c.get(k + "/meaningful", 0), c.get(k + "/incidental", 0))
-                    for k in KINDS)
+    return " ".join("%s=%d/%d/%d" % (k, c.get(k + "/meaningful", 0), c.get(k + "/incidental", 0),
+                                      c.get(k + "/control", 0)) for k in KINDS)
 
 
 groups = collections.OrderedDict()
@@ -240,6 +295,21 @@ def ls(ref, prefix=None):
     out = git("ls-tree", "-r", "--name-only", ref, *([prefix] if prefix else []))
     return [x for x in out.decode().splitlines() if x]
 
+
+
+# control pass: tree at the frozen commit (parent of the seal) cannot contain H7
+ctrl_files = 0
+for p_ in ls(CTRL_TREE):
+    sha_, data_ = b.get(f"{CTRL_TREE}:{p_}")
+    if data_ is None or b"\0" in data_[:8000]:
+        continue
+    ctrl_files += 1
+    CONTROL.update(scan(data_.decode("utf-8", "replace"), None)[1])
+print("control tree %s: text files=%d, identifiers that also occur there: seeds=%d cells=%d"
+      % (CTRL_TREE, ctrl_files, sum(1 for k in CONTROL if k[0] == "s"),
+         sum(1 for k in CONTROL if k[0] == "c")))
+cache.clear()
+lens.clear()
 
 run_files("1 E1-P files @f05a7ab", "f05a7ab",
           [ORCH + "proposals/E1-revised.md", ORCH + "reports/E1-P-eval.md"])
@@ -274,7 +344,7 @@ for line in refs:
     run_files("5 branches (changed files vs merge-base)", name, changed)
 
 print("branch tips scanned (distinct): %d" % nbranch)
-print("\nformat: kind=meaningful/incidental")
+print("\nformat: kind=meaningful/incidental/control")
 print("\nGROUP TOTALS (files scanned, files with any match, counts)")
 tot = collections.Counter()
 for g, (n, c, nh) in groups.items():
@@ -287,4 +357,5 @@ if not hits:
 for g, label, c in hits:
     print(f"  [{g[:2]}] {label} {fmt(c)}")
 mt = sum(v for k, v in tot.items() if k.endswith("/meaningful"))
+print("meaningful cell hits by tuple length: %s" % dict(sorted(lens.items())))
 print("\nTOTAL MEANINGFUL MATCHES: %d" % mt)
