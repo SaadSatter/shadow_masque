@@ -24,7 +24,10 @@ other name is refused), and ONE H7 claim is allowed per sealed file, for any wei
 claim is refused unless an owner-authorisation token file is present (`H7.second_claim_authorisation.json`
 at the repository root, untracked), and the refusal says that the earlier result must be disclosed with
 any later claim. The reference is reported as a "symmetry reference"; the decision rule is untouched.
-The ledger key is the lower-case SHA-256 the loader computes from the weights bytes, never the
+E1-I-T2 (decision #203): that token must name the candidate's weights SHA-256 and the sealed file's
+SHA-256, cite a recorded decision id, and is single use: the claim line carries its digest and the
+file is moved aside in the same step (put back if the line cannot be written). No claim is
+authorised now. The ledger key is the lower-case SHA-256 the loader computes from the weights bytes, never the
 operator's string, so an upper-case copy of the hash is the same policy (F1).
 Every refusal is appended to `<ledger stem>.refusals.jsonl` beside the ledger.
 
@@ -40,6 +43,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import time
@@ -211,6 +216,91 @@ def read_owner_token(path) -> dict | None:
     return {**{k: data[k] for k in TOKEN_FIELDS}, "sha256": hashlib.sha256(raw).hexdigest()}
 
 
+# ---------------------------------------------------------------------------- second-claim token (E1-I-T2, #203)
+def _hex64(value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    v = value.strip().lower()
+    return v if len(v) == 64 and all(c in "0123456789abcdef" for c in v) else None
+
+
+def _decision_id(value) -> str | None:
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        return None
+    v = str(value).strip().lstrip("#").strip()
+    return v if v.isdigit() else None
+
+
+def decision_recorded(decision_id: str, files=None) -> bool:
+    """True if a decision row `| <id> |` is in one of the decision records (default
+    docs/final/orchestration/DECISIONS-*.md)."""
+    paths = (sorted((ROOT / "docs" / "final" / "orchestration").glob("DECISIONS-*.md"))
+             if files is None else [Path(f) for f in files])
+    pattern = re.compile(rf"^\|\s*{re.escape(str(decision_id))}\s*\|", re.MULTILINE)
+    for path in paths:
+        try:
+            if pattern.search(path.read_text()):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _second_claim_refusal(why: str, earlier: list) -> H7Error:
+    prior = "; ".join(f"run {e.get('run_id')}, policy {str(e.get('policy_key'))[:16]}" for e in earlier)
+    return H7Error(f"H7 second claim refused: {why}. This sealed file already carries a claim ({prior}). "
+                   "One H7 claim for one final frozen candidate (D6); a later claim needs the owner's "
+                   "single-use token file naming the candidate's weights SHA-256, the sealed artifact's "
+                   "SHA-256 and a recorded decision id, and any later claim must disclose the earlier "
+                   "result alongside it")
+
+
+def check_second_claim_token(path, *, policy_key: str, sealed_sha256: str, ledger_lines: list,
+                             earlier: list, decision_files=None) -> dict:
+    """The validated token (with its digest) or H7Error. Reads the token only; consumes nothing."""
+    try:
+        raw = Path(path).read_bytes()
+        data = json.loads(raw)
+    except (OSError, ValueError, TypeError):
+        raise _second_claim_refusal("no readable second-claim authorisation token", earlier) from None
+    digest = hashlib.sha256(raw).hexdigest()
+    used = [x for x in ledger_lines if isinstance(x.get("owner_token"), dict)
+            and x["owner_token"].get("sha256") == digest]
+    if used:
+        raise _second_claim_refusal(f"this token was already used (run {used[0].get('run_id')})", earlier)
+    if not isinstance(data, dict):
+        raise _second_claim_refusal("the token is not a JSON object", earlier)
+    bad = [k for k in TOKEN_FIELDS if not (isinstance(data.get(k), str) and data[k].strip())]
+    weights, sealed, decision = (_hex64(data.get("weights_sha256")), _hex64(data.get("sealed_sha256")),
+                                 _decision_id(data.get("decision_id")))
+    bad += [k for k, v in (("weights_sha256", weights), ("sealed_sha256", sealed),
+                           ("decision_id", decision)) if v is None]
+    if bad:
+        raise _second_claim_refusal(f"the token is missing or has invalid fields: {', '.join(bad)}", earlier)
+    if weights != policy_key:
+        raise _second_claim_refusal("the token names other weights than the candidate "
+                                    f"(token weights {weights[:16]}..., candidate {policy_key[:16]}...)", earlier)
+    if sealed != sealed_sha256:
+        raise _second_claim_refusal("the token names another sealed artifact "
+                                    f"(token {sealed[:16]}..., this file {sealed_sha256[:16]}...)", earlier)
+    if not decision_recorded(decision, decision_files):
+        raise _second_claim_refusal(f"decision {decision} is not recorded in the decision files", earlier)
+    return {**{k: data[k] for k in TOKEN_FIELDS}, "weights_sha256": weights, "sealed_sha256": sealed,
+            "decision_id": decision, "sha256": digest}
+
+
+def consume_token(path, digest: str) -> Path:
+    """Atomically move the token out of use (os.replace: one racer wins) and check it is the file that
+    was validated. Returns the consumed path."""
+    path = Path(path)
+    consumed = path.with_name(f"{path.name}.consumed-{digest[:16]}")
+    os.replace(path, consumed)
+    if hashlib.sha256(consumed.read_bytes()).hexdigest() != digest:
+        os.replace(consumed, path)
+        raise H7Error("H7 second claim refused: the token file changed after it was checked")
+    return consumed
+
+
 # ---------------------------------------------------------------------------- the run
 def _game(start_id: str, seat: str, row: dict | None, policy: bool) -> dict:
     """One decision row: the result seen from `seat`; anything that is not a finished win, draw or
@@ -232,7 +322,8 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
            seed_key: bytes, key_id: str, git: dict, trial_runner=suite.run_trial,
            seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY,
            frozen_commit_path=None, repo_root=ROOT, opponent: str = controllers.H7_OPPONENT,
-           owner_token_path=None, guard_ledger_path=None, guard_frozen_path=None) -> dict:
+           owner_token_path=None, guard_ledger_path=None, guard_frozen_path=None,
+           second_claim_token_path=None, decision_files=None) -> dict:
     ledger_path, out_dir = Path(ledger_path), Path(out_dir)
     policy_key = str(policy_key).strip().lower()      # one canonical key (F1)
     info = {"policy_key": policy_key, "commit": git.get("commit")}
@@ -258,9 +349,17 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
                               f"file (run {line.get('run_id')}); one run per policy, no rerun")
         earlier = [line for line in all_lines
                    if line.get("h7_sha256") == h7_sha and line.get("status") == "claimed"]
-        if earlier:                                           # D6: one claim per sealed file
-            token = read_owner_token(owner_token_path if owner_token_path is not None
-                                     else DEFAULT_OWNER_TOKEN)
+        token_file = None
+        if earlier and owner_token_path is None:             # D6 + E1-I-T2 (#203): the strict token
+            token_file = Path(second_claim_token_path if second_claim_token_path is not None
+                              else DEFAULT_OWNER_TOKEN)
+            token = check_second_claim_token(token_file, policy_key=policy_key, sealed_sha256=h7_sha,
+                                             ledger_lines=all_lines, earlier=earlier,
+                                             decision_files=decision_files)
+            extra = {"second_claim": True, "earlier_runs": [e.get("run_id") for e in earlier],
+                     "owner_token": token}
+        elif earlier:        # legacy three-field token: only for a caller that passes owner_token_path
+            token = read_owner_token(owner_token_path)
             if token is None:
                 prior = "; ".join(f"run {e.get('run_id')}, policy {str(e.get('policy_key'))[:16]}"
                                   for e in earlier)
@@ -286,11 +385,27 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
         raise
 
     run_id = suite.new_run_id() + "-h7"
-    _append(ledger_path, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
-                          **info, **extra})                                   # before the first game
-    if guard_ledger is not None:
-        _append(guard_ledger, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
-                               **info, **extra})
+    # The token is taken out of use and the claim line (which carries its digest) is written as one
+    # step: if the line cannot be written, the token is put back (E1-I-T2). The ledger is append-only,
+    # so the original claim stays.
+    consumed = None
+    if token_file is not None:
+        try:
+            consumed = consume_token(token_file, extra["owner_token"]["sha256"])
+        except (OSError, H7Error) as exc:
+            _append(refusals_path(ledger_path), {"status": "refused", "reason": f"token not consumable: {exc}",
+                                                 "refused_at_unix": int(time.time()), **info})
+            raise H7Error(f"H7 second claim refused: the token could not be consumed ({exc})") from exc
+    try:
+        _append(ledger_path, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
+                              **info, **extra})                               # before the first game
+        if guard_ledger is not None:
+            _append(guard_ledger, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
+                                   **info, **extra})
+    except BaseException:
+        if consumed is not None:
+            os.replace(consumed, token_file)
+        raise
 
     limits = VersusLimits(timeout_s=TIMEOUT_S)
     trial_rows: list[dict] = []

@@ -297,11 +297,16 @@ def test_the_ledger_is_checked_before_the_tree_so_the_refusal_says_why(tmp_path)
                  trial_runner=fake_runner({}))
 
 
-def test_a_different_policy_may_still_run(tmp_path):
+def test_a_different_policy_is_refused_after_the_sealed_evaluation_is_consumed(tmp_path):
+    """Decision #203 (E1-I-T2): the first claim consumes the sealed evaluation (D6); a different
+    policy is refused and writes no second claim line."""
     R.run_h7(**kwargs(tmp_path), trial_runner=fake_runner({}))
-    R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "run2"),
-             trial_runner=fake_runner({}))
-    assert len((tmp_path / "ledger.jsonl").read_text().splitlines()) == 2
+    log: list = []
+    with pytest.raises(R.H7Error, match="second claim"):
+        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "run2"),
+                 trial_runner=fake_runner({}, log))
+    assert log == []
+    assert len((tmp_path / "ledger.jsonl").read_text().splitlines()) == 1
 
 
 def test_a_dirty_or_unknown_tree_is_refused_and_recorded_without_using_the_claim(tmp_path):
