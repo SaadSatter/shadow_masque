@@ -19,6 +19,8 @@ from __future__ import annotations
 
 from collections import Counter
 
+import numpy as np
+
 from agents.rl.encoder import MACRO_SLOTS
 
 EVERY = 6
@@ -30,6 +32,9 @@ class EpisodeProbe:
     def __init__(self) -> None:
         self.decisions = 0
         self.first_sight = None          # decision index (1-based) of the first undisguised rival in view
+        self.last_sight = None           # M3-F: decision index of the most recent sighting
+        self.in_view = 0                 # M3-F: decisions with an undisguised rival in view
+        self.unseen_run = self.max_unseen_run = 0   # M3-F: consecutive decisions without one
         self.ent_sum = 0.0
         self.ent_n = 0
         self.last_pos = None
@@ -44,8 +49,15 @@ class EpisodeProbe:
     def see(self, obs) -> None:
         self.decisions += 1
         me = obs["me"]
-        if self.first_sight is None and any(f["kind"] == "rival" for f in obs["figures"]):
-            self.first_sight = self.decisions
+        if any(f["kind"] == "rival" for f in obs["figures"]):
+            if self.first_sight is None:
+                self.first_sight = self.decisions
+            self.last_sight = self.decisions
+            self.in_view += 1
+            self.unseen_run = 0
+        else:
+            self.unseen_run += 1
+            self.max_unseen_run = max(self.max_unseen_run, self.unseen_run)
         pos = (tuple(obs.get("view") or ()), me["row"], me["col"])
         self.pos_set.add(pos)
         if pos == self.last_pos:
@@ -76,6 +88,8 @@ class EpisodeProbe:
         return {"decisions": self.decisions, "choices": self.ent_n,
                 "mean_entropy": (self.ent_sum / self.ent_n) if self.ent_n else None,
                 "first_rival_sight_decision": self.first_sight,
+                "last_rival_sight_decision": self.last_sight, "rival_in_view_decisions": self.in_view,
+                "max_unseen_gap_decisions": self.max_unseen_run,
                 "distinct_positions": len(self.pos_set), "same_position_decisions": self.same_pos_total,
                 "max_same_position_run": self.max_same_pos_run, "max_same_macro_run": self.max_macro_run,
                 "disguise_gained": int(self.disguise_gained), "armed_gained": int(self.armed_gained),
@@ -95,11 +109,20 @@ def episode_record(ep: dict, pair: int, seat: str, group: str) -> dict:
     else:
         end = "win" if t > 0 else "loss"
     sight = d.get("first_rival_sight_decision")
+    last = d.get("last_rival_sight_decision")
+    gap = d.get("max_unseen_gap_decisions")
+    n_dec = d.get("decisions")
+    first = d.get("learner_first")
+    slot = "unknown" if first is None else "first" if first else "second"
     rec = {k: v for k, v in d.items() if k != "shaping"}
     rec.update({"opponent": ep["opponent"], "pair": pair, "group": group, "seat": seat,
                 "result": "win" if t > 0 else "loss" if t < 0 else "draw", "end": end,
                 "steps": len(ep["actions"]), "frames": ep["frames"], "actions": Counter(ep["actions"]),
-                "seen_rival": sight is not None,
+                "seen_rival": sight is not None, "slot": slot,
+                "frames_since_rival_seen": None if last is None else ep["frames"] - (last - 1) * EVERY,
+                "max_unseen_gap_frames": None if gap is None else gap * EVERY,
+                "rival_in_view_share": (round(d["rival_in_view_decisions"] / n_dec, 4)
+                                        if n_dec and "rival_in_view_decisions" in d else None),
                 "first_rival_sight_frame": None if sight is None else (sight - 1) * EVERY,
                 "sight_to_end_frames": None if sight is None else ep["frames"] - (sight - 1) * EVERY,
                 "shaping": d.get("shaping", {})})
@@ -111,6 +134,16 @@ def _mean(xs):
     return round(sum(xs) / len(xs), 4) if xs else None
 
 
+def dist(xs) -> dict | None:
+    """Descriptive distribution (n, min, quartiles, max, mean) of the non-missing values."""
+    xs = sorted(x for x in xs if x is not None)
+    if not xs:
+        return None
+    q = np.percentile(xs, [25, 50, 75])
+    return {"n": len(xs), "min": xs[0], "p25": round(float(q[0]), 1), "median": round(float(q[1]), 1),
+            "p75": round(float(q[2]), 1), "max": xs[-1], "mean": round(sum(xs) / len(xs), 1)}
+
+
 def cell(recs: list[dict], detail: bool) -> dict:
     n = len(recs)
     out = {"n": n,
@@ -119,7 +152,12 @@ def cell(recs: list[dict], detail: bool) -> dict:
            "losses": sum(r["result"] == "loss" for r in recs),
            "mean_steps": _mean(r["steps"] for r in recs), "mean_frames": _mean(r["frames"] for r in recs),
            "ends": dict(sorted(Counter(r["end"] for r in recs).items())),
-           "no_rival_sight_time_up": sum(r["end"] == "time_up" and not r["seen_rival"] for r in recs)}
+           "no_rival_sight_time_up": sum(r["end"] == "time_up" and not r["seen_rival"] for r in recs),
+           # M3-F. Stalemate = `draw:time_up` only; the runner's max_frames abort is counted apart
+           # (both are "draws" in W/D/L). time_up_after_sight closes the N3 blind spot above.
+           "stalemates": sum(r["end"] == "time_up" for r in recs),
+           "aborts": sum(r["end"] == "aborted" for r in recs),
+           "time_up_after_sight": sum(r["end"] == "time_up" and r["seen_rival"] for r in recs)}
     if detail and n:
         hist = Counter()
         for r in recs:
@@ -129,6 +167,9 @@ def cell(recs: list[dict], detail: bool) -> dict:
         out["wait_share"] = round(sum(c for a, c in hist.items() if MACRO_SLOTS[a] == "WAIT") / total, 4)
         sight = [r for r in recs if r["seen_rival"]]
         out["seen_rival_episodes"] = len(sight)
+        out["frames_since_rival_seen"] = dist(r["frames_since_rival_seen"] for r in recs)
+        out["max_unseen_gap_frames"] = dist(r["max_unseen_gap_frames"] for r in recs)
+        out["mean_rival_in_view_share"] = _mean(r["rival_in_view_share"] for r in recs)
         out["mean_first_rival_sight_frame"] = _mean(r["first_rival_sight_frame"] for r in sight)
         out["mean_sight_to_end_frames"] = _mean(r["sight_to_end_frames"] for r in sight)
         for k in ("mean_entropy", "distinct_positions", "same_position_decisions",
@@ -154,8 +195,20 @@ def aggregate(recs: list[dict], by_pair: bool = False) -> dict:
     pairs = sorted({(r["opponent"], r["group"]) for r in recs})
     out = {"all": cell(recs, True), "by_opponent": _by(recs, "opponent", True),
            "by_group": _by(recs, "group"), "by_seat": _by(recs, "seat"),
+           "by_slot": _by(recs, "slot"),
            "by_opponent_group": {f"{o}|{g}": cell([r for r in recs if r["opponent"] == o and r["group"] == g], False)
                                  for o, g in pairs}}
     if by_pair:
         out["by_pair"] = _by(recs, "pair")
+        out["by_pair_slot"] = {f"{p}|{o}": cell([r for r in recs if r["pair"] == p and r["slot"] == o], False)
+                                for p, o in sorted({(r["pair"], r["slot"]) for r in recs})}
     return out
+
+
+def duplicate_label(recs: list[dict]) -> dict:
+    """E1 rule E1-1. Greedy play against the scripted baseline is deterministic, so a game repeated
+    on the same (pair, seat, start slot) is a duplicate, not independent evidence."""
+    combos = {(r["pair"], r["seat"], r["slot"]) for r in recs}
+    return {"games": len(recs), "distinct_combos": len(combos), "repeated_games": len(recs) - len(combos),
+            "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed "
+                    "are duplicates, not independent evidence"}

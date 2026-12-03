@@ -61,7 +61,7 @@ class TrainConfig:
     shaping: bool = True
     fail_on_policy_error: bool = True      # decision #47; False only for diagnosis
     diagnostics: bool = True               # M3: extra `diag` log key; logging only, no RNG, no reward
-    broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never
+    broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never (sealed default)
     broad_eval_seeds: int = 2              # seeds per distinct combo (64 combos) in a wider eval
     opponent_mix: tuple = ()               # M2 hook: ((kind, weight), ...); () = the sealed snapshot_prob rule
     #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS only (nothing else is wired).
@@ -305,13 +305,17 @@ def train(cfg: TrainConfig) -> dict:
                 # policy, all opponents); greedy = the per-update argmax eval above (baseline).
                 extra["diag"] = {"stochastic_train": diag.aggregate(_records(eps, range(base, base + len(eps))))}
                 if ev is not None:
-                    extra["diag"]["greedy_eval"] = diag.aggregate(_records(evs, range(len(evs))))
+                    grecs = _records(evs, range(len(evs)))
+                    extra["diag"]["greedy_eval"] = diag.aggregate(grecs)
+                    extra["diag"]["greedy_eval"]["duplicates"] = diag.duplicate_label(grecs)
                 if cfg.broad_eval_every and update % cfg.broad_eval_every == 0:
                     btasks, bidx = broad_eval_tasks(params, cfg.broad_eval_seeds, cfg.max_frames)
                     bevs = mapper([dict(t, diagnostics=True) for t in btasks])
                     berrs = _error_total(bevs)
                     eval_errs += berrs
-                    extra["diag"]["broad_greedy_eval"] = diag.aggregate(_records(bevs, bidx), by_pair=True)
+                    brecs = _records(bevs, bidx)
+                    extra["diag"]["broad_greedy_eval"] = diag.aggregate(brecs, by_pair=True)
+                    extra["diag"]["broad_greedy_eval"]["duplicates"] = diag.duplicate_label(brecs)
                     extra["diag"]["broad_greedy_eval"]["policy_errors"] = berrs
             row = {"update": update, "steps": steps, "episodes": episodes,
                    "mean_return": float(np.mean(returns)),
