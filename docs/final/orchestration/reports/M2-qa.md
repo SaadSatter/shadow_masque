@@ -50,7 +50,7 @@ Results: `pytest -q tests/test_M2_qa_independent.py` 34 passed; `tests/test_M2_o
 | Failing tests first | Not re-verified | author states 19 failed before; not reproducible without editing the code |
 
 ## Findings
-- [minor, unverified-as-defect] `tools/rl/train.py` `main()`: validation runs inside `train()` and only `TrainingError` is caught, so a bad CLI value (for example `--snapshot-prob 2`) ends in a ValueError traceback after `config.json`... actually before it: `validate_sampling` is the first line of `train()`, so no files are written. Exit is still a traceback, not a clean message. Cosmetic.
+- [cosmetic] `tools/rl/train.py` `main()`: a bad CLI value (for example `--snapshot-prob 2`) ends in a ValueError traceback, not a clean message, because only `TrainingError` is caught. `validate_sampling` is the first line of `train()`, so no files are written first. Reproduce: `python -m tools.rl.train --snapshot-prob 2`.
 - [note] `config_from_args` does not validate; `--opponent-mix baseline-disguise=1` parses and fails at `train()`. Fine, but a pre-flight check would fail faster.
 - [note] The `snapshot_prob` rule is ignored when `opponent_mix` is set (mix replaces it). Documented by the author; Gate 2 should keep it in mind.
 - [note] `nan` for `--snapshot-prob` is rejected by the range check (tested).
