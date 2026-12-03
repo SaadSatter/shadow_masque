@@ -49,7 +49,6 @@ def test_sealed_files_only_passes(tmp_path):
     assert R.check_frozen(frozen_file(tmp_path, frozen), repo) == frozen
 
 
-@pytest.mark.xfail(strict=True, reason="QA-F1 check_frozen follows renames")
 def test_rename_of_evaluator_onto_an_allowed_name_is_still_refused(tmp_path):
     """git diff --name-only follows renames by default (diff.renames), so moving the evaluator
     onto an allowed path would list only the allowed new name."""
@@ -115,7 +114,6 @@ def test_real_cli_always_passes_the_default_frozen_file(monkeypatch, tmp_path):
     assert seen["frozen_commit_path"] == R.DEFAULT_FROZEN
 
 
-@pytest.mark.xfail(strict=True, reason="QA-F2 --test-paths with default paths skips the frozen check")
 def test_test_paths_flag_with_default_paths_must_not_skip_the_frozen_check(monkeypatch, tmp_path):
     """--test-paths is for non-default paths. Given with the default (real) paths it must not turn
     the frozen-commit guard off for the real sealed H7."""
