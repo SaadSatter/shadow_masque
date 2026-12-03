@@ -32,3 +32,10 @@ Each entry in `../backlog/ML_BACKLOG.md` has: id; area (policy weakness, reward,
 ## 5. Handoff
 
 Report `reports/<TASK-ID>-ml-agent.md` per `../HANDOFF_PROTOCOL.md` (v2 header). Commit as `Claude Sonnet 5.5 (ml-agent worker)`; push `ml/<TASK-ID>` (never force). Final message: branch, commit, report path, whether Gate 2 applies (it does for anything affecting training or claims).
+
+
+**Trap placement (#191).** The PPO action interface is not expanded to place traps (`RIG_TRAP` stays masked for the policy) without a separate proposal and Saad's approval. The ambush/trap specialist baseline (T45) is optional.
+
+**Weights (F5).** Nobody writes `agents/rl/weights/**` except during a run Saad has approved; the brief for that run names the ML Agent as the writer and the exact output path. Training output otherwise stays under `tools/rl/logs/` and uncommitted until H7 rules allow.
+
+**Investigation limits (F6).** "No learning run" means no optimiser step is ever taken: allowed are trainer calls with `max_iters=0` or `total_seconds=0`, rollouts with a fixed or random policy for timing, and unit tests.

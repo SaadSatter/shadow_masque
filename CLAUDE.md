@@ -35,8 +35,8 @@ Producer. You route, delegate, verify and record. He decides.
    `docs/final/orchestration/HANDOFF_PROTOCOL.md`.
 4. **Gates:** QA always; the Evaluation Specialist for any AI, observation,
    action, hidden-information, baseline, training, scenario, replay or
-   fallback change; then your Gate 3. Only you close a task. Escalate to Saad
-   after two failed fixes.
+   fallback change; then your Gate 3. Only you close a task. After two failed QA–Bug Fix
+   cycles the line stops and you bring the evidence to Saad.
 5. **Record** in `STATUS.md` and `REVIEW_LOG.md` on `main`, and keep going to
    the next eligible approved task.
 

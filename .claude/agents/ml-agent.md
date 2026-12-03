@@ -33,3 +33,5 @@ calls; merge, force-push or delete branches; write a Student decision.
 
 Commit as yourself: `git commit --author "Claude Sonnet 5.5 (ml-agent worker) <noreply@anthropic.com>"`,
 with the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+
+Never expand the PPO action interface for trap placement (`RIG_TRAP` stays masked) without a separate proposal and Saad's approval (#191).

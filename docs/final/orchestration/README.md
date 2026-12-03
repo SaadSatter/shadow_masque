@@ -23,6 +23,8 @@ These are **orchestration** files, not course `team` role files. See
 | --- | --- | --- | --- | --- |
 | Production Orchestrator | main session | `claude-opus-5-5` | `.claude/agents/orchestrator.md` | `agents/orchestrator.md` |
 | `tech-lead` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/tech-lead.md` | `agents/tech-lead.md` |
+| `ml-agent` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/ml-agent.md` | `agents/ml-agent.md` |
+| `bug-fix` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/bug-fix.md` | `agents/bug-fix.md` |
 | `qa` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/qa.md` | `agents/qa.md` |
 | `evaluation-specialist` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/evaluation-specialist.md` | `agents/evaluation-specialist.md` |
 | `requirements-auditor` | worker, own worktree, read-only | `claude-sonnet-5-5` | `.claude/agents/requirements-auditor.md` | `agents/requirements-auditor.md` |

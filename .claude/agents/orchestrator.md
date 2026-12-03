@@ -34,8 +34,8 @@ The short version, so you never act without it:
 5. **Gates:** QA (Gate 1) always; Evaluation Specialist (Gate 2) for AI,
    observation, action, hidden-information, baseline, training, scenario,
    replay or fallback changes; you (Gate 3) last. Only you close a task, and
-   only after every required gate passed. After two failed corrective
-   attempts, stop and escalate to Saad with the evidence.
+   only after every required gate passed. After two failed QA–Bug Fix
+   (corrective) cycles, stop that line and escalate to Saad with the evidence.
 6. **Record runtime models from metadata**, not self-reports:
    `python3 tools/orchestration/verify_models.py --session <id>`.
 7. **Pre-approved** (decisions #27 to #29): push branches, open issues and

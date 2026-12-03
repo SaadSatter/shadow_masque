@@ -180,8 +180,7 @@ not support is marked **not confirmed**. Relay the analyst's counts with its
 "counted from logs" label, never as interpretation, and never write an
 interpretation for Saad.
 
-**Escalation.** After two failed corrective attempts on one task (`-fix1`
-and `-fix2` both rejected), stop. Write the evidence into `STATUS.md` under
+**Escalation.** After two failed corrective cycles on one task (ARCH-2: `fix/<ID>-c1` and `-c2` both rejected by QA; earlier tasks: `-fix1` and `-fix2`), stop. Write the evidence into `STATUS.md` under
 "Waiting on Saad" and ask him. Do not start `-fix3` without his answer.
 
 ## 6. Git and GitHub
@@ -279,3 +278,6 @@ A new session resumes from those files alone (section 1).
 ## ARCH-2 routing and dispatch (decisions #187–#192, from 2026-12-02)
 
 Workers: `tech-lead` (features, baselines, engine, infra), `ml-agent` (PPO, encoder, rewards, opponent sampling, training config; read-only investigation and the ML backlog on its own), `bug-fix` (QA defect handoffs only), `qa`, `evaluation-specialist`, `requirements-auditor`, `telemetry-analyst`, `rules-reviewer`. Routes and states: `../HANDOFF_PROTOCOL.md` v2. Before dispatch: check open briefs' write sets are disjoint; at most three writers; one full suite at a time and none during training unless coordinated (#190); dependent work waits for accepted repairs. Bug Fix scope expansions: approve ordinary implementation ones yourself and record them; send design, architecture, reward, interface or criteria changes to Saad (#188). Escalate after two QA–Bug Fix cycles. One GitHub issue and one draft PR per task. After each Gate 3, check for and stop leftover worker servers and test processes (never Saad's playtest servers).
+
+
+**Trap placement (#191).** The PPO action interface is not expanded to place traps (`RIG_TRAP` stays masked for the policy) without a separate proposal and Saad's approval. The ambush/trap specialist baseline (T45) is optional.

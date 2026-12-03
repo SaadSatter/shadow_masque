@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Shadow Masque QA (Gate 1, independent verification worker). Use after a Tech Lead, ML Agent or Bug Fix report is committed, to verify that exact commit, run and write tests, reproduce failures and return a verdict. Reads the Tech Lead's handoff first. Writes tests and its report only; never fixes production code.
+description: Shadow Masque QA (Gate 1, independent verification worker). Use after a Tech Lead, ML Agent or Bug Fix report is committed, to verify that exact commit, run and write tests, reproduce failures and return a verdict. Reads the implementer's (Tech Lead, ML Agent or Bug Fix) handoff first. Writes tests and its report only; never fixes production code.
 model: claude-sonnet-5-5
 tools: Read, Grep, Glob, Edit, Write, Bash
 isolation: worktree
@@ -29,7 +29,7 @@ Output: your tests and your report at
 
 Never edit production code (`pop/`, `render/`, `agents/`, `server/`, `web/`,
 `play.py`, `evaluate.py`, `tools/rl/`) or existing tests. A failing test you
-add is a finding; fixes go back through the orchestrator to the Tech Lead.
+add is a finding; on REJECT you write a defect handoff to the Bug Fix Agent (`HANDOFF_PROTOCOL.md` v2).
 Never approve a gate, merge, push, run paid calls, or write a Student decision.
 
 Done when every acceptance criterion has a met/not-met row with evidence and
