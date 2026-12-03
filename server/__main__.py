@@ -13,6 +13,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from agents.modes import RIVAL_IDS
+
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -101,8 +103,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--host", default="0.0.0.0")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--rival", choices=("none", "baseline", "ai"), default="none",
-                    help="the default room: baseline or ai: the server plays seat B (one human "
+    ap.add_argument("--rival", choices=("none",) + RIVAL_IDS, default="none",
+                    help="the default room: baseline, baseline-disguise or ai: the server plays seat B (one human "
                          "can test alone). The room creator can pick any mode on the page.")
     ap.add_argument("--neutral", action="store_true",
                     help="label the AI seat just \"Rival\" (blind playtests)")

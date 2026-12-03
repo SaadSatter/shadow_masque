@@ -43,11 +43,17 @@ MODES: tuple[Mode, ...] = (
     Mode("human", "Human vs Human", False),
 )
 MODE_IDS: tuple[str, ...] = tuple(m.id for m in MODES)
+# T43: scripted rivals that can be chosen by name (`--rival`, `?play=`, `make_controller`) but are
+# not menu modes: the menu, the manifest and MODE_IDS stay the three of T22.
+EXTRA_RIVALS: tuple[Mode, ...] = (
+    Mode("baseline-disguise", "Baseline, disguise specialist (scripted)", True),
+)
+RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
 
 
 def get(mode_id: str) -> Mode:
-    for m in MODES:
+    for m in MODES + EXTRA_RIVALS:
         if m.id == mode_id:
             return m
     raise ModeError(f"unknown mode {mode_id!r}; choose one of {', '.join(MODE_IDS)}")
@@ -121,6 +127,9 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
     if m.id == "baseline":
         from agents.versus_baseline import make_baseline
         return make_baseline()
+    if m.id == "baseline-disguise":
+        from agents.disguise_baseline import make_disguise_baseline
+        return make_disguise_baseline()
     policy = _policy()
     path = Path(weights) if weights is not None else Path(policy.SHIPPED_WEIGHTS)
     if not path.is_file():
