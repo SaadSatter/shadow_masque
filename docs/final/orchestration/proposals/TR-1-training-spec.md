@@ -21,9 +21,9 @@ uv run --frozen --extra play --extra train python -m tools.rl.train \
 | Substitution | a drawn `snapshot` with an empty pool is played by baseline-4; weights never renormalised | #204, `NO_SNAPSHOT_RULE` in `tools/rl/train.py` |
 | Broad greedy eval | every 25 updates, 1 fixed dev seed (901000) | #202, #203 (M3-F) |
 | Workers | 2 | #197 |
-| Seed | 0 | [P] same as run 1 (#183) |
+| Seed | 0 | [A] #183 (Saad: seed 0); confirmed by the evaluation specialist (`reports/TR-1-eval.md@7fda35f`) |
 | Runtime cap | 5,100 s (`total_seconds`), a ceiling not a target; checked between updates, so one update plus the final check may overshoot | #183, `tools/rl/completion.py` `WALL_CAP_SECONDS` |
-| Output directory | `tools/rl/logs/scroll-run-2` | [P] naming only. **`tools/rl/logs/` is not in `.gitignore` (checked with `git check-ignore`), so the output must stay uncommitted** (ml-agent rule) |
+| Output directory | `tools/rl/logs/scroll-run-2` | [P] the only new item in this row: the folder name. **`tools/rl/logs/` is not in `.gitignore` (checked with `git check-ignore`), so the output must stay uncommitted** (ml-agent rule) |
 | Not set | `--no-shaping`, `--no-diagnostics` | defaults; the parser has no max-iters flag, so the cap is the stop |
 
 **Settings at sealed defaults** (from `TrainConfig` in `tools/rl/train.py`; the `config.json` of a zero-update call confirmed them):
@@ -72,11 +72,13 @@ An untrained learner plays short games (mean 705 frames of up to 3,600). A train
 
 | Per-update cost | Updates | Basis |
 | --- | --- | --- |
-| 1.0 s | about 5,000 | lower bound, untrained rollouts only |
+| 1.0 s | about 5,000 without the broad pass; **about 4,600 with it** (1.11 s per update: 0.78 + 0.22 + 0.11) | an upper bound on updates (lower bound on cost, untrained rollouts only); do not quote it as an expectation |
 | 3.06 s | about 1,670 (about 1,500 to 1,620 after broad overhead) | run 1 rate |
 | 7 s | about 730 (about 660 to 710 after broad overhead) | M3 estimate |
 
-Every case clears the floor of 100 updates. A real figure comes from the run's own `elapsed_s`. The self-play share is unavailable only for the first 5 updates (`snapshot_every` 5). A better throughput basis needs a short run with optimiser steps, which this task may not do.
+Every case clears the floor of 100 updates. Revision r1 (`TR-1-eval.md@7fda35f`): the 1.0 s row is an upper bound on the updates, about 4,600 once the broad pass is included.
+
+**Where the cap is checked.** `total_seconds` is tested only at the top of the loop, between updates (`time.time() - t0 >= cfg.total_seconds`). The broad pass runs inside an update, so it can overshoot by one pass (2.85 s untrained; the M3 estimate for a trained policy that stalls many combos is 20 to 40 s CPU, so roughly 10 to 20 s wall on 2 workers, estimated). The 128-duel final check runs after the loop and is outside the cap entirely (9.5 s total with export, untrained; longer for a trained policy, unmeasured). Run 1 overshot its 4,800 s cap by 12.6 s (4,812.6 s). Margin to the 5,400 s course cap (90 minutes) is 300 s on paper: one last update (3 to 7 s), one broad pass (up to roughly 40 s) and the final check (about 10 s untrained, unmeasured trained, 128 full duels) leave an expected total of roughly 5,130 to 5,200 s. **Recommendation [P]:** keep 5,100 s. It is the approved #183 value, the expected overshoot is well inside the 300 s margin, and lowering it buys nothing but fewer updates. If Saad wants the final check's unmeasured cost covered with certainty, 5,000 s would leave 400 s; this is his call and changes an approved number, so it is not made here. Record `wall_seconds` from `summary.json` against 5,400 s. A real figure comes from the run's own `elapsed_s`. The self-play share is unavailable only for the first 5 updates (`snapshot_every` 5). A better throughput basis needs a short run with optimiser steps, which this task may not do.
 
 ## 3. Training floor and development validation criteria
 
@@ -86,12 +88,15 @@ Approved and unchanged ([A], #183; `tools/rl/completion.py`; `T28-prep-final.md`
 - Floor: at least 100 updates, at least 50,000 macro decisions, and a learning signal (mean `train_win_rate_vs_baseline` over the last 20 updates greater than over the first 20).
 - A crash, policy error, failed final check or missed floor is a result, not a retry; a second run needs a new decision.
 
+**Final-check comparability (r1).** The 128-duel final check of this run is not comparable with run 1's 120 of 128. Run 1 used 4 seeds over the 32 midterm-era combos; the current code uses `final_eval_seeds` 2 over those 32 combos plus the distinct combos of the ledge pairs (`final_check` in `tools/rl/train.py`). Do not compare the counts; comparison with the sealed policy goes through proposal 2 below under identical E1 conditions. The ledge pairs: checked in code, they are `TRAIN_STARTS` entries beyond `TUNING_STARTS`, loaded from `evaluation/t28prepdist/train_distribution.json` (rule `tr|`, T28-prep). They are **training starts** (the learner is trained on them), not validation or held-out: the summary key `final_check_vs_baseline_tuning_pure_python` says "tuning" for starts the policy trained on, so the final check is a smoke check on training starts, as RL_POLICY.md already says of run 1. They are generated to be cell-disjoint from the H7 pool (`T28-start-distribution.md`, `check_separation.py`; I did not re-run it), and `tools/rl/train.py` has no reference to `evaluation/heldout/`.
+
 Development validation (no H7): the floor, plus the M3 diagnostics already logged (`diag.greedy_eval` per update, `diag.broad_greedy_eval` per 25 updates; stalemate = `draw:time_up`, aborts separate, #202 D7) and E1-revised tables on tuning and validation scenarios (PROTOCOL-E1-revised sections 1 to 5). The 10 % divergence figure is an exploratory diagnostic, not an acceptance criterion (#204).
 
 New, **proposals for Saad [P]**:
 1. Mix-fidelity report (not a gate): requested vs played shares. At 16 episodes per update the weapon cell is 0 to 5 episodes, so read specialist numbers over windows of at least 10 updates (#204; `M5-eval.md`).
 2. No-regression report (not a gate): final greedy results against baseline-4 on tuning starts compared with the sealed run-1 policy `aa2c0dd` under the same E1 conditions. No win-rate threshold is proposed, because none is approved.
-3. Stalemate report: the `draw:time_up` share of the first and last broad greedy pass, labelled diagnostic (the 62 % figure was measured on V7, #202).
+3. Learning-signal caveat and diagnostic series (r1). The approved criterion reads `train_win_rate_vs_baseline`, which counts only episodes against `baseline` (baseline-4). Under the approved mix and substitution rule that sample changes size and difficulty: in updates 1 to 5 the pool is empty, so about 75% of episodes are baseline-4 (25% drawn plus the 50% self-play share substituted, about 12 of 16); from update 6 about 25% (about 4 of 16), so a 20-update window has about 80 baseline-4 episodes, rows can be `None`, and the late rate is noisier. The first window is therefore a larger and probably easier sample than the last, and the floor's signal check can pass or fail for reasons other than learning. The criterion is not changed (it is approved, #183). The report must show beside it the constant-opponent greedy series (`win_rate_vs_baseline_tuning`, 8 greedy episodes per update vs baseline-4, and the broad passes) over the same first-20 and last-20 windows, **labelled diagnostic, not a criterion**.
+4. Stalemate report: the `draw:time_up` share of the first and last broad greedy pass, labelled diagnostic (the 62 % figure was measured on V7, #202).
 
 ## 4. Candidate selection and checkpoint export (consistent with E1)
 
@@ -119,7 +124,7 @@ Current code logs most of this per update. **Gap for Gate 3:** `summary.json` do
 
 Provenance ([P] procedure from existing mechanisms):
 1. After Gate 3, the orchestrator integrates M4-FA and M5 into `experiment/scroll` and names one commit `C` as the run commit. This spec's code evidence is from local merge c1f7389; if `C` differs, the diff of `tools/rl/**` and `agents/rl/**` between c1f7389 and `C` must be empty or reviewed.
-2. Before the run: `git status --short` empty, `git rev-parse HEAD` equals `C`, `C` recorded in the readiness package, and the full suite on `C` (one at a time, #190) passed with the real result line recorded. The trainer writes `git rev-parse HEAD` as `commit` in `summary.json` but does not detect a dirty tree, so cleanliness is checked by hand and recorded.
+2. Before the run: **record the output of `git status --short` (it must be empty) and of `git rev-parse HEAD` in the readiness package, with the time**; after the run record `git status --short` again, which must show nothing new under `tools/rl/logs/` committed or staged (it is untracked and not ignored; it must never be added). `git status --short` empty, `git rev-parse HEAD` equals `C`, `C` recorded in the readiness package, and the full suite on `C` (one at a time, #190) passed with the real result line recorded. The trainer writes `git rev-parse HEAD` as `commit` in `summary.json` but does not detect a dirty tree, so cleanliness is checked by hand and recorded.
 3. Record with the run: `config.json`, `summary.json`, `log.jsonl`, stdout, start and end time, exit code, weights SHA-256 (as `run-1.meta` did) and the exact command line.
 4. No source edit between freeze and run end. The H7 claim and weights hash tie to `C` (`PROTOCOL-E1-revised.md` section 6, the `run_h7` frozen-commit check).
 
@@ -131,7 +136,7 @@ Rollback:
 
 ## Open items for Saad (not answered here)
 
-1. Seed 0 and the folder name `scroll-run-2` [P].
+1. The folder name `scroll-run-2` [P] (seed 0 is already approved, #183).
 2. Whether 5,100 s still stands with the broad pass on (about 3 to 10 % fewer updates), or a different cap.
 3. The three reporting proposals in section 3 and the reporter script in section 5.
 4. Whether a short timing run that includes optimiser steps is wanted (needs his approval; not done).
