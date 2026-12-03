@@ -84,7 +84,9 @@
     const n = parseInt(q.get("seed") || "0", 10);
     const seed = Number.isFinite(n) && n >= 0 ? n : 0;
     const r = q.get("rival");
-    const rival = play === "ai" ? "ai" : (r === "random" || r === "idle" ? r : "baseline");
+    const named = play === "ai" || play === "baseline-disguise" ? play
+      : (r === "baseline-disguise" ? r : null);      // T43: the disguise specialist, by name
+    const rival = named || (r === "random" || r === "idle" ? r : "baseline");
     return { mode: mode, seat: seat, seed: seed, rival: rival, neutral: q.get("label") === "neutral" };
   }
 
@@ -99,7 +101,8 @@
   // test placeholder rival. Used only to mark the current mode button.
   function currentPlay(opts) {
     if (opts.mode === "local_two_players") { return "human"; }
-    return opts.rival === "ai" || opts.rival === "baseline" ? opts.rival : null;
+    return opts.rival === "ai" || opts.rival === "baseline" || opts.rival === "baseline-disguise"
+      ? opts.rival : null;
   }
 
   // The key hints for the seat actually played (text only; the keys themselves

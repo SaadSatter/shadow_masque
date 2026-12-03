@@ -191,7 +191,7 @@ class SeatControllerRival:
 
 
 NEUTRAL_LABEL = "Rival"
-RIVALS = ("baseline", "idle", "random", "ai")
+RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise")
 
 
 def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
@@ -206,9 +206,9 @@ def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
         r = RandomRival(seed)
     elif rival == "idle":
         r = IdleRival()
-    elif rival == "ai" or (honest and rival == "baseline"):
+    elif rival in ("ai", "baseline-disguise") or (honest and rival == "baseline"):
         from agents import modes                            # shipped in game.zip
-        r = modes.make_seat_rival("ai" if rival == "ai" else "baseline")
+        r = modes.make_seat_rival(rival)
         label = r.mode_label
     else:
         from agents.versus_baseline import make_baseline    # shipped in game.zip

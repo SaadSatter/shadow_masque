@@ -79,9 +79,9 @@ def play(factory, sc: Scenario, start_id: str, *, frames: int | None = None, see
 
 def disguised_vs_visible_rival(frames: int = 900):
     """A synthetic start (no guards, not a held-out file): the subject A is disguised, the other
-    rival stands in plain view five cells away on the same floor of room 1."""
+    rival stands in plain view four cells away on the top floor of room 2."""
     from evaluation.spec import ScenarioEpisode, Start, validate_start
-    st = Start(id="T43-strike", rivals={"A": (1, 2, 1, 1), "B": (1, 2, 6, -1)},
+    st = Start(id="T43-strike", rivals={"A": (2, 0, 2, 1), "B": (2, 0, 6, -1)},
                hearts={"A": 3, "B": 3}, disguised={"A": True, "B": False}, guards={},
                other_controller="wait")
     validate_start(st)

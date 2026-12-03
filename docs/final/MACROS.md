@@ -131,3 +131,37 @@ passive seats only, not against the PPO rival.
 Throughput (baseline vs Random, 5 seeds x 2,000 frames, cadence 6, decisions
 counted for both seats): default runner about 2,100 per second; fast path
 (`copy_mode="json"`, `threaded=False`) about 3,000 per second.
+
+## `baseline-disguise`: the disguise specialist (task T43, ARCH-2 backlog)
+
+A second scripted opponent, `agents/disguise_baseline.py`, labelled `kind: scripted`, name
+`baseline-disguise`. Baseline-4 (`agents/versus_baseline.py`, path margin 1, the one the evaluation
+compares the PPO policy with) is unchanged byte for byte; a test pins the hashes of its three source
+files and its input traces on fixed starts. No engine, observation, action or macro-vocabulary
+change: the same executor, the same nine macros, the same `MacroController`.
+
+It reads one observation and the legal list, like every seat. It imports only `agents.macros` and
+`agents.versus_baseline`; a test fails if it reaches for the engine, `random`, `time`, the evaluator
+or `agents/rl`.
+
+| Situation | Baseline-4 | `baseline-disguise` |
+| --- | --- | --- |
+| Not disguised | its rules | the same rules, except a lone guard is worth fighting at 2 hearts, not 3 (`FAVOUR_HP`) |
+| Disguised, rival or moving suspect in view | STRIKE | STRIKE (the same), on foot while a guard faces it |
+| Disguised, a guard-looking figure that only stands still | STRIKE it (a stationary guard counts as a tell) | leave it: striking a guard breaks the cover for nothing |
+| Disguised, a guard faces it in sight | SEARCH, which may leap a gap | BLEND (careful steps, a pause, a turn) up to 12 legs; leaps raise a meter at +6 per frame (R-V19, R-V24) |
+| Highest suspicion seen | BLEND above 50 | BLEND above `CALM` = 35, under the B2 "low" line of 50 (decision #58; this is the bot's own margin, not a B2 criterion) |
+| Disguised, a maybe-guard to look at | FOLLOW | FOLLOW only below 20 suspicion |
+| One heart left | FLEE or BLEND at suspicion | BLEND (keep the disguise) |
+
+Selectable by name beside baseline-4, defaults unchanged: `agents.modes.make_controller("baseline-disguise")`,
+`python -m server --rival baseline-disguise`, `web.bridge.make_game(rival="baseline-disguise")`,
+page `?play=baseline-disguise` (or `?rival=baseline-disguise`). It is not a menu mode: `MODE_IDS`, the
+manifest and the chooser keep the three of T22.
+
+Measured on the tuning and validation-b starts (recorded episodes in
+`docs/final/orchestration/evidence/T43/`, replayed by `tests/test_t43_evidence.py`): B2 starts, highest
+suspicion 24 against 88 for baseline-4 and all six starts under 50. Where baseline-4 already takes the
+uniform (D1, F5) the two take it at the same frame. It does not search for guards or for the rival
+better than baseline-4: both inherit SEARCH, which can pace one room for the rest of a duel when no
+guard is in view (V7-1, V7-2, V7-7 in 3,600 frames).

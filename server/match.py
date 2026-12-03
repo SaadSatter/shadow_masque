@@ -25,6 +25,7 @@ import logging
 import secrets
 from typing import Callable
 
+from agents.modes import RIVAL_IDS
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode
 from web.bridge import (ALL_KEY_NAMES, WebGame, make_game, running_dir, seat_input,
                         to_seat_keys)
@@ -55,8 +56,8 @@ class Match:
                  on_finish: Callable[[dict], None] | None = None,
                  neutral: bool = False, rival_budget_s: float = DEFAULT_BUDGET_S,
                  honest: bool = False, telemetry: Telemetry | None = None):
-        if rival not in (None, "baseline", "ai"):
-            raise ValueError("rival must be None, 'baseline' or 'ai'")
+        if rival is not None and rival not in RIVAL_IDS:
+            raise ValueError("rival must be None, " + ", ".join(repr(r) for r in RIVAL_IDS))
         self.rival = rival
         self.honest = honest                       # T22 (#88): honest mode names (agents/modes.py), not "AI rival: ..."
         self.neutral = neutral                     # label the AI seat just "Rival"
@@ -73,7 +74,7 @@ class Match:
 
     # --- construction ---------------------------------------------------------
     def _new_game(self) -> WebGame:
-        if self.rival in ("baseline", "ai"):
+        if self.rival in RIVAL_IDS:
             g = make_game("human_vs_ai", "A", self.seed, self.rival, neutral=self.neutral,
                           honest=self.honest)
             # The bridge calls its rival synchronously with no limit: bound it so a
