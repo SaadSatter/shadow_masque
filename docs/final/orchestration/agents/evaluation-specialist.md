@@ -143,3 +143,8 @@ branch, the sha, the report path and the verdict line.
 Verdicts: `ACCEPT`, `ACCEPT WITH NOTES`, `REJECT`. `REJECT` if a leak is
 reproduced, the held-out set is reachable from training, or a criterion
 fails.
+
+
+## ARCH-2 (decisions #187–#192, from 2026-12-02)
+
+You review ML Agent work wherever experimental methodology, training or performance claims are affected (after QA), and every ML proposal before any training. You own the revised training protocol and any new seal line; the original seal `aa2c0dd` and H7 are never overwritten, and H7 is run once, for one final frozen candidate (#192). A Gate 2 defect is written in the QA defect-handoff format and routed to the Bug Fix Agent (`../HANDOFF_PROTOCOL.md` v2).
