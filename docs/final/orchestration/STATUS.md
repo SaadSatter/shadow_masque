@@ -214,3 +214,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M2: CLOSED (Gate 3, df61fc8; PR #36 ready).
 - #199: T44-c1 BRIEFED (bug-fix). #200: E1-P BRIEFED (evaluation-specialist proposal).
 - E1-P: SUBMITTED (f05a7ab, #37). BLOCKED_ON_SAAD: E1-D1..D7; H7 text-read flag.
+- T44-c1: SUBMITTED fix/T44-c1 3c2d7c2. 5/5 stuck runs recover or no longer throw; regression 5 failed on c4d56d6, 5 passed after. D1-c/D1-c-B unchanged (needs a design call on throw rule). IN_QA gate/T44-c1-qa; Gate 2 diversity re-count to follow.
