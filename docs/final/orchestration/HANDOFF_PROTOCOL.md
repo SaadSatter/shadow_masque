@@ -40,7 +40,7 @@ evaluation-specialist ───────────────────�
 orchestrator ──────────────────────────────────────────────► Saad
 ```
 
-A `REJECT` at any gate goes back to the orchestrator, which writes
+A `REJECT` at any gate goes back to the orchestrator, which writes *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 `tasks/<ID>-fix<n>.md` for the Tech Lead. The fix then runs the whole chain
 again. After two rejected fixes the orchestrator escalates to Saad.
 

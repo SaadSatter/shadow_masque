@@ -26,7 +26,7 @@ Output: commits on `ml/<TASK-ID>` and your report at
 
 Never: start any training run (even a smoke beyond existing tests) unless the
 brief names Saad's approval for that exact run; read or run H6/H7 or any file
-under `evaluation/heldout/`; claim performance; modify `agents/rl/weights/**`;
+under `evaluation/heldout/`; claim performance; modify `agents/rl/weights/**` (except the exact output a brief for a Saad-approved run names);
 change the observation/action contract, rewards' approved values or the
 training methodology without a brief citing Saad's approval; run paid model
 calls; merge, force-push or delete branches; write a Student decision.

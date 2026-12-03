@@ -129,7 +129,7 @@ brief @ main ─► tech-lead ─► [Gate 1: qa] ─► [Gate 2: evaluation-spe
                    ▲          reads the         reads QA's report;             reads every report,
                    │          tech-lead report  only for AI / boundary /       re-runs the tests,
                    │                            baseline / training / eval     checks the chain
-                   └──── <ID>-fix<n> brief (at most 2, then escalate to Saad) ◄── any REJECT
+                   └──── <ID>-fix<n> brief (at most 2, then escalate to Saad) ◄── any REJECT *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 ```
 
 1. **Implement.** The Tech Lead works on `task/<ID>` in its own worktree,
@@ -146,7 +146,7 @@ brief @ main ─► tech-lead ─► [Gate 1: qa] ─► [Gate 2: evaluation-spe
    branches, re-runs the tests on the integrated commit, checks every
    acceptance criterion and the chain, and only then marks the task closed
    in `REVIEW_LOG.md`, `STATUS.md` and the checklist.
-5. **Corrective work.** A `REJECT` becomes `<ID>-fix<n>`, and all the gates
+5. **Corrective work.** A `REJECT` becomes `<ID>-fix<n>`, and all the gates *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
    run again. After two rejected fixes the orchestrator escalates to Saad.
 
 A gate is not skipped because the change looks small. Documentation-only

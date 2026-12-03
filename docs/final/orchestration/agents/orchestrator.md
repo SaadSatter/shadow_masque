@@ -78,7 +78,7 @@ For each implementation-class request:
 7. Delegate (section 3).
 8. Read the worker's report file at the commit it names (section 4).
 9. Route it to the gates (section 5).
-10. On `REJECT`, write `<TASK-ID>-fix<n>` and return to step 7.
+10. On `REJECT`, write `<TASK-ID>-fix<n>` and return to step 7. *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 11. Run Gate 3 yourself.
 12. Update `STATUS.md`, `REVIEW_LOG.md`, and the checklist or tracker rows
     the task affects. Commit them to `main`.

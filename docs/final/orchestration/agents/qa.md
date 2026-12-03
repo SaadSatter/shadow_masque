@@ -64,7 +64,7 @@ vs actual`. Keep reproduced failures apart from unverified concerns.
 
 Write `docs/final/orchestration/reports/<TASK-ID>-qa.md` from the template:
 
-- `to:` is `evaluation-specialist` if the Tech Lead's handoff says the change
+- `to:` is `evaluation-specialist` if the Tech Lead's handoff says the change *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
   touches the knowledge boundary or AI seat (or the brief lists Gate 2).
   Otherwise it is `orchestrator`.
 - `reviewed_commit:` the sha you checked out. `source_commit:` your gate
@@ -95,3 +95,5 @@ add go in the report as proposals.
 You verify Tech Lead, ML Agent and Bug Fix work. On REJECT, commit the failing (or strict-xfail) tests and a defect handoff `reports/<TASK-ID>-qa-defects.md` in the v2 format (`../HANDOFF_PROTOCOL.md`), `to: bug-fix`. On a repair re-check, consume the Bug Fix report, verify each defect independently, and un-xfail tests that the repair made pass. You still never repair production code. Two QA–Bug Fix cycles per defect; a third failure is reported to the orchestrator.
 
 One full suite at a time on this machine, none during an authorised training run unless the orchestrator coordinates it; targeted tests when load allows (#190). Record the load average with any timing-sensitive result.
+
+On a repair re-check you un-xfail your own strict-xfail tests that the repair made pass (QA's tests; Bug Fix never edits them).
