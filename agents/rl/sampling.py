@@ -65,6 +65,12 @@ def masked_probs(logits, mask, temperature: float) -> list[float]:
     p = [0.0] * len(mask)
     if not allowed:
         return p
+    for i in allowed:
+        v = logits[i]
+        if v != v or v == math.inf or v == -math.inf and all(logits[j] == -math.inf for j in allowed):
+            # NaN, +inf, or no finite logit at all: refuse, so the seat answers a labelled WAIT
+            # fallback instead of a silent last-slot pick (QA-M4FA-1). A lone -inf is a zero weight.
+            raise ValueError("non-finite logit among allowed macros")
     top = max(logits[i] for i in allowed) / temperature
     w = {i: math.exp(logits[i] / temperature - top) for i in allowed}
     total = sum(w.values())
