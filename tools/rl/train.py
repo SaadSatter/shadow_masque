@@ -25,6 +25,7 @@ import numpy as np
 
 from agents.rl.encoder import MACRO_SLOTS, N_FEATURES
 from agents.rl.policy import file_sha256, load_net, make_rl_rival
+from tools.rl import diagnostics as diag
 from tools.rl import env, ppo
 
 
@@ -59,6 +60,9 @@ class TrainConfig:
     #   (T28-prep: 64 distinct combos x 2 seeds = 128 episodes, the cost of the old 32 x 4)
     shaping: bool = True
     fail_on_policy_error: bool = True      # decision #47; False only for diagnosis
+    diagnostics: bool = True               # M3: extra `diag` log key; logging only, no RNG, no reward
+    broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never
+    broad_eval_seeds: int = 2              # seeds per distinct combo (64 combos) in a wider eval
 
 
 def _run(task):
@@ -68,6 +72,32 @@ def _run(task):
 def _combo(i):
     p, seat, first = env.TRAIN_COMBOS[i % len(env.TRAIN_COMBOS)]
     return env.TRAIN_STARTS[p], seat, first
+
+
+def _records(eps, idxs):
+    """Diagnostic records for episodes played on combo indexes `idxs` (main process only)."""
+    out = []
+    for ep, i in zip(eps, idxs):
+        pair = env.TRAIN_COMBOS[i % len(env.TRAIN_COMBOS)][0]
+        out.append(diag.episode_record(ep, pair, ep["learner_seat"], env.TRAIN_KINDS[pair]))
+    return out
+
+
+def broad_eval_tasks(params, seeds: int, max_frames):
+    """Greedy episodes vs the baseline: every distinct combo of the 16 pairs (seat x which start)
+    once per dev seed. Seeds 901_000 + s, apart from the per-update eval seed 900_000."""
+    combos = list(dict.fromkeys(env.TRAIN_COMBOS))
+    idxs, tasks = [], []
+    for s in range(seeds):
+        for c in combos:
+            k = env.TRAIN_COMBOS.index(c)
+            starts, seat, first = _combo(k)
+            idxs.append(k)
+            tasks.append(dict(params=params, opponent=env.baseline_opponent(), starts=starts,
+                              seed=901_000 + s, learner_seat=seat, rng_seed=0, max_frames=max_frames,
+                              learner_first=first, reward=env.RewardConfig(shaping=False),
+                              greedy=True))
+    return tasks, idxs
 
 
 def _git_head() -> str:
@@ -176,7 +206,9 @@ def train(cfg: TrainConfig) -> dict:
                 mix[opp["kind"]] += 1
                 tasks.append(dict(params=params, opponent=opp, starts=starts, seed=cfg.seed * 100003 + i,
                                   learner_seat=seat, rng_seed=cfg.seed * 7919 + i,
-                                  max_frames=cfg.max_frames, learner_first=first, reward=reward))
+                                  max_frames=cfg.max_frames, learner_first=first, reward=reward,
+                                  diagnostics=cfg.diagnostics))
+            base = episodes
             eps = mapper(tasks)
             episodes += len(eps)
             steps += sum(len(e["actions"]) for e in eps)
@@ -209,12 +241,26 @@ def train(cfg: TrainConfig) -> dict:
                                        starts=starts, seed=900_000 + k // len(env.TRAIN_COMBOS),
                                        learner_seat=seat, rng_seed=0, max_frames=cfg.max_frames,
                                        learner_first=first, reward=env.RewardConfig(shaping=False),
-                                       greedy=True))
+                                       greedy=True, diagnostics=cfg.diagnostics))
                 evs = mapper(etasks)
                 eval_errs = _error_total(evs)
                 ev = {"wins": sum(e["terminal"] > 0 for e in evs),
                       "draws": sum(e["terminal"] == 0 for e in evs),
                       "losses": sum(e["terminal"] < 0 for e in evs), "n": len(evs)}
+            extra = {}
+            if cfg.diagnostics:
+                # M3: alongside, never replacing. Stochastic = the training rollouts (sampled
+                # policy, all opponents); greedy = the per-update argmax eval above (baseline).
+                extra["diag"] = {"stochastic_train": diag.aggregate(_records(eps, range(base, base + len(eps))))}
+                if ev is not None:
+                    extra["diag"]["greedy_eval"] = diag.aggregate(_records(evs, range(len(evs))))
+                if cfg.broad_eval_every and update % cfg.broad_eval_every == 0:
+                    btasks, bidx = broad_eval_tasks(params, cfg.broad_eval_seeds, cfg.max_frames)
+                    bevs = mapper([dict(t, diagnostics=True) for t in btasks])
+                    berrs = _error_total(bevs)
+                    eval_errs += berrs
+                    extra["diag"]["broad_greedy_eval"] = diag.aggregate(_records(bevs, bidx), by_pair=True)
+                    extra["diag"]["broad_greedy_eval"]["policy_errors"] = berrs
             row = {"update": update, "steps": steps, "episodes": episodes,
                    "mean_return": float(np.mean(returns)),
                    "mean_terminal": float(np.mean([e["terminal"] for e in eps])),
@@ -223,7 +269,7 @@ def train(cfg: TrainConfig) -> dict:
                    "eval_vs_baseline_tuning": ev, "opponent_mix": mix,
                    "fallbacks": int(sum(e["fallbacks"] for e in eps)),
                    "policy_errors": errs + eval_errs, "eval_policy_errors": eval_errs,
-                   "elapsed_s": round(time.time() - t0, 1), **{k: round(v, 5) for k, v in stats.items()}}
+                   "elapsed_s": round(time.time() - t0, 1), **{k: round(v, 5) for k, v in stats.items()}, **extra}
             log_f.write(json.dumps(row) + "\n"); log_f.flush()
             policy_errors += row["policy_errors"]
             if eval_errs and cfg.fail_on_policy_error:       # #47 covers the evaluation episodes too
@@ -271,10 +317,16 @@ def main() -> None:
     ap.add_argument("--seconds", type=float, default=5100.0)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--no-shaping", action="store_true")
+    ap.add_argument("--no-diagnostics", action="store_true")
+    ap.add_argument("--broad-eval-every", type=int, default=0)
+    ap.add_argument("--broad-eval-seeds", type=int, default=2)
     a = ap.parse_args()
     try:
         summary = train(TrainConfig(seed=a.seed, total_seconds=a.seconds, workers=a.workers,
-                                    out_dir=a.out, shaping=not a.no_shaping))
+                                    out_dir=a.out, shaping=not a.no_shaping,
+                                    diagnostics=not a.no_diagnostics,
+                                    broad_eval_every=a.broad_eval_every,
+                                    broad_eval_seeds=a.broad_eval_seeds))
     except TrainingError as e:
         print(f"TRAINING STOPPED: {e}", file=sys.stderr)
         sys.exit(2)

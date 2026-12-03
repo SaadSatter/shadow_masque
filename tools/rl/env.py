@@ -33,6 +33,7 @@ from agents.versus_baseline import make_baseline
 from pop import arena
 from pop.versus import VersusEpisode
 from pop.versus_runner import VersusLimits, VersusRunner, digest
+from tools.rl.diagnostics import EpisodeProbe
 
 EVERY = 6
 TUNING_STARTS = [
@@ -65,6 +66,18 @@ def load_distribution(path: Path = DISTRIBUTION_PATH) -> tuple[list, list[int], 
 
 TRAIN_STARTS, TRAIN_WEIGHTS, TRAIN_IDS = load_distribution()
 assert TRAIN_STARTS[:len(TUNING_STARTS)] == TUNING_STARTS      # the old ground pairs come first
+
+
+def load_kinds(path: Path = DISTRIBUTION_PATH) -> list[str]:
+    """Pair group of each TRAIN_STARTS entry (M3, logging only): ground-ground, ground-ledge or
+    ledge-ledge, in the same stable order as `load_distribution`."""
+    rank = {"ground-ground": 0, "ground-ledge": 1, "ledge-ledge": 2}
+    return [p["kind"] for p in sorted(json.loads(Path(path).read_text())["pairs"],
+                                      key=lambda p: rank[p["kind"]])]
+
+
+TRAIN_KINDS = load_kinds()
+assert len(TRAIN_KINDS) == len(TRAIN_STARTS)
 
 
 def _combos(weights: list[int]) -> list[tuple[int, str, bool]]:
@@ -135,7 +148,7 @@ class TrainPolicy:
     records one transition per choice. Same cadence rules as `PolicyMacro`."""
 
     def __init__(self, params, rng_seed: int, greedy: bool = False,
-                 macro_every: int = MACRO_EVERY) -> None:
+                 macro_every: int = MACRO_EVERY, diagnostics: bool = False) -> None:
         from tools.rl import ppo
         self.ppo, self.params, self.greedy = ppo, params, greedy
         self.rng = np.random.default_rng(rng_seed)
@@ -145,6 +158,7 @@ class TrainPolicy:
         self.errors = 0                      # T07-E4: counted, logged, and fatal for a real run
         self.pending = 0.0
         self._since = 0
+        self.probe = EpisodeProbe() if diagnostics else None   # M3: read-only, never errors out
 
     def reset(self, seed: int) -> None:
         self.encoder.reset()
@@ -163,6 +177,11 @@ class TrainPolicy:
     def _choose(self, obs, legal, status):
         self.encoder.update(obs)
         target = nearest_target(obs)
+        if self.probe is not None:
+            try:
+                self.probe.see(obs)
+            except Exception:                 # diagnostics must never change the episode
+                self.probe = None
         self._since += 1
         if (status["state"] == "running" and status["macro"] in MACRO_SLOTS
                 and self._since < self.macro_every):
@@ -177,6 +196,12 @@ class TrainPolicy:
             p = np.exp(lp) * mask
             a = int(self.rng.choice(len(p), p=p / p.sum()))
         v = float(self.ppo.critic_value(self.params, x[None])[0])
+        if self.probe is not None:
+            try:
+                pe = np.exp(lp) * mask
+                self.probe.chose(a, float(-np.sum(np.where(pe > 0, pe * lp, 0.0))))
+            except Exception:
+                self.probe = None
         if self.steps:
             self.steps[-1]["r"] += self.pending
         self.pending = 0.0
@@ -192,6 +217,7 @@ class _Shaper:
         self.seat, self.other, self.policy, self.reward = seat, other, policy, reward
         self.hp = None
         self.disguised = False
+        self.totals = {"hearts_dealt": 0, "hearts_taken": 0, "disguise_gained": 0, "credit": 0.0}   # M3
 
     def __call__(self, frame, view) -> None:
         if not self.reward.shaping or frame % EVERY:
@@ -201,28 +227,33 @@ class _Shaper:
         opp = snap["rivals"][self.other]["kid"]["hp"]
         dis = bool(snap["disguised"][self.seat])
         if self.hp is not None:
-            self.policy.credit(self.reward.shape(max(0, self.hp[1] - opp), max(0, self.hp[0] - me),
-                                                 dis and not self.disguised))
+            dealt, taken, gained = max(0, self.hp[1] - opp), max(0, self.hp[0] - me), dis and not self.disguised
+            credit = self.reward.shape(dealt, taken, gained)
+            self.policy.credit(credit)
+            t = self.totals                       # M3: counts only; the credit above is unchanged
+            t["hearts_dealt"] += dealt; t["hearts_taken"] += taken
+            t["disguise_gained"] += int(gained); t["credit"] += credit
         self.hp, self.disguised = (me, opp), dis
 
 
 def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, rng_seed: int,
                  max_frames: int | None = None, learner_first: bool = True,
                  reward: RewardConfig = RewardConfig(), greedy: bool = False,
-                 time_limit: int = 3600) -> dict:
+                 time_limit: int = 3600, diagnostics: bool = True) -> dict:
     a, b = starts
     mine, theirs = (a, b) if learner_first else (b, a)
     other = "B" if learner_seat == "A" else "A"
     place = {learner_seat: mine, other: theirs}
     factory = lambda: VersusEpisode(arena.situation("A"), place, 0, time_limit, arena.GUARD_POSTS)
-    pol = TrainPolicy(params, rng_seed, greedy)
+    pol = TrainPolicy(params, rng_seed, greedy, diagnostics=diagnostics)
     learner = MacroController(pol, name="ppo-train", kind="policy", decision_every=EVERY,
                               macro_every=1)
     opp_ctrl = make_opponent(opponent)
     ctrls = {learner_seat: learner, other: opp_ctrl}
+    shaper = _Shaper(learner_seat, other, pol, reward)
     runner = VersusRunner(factory, ctrls, decision_every=EVERY, copy_mode="json", threaded=False,
                           limits=VersusLimits(max_frames=max_frames),
-                          on_frame=_Shaper(learner_seat, other, pol, reward),
+                          on_frame=shaper,
                           clock=lambda: 0.0)
     res = runner.run(seed)
     # Learner errors, plus errors inside a snapshot opponent (its PolicyMacro swallows them).
@@ -234,7 +265,7 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
         steps[-1]["r"] += pol.pending + term
     n = len(steps)
     from agents.rl.encoder import N_FEATURES
-    return {"features": (np.array([s["x"] for s in steps]) if n else np.zeros((0, N_FEATURES))),
+    out = {"features": (np.array([s["x"] for s in steps]) if n else np.zeros((0, N_FEATURES))),
             "masks": (np.array([s["mask"] for s in steps], bool) if n
                       else np.zeros((0, len(MACRO_SLOTS)), bool)),
             "actions": [s["a"] for s in steps], "logps": [s["logp"] for s in steps],
@@ -243,3 +274,6 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
             "snapshot_sha": res["final_snapshot_sha256"], "learner_seat": learner_seat,
             "fallbacks": res["seats"][learner_seat]["fallbacks"], "policy_errors": policy_errors,
             "opponent": opponent["kind"]}
+    if pol.probe is not None:                 # M3: additive key; every other key is as before
+        out["diag"] = {**pol.probe.summary(), "shaping": dict(shaper.totals)}
+    return out
