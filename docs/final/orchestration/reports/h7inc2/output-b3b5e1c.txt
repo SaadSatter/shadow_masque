@@ -1,0 +1,175 @@
+digests contributed by json: 0
+digests contributed by manifest: 1
+identifiers loaded (counts only): seeds=0 cells=25 pairs=2 digests=1 records=18
+shape json: {'maxdepth': 8, 'dict': 43, 'str': 14, 'list': 50, 'int': 161, 'bool': 16}
+shape manifest: {'maxdepth': 1, 'dict': 1, 'str': 2}
+loaded cell-tuple length histogram: {2: 1, 4: 16, 8: 8}
+control tree 58b6115: text files=971, identifiers that also occur there: seeds=0 cells=6
+branch tips scanned (distinct): 27
+
+format: kind=meaningful/incidental/control
+
+GROUP TOTALS (files scanned, files with any match, counts)
+  1 E1-P files @f05a7ab: files=2 with_matches=2 seed=0/0/0 cell=0/0/4 pair=0/0/0 digest=0/0/0
+  2 tasks/ on main: files=133 with_matches=1 seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  3a reports/ on main: files=132 with_matches=11 seed=0/0/0 cell=0/0/11 pair=0/0/0 digest=0/0/0
+  3b proposals/ on main: files=1 with_matches=0 seed=0/0/0 cell=0/0/0 pair=0/0/0 digest=0/0/0
+  3c backlog/ on main: files=2 with_matches=0 seed=0/0/0 cell=0/0/0 pair=0/0/0 digest=0/0/0
+  4 experiment/scroll (tree): files=1073 with_matches=74 seed=0/0/0 cell=0/0/150 pair=0/0/0 digest=0/0/0
+  6 docs/final/** on main (superset: seal and status records): files=354 with_matches=16 seed=0/0/0 cell=0/0/18 pair=0/0/0 digest=2/0/0
+  5 branches (changed files vs merge-base): files=274 with_matches=45 seed=0/0/0 cell=0/0/98 pair=0/0/0 digest=2/0/0
+  ALL: seed=0/0/0 cell=0/0/284 pair=0/0/0 digest=4/0/0
+
+FILES WITH ANY MATCH
+  [1 ] f05a7ab:docs/final/orchestration/proposals/E1-revised.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [1 ] f05a7ab:docs/final/orchestration/reports/E1-P-eval.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [2 ] main:docs/final/orchestration/tasks/T41.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/AUDIT-B-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T08-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T08-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T08-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T08-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T08-tech-lead.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T09-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T09-rules-reviewer.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T13-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T13-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [3a] main:docs/final/orchestration/reports/T35-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:agents/rl/encoder.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/EVALUATION_SUITE.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/RULE_SOURCE_MAP.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/CONFIGURATION.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/evaluation/PROTOCOL.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/evaluation/RESULTS-T09.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/evaluation/t44/cmp_c1.txt seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/evidence/T43/browser-check.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/proposals/T28-prep-final.md seed=0/0/0 cell=0/0/4 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/proposals/T28-retrain.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/AUDIT-B-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T08-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T08-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T08-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T08-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T08-tech-lead.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T09-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T09-rules-reviewer.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T13-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T13-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T35-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-eval.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-fix1-tech-lead.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-fix2-tech-lead.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-fix3-eval.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T41-tech-lead.md seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T43-browser-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:docs/final/orchestration/reports/T44-c1-eval.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:evaluation/h7_decision.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:evaluation/t28prepdist/check_separation.out seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:render/draw.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_M3_diagnostics.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_M3_qa_metrics.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_arena.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_disguise.py seed=0/0/0 cell=0/0/9 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_eval_T08fix1_gate2.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_eval_T24_f1.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_eval_analysis.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_eval_t08fix1_docs.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_eval_t19.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_flip_review.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_gate_t01_eval_boundary.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_gate_t01_qa_disguise.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_gate_t19_qa_probes.py seed=0/0/0 cell=0/0/8 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_gate_w2_eval_probes.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_gate_w2_qa_probes.py seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_guards.py seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_qa_T24_probes.py seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_qa_T24fix1_edges.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_qa_t02_disguise_tells.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_qa_t02_r_v23.py seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_swordplay.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t01_disguise_tells.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t01_input_counts.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t01fix1_take_and_order.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t19_grace.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t19_kneel.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t20fix1_accessor.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t20fix1_recorder.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t20fix2_counts.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t24fix1_hang_wins.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t28_window.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t38_rig_key.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t41_docs.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t41_fix1_draw_cap.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t41_fix2_docs.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t41_h7_decision.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_t43_support.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_traps.py seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tests/test_versus.py seed=0/0/0 cell=0/0/6 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:traces/live/20261026T061626Z-model-history-S1-0.jsonl seed=0/0/0 cell=0/0/4 pair=0/0/0 digest=0/0/0
+  [4 ] origin/experiment/scroll:traces/live/20261026T180142Z-model-history-S1-0.jsonl seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/CONFIGURATION.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/evaluation/RESULTS-T09.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/RESTART-CHECKPOINT-2026-12-02.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=1/0/0
+  [6 ] main:docs/final/orchestration/REVIEW_LOG.md seed=0/0/0 cell=0/0/0 pair=0/0/0 digest=1/0/0
+  [6 ] main:docs/final/orchestration/reports/AUDIT-B-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T08-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T08-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T08-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T08-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T08-tech-lead.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T09-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T09-rules-reviewer.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T13-fix1-evaluation-specialist.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T13-fix1-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/reports/T35-qa.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [6 ] main:docs/final/orchestration/tasks/T41.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [5 ] eval/E1-P:docs/final/orchestration/RESTART-CHECKPOINT-2026-12-02.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=1/0/0
+  [5 ] eval/E1-P:docs/final/orchestration/REVIEW_LOG.md seed=0/0/0 cell=0/0/0 pair=0/0/0 digest=1/0/0
+  [5 ] eval/E1-P:docs/final/orchestration/proposals/E1-revised.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [5 ] eval/E1-P:docs/final/orchestration/reports/E1-P-eval.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] eval/E1-P:docs/final/orchestration/tasks/T41.md seed=0/0/0 cell=0/0/3 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c1:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c1:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c1:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c1:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c2:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c2:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c2:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] fix/E1-I-c2:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c1-qa:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c1-qa:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c1-qa:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c1-qa:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c2-qa:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c2-qa:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c2-qa:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-c2-qa:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-eval:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-eval:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-eval:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-eval:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-qa:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-qa:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-qa:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] gate/E1-I-qa:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/M3-F-eval:tests/test_M3_qa_metrics.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/M3-F-qa:tests/test_M3_qa_metrics.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/M4-T-eval:docs/final/orchestration/proposals/M4-decision-table.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] gate/M4-T-eval:docs/final/orchestration/reports/M4-T-eval.md seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] gate/M4-eval:docs/final/orchestration/proposals/M4-stalemate.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] ml/M3-F:tests/test_M3_qa_metrics.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] ml/M4:docs/final/orchestration/proposals/M4-stalemate.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] ml/M4-T:docs/final/orchestration/proposals/M4-decision-table.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] task/D1-cP:docs/final/orchestration/proposals/d1c/summary.txt seed=0/0/0 cell=0/0/7 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I-T2:docs/final/evaluation/PROTOCOL-E1-revised.md seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I-T2:tests/test_e1_i_qa.py seed=0/0/0 cell=0/0/1 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I-T2:tests/test_e1_i_variants.py seed=0/0/0 cell=0/0/5 pair=0/0/0 digest=0/0/0
+  [5 ] task/E1-I-T2:tools/eval/run_h7.py seed=0/0/0 cell=0/0/2 pair=0/0/0 digest=0/0/0
+meaningful cell hits by tuple length: {}
+
+TOTAL MEANINGFUL MATCHES: 4
