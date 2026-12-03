@@ -235,3 +235,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M3-F: Gate 2 ACCEPT WITH NOTES (37ea1fb; "start slot" naming, broad pass = repeated fixed set, cost ~3-10% of updates). Gate 3 suite running; closure BLOCKED_ON_SAAD for 3 existing-test edits vs opt-in. INTEG-check dispatching.
 - E1-I: Gate 2 ACCEPT WITH NOTES (64dd109) with defect F1 + N1, N4 → IN_REPAIR E1-I-c1 (bug-fix). M1 token semantics BLOCKED_ON_SAAD.
 - INTEG-check: ACCEPT (3713793). Integration complete.
+- E1-I-c1: SUBMITTED fix/E1-I-c1 0adcb50 (F1, N1, N4). IN_QA gate/E1-I-c1-qa.
