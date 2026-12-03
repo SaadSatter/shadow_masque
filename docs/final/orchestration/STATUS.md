@@ -1,3 +1,12 @@
+# Orchestration status: 2026-12-02 late (session a87b9603, after ARCH-2 merge 886a019)
+
+- **ARCH-2 merged** (886a019). **Blocker:** `.claude/agents/orchestrator.md` `tools: Agent(...)` does not list `ml-agent` or `bug-fix`, so the orchestrator cannot spawn them. Fix = add both names to that list (Saad's approval needed, `.claude/agents/**`), then restart the session. M1 waits on it; any Bug Fix route waits on it.
+- **Running:** T43 Gate 1 (`qa`, consumes `reports/T43-tech-lead.md`@da00e71, branch gate/T43-qa; #21, PR #24). AUD-ROLES-2 (`requirements-auditor`, brief tasks/AUD-ROLES-2.md; Saad's requests as transcript evidence + tooling options).
+- **Waiting on Saad:** orchestrator tool list (above); registration path for ML Agent/Bug Fix (AUD-ROLES 1757027, PR #25); Alpha/Beta/Gold; any training.
+- Queued: M1 (#22, brief fb9a410), T44 (brief after T43 QA), M2, M3, E1, T45 optional. **No training.** aa2c0dd preserved. Playtest servers 8000/8765 untouched. Cloudflare changes untouched.
+
+---
+
 # Orchestration status: 2026-12-02 (ARCH-2 migration under way)
 
 - **ARCH-2 approved** (#187–#192). New native agents `ml-agent`, `bug-fix` written on `orch/ARCH-2` 9d50736 (under QA review A1-QA, issue #20); **not spawnable until merged to `main` and the orchestrator session is restarted**.
