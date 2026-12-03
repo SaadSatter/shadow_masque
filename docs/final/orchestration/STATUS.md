@@ -1,9 +1,9 @@
-# Orchestration status: 2026-12-02 late (session a87b9603, after ARCH-2 merge 886a019)
+# Orchestration status: 2026-12-03 (restart after A2; read RESTART-CHECKPOINT-2026-12-03.md)
 
-- **ARCH-2 merged** (886a019). **Blocker:** `.claude/agents/orchestrator.md` `tools: Agent(...)` does not list `ml-agent` or `bug-fix`, so the orchestrator cannot spawn them. Fix = add both names to that list (Saad's approval needed, `.claude/agents/**`), then restart the session. M1 waits on it; any Bug Fix route waits on it.
-- **Running:** T43 Gate 1 (`qa`, consumes `reports/T43-tech-lead.md`@da00e71, branch gate/T43-qa; #21, PR #24). AUD-ROLES-2 (`requirements-auditor`, brief tasks/AUD-ROLES-2.md; Saad's requests as transcript evidence + tooling options).
-- **Waiting on Saad:** orchestrator tool list (above); registration path for ML Agent/Bug Fix (AUD-ROLES 1757027, PR #25); Alpha/Beta/Gold; any training.
-- Queued: M1 (#22, brief fb9a410), T44 (brief after T43 QA), M2, M3, E1, T45 optional. **No training.** aa2c0dd preserved. Playtest servers 8000/8765 untouched. Cloudflare changes untouched.
+- **A2 closed**, merged c52ad01: orchestrator can now dispatch `ml-agent`, `bug-fix` **after a session restart**.
+- **Next eligible:** `bug-fix` on T43-c1 (defect `reports/T43-qa-defects.md`@91aaa92) and `ml-agent` on M1 (brief fb9a410), concurrently.
+- **Waiting on Saad:** registration path + origin-note text (PR #25, #28; target 12-05); course-tool G4 date discrepancy flagged (#195).
+- No worker running. **No training.** aa2c0dd, H7 preserved. Servers 8000/8765 untouched. Cloudflare changes untouched.
 
 ---
 
