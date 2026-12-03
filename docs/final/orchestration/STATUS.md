@@ -259,3 +259,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M4-FA-c1: SUBMITTED ac53813. IN_QA gate/M4-FA-c1-qa.
 - M5: SUBMITTED ml/M5 d8fd778 (PR #43). Edited 4 existing M2 tests (needs Saad). No-snapshot rule: substitute baseline-4, logged. IN_QA gate/M5-qa.
 - M4-FA-c1: Gate 1 ACCEPT (d559ca6). IN_EVAL gate/M4-FA-eval.
+- E1-I: CLOSED and integrated (experiment/scroll dfdfa23).
+- M4-FA-c1: Gate 1 ACCEPT (d559ca6); IN_EVAL.
