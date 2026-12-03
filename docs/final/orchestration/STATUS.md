@@ -264,3 +264,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M4-FA: Gate 2 ACCEPT WITH NOTES (41c21fc) with EVAL-M4FA-1 (tiny-temperature overflow) → IN_REPAIR M4-FA-c2 (orchestrator: fix now, cheap).
 - M5: Gate 1 ACCEPT WITH NOTES (282859b; frequencies re-measured exactly; 4 M2 test edits judged minimal). IN_EVAL gate/M5-eval. M4-FA G2 hook not wired (deferred; needs sampled-on-fixed-combos design choice).
 - M4-FA-c2: SUBMITTED ccee76a (chat handback empty; report file is the handoff). IN_QA gate/M4-FA-c2-qa.
+- M4-FA-c2: Gate 1 ACCEPT (e09a88b). Gate 3 suite running on scroll dfdfa23 + e09a88b trial merge. Merge of PR #42 not yet authorised (#203 named integration for E1 and M3 only).
