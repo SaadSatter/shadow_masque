@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/M3-F.md@1efcf8c; reports/M3-ml-agent.md@7dac1b0; reports/M3-qa.md@fb05385; reports/M3-eval.md@4dc8609 (N2, N3, N4, N6)
 source_branch: ml/M3-F
-source_commit: see the commit that adds this file (git log -1 ml/M3-F); code and tests are the parent commit
+source_commit: a9a2d11 (code and tests; this report is committed after it)
 reviewed_commit: n/a
 verdict: n/a
 scope: M3 diagnostic follow-ups (#202 item 4): default broad greedy check every 25 updates (1 seed), learner start order, frames since the rival was last seen, duplicate labels
