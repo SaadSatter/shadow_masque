@@ -277,3 +277,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #205: TR-X scope Option 1 (baseline-4, 1,584 games). TR-XR (runner) dispatching to tech-lead. Reporter script / optimiser-timing run not started (optional, #205).
 - M5: CLOSED and integrated. FINAL integrated commit experiment/scroll 03ead03. Readiness package in preparation.
 - READINESS-TR-1.md written (C = 03ead03; clean run worktree ../sm-run-03ead03). BLOCKED_ON_SAAD: training approval. Running: TR-XR (tech-lead).
+- TR-XR: SUBMITTED task/TR-XR 578cf41 (PR #44; 49 tests; smoke 0.24 s/game; full run projected ~7–22 min → needs Saad approval later). IN_QA gate/TR-XR-qa.
