@@ -63,6 +63,65 @@ class TrainConfig:
     diagnostics: bool = True               # M3: extra `diag` log key; logging only, no RNG, no reward
     broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never
     broad_eval_seeds: int = 2              # seeds per distinct combo (64 combos) in a wider eval
+    opponent_mix: tuple = ()               # M2 hook: ((kind, weight), ...); () = the sealed snapshot_prob rule
+    #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS only (nothing else is wired).
+
+
+# M2: opponent kinds the trainer can build. A new kind (for example the T43 `baseline-disguise` or the
+# T44 `baseline-weapon`) is added here, with its builder, in a later task that Saad has approved; naming
+# one in `opponent_mix` before that raises.
+OPPONENT_KINDS = ("baseline", "snapshot")
+MIX_STREAM_XOR = 0x4D325F4D4958               # second stream: default_rng(seed ^ this); "M2_MIX"
+
+
+def validate_sampling(cfg: "TrainConfig") -> None:
+    if not 0.0 <= cfg.snapshot_prob <= 1.0:
+        raise ValueError(f"snapshot_prob must be in [0, 1], got {cfg.snapshot_prob}")
+    if cfg.snapshot_pool < 1:
+        raise ValueError(f"snapshot_pool must be >= 1, got {cfg.snapshot_pool}")
+    if cfg.snapshot_every < 1:
+        raise ValueError(f"snapshot_every must be >= 1, got {cfg.snapshot_every}")
+    for kind, w in cfg.opponent_mix:
+        if kind not in OPPONENT_KINDS:
+            raise ValueError(f"opponent kind {kind!r} is not wired (known: {', '.join(OPPONENT_KINDS)})")
+        if w < 0:
+            raise ValueError(f"opponent_mix weight for {kind} must be >= 0, got {w}")
+    if cfg.opponent_mix and sum(w for _, w in cfg.opponent_mix) <= 0:
+        raise ValueError("opponent_mix weights must sum to more than 0")
+
+
+def plan_opponents(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
+    """Per-update task planning (factored out of train() in M2). Returns (plans, mix).
+
+    Each plan holds opponent, starts, seed, learner_seat, rng_seed, learner_first; train() adds the
+    parameters, reward and flags. Default (`opponent_mix == ()`): exactly the pre-M2 rule, with the
+    same draws from `rng` in the same order (one `random()` per episode once the pool exists, one
+    `integers` per snapshot game). Non-default mix: every draw comes from `rng2`; `rng` is untouched."""
+    plans, mix = [], {"baseline": 0, "snapshot": 0}
+    if cfg.opponent_mix:
+        if rng2 is None:
+            raise ValueError("opponent_mix needs the second RNG stream (rng2)")
+        validate_sampling(cfg)
+        kinds = [k for k, w in cfg.opponent_mix if k == "baseline" or pool]   # no snapshot yet: skip it
+        weights = np.array([w for k, w in cfg.opponent_mix if k in kinds], dtype=float)
+        if weights.sum() <= 0:
+            kinds, weights = ["baseline"], np.array([1.0])
+        cum = np.cumsum(weights / weights.sum())
+    for k in range(cfg.episodes_per_iter):
+        i = episodes + k
+        starts, seat, first = _combo(i)
+        if cfg.opponent_mix:
+            kind = kinds[min(int(np.searchsorted(cum, rng2.random(), side="right")), len(kinds) - 1)]
+            opp = env.snapshot_opponent(pool[int(rng2.integers(len(pool)))]) if kind == "snapshot" \
+                else env.baseline_opponent()
+        else:
+            use_snap = bool(pool) and rng.random() < cfg.snapshot_prob
+            opp = env.snapshot_opponent(pool[int(rng.integers(len(pool)))]) if use_snap \
+                else env.baseline_opponent()
+        mix[opp["kind"]] += 1
+        plans.append(dict(opponent=opp, starts=starts, seed=cfg.seed * 100003 + i, learner_seat=seat,
+                          rng_seed=cfg.seed * 7919 + i, learner_first=first))
+    return plans, mix
 
 
 def _run(task):
@@ -173,6 +232,7 @@ def final_check(path, sha, seeds: int) -> dict:
 
 
 def train(cfg: TrainConfig) -> dict:
+    validate_sampling(cfg)
     out = Path(cfg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     (out / "config.json").write_text(json.dumps(asdict(cfg), default=str, indent=1))
@@ -180,6 +240,7 @@ def train(cfg: TrainConfig) -> dict:
     params = ppo.init_params(sizes, cfg.seed)
     reward = env.RewardConfig(shaping=cfg.shaping)
     rng = np.random.default_rng(cfg.seed)
+    rng2 = np.random.default_rng(cfg.seed ^ MIX_STREAM_XOR) if cfg.opponent_mix else None   # M2
     pool: list[dict] = []
     ctx = mp.get_context("fork")
     pw = ctx.Pool(cfg.workers) if cfg.workers > 1 else None
@@ -196,18 +257,9 @@ def train(cfg: TrainConfig) -> dict:
                 break
             if time.time() - t0 >= cfg.total_seconds:
                 break
-            tasks, mix = [], {"baseline": 0, "snapshot": 0}
-            for k in range(cfg.episodes_per_iter):
-                i = episodes + k
-                starts, seat, first = _combo(i)
-                use_snap = bool(pool) and rng.random() < cfg.snapshot_prob
-                opp = env.snapshot_opponent(pool[int(rng.integers(len(pool)))]) if use_snap \
-                    else env.baseline_opponent()
-                mix[opp["kind"]] += 1
-                tasks.append(dict(params=params, opponent=opp, starts=starts, seed=cfg.seed * 100003 + i,
-                                  learner_seat=seat, rng_seed=cfg.seed * 7919 + i,
-                                  max_frames=cfg.max_frames, learner_first=first, reward=reward,
-                                  diagnostics=cfg.diagnostics))
+            plans, mix = plan_opponents(cfg, pool, rng, episodes, rng2)
+            tasks = [dict(params=params, reward=reward, max_frames=cfg.max_frames,
+                          diagnostics=cfg.diagnostics, **p) for p in plans]
             base = episodes
             eps = mapper(tasks)
             episodes += len(eps)
@@ -310,23 +362,48 @@ def train(cfg: TrainConfig) -> dict:
     return summary
 
 
-def main() -> None:
+def parse_mix(text: str) -> tuple:
+    """`baseline=0.6,snapshot=0.4` -> (("baseline", 0.6), ("snapshot", 0.4)); "" -> ()."""
+    out = []
+    for part in filter(None, (p.strip() for p in text.split(","))):
+        kind, _, w = part.partition("=")
+        out.append((kind.strip(), float(w)))
+    return tuple(out)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    d = TrainConfig()                                    # every default comes from the config
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="tools/rl/logs/run-0")
-    ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--seconds", type=float, default=5100.0)
-    ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--seed", type=int, default=d.seed)
+    ap.add_argument("--seconds", type=float, default=d.total_seconds)
+    ap.add_argument("--workers", type=int, default=d.workers)
     ap.add_argument("--no-shaping", action="store_true")
     ap.add_argument("--no-diagnostics", action="store_true")
-    ap.add_argument("--broad-eval-every", type=int, default=0)
-    ap.add_argument("--broad-eval-seeds", type=int, default=2)
-    a = ap.parse_args()
+    ap.add_argument("--broad-eval-every", type=int, default=d.broad_eval_every)
+    ap.add_argument("--broad-eval-seeds", type=int, default=d.broad_eval_seeds)
+    ap.add_argument("--snapshot-prob", type=float, default=d.snapshot_prob)
+    ap.add_argument("--snapshot-pool", type=int, default=d.snapshot_pool)
+    ap.add_argument("--snapshot-every", type=int, default=d.snapshot_every)
+    ap.add_argument("--opponent-mix", type=parse_mix, default=d.opponent_mix,
+                    help="kind=weight,... (non-default; second RNG stream); kinds: " + ", ".join(OPPONENT_KINDS))
+    return ap
+
+
+def config_from_args(a) -> TrainConfig:
+    return TrainConfig(seed=a.seed, total_seconds=a.seconds, workers=a.workers,
+                       out_dir=a.out, shaping=not a.no_shaping,
+                       diagnostics=not a.no_diagnostics,
+                       broad_eval_every=a.broad_eval_every,
+                       broad_eval_seeds=a.broad_eval_seeds,
+                       snapshot_prob=a.snapshot_prob, snapshot_pool=a.snapshot_pool,
+                       snapshot_every=a.snapshot_every, opponent_mix=a.opponent_mix)
+
+
+def main() -> None:
+    a = build_parser().parse_args()
     try:
-        summary = train(TrainConfig(seed=a.seed, total_seconds=a.seconds, workers=a.workers,
-                                    out_dir=a.out, shaping=not a.no_shaping,
-                                    diagnostics=not a.no_diagnostics,
-                                    broad_eval_every=a.broad_eval_every,
-                                    broad_eval_seeds=a.broad_eval_seeds))
+        summary = train(config_from_args(a))
     except TrainingError as e:
         print(f"TRAINING STOPPED: {e}", file=sys.stderr)
         sys.exit(2)
