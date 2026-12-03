@@ -210,3 +210,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M2: SUBMITTED ml/M2 a9ece55 (PR #36). Targeted 19 + 60 passed. One pre-existing M3 unit test takes a single optimiser step on a toy net (not training). IN_QA on gate/M2-qa.
 - M2: Gate 1 ACCEPT WITH NOTES (c1cb653). IN_EVAL gate/M2-eval.
 - M2: Gate 2 ACCEPT WITH NOTES (df61fc8). Gate 3 suite running.
+- T44: Gate 2 ACCEPT WITH NOTES (c4d56d6). Gate 3 BLOCKED_ON_SAAD: M1 sword-loss loop, Bug Fix or known limit.

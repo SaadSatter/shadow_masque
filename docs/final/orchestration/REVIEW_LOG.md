@@ -348,3 +348,10 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - Sealed default preserved (planning in parent before worker pool; zero-update workers=2 ok). Mix sound (0.6/0.4 realised 60.4% over 400 updates; primary RNG untouched). A 0.5/0.5 mix is not a regression check for the sealed run. Hook adequate; mix counter must come from OPPONENT_KINDS before wiring new kinds.
 - N1 snapshot_prob ignored with a mix (reject or log); N2 CLI traceback; N3 pool index/size not logged; N4 duplicate kinds summed; N5 no real-update workers>1 equivalence test. Section 5 lists what a mix proposal must specify.
 - Gate 3: full suite running at df61fc8.
+
+## 2026-12-03 T44 Gate 2 (evaluation-specialist, gate/T44-eval c4d56d6): ACCEPT WITH NOTES
+- 282 runs on 47 dev starts. Weapon differs from baseline-4 in 20/94 (same as disguise 20/94); from disguise 38/94. All divergence comes from THROW. Armed time -20% vs baseline-4. ARM_RANGE inert.
+- M1 (major behaviour, not gate failure): 5 of 20 throw runs never regain the sword (lands under a standing rival; sweep loop 400+ frames). Bug Fix vs known limit = Saad (acting on reviewer findings).
+- Arena seed-independence explained: engine RNG read only in drop_sword on stance-change disarm (pop/versus.py:426, 992, 1128, 1141); scripted bots never disarm, so seed sweeps are one trial replicated. Evaluation-design implication for Saad.
+- fetch on FOLLOW: not CQ-1, but a capability PPO cannot express (fairness note for PPO-vs-weapon).
+- Gate 3 HELD pending Saad on M1.
