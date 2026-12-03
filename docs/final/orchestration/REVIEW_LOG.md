@@ -305,3 +305,7 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - Read: reports/M1-ml-agent.md@ca868ef, backlog/ML_BACKLOG.md@ca868ef, reports/M1-eval.md@95cdc57. Diff aa2c0dd..95cdc57 = 3 doc files only; no code, weights, heldout.
 - Gate 2 ACCEPT WITH NOTES (N1 greedy-eval stalemates understated; N2 rate comparison unlike; N3 figure corrections; N4/N5 M3 key constraints). Runtime models (metadata): ml-agent, evaluation-specialist claude-sonnet-5-5.
 - Gate 3: ACCEPT WITH NOTES. M1 closed. Notes N1-N5 carried into the M3 brief, not a report rewrite. Section-10 items go to Saad; nothing acted on.
+
+## 2026-12-03 T43-c1 Gate 1 (qa, gate/T43-c1-qa ec1267c): ACCEPT WITH NOTES
+- Chain: T43-tech-lead@da00e71 -> T43-qa REJECT@91aaa92 -> T43-c1-bug-fix@a518c71 -> T43-c1-qa@ec1267c. First ARCH-2 corrective cycle, passed in c1.
+- Regression test shown red on unfixed build.py. Browser smoke outstanding.
