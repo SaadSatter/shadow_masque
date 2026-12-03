@@ -175,8 +175,12 @@ def test_generate_post_candidates_never_straddle_two_rooms():
 
 # ---- real inputs: counts and relations only ----------------------------------------------------
 def test_no_h7_or_validation_file_exists_and_the_cli_prints_counts_only(capsys):
-    assert not Path("evaluation/heldout/H7.json").exists()
-    assert not list(Path("evaluation").rglob("v7*.json"))
+    # sealed by T42: the files exist and the manifest hash matches the raw H7 bytes
+    import hashlib, json
+    h7 = Path("evaluation/heldout/H7.json")
+    man = json.loads(Path("evaluation/heldout/H7.manifest.json").read_text())
+    assert h7.exists() and man["file"] == "H7.json"
+    assert hashlib.sha256(h7.read_bytes()).hexdigest() == man["sha256"]
     H.main([])
     out = capsys.readouterr().out
     assert "pool" in out and "no H7 or validation start was generated" in out

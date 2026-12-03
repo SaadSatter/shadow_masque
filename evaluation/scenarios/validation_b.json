@@ -1,0 +1,376 @@
+{
+ "schema": "shadow-masque-versus-eval/1/scenarios",
+ "split": "tuning",
+ "scenarios": [
+  {
+   "id": "V7",
+   "name": "Validation batch (b) duel starts (selection rule PROTOCOL.md 3.2)",
+   "kind": "duel",
+   "duration_frames": 3600,
+   "params": {},
+   "definition": "Validation batch (b) duel starts (selection rule PROTOCOL.md 3.2). Outcome only: win, draw or loss by controller slot, with seats swapped. FROZEN once sealed.",
+   "starts": [
+    {
+     "id": "V7-1",
+     "rivals": {
+      "A": [
+       5,
+       0,
+       1,
+       -1
+      ],
+      "B": [
+       2,
+       1,
+       2,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v71-g1": [
+       5,
+       0,
+       [
+        6,
+        8
+       ],
+       -1
+      ],
+      "v71-g2": [
+       1,
+       1,
+       [
+        3,
+        5
+       ],
+       -1
+      ]
+     }
+    },
+    {
+     "id": "V7-2",
+     "rivals": {
+      "A": [
+       5,
+       1,
+       3,
+       -1
+      ],
+      "B": [
+       4,
+       1,
+       6,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v72-g1": [
+       2,
+       0,
+       [
+        2,
+        3
+       ],
+       -1
+      ],
+      "v72-g2": [
+       3,
+       0,
+       [
+        5,
+        8
+       ],
+       -1
+      ]
+     }
+    },
+    {
+     "id": "V7-3",
+     "rivals": {
+      "A": [
+       2,
+       0,
+       3,
+       1
+      ],
+      "B": [
+       4,
+       0,
+       1,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v73-g1": [
+       6,
+       0,
+       [
+        2,
+        3
+       ],
+       -1
+      ],
+      "v73-g2": [
+       5,
+       2,
+       [
+        6,
+        7
+       ],
+       1
+      ]
+     }
+    },
+    {
+     "id": "V7-4",
+     "rivals": {
+      "A": [
+       4,
+       2,
+       7,
+       1
+      ],
+      "B": [
+       6,
+       0,
+       6,
+       -1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v74-g1": [
+       2,
+       0,
+       [
+        1,
+        4
+       ],
+       -1
+      ],
+      "v74-g2": [
+       3,
+       2,
+       [
+        7,
+        8
+       ],
+       -1
+      ]
+     }
+    },
+    {
+     "id": "V7-5",
+     "rivals": {
+      "A": [
+       4,
+       0,
+       6,
+       1
+      ],
+      "B": [
+       6,
+       1,
+       8,
+       -1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v75-g1": [
+       1,
+       0,
+       [
+        5,
+        6
+       ],
+       1
+      ],
+      "v75-g2": [
+       5,
+       1,
+       [
+        3,
+        5
+       ],
+       -1
+      ]
+     }
+    },
+    {
+     "id": "V7-6",
+     "rivals": {
+      "A": [
+       6,
+       0,
+       4,
+       1
+      ],
+      "B": [
+       4,
+       0,
+       3,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v76-g1": [
+       4,
+       0,
+       [
+        8,
+        9
+       ],
+       -1
+      ],
+      "v76-g2": [
+       3,
+       1,
+       [
+        0,
+        2
+       ],
+       1
+      ]
+     }
+    },
+    {
+     "id": "V7-7",
+     "rivals": {
+      "A": [
+       2,
+       0,
+       4,
+       1
+      ],
+      "B": [
+       5,
+       1,
+       5,
+       -1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v77-g1": [
+       4,
+       0,
+       [
+        7,
+        8
+       ],
+       1
+      ],
+      "v77-g2": [
+       6,
+       1,
+       [
+        7,
+        9
+       ],
+       1
+      ]
+     }
+    },
+    {
+     "id": "V7-8",
+     "rivals": {
+      "A": [
+       2,
+       1,
+       4,
+       1
+      ],
+      "B": [
+       1,
+       0,
+       2,
+       1
+      ]
+     },
+     "hearts": {
+      "A": 3,
+      "B": 3
+     },
+     "disguised": {
+      "A": false,
+      "B": false
+     },
+     "guards": {
+      "v78-g1": [
+       1,
+       2,
+       [
+        3,
+        4
+       ],
+       1
+      ],
+      "v78-g2": [
+       5,
+       0,
+       [
+        5,
+        6
+       ],
+       -1
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

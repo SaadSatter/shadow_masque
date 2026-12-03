@@ -155,7 +155,11 @@ def test_wrong_start_count_is_refused():
 def test_default_paths_are_the_ones_the_cli_reads():
     assert H.DEFAULT_H7 == R.DEFAULT_H7 and H.DEFAULT_MANIFEST == R.DEFAULT_MANIFEST
     assert H.DEFAULT_BATCH_B.name != R.DEFAULT_H7.name
-    assert not R.DEFAULT_H7.exists() and not H.DEFAULT_BATCH_B.exists()    # nothing sealed here
+    # sealed by T42: both files exist and the manifest hash matches the H7 bytes
+    import hashlib, json
+    assert R.DEFAULT_H7.exists() and H.DEFAULT_BATCH_B.exists()
+    man = json.loads(R.DEFAULT_MANIFEST.read_text())
+    assert hashlib.sha256(R.DEFAULT_H7.read_bytes()).hexdigest() == man["sha256"]
 
 
 def test_cli_flag_exists_but_tests_never_call_real_generate(monkeypatch):
