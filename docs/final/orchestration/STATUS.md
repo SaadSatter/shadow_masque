@@ -201,3 +201,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T43: CLOSED at Gate 3 (07a141e), PR #24 ready for Saad. T44 unblocked.
 - M3: Gate 3 full suite running at 4dc8609.
 - T44: IN_PROGRESS, tech-lead on task/T44 from 07a141e (brief edb0bde, issue #33). PR #24 head fast-forwarded to reviewed 07a141e and marked ready.
+- T44: SUBMITTED task/T44 cbc6c9d (PR #34). Targeted 208 passed, 5 skipped. Scope expansion agents/modes.py (registration) approved by orchestrator (#188). FOLLOW fetch-parameter flag sent to QA for a CQ-1 ruling. IN_QA on gate/T44-qa.
