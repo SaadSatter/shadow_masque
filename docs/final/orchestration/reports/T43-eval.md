@@ -48,14 +48,14 @@ The specialist adds no fallback path of its own. Malformed or empty legal lists 
 | V7-8 | dis 0.58, max 16 | dis 0.58, max **42** (higher) |
 | 23 other starts (all D1, B2-a, I3, F5-a/c, V7-1,2,4,5,6,7) | identical trace | identical trace |
 
-Reading: the disguise-specialist style shows where suspicion is the contest (B2: suspicion cut from 72 to 88 down to 0 to 24, always under the 50 line) and in one start where baseline-4 never takes the uniform (F5-b). It takes the uniform later than baseline-4 on B2-c (90 versus 42) and does not take it earlier anywhere; "early uniform" is not a measured distinction (the Tech Lead says as much). Combat profile: draws from disguise only against a labelled rival or a moving guard-looking suspect, never on a merely standing guard; baseline-4 does the latter.
+Reading: the disguise-specialist style shows where suspicion is the contest (B2: peak suspicion cut from 72 and 88 to 0 and 24, always under the 50 line) and in one start where baseline-4 never takes the uniform (F5-b). It takes the uniform later than baseline-4 on B2-c (90 versus 42) and does not take it earlier anywhere; "early uniform" is not a measured distinction (the Tech Lead says as much). Combat profile: draws from disguise only against a labelled rival or a moving guard-looking suspect, never on a merely standing guard; baseline-4 does the latter.
 
 Counter-findings, reported as they are: V7-3 (the specialist never finds the rival; baseline-4 strikes at 793 and wins, a regression the Tech Lead disclosed) and V7-8 (suspicion peaks higher than baseline-4, not lower, so "keeps suspicion low" is not universal).
 
 ### Seat-swapped results on dev starts, and head-to-head
 Seat swap holds on every B2, D1, I3 and F5 start: outcomes and traces mirror. Head-to-head, specialist against baseline-4 (one run per start and seat, 1,200 frames, seeds fixed, no intervals because n is 1; this is a diversity probe, not a strength estimate):
 - D1-b: no result, both seats. B2-b and B2-c: `draw:time_up`, both seats (neither seat reaches a strike; the specialist disguised 0.06 to 0.12 on seat A).
-- F5-b: specialist lost? no. Seat A no result; seat B won. I3-b: seat A lost, seat B won.
+- F5-b: specialist seat A no result, seat B won. I3-b: specialist seat A lost, seat B won.
 Six arena duels per seat (`arena_episode`, seeds 0 to 5): identical final snapshot hash in all twelve and seat A wins every time. The arena duel ignores the seed here and the specialist is indistinguishable from baseline-4 (share disguised 0, no uniform taken before the fight ends). So in the full arena duel it adds no diversity.
 
 ### Evidence in `evidence/T43/`
