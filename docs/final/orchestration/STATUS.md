@@ -230,3 +230,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - E1-I: SUBMITTED task/E1-I 9245e33 (PR #40). One existing test fails by design under D6 (needs Saad: edit or waiver); new freeze needed before any H7 run. IN_QA gate/E1-I-qa.
 - M4-T: CLOSED (Gate 3, 608d4cd; PR #38 ready). A–G and sampler brief BLOCKED_ON_SAAD. D1-cP dispatching.
 - M3-F: Gate 1 ACCEPT WITH NOTES (a7eb1b1; overhead +3-5% re-measured). IN_EVAL gate/M3-F-eval.
+- E1-I: Gate 1 ACCEPT WITH NOTES (eb09cb4). IN_EVAL gate/E1-I-eval.
