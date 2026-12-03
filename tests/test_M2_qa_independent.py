@@ -79,8 +79,9 @@ def test_old_and_new_train_loops_plan_identically_over_210_updates(old, tmp_path
     assert rn == ro                                                          # logged mix, counts, everything
     assert sn == so and sorted(sn) == SUMMARY_KEYS
     assert set(cn) - set(co) == {"opponent_mix"} and not set(co) - set(cn)
-    assert {k: v for k, v in cn.items() if k not in ("opponent_mix", "out_dir")} == \
-           {k: v for k, v in co.items() if k != "out_dir"}
+    # M3-F (#202): the two broad-eval defaults changed on purpose (0/2 -> 25/1); nothing else may differ.
+    assert {k: v for k, v in cn.items() if k not in ("opponent_mix", "out_dir", "broad_eval_every", "broad_eval_seeds")} == \
+           {k: v for k, v in co.items() if k not in ("out_dir", "broad_eval_every", "broad_eval_seeds")}
 
 
 def test_pool_empty_start_and_growth_are_exercised(tmp_path, monkeypatch):
@@ -173,7 +174,12 @@ def test_cli_old_main_and_new_parser_build_equal_configs(old, monkeypatch, argv)
     except SystemExit:
         pass
     new_cfg = new.config_from_args(new.build_parser().parse_args(argv))
-    assert asdict(new_cfg) == {**asdict(got["cfg"]), "opponent_mix": ()}
+    want = {**asdict(got["cfg"]), "opponent_mix": ()}
+    for flag, key, new_default in (("--broad-eval-every", "broad_eval_every", 25),
+                                   ("--broad-eval-seeds", "broad_eval_seeds", 1)):
+        if flag not in argv:                 # M3-F (#202): the defaults changed on purpose (0/2 -> 25/1)
+            want[key] = new_default
+    assert asdict(new_cfg) == want
 
 
 def test_no_flag_is_exactly_train_config():

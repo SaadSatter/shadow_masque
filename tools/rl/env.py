@@ -275,5 +275,6 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
             "fallbacks": res["seats"][learner_seat]["fallbacks"], "policy_errors": policy_errors,
             "opponent": opponent["kind"]}
     if pol.probe is not None:                 # M3: additive key; every other key is as before
-        out["diag"] = {**pol.probe.summary(), "shaping": dict(shaper.totals)}
+        out["diag"] = {**pol.probe.summary(), "shaping": dict(shaper.totals),
+                       "learner_first": bool(learner_first)}     # M3-F
     return out
