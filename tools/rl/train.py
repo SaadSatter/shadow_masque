@@ -61,8 +61,8 @@ class TrainConfig:
     shaping: bool = True
     fail_on_policy_error: bool = True      # decision #47; False only for diagnosis
     diagnostics: bool = True               # M3: extra `diag` log key; logging only, no RNG, no reward
-    broad_eval_every: int = 25             # M3-F (#202): updates between wider greedy evals; 0 = never
-    broad_eval_seeds: int = 1              # seeds per distinct combo (64 combos); >1 only repeats games
+    broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never (sealed default)
+    broad_eval_seeds: int = 2              # seeds per distinct combo (64 combos) in a wider eval
     opponent_mix: tuple = ()               # M2 hook: ((kind, weight), ...); () = the sealed snapshot_prob rule
     #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS only (nothing else is wired).
 

@@ -193,8 +193,7 @@ def test_broad_eval_errors_counted_as_policy_errors_and_stop_run(tmp_path, monke
 
 
 def test_broad_eval_plan_is_disjoint_from_per_update_eval_and_default_off():
-    # M3-F (#202): the default cadence is now 25 (it was 0 = off); the plan itself is unchanged.
-    assert train.TrainConfig().broad_eval_every == 25 and train.TrainConfig().diagnostics is True
+    assert train.TrainConfig().broad_eval_every == 0 and train.TrainConfig().diagnostics is True
     tasks, _ = train.broad_eval_tasks(ppo.init_params(SIZES, seed=0), 3, 100)
     assert len(tasks) == 192 and {t["seed"] for t in tasks} == {901_000, 901_001, 901_002}
     keys = {(t["learner_seat"], t["learner_first"], json.dumps(t["starts"])) for t in tasks}

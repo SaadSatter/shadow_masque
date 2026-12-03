@@ -113,12 +113,12 @@ def episode_record(ep: dict, pair: int, seat: str, group: str) -> dict:
     gap = d.get("max_unseen_gap_decisions")
     n_dec = d.get("decisions")
     first = d.get("learner_first")
-    order = "unknown" if first is None else "first" if first else "second"
+    slot = "unknown" if first is None else "first" if first else "second"
     rec = {k: v for k, v in d.items() if k != "shaping"}
     rec.update({"opponent": ep["opponent"], "pair": pair, "group": group, "seat": seat,
                 "result": "win" if t > 0 else "loss" if t < 0 else "draw", "end": end,
                 "steps": len(ep["actions"]), "frames": ep["frames"], "actions": Counter(ep["actions"]),
-                "seen_rival": sight is not None, "order": order,
+                "seen_rival": sight is not None, "slot": slot,
                 "frames_since_rival_seen": None if last is None else ep["frames"] - (last - 1) * EVERY,
                 "max_unseen_gap_frames": None if gap is None else gap * EVERY,
                 "rival_in_view_share": (round(d["rival_in_view_decisions"] / n_dec, 4)
@@ -195,20 +195,20 @@ def aggregate(recs: list[dict], by_pair: bool = False) -> dict:
     pairs = sorted({(r["opponent"], r["group"]) for r in recs})
     out = {"all": cell(recs, True), "by_opponent": _by(recs, "opponent", True),
            "by_group": _by(recs, "group"), "by_seat": _by(recs, "seat"),
-           "by_order": _by(recs, "order"),
+           "by_slot": _by(recs, "slot"),
            "by_opponent_group": {f"{o}|{g}": cell([r for r in recs if r["opponent"] == o and r["group"] == g], False)
                                  for o, g in pairs}}
     if by_pair:
         out["by_pair"] = _by(recs, "pair")
-        out["by_pair_order"] = {f"{p}|{o}": cell([r for r in recs if r["pair"] == p and r["order"] == o], False)
-                                for p, o in sorted({(r["pair"], r["order"]) for r in recs})}
+        out["by_pair_slot"] = {f"{p}|{o}": cell([r for r in recs if r["pair"] == p and r["slot"] == o], False)
+                                for p, o in sorted({(r["pair"], r["slot"]) for r in recs})}
     return out
 
 
 def duplicate_label(recs: list[dict]) -> dict:
     """E1 rule E1-1. Greedy play against the scripted baseline is deterministic, so a game repeated
-    on the same (pair, seat, start order) is a duplicate, not independent evidence."""
-    combos = {(r["pair"], r["seat"], r["order"]) for r in recs}
+    on the same (pair, seat, start slot) is a duplicate, not independent evidence."""
+    combos = {(r["pair"], r["seat"], r["slot"]) for r in recs}
     return {"games": len(recs), "distinct_combos": len(combos), "repeated_games": len(recs) - len(combos),
             "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed "
                     "are duplicates, not independent evidence"}

@@ -68,15 +68,15 @@ def test_old_aggregate_is_a_subset_of_new_on_identical_episodes(old):
     ao = old.aggregate([old.episode_record(*e) for e in eps], by_pair=True)
     an = new.aggregate([new.episode_record(*e) for e in eps], by_pair=True)
     _subset_equal(ao, an)
-    assert set(an) - set(ao) == {"by_order", "by_pair_order"}
+    assert set(an) - set(ao) == {"by_slot", "by_pair_slot"}
 
 
 def test_partitions_and_stalemate_abort_identities():
     eps = _eps()
     recs = [new.episode_record(*e) for e in eps]
     a = new.aggregate(recs, by_pair=True)
-    assert sum(c["n"] for c in a["by_order"].values()) == len(recs)
-    assert sum(c["n"] for c in a["by_pair_order"].values()) == len(recs)
+    assert sum(c["n"] for c in a["by_slot"].values()) == len(recs)
+    assert sum(c["n"] for c in a["by_pair_slot"].values()) == len(recs)
     c = a["all"]
     assert c["stalemates"] == sum(r["end"] == "time_up" for r in recs) > 0
     assert c["aborts"] == sum(e[0]["status"].startswith("aborted") for e in eps) > 0
@@ -105,7 +105,7 @@ def test_missing_new_fields_are_none_not_guessed():
               "max_unseen_gap_decisions"):
         e["diag"].pop(k)
     r = new.episode_record(e, 0, "A", "x")
-    assert r["order"] == "unknown" and r["frames_since_rival_seen"] is None
+    assert r["slot"] == "unknown" and r["frames_since_rival_seen"] is None
     assert r["max_unseen_gap_frames"] is None and r["rival_in_view_share"] is None
 
 
@@ -131,4 +131,4 @@ def test_real_play_probe_invariants_and_determinism():
             if fs is not None:
                 assert 1 <= fs <= ls <= d["decisions"]
             r = new.episode_record(eps[0], 0, seat, "g")
-            assert r["order"] == ("first" if first else "second")
+            assert r["slot"] == ("first" if first else "second")

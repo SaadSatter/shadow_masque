@@ -36,22 +36,22 @@ def _stub_episode(task):
 
 
 # ---- defaults (item 1)
-def test_default_cadence_is_25_with_one_seed_and_cli_matches():
+def test_default_is_off_with_two_seeds_and_flags_enable_25_1():
     cfg = train.TrainConfig()
-    assert (cfg.broad_eval_every, cfg.broad_eval_seeds) == (25, 1)
+    assert (cfg.broad_eval_every, cfg.broad_eval_seeds) == (0, 2)
     a = train.build_parser().parse_args([])
-    assert (a.broad_eval_every, a.broad_eval_seeds) == (25, 1)
-    off = train.build_parser().parse_args(["--broad-eval-every", "0"])
-    assert train.config_from_args(off).broad_eval_every == 0
+    assert (a.broad_eval_every, a.broad_eval_seeds) == (0, 2)
+    on = train.config_from_args(train.build_parser().parse_args(["--broad-eval-every", "25", "--broad-eval-seeds", "1"]))
+    assert (on.broad_eval_every, on.broad_eval_seeds) == (25, 1)
 
 
-def test_default_update_cadence_triggers_only_on_multiples_of_25(tmp_path, monkeypatch):
-    """With the default cadence, update 25 runs the 64-duel pass and updates 1..24 do not."""
+def test_enabled_cadence_25_triggers_only_on_multiples_of_25(tmp_path, monkeypatch):
+    """With --broad-eval-every 25 --broad-eval-seeds 1, update 25 runs the 64-duel pass and updates 1..24 do not."""
     calls = []
     monkeypatch.setattr(train, "broad_eval_tasks", lambda p, s, m: (calls.append(s) or ([], [])))
     monkeypatch.setattr(ppo, "update", lambda *a, **k: {})
     monkeypatch.setattr(train, "_run", _stub_episode)
-    cfg = train.TrainConfig(seed=0, workers=1, max_iters=26, episodes_per_iter=1, eval_episodes=0,
+    cfg = train.TrainConfig(seed=0, workers=1, broad_eval_every=25, broad_eval_seeds=1, max_iters=26, episodes_per_iter=1, eval_episodes=0,
                             max_frames=60, out_dir=tmp_path, hidden=(8, 8), final_eval_seeds=0)
     train.train(cfg)
     assert calls == [1]            # one trigger (update 25), with one dev seed
@@ -66,8 +66,8 @@ def test_default_stream_and_rows_unchanged_with_every_follow_up_on(tmp_path, mon
         assert r[k] == GOLDEN[k], k
 
 
-# ---- start order (item 2)
-def test_play_episode_records_start_order_in_diag():
+# ---- start slot (item 2)
+def test_play_episode_records_start_slot_in_diag():
     params = ppo.init_params(SIZES, seed=1)
     for first in (True, False):
         ep = env.play_episode(params, env.baseline_opponent(), env.TUNING_STARTS[0], 4, "A", 11,
@@ -75,29 +75,29 @@ def test_play_episode_records_start_order_in_diag():
         assert ep["diag"]["learner_first"] is first
 
 
-def test_by_order_splits_wdl_and_partitions_n():
+def test_by_slot_splits_wdl_and_partitions_n():
     eps = [_fake("baseline", 1.0, "won:A", 900, "A", [2], first=True),
            _fake("baseline", 0.0, "draw:time_up", 3600, "A", [2], first=False),
            _fake("baseline", 0.0, "draw:time_up", 3600, "B", [2], first=False),
            _fake("baseline", -1.0, "won:B", 800, "B", [2], first=True)]
     recs = [dg.episode_record(e, 2, e["learner_seat"], "ground-ground") for e in eps]
     agg = dg.aggregate(recs, by_pair=True)
-    o = agg["by_order"]
+    o = agg["by_slot"]
     assert set(o) == {"first", "second"}
     assert (o["first"]["wins"], o["first"]["losses"], o["first"]["draws"]) == (1, 1, 0)
     assert (o["second"]["draws"], o["second"]["ends"]) == (2, {"time_up": 2})
     assert o["first"]["n"] + o["second"]["n"] == agg["all"]["n"]
     # the M3 stall: both seats stall when starting second, which by_seat alone cannot show
     assert agg["by_seat"]["A"]["draws"] == agg["by_seat"]["B"]["draws"] == 1
-    assert set(agg["by_pair_order"]) == {"2|first", "2|second"}
+    assert set(agg["by_pair_slot"]) == {"2|first", "2|second"}
     json.dumps(agg)
 
 
-def test_unknown_order_is_labelled_not_guessed():
+def test_unknown_slot_is_labelled_not_guessed():
     e = _fake("baseline", 0.0, "draw:time_up", 3600, "A", [2])
     del e["diag"]["learner_first"]
     rec = dg.episode_record(e, 0, "A", "ground-ground")
-    assert rec["order"] == "unknown"
+    assert rec["slot"] == "unknown"
 
 
 # ---- time since the rival was last seen (item 3)
@@ -166,9 +166,9 @@ def test_log_row_has_new_keys_and_keeps_old_ones(tmp_path, monkeypatch):
     d = row["diag"]
     assert set(d) == {"stochastic_train", "greedy_eval", "broad_greedy_eval"}
     for blk in d.values():
-        assert {"by_order", "by_opponent", "by_group", "by_seat", "by_opponent_group"} <= set(blk)
+        assert {"by_slot", "by_opponent", "by_group", "by_seat", "by_opponent_group"} <= set(blk)
     assert d["broad_greedy_eval"]["duplicates"]["games"] == 64
     assert d["greedy_eval"]["duplicates"]["games"] == 2
     assert "duplicates" not in d["stochastic_train"]
-    assert set(d["broad_greedy_eval"]["by_order"]) == {"first", "second"}
+    assert set(d["broad_greedy_eval"]["by_slot"]) == {"first", "second"}
     assert row["eval_vs_baseline_tuning"]["n"] == 2
