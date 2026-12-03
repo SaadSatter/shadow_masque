@@ -150,3 +150,5 @@ G4 needs ≥ 3 production agents, ≥ 1 added from evidence with an origin note 
 4. First tasks under the new routes: M1 and T43 in parallel (disjoint files).
 5. The first QA rejection under the new route is the Bug Fix Agent's first task.
 6. After one week, Orchestrator reports cycle counts and escalations so Saad can revise the two-cycle default.
+
+> **Correction (2026-12-02, after AUD-ROLES `reports/AUD-ROLES-auditor.md`@1757027):** several §8 links are wrong (brief/doc commits cited as the work; 038789a is the world-window task; T10a-fix2 is a GDD relabel). Use the auditor report §3 for verified links.
