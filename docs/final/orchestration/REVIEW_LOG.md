@@ -314,3 +314,7 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - Read: reports/M4-ml-agent.md, proposals/M4-stalemate.md, backlog/ML_BACKLOG.md @55dd346; reports/M4-eval.md@8e1e447. Diff ca868ef..8e1e447: 4 doc files only.
 - Gate 2 ACCEPT WITH NOTES (E1 eval-window wording; E2 curve gap not like-for-like, clean demo is same-weights greedy 24 D vs sampled 6 D of 384; E3 loop starts at decision 40/173; E4 options B/C untested not ineffective; E5 sampled-inference replay determinism untested).
 - Gate 3: ACCEPT WITH NOTES. M4 closed. Options A-G all await Saad; none implemented.
+
+## 2026-12-03 T43 Gate 2 (evaluation-specialist, gate/T43-eval 07a141e): ACCEPT WITH NOTES (diversity, #194)
+- Fair, no leak, deterministic, no fallback path. Distinct on 8 of 31 starts (B2 suspicion, F5-b uniform, no draw on standing guard); 23 identical. Counter-findings V7-3 no result, V7-8 higher suspicion. "Takes uniform early" unsupported. Arena duel ignored seed in 12 runs (all same hash): note for follow-up. evaluation/controllers.py has no entry.
+- Gate 3 pending: orchestrator read all five chain reports (headers and verdicts consistent, consumed refs unbroken). Waiting for the single full-suite slot (M3 run in progress) and an idle-machine re-run of test_rl_train smoke.
