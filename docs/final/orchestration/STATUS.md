@@ -200,3 +200,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M3: Gate 2 ACCEPT WITH NOTES (4dc8609). GATE3 queued behind T43 suite.
 - T43: CLOSED at Gate 3 (07a141e), PR #24 ready for Saad. T44 unblocked.
 - M3: Gate 3 full suite running at 4dc8609.
+- T44: IN_PROGRESS, tech-lead on task/T44 from 07a141e (brief edb0bde, issue #33). PR #24 head fast-forwarded to reviewed 07a141e and marked ready.
