@@ -51,9 +51,16 @@ def test_test_paths_with_a_non_default_path_skips_the_check(monkeypatch, tmp_pat
 
 
 def test_explicit_frozen_commit_file_is_used(monkeypatch, tmp_path):
+    """Decision #203 (E1-I-T2): on a synthetic, non-sealed --h7 an explicit frozen file replaces the
+    default (on the real sealed set it is ignored, E1-I-c2)."""
+    from tests.test_t41_fix2_run_h7 import seal
+    h7, manifest = seal(tmp_path)
     f = tmp_path / "f"
-    rc, seen = _capture_main(monkeypatch, tmp_path, ["--test-paths", "--frozen-commit-file", str(f)])
+    rc, seen = _capture_main(monkeypatch, tmp_path, ["--test-paths", "--h7", str(h7),
+                                                     "--manifest", str(manifest),
+                                                     "--frozen-commit-file", str(f)])
     assert seen["frozen_commit_path"] == f
+    assert seen["frozen_commit_path"] != R.DEFAULT_FROZEN
 
 
 def test_without_test_paths_the_default_is_used(monkeypatch, tmp_path):

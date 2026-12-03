@@ -11,6 +11,11 @@ Stand-ins, forced by a scenario start's `other_controller` so the other seat
 cannot confound the measurement:
   wait   always WAIT (pop/seats.py WaitController), labelled kind "fallback"
   decoy  a disguised rival that paces its stretch with careful steps
+
+Scripted opponents by name (E1-I, decision #202 D3): `versus-baseline` (baseline-4, the primary and
+the only H7 opponent), and the specialists `baseline-disguise` (T43) and `baseline-weapon` (T44),
+which are development and validation opponents only. `check_h7_opponent` refuses everything but
+baseline-4 for H7.
 """
 
 from __future__ import annotations
@@ -23,6 +28,10 @@ from pop.seats import WAIT, RandomController, WaitController
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPTED_SOURCES = ("agents/versus_baseline.py", "agents/macros.py", "agents/baseline.py")
 PACE = ("STEP_RIGHT", "STEP_RIGHT", WAIT, WAIT, "STEP_LEFT", "STEP_LEFT", WAIT, WAIT)
+H7_OPPONENT = "versus-baseline"       # baseline-4, path margin 1: the only H7 opponent (E1-D3)
+SPECIALISTS = ("baseline-disguise", "baseline-weapon")          # dev and validation only (E1-D3)
+SPECIALIST_SOURCES = {"baseline-disguise": "agents/disguise_baseline.py",
+                      "baseline-weapon": "agents/weapon_baseline.py"}
 POLICY_VERSION = "ppo-run-1"          # decision #51; docs/final/RL_POLICY.md
 
 
@@ -54,9 +63,41 @@ def source_sha256(paths=SCRIPTED_SOURCES) -> str:
     return h.hexdigest()
 
 
+class H7OpponentError(ValueError):
+    """An opponent that is not allowed on H7."""
+
+
+def check_h7_opponent(name: str) -> str:
+    """H7 is played against baseline-4 only (E1-D3). The specialists and any noise wrapper are
+    development and validation opponents; this refuses them by name."""
+    if name != H7_OPPONENT:
+        raise H7OpponentError(f"H7 is played against baseline-4 only ({H7_OPPONENT!r}); {name!r} is a "
+                              "development or validation opponent (E1-D3, decision #202)")
+    return name
+
+
+def check_dev_opponent(name: str) -> str:
+    """A specialist the development and validation harness may use."""
+    if name not in SPECIALISTS:
+        raise ValueError(f"not a registered specialist: {name!r}; known: {SPECIALISTS}")
+    return name
+
+
 def make_scripted(name: str = "versus-baseline"):
+    if name == "baseline-disguise":
+        from agents.disguise_baseline import make_disguise_baseline
+        return make_disguise_baseline()
+    if name == "baseline-weapon":
+        from agents.weapon_baseline import make_weapon_baseline
+        return make_weapon_baseline()
     from agents.versus_baseline import make_baseline
     return make_baseline(name)
+
+
+def build_noisy(inner, seed: int):
+    """The R3 wrapper (E1-D4): `inner` with decision noise at the fixed e = 0.05. Validation only."""
+    from evaluation.e1_variants import NoisyController
+    return NoisyController(inner, seed=seed)
 
 
 def make_shipped_policy():
@@ -104,4 +145,6 @@ def describe(ctrl) -> dict:
            "provider": "N/A", "tokens": "N/A", "cost_usd": "N/A"}
     if out["version"] is None and kind == "scripted" and out["name"].startswith("versus-baseline"):
         out["version"] = "source:" + source_sha256()[:16]
+    elif out["version"] is None and kind == "scripted" and out["name"] in SPECIALIST_SOURCES:
+        out["version"] = "source:" + source_sha256(SCRIPTED_SOURCES + (SPECIALIST_SOURCES[out["name"]],))[:16]
     return out

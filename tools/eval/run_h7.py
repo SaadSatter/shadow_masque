@@ -19,7 +19,15 @@ Refuses, before any game and without using the run:
   * a HEAD that differs from the frozen commit (`evaluation/heldout/H7.frozen_commit`, written at
     the seal) by anything but the sealed data files, the ledgers, that file and the two seal-commit
     test files (T41-fix4 F2).
-The ledger key is the lower-case SHA-256 the loader computes from the weights bytes, never the
+E1-I (decision #202, D3, D6): H7 is played against baseline-4 only (`opponent` is checked and any
+other name is refused), and ONE H7 claim is allowed per sealed file, for any weights hash: a second
+claim is refused unless a strict owner-authorisation token is supplied (see E1-I-T2 below; the old
+three-field token no longer exists), and the refusal says that the earlier result must be disclosed with
+any later claim. The reference is reported as a "symmetry reference"; the decision rule is untouched.
+E1-I-T2 (decision #203): that token must name the candidate's weights SHA-256 and the sealed file's
+SHA-256, cite a recorded decision id, and is single use: the claim line carries its digest and the
+file is moved aside in the same step (put back if the line cannot be written). No claim is
+authorised now. The ledger key is the lower-case SHA-256 the loader computes from the weights bytes, never the
 operator's string, so an upper-case copy of the hash is the same policy (F1).
 Every refusal is appended to `<ledger stem>.refusals.jsonl` beside the ledger.
 
@@ -35,6 +43,8 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
+import re
 import subprocess
 import sys
 import time
@@ -45,7 +55,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(ROOT))
 
 from agents.rl.policy import file_sha256  # noqa: E402
-from evaluation import h7_decision, spec, suite  # noqa: E402
+from evaluation import controllers, e1_reporting, h7_decision, spec, suite  # noqa: E402
 from pop.versus_runner import VersusLimits  # noqa: E402
 
 HELDOUT = ROOT / "evaluation" / "heldout"
@@ -54,6 +64,14 @@ DEFAULT_MANIFEST = HELDOUT / "H7.manifest.json"
 DEFAULT_LEDGER = HELDOUT / "h7_ledger.jsonl"
 FROZEN_REL = "evaluation/heldout/H7.frozen_commit"
 DEFAULT_FROZEN = ROOT / FROZEN_REL
+# D6: the owner's written authorisation for a second claim on one sealed file. Outside evaluation/ and
+# tools/eval/ and untracked, so it neither dirties the tree (decision #64) nor joins the frozen diff.
+DEFAULT_OWNER_TOKEN = ROOT / "H7.second_claim_authorisation.json"
+TOKEN_FIELDS = ("authorised_by", "date", "disclosure")
+SYMMETRY_TEXT = ("The reference is baseline-4 played against itself, read from the seat the policy takes. "
+                 "It is one game seen from both sides (a win from seat A is a loss from seat B), so its "
+                 "wins minus losses is 0 by construction; it is a symmetry reference, not a matched "
+                 "measurement of start difficulty.")
 # What may differ between the frozen commit and the run commit: the sealed data files, the ledgers,
 # the frozen-commit file and the two existing tests that assert the data files are absent (Gate 2 F3).
 SEAL_DATA_FILES = ("evaluation/heldout/H7.json", "evaluation/heldout/H7.manifest.json",
@@ -184,6 +202,91 @@ def refusals_path(ledger: Path) -> Path:
     return ledger.with_name(ledger.stem + ".refusals.jsonl")
 
 
+# ---------------------------------------------------------------------------- second-claim token (E1-I-T2, #203)
+def _hex64(value) -> str | None:
+    if not isinstance(value, str):
+        return None
+    v = value.strip().lower()
+    return v if len(v) == 64 and all(c in "0123456789abcdef" for c in v) else None
+
+
+def _decision_id(value) -> str | None:
+    if isinstance(value, bool) or not isinstance(value, (str, int)):
+        return None
+    v = str(value).strip().lstrip("#").strip()
+    return v if v.isdigit() else None
+
+
+def decision_recorded(decision_id: str, files=None) -> bool:
+    """True if a decision row `| <id> |` is in one of the decision records (default
+    docs/final/orchestration/DECISIONS-*.md)."""
+    paths = (sorted((ROOT / "docs" / "final" / "orchestration").glob("DECISIONS-*.md"))
+             if files is None else [Path(f) for f in files])
+    pattern = re.compile(rf"^\|\s*{re.escape(str(decision_id))}\s*\|", re.MULTILINE)
+    for path in paths:
+        try:
+            if pattern.search(path.read_text()):
+                return True
+        except OSError:
+            continue
+    return False
+
+
+def _second_claim_refusal(why: str, earlier: list) -> H7Error:
+    prior = "; ".join(f"run {e.get('run_id')}, policy {str(e.get('policy_key'))[:16]}" for e in earlier)
+    return H7Error(f"H7 second claim refused: {why}. This sealed file already carries a claim ({prior}). "
+                   "One H7 claim for one final frozen candidate (D6); a later claim needs the owner's "
+                   "single-use token file naming the candidate's weights SHA-256, the sealed artifact's "
+                   "SHA-256 and a recorded decision id, and any later claim must disclose the earlier "
+                   "result alongside it")
+
+
+def check_second_claim_token(path, *, policy_key: str, sealed_sha256: str, ledger_lines: list,
+                             earlier: list, decision_files=None) -> dict:
+    """The validated token (with its digest) or H7Error. Reads the token only; consumes nothing."""
+    try:
+        raw = Path(path).read_bytes()
+        data = json.loads(raw)
+    except (OSError, ValueError, TypeError):
+        raise _second_claim_refusal("no readable second-claim authorisation token", earlier) from None
+    digest = hashlib.sha256(raw).hexdigest()
+    used = [x for x in ledger_lines if isinstance(x.get("owner_token"), dict)
+            and x["owner_token"].get("sha256") == digest]
+    if used:
+        raise _second_claim_refusal(f"this token was already used (run {used[0].get('run_id')})", earlier)
+    if not isinstance(data, dict):
+        raise _second_claim_refusal("the token is not a JSON object", earlier)
+    bad = [k for k in TOKEN_FIELDS if not (isinstance(data.get(k), str) and data[k].strip())]
+    weights, sealed, decision = (_hex64(data.get("weights_sha256")), _hex64(data.get("sealed_sha256")),
+                                 _decision_id(data.get("decision_id")))
+    bad += [k for k, v in (("weights_sha256", weights), ("sealed_sha256", sealed),
+                           ("decision_id", decision)) if v is None]
+    if bad:
+        raise _second_claim_refusal(f"the token is missing or has invalid fields: {', '.join(bad)}", earlier)
+    if weights != policy_key:
+        raise _second_claim_refusal("the token names other weights than the candidate "
+                                    f"(token weights {weights[:16]}..., candidate {policy_key[:16]}...)", earlier)
+    if sealed != sealed_sha256:
+        raise _second_claim_refusal("the token names another sealed artifact "
+                                    f"(token {sealed[:16]}..., this file {sealed_sha256[:16]}...)", earlier)
+    if not decision_recorded(decision, decision_files):
+        raise _second_claim_refusal(f"decision {decision} is not recorded in the decision files", earlier)
+    return {**{k: data[k] for k in TOKEN_FIELDS}, "weights_sha256": weights, "sealed_sha256": sealed,
+            "decision_id": decision, "sha256": digest}
+
+
+def consume_token(path, digest: str) -> Path:
+    """Atomically move the token out of use (os.replace: one racer wins) and check it is the file that
+    was validated. Returns the consumed path."""
+    path = Path(path)
+    consumed = path.with_name(f"{path.name}.consumed-{digest[:16]}")
+    os.replace(path, consumed)
+    if hashlib.sha256(consumed.read_bytes()).hexdigest() != digest:
+        os.replace(consumed, path)
+        raise H7Error("H7 second claim refused: the token file changed after it was checked")
+    return consumed
+
+
 # ---------------------------------------------------------------------------- the run
 def _game(start_id: str, seat: str, row: dict | None, policy: bool) -> dict:
     """One decision row: the result seen from `seat`; anything that is not a finished win, draw or
@@ -196,40 +299,88 @@ def _game(start_id: str, seat: str, row: dict | None, policy: bool) -> dict:
     errors = 0
     if policy and row is not None:
         errors = int(((row.get("seats") or {}).get(seat) or {}).get("policy_errors") or 0)
+    reason = ((row or {}).get("outcome") or {}).get("reason")      # reporting only (D7)
     return {"start": start_id, "subject_seat": seat, "result": result, "policy_errors": errors,
-            "row_id": (row or {}).get("row_id")}
+            "row_id": (row or {}).get("row_id"), "reason": reason}
 
 
 def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, policy_factory,
            seed_key: bytes, key_id: str, git: dict, trial_runner=suite.run_trial,
            seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY,
-           frozen_commit_path=None, repo_root=ROOT) -> dict:
+           frozen_commit_path=None, repo_root=ROOT, opponent: str = controllers.H7_OPPONENT,
+           guard_ledger_path=None, guard_frozen_path=None,
+           second_claim_token_path=None, decision_files=None) -> dict:
     ledger_path, out_dir = Path(ledger_path), Path(out_dir)
     policy_key = str(policy_key).strip().lower()      # one canonical key (F1)
     info = {"policy_key": policy_key, "commit": git.get("commit")}
+    extra: dict = {}
     try:
+        try:
+            controllers.check_h7_opponent(opponent)          # D3: baseline-4 only
+        except controllers.H7OpponentError as exc:
+            raise H7Error(f"{exc}: baseline-4 only") from exc
         h7_sha, pairs = verify_sealed(Path(h7_path), Path(manifest_path))
         info["h7_sha256"] = h7_sha
         check_policy(policy_factory())
         # The ledger before the tree, so a second run is told "already run", not "dirty".
-        for line in _lines(ledger_path):
+        # N4: a test ledger must not hide the real one. `guard_ledger_path` is a second ledger read
+        # for claims on this sealed file and written with every claim; `guard_frozen_path` is a
+        # frozen-commit file checked even when `frozen_commit_path` is None.
+        guard_ledger = (Path(guard_ledger_path) if guard_ledger_path is not None
+                        and Path(guard_ledger_path).resolve() != ledger_path.resolve() else None)
+        all_lines = _lines(ledger_path) + (_lines(guard_ledger) if guard_ledger else [])
+        for line in all_lines:
             if line.get("policy_key") == policy_key and line.get("h7_sha256") == h7_sha:
                 raise H7Error(f"H7 already run for policy key {policy_key[:16]}... on this sealed "
                               f"file (run {line.get('run_id')}); one run per policy, no rerun")
+        earlier = [line for line in all_lines
+                   if line.get("h7_sha256") == h7_sha and line.get("status") == "claimed"]
+        token_file = None
+        if earlier:             # D6 + E1-I-T2 (#203): the strict token
+            token_file = Path(second_claim_token_path if second_claim_token_path is not None
+                              else DEFAULT_OWNER_TOKEN)
+            token = check_second_claim_token(token_file, policy_key=policy_key, sealed_sha256=h7_sha,
+                                             ledger_lines=all_lines, earlier=earlier,
+                                             decision_files=decision_files)
+            extra = {"second_claim": True, "earlier_runs": [e.get("run_id") for e in earlier],
+                     "owner_token": token}
         commit = git.get("commit")
         if not commit or commit == "unknown" or git.get("dirty") is not False:
             raise H7Error("an H7 run needs a known commit and a clean tree (decision #64); "
                           f"git says commit {commit!r}, dirty {git.get('dirty')!r}")
         if frozen_commit_path is not None:
             info["frozen_commit"] = check_frozen(frozen_commit_path, repo_root)
+        if guard_frozen_path is not None and (
+                frozen_commit_path is None or Path(guard_frozen_path).resolve() != Path(frozen_commit_path).resolve()):
+            # QA-F1: the real frozen check always applies to the sealed file, in addition to any other
+            info["frozen_commit"] = check_frozen(guard_frozen_path, repo_root)
     except H7Error as exc:
         _append(refusals_path(ledger_path), {"status": "refused", "reason": str(exc),
                                              "refused_at_unix": int(time.time()), **info})
         raise
 
     run_id = suite.new_run_id() + "-h7"
-    _append(ledger_path, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
-                          **info})                                   # before the first game
+    # The token is taken out of use and the claim line (which carries its digest) is written as one
+    # step: if the line cannot be written, the token is put back (E1-I-T2). The ledger is append-only,
+    # so the original claim stays.
+    consumed = None
+    if token_file is not None:
+        try:
+            consumed = consume_token(token_file, extra["owner_token"]["sha256"])
+        except (OSError, H7Error) as exc:
+            _append(refusals_path(ledger_path), {"status": "refused", "reason": f"token not consumable: {exc}",
+                                                 "refused_at_unix": int(time.time()), **info})
+            raise H7Error(f"H7 second claim refused: the token could not be consumed ({exc})") from exc
+    try:
+        _append(ledger_path, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
+                              **info, **extra})                               # before the first game
+        if guard_ledger is not None:
+            _append(guard_ledger, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
+                                   **info, **extra})
+    except BaseException:
+        if consumed is not None:
+            os.replace(consumed, token_file)
+        raise
 
     limits = VersusLimits(timeout_s=TIMEOUT_S)
     trial_rows: list[dict] = []
@@ -261,13 +412,18 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
               "frozen_commit": info.get("frozen_commit"), "dirty": git["dirty"], "seed": seed,
               "decision_every": decision_every, "timeout_s": TIMEOUT_S, "seed_key_id": key_id,
               "policy_configs": POLICY_CONFIG, "reference_config": REFERENCE_CONFIG,
-              "decisions_in_force": suite.DECISIONS_IN_FORCE}
+              "decisions_in_force": suite.DECISIONS_IN_FORCE, "reference_label": e1_reporting.REFERENCE_LABEL,
+              "opponent": opponent}
     report = {"header": header, "policy_games": policy_games, "reference_games": reference_games,
-              "strata": strata, "trial_rows": trial_rows}
+              "strata": strata, "trial_rows": trial_rows,
+              "symmetry_reference": {"label": "symmetry reference (baseline-4 against itself)",
+                                     "text": SYMMETRY_TEXT}}
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "h7_results.json"
     path.write_text(json.dumps(report, indent=1, default=str) + "\n")    # the rows exist even if decide raises
     report["decision"] = h7_decision.decide(policy_games, reference_games, strata)
+    # The E1-D2 supplement sits beside the sealed decision and decides nothing; computed after it.
+    report["supplement"] = e1_reporting.h7_supplement(policy_games, reference_games)
     path.write_text(json.dumps(report, indent=1, default=str) + "\n")
     return report
 
@@ -299,6 +455,30 @@ def non_default_paths(args) -> list[str]:
     return [flag for flag, (got, want) in pairs.items() if Path(got).resolve() != Path(want).resolve()]
 
 
+def is_real_sealed(h7_path) -> bool:
+    """True if `h7_path` is the real sealed file by path or by SHA-256 (the real file's bytes, or the
+    hash the real manifest records). A byte copy elsewhere is the same sealed set (D6 keys on the hash)."""
+    try:
+        if Path(h7_path).resolve() == Path(DEFAULT_H7).resolve():
+            return True
+    except OSError:
+        pass
+    try:
+        got = hashlib.sha256(Path(h7_path).read_bytes()).hexdigest()
+    except OSError:
+        return False
+    known = []
+    try:
+        known.append(hashlib.sha256(Path(DEFAULT_H7).read_bytes()).hexdigest())
+    except OSError:
+        pass
+    try:
+        known.append(str(json.loads(Path(DEFAULT_MANIFEST).read_text())["sha256"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return got in known
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     bad = non_default_paths(args)
@@ -313,23 +493,31 @@ def main(argv: list[str] | None = None) -> int:
     except (H7Error, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    # The frozen check is skipped only for a test run on non-default paths (QA-F2): --test-paths
-    # with every default path still guards the real sealed H7.
-    frozen_path = (Path(args.frozen_commit_file) if args.frozen_commit_file
-                   else None if (args.test_paths and bad) else DEFAULT_FROZEN)
+    # N4/QA-F1/QA-F2: the guards follow the sealed file's bytes, not its path. A file whose SHA-256 is the
+    # real sealed hash (the real file's, or the real manifest's recorded hash) always gets the real
+    # ledger and the real frozen-commit check, whatever --h7, --ledger, --manifest or
+    # --frozen-commit-file say.
+    real_sealed = is_real_sealed(args.h7)
+    # A custom --frozen-commit-file is honoured only for a file that is not the sealed set; for the
+    # sealed set run_h7 checks DEFAULT_FROZEN through `guard_frozen_path` (QA-F1).
+    custom = Path(args.frozen_commit_file) if args.frozen_commit_file and not real_sealed else None
+    # skipped only for a test run on non-default paths
+    frozen_path = custom if custom else None if (args.test_paths and bad) else DEFAULT_FROZEN
+    guard = ({"guard_ledger_path": DEFAULT_LEDGER, "guard_frozen_path": DEFAULT_FROZEN}
+             if args.test_paths and real_sealed else {})
     out = Path(args.out) if args.out else ROOT / "evaluation" / "runs" / (suite.new_run_id() + "-h7")
     try:
         report = run_h7(h7_path=args.h7, manifest_path=args.manifest, ledger_path=args.ledger,
                         out_dir=out, policy_key=policy_key, policy_factory=factory, seed_key=key,
                         key_id=suite.seed_key_id(key), git=suite.git_state(), seed=args.seed,
-                        frozen_commit_path=frozen_path)
+                        frozen_commit_path=frozen_path, **guard)
     except H7Error as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
     d = report["decision"]
     print(f"H7 {d['outcome']} ({', '.join(d['reasons'])}): W{d['wins']} D{d['draws']} L{d['losses']} "
           f"aborted {d['aborted']}, score {d['score']}/16, "
-          f"reference wins-minus-losses {d['reference']['wins_minus_losses']}")
+          f"symmetry reference wins-minus-losses {d['reference']['wins_minus_losses']}")
     print(d["wording"])
     print(f"wrote {out / 'h7_results.json'}")
     return 0
