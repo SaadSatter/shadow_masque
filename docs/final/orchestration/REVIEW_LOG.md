@@ -321,3 +321,9 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 
 ## 2026-12-03 M3 Gate 1 (qa, gate/M3-qa fb05385): ACCEPT WITH NOTES
 - Independent equivalence harness vs aa2c0dd golden: default, diagnostics off, broad eval on all match. Metrics hand-checked; own-observation only; #47 labelling met. Notes: aborted counted as draws (split only in ends); config.json gains 3 fields; workers>1 and final_check paths untested (sent to Gate 2).
+
+## 2026-12-03 M3 Gate 2 (evaluation-specialist, gate/M3-eval 4dc8609): ACCEPT WITH NOTES
+- Diagnostics locate the run-1 pair-2 loop only via broad_greedy_eval.by_pair (max_same_macro_run 134 vs 9.2; ends.time_up). workers 1/2/3 identical incl. diag; final_check unaffected.
+- N1 default greedy_eval never sees pair 2; N2 learner start order not logged; N3 (medium) no_rival_sight_time_up blind to sight-then-lost stall; N4 broad seeds=2 duplicates (greedy seed-independent); N5 unit mismatch; N6 count ends.time_up for stalemates.
+- Recommendation to Saad (his decision): --broad-eval-every 25 --broad-eval-seeds 1 (~3-10% of an 85-min run). Optional follow-up N2/N3 needs Saad scope approval.
+- Gate 3 pending orchestrator full suite at 4dc8609 (after T43 suite; code unchanged since 11831e9, later commits tests/reports only).
