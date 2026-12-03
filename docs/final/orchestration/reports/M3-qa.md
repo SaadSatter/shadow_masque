@@ -31,7 +31,7 @@ No blocker or major finding. No production code or existing test edited. No trai
 | 5 | ~8% CPU overhead plausible | met (not precisely) | My re-measure (6 episodes, max_frames 1200, hidden 64, 5 alternating repeats, process_time, load high): off median 1.41 s, on 1.36 s, i.e. within noise (-4%). Claim "under about 10%" is credible; the probe is a few dict reads and a numpy entropy per decision |
 | 6 | Broad-eval policy errors labelled per #47 | met | Injected `policy_errors=2` on each seed-901000 greedy game: `eval_policy_errors` = 128, `policy_errors` includes it, `diag.broad_greedy_eval.policy_errors` = 128, and with `fail_on_policy_error` the run raises `TrainingError` (the row is written first) |
 
-Tests: `uv run --frozen --all-extras pytest -q tests/test_M3_qa_metrics.py tests/test_M3_qa_equivalence.py` -> 14 passed (incl. the 4+... see commit). Targeted only; full suite is the orchestrator's slot (#190). `tests/test_rl_train.py` smoke wall-time failure is the known pre-existing load issue; not chased.
+Tests: `uv run --frozen --all-extras pytest -q tests/test_M3_qa_metrics.py tests/test_M3_qa_equivalence.py` -> 14 passed. Targeted only; full suite is the orchestrator's slot (#190). `tests/test_rl_train.py` smoke wall-time failure is the known pre-existing load issue; not chased.
 
 ## Findings (all minor, none reproduced as a defect)
 1. [minor] `diagnostics=False` still builds shaper totals (tiny cost, no effect on trajectory). Cosmetic.
