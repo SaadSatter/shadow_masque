@@ -138,5 +138,5 @@ Rollback:
 
 1. The folder name `scroll-run-2` [P] (seed 0 is already approved, #183).
 2. Whether 5,100 s still stands with the broad pass on (about 3 to 10 % fewer updates), or a different cap.
-3. The three reporting proposals in section 3 and the reporter script in section 5.
+3. The reporting proposals in section 3 and the reporter script in section 5.
 4. Whether a short timing run that includes optimiser steps is wanted (needs his approval; not done).

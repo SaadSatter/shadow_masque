@@ -6,9 +6,9 @@ from: ml-agent
 to: qa
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: docs/final/orchestration/tasks/TR-1.md@1ddc619; DECISIONS-2026-11-28.md #196-#204 (origin/main f424454); reports/M3-F-eval.md, M3-F-ml-agent.md, M5-eval.md, M5-ml-agent.md; PROTOCOL-E1-revised.md; RL_POLICY.md; T28-prep-final.md
+consumed: reports/TR-1-eval.md@7fda35f; docs/final/orchestration/tasks/TR-1.md@1ddc619; DECISIONS-2026-11-28.md #196-#204 (origin/main f424454); reports/M3-F-eval.md, M3-F-ml-agent.md, M5-eval.md, M5-ml-agent.md; PROTOCOL-E1-revised.md; RL_POLICY.md; T28-prep-final.md
 source_branch: ml/TR-1
-source_commit: 706aa22
+source_commit: 1ff9361 (spec r1; first version 706aa22)
 reviewed_commit: n/a
 verdict: n/a
 ---
@@ -23,6 +23,9 @@ Created `ml/TR-1` from dfdfa23 and merged locally `origin/gate/M4-FA-c2-qa` (e09
 ## Paths
 - `docs/final/orchestration/proposals/TR-1-training-spec.md` (706aa22)
 - Scratch only, not committed: timing script and a `max_iters=0` trainer output in the session scratchpad.
+
+## Revision r1 (after TR-1-eval.md@7fda35f)
+Spec changed: seed 0 relabelled [A] (#183), only the folder name is [P]; learning-signal caveat (about 75% baseline-4 in updates 1 to 5, about 25% after) with the constant-opponent greedy series required beside it, labelled diagnostic; final check stated not comparable with run 1's 120/128, and ledge pairs checked in code (training starts from `train_distribution.json`, not validation or held-out); about 5,000 updates restated as about 4,600 with the broad pass, an upper bound; cap checked between updates, broad pass and final check outside it, 300 s margin to 5,400 s, recommendation to keep 5,100 s; `git status --short` record step before and after the run. Documents only.
 
 ## Key results
 Exact command (proposal [P] for seed and folder):
