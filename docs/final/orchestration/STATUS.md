@@ -206,3 +206,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T44: Gate 1 ACCEPT WITH NOTES (d984ab2). IN_EVAL gate/T44-eval (diversity + arena seed-independence).
 - T43-browser: qa loading ?play=baseline-disguise in headless Chromium at 07a141e (gate/T43-browser).
 - Writers: M2, T44-eval, T43-browser = 3.
+- T43-browser: PASS (gate/T43-browser 3286e3e, docs only). Last T43 open item closed; PR #24 head fast-forwarded to 3286e3e.
