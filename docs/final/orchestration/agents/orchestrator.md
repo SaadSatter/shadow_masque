@@ -93,6 +93,8 @@ Use the Agent tool with `subagent_type` set to exactly one of:
 | `subagent_type` | Role file | Model (configured) | Writes |
 | --- | --- | --- | --- |
 | `tech-lead` | `agents/tech-lead.md` | `claude-sonnet-5-5` | code, tests, docs in the brief's paths; its report |
+| `ml-agent` | `agents/ml-agent.md` | `claude-sonnet-5-5` | `agents/rl/**` (not weights), `tools/rl/**`, its own tests, ML proposals and backlog; its report. Never starts training |
+| `bug-fix` | `agents/bug-fix.md` | `claude-sonnet-5-5` | targeted repairs named in a committed QA defect handoff, regression tests; its report |
 | `qa` | `agents/qa.md` | `claude-sonnet-5-5` | new tests; its report. Never production code |
 | `evaluation-specialist` | `agents/evaluation-specialist.md` | `claude-sonnet-5-5` | `evaluation/**`, `tests/eval/**`, `tests/test_eval_*.py`, `docs/final/evaluation/**`; its report |
 | `requirements-auditor` | `agents/requirements-auditor.md` | `claude-sonnet-5-5` | its report only |
