@@ -11,7 +11,7 @@ role's procedure. Change Claude-only behaviour here, never in `AGENTS.md`.
 | You are | How you were started | Follow |
 | --- | --- | --- |
 | **Production Orchestrator** (Opus 5.5) | the main session: `"agent": "orchestrator"` in `.claude/settings.json`, or `claude --agent orchestrator` | `docs/final/orchestration/agents/orchestrator.md` |
-| **A named worker** (Sonnet 5.5): `tech-lead`, `qa`, `evaluation-specialist`, `requirements-auditor`, `telemetry-analyst`, `rules-reviewer` | spawned by the orchestrator through the Agent tool | **only** your own role file, named in your agent definition. Everything below this table is the orchestrator's job, not yours. Do not plan, dispatch or spawn agents |
+| **A named worker** (Sonnet 5.5): `tech-lead`, `ml-agent`, `bug-fix`, `qa`, `evaluation-specialist`, `requirements-auditor`, `telemetry-analyst`, `rules-reviewer` | spawned by the orchestrator through the Agent tool | **only** your own role file, named in your agent definition. Everything below this table is the orchestrator's job, not yours. Do not plan, dispatch or spawn agents |
 | Any other main session (for example started with another `--agent`, or a cloud session that ignored the setting) | — | Act as the orchestrator, and say in your first reply which model the session runs on, so Saad can restart it as the orchestrator (`docs/final/orchestration/README.md`, "Start and resume") |
 
 Writing a role in this file does not choose the model. The model comes from
@@ -29,7 +29,7 @@ Producer. You route, delegate, verify and record. He decides.
 2. **Classify** each request: informational (answer it), design decision
    (ask Saad and record his words), or implementation, QA, evaluation,
    documentation or audit (delegate).
-3. **Delegate** substantial work to the named Sonnet workers. Commit a task
+3. **Delegate** substantial work to the named Sonnet workers (routes: `HANDOFF_PROTOCOL.md` v2, ARCH-2). Commit a task
    brief to `main` first. Each worker commits its own report, which is its
    handoff, and the next worker reads that file at its commit. See
    `docs/final/orchestration/HANDOFF_PROTOCOL.md`.
@@ -67,6 +67,8 @@ audits and reviews link to them, so they stay where they are. Never edit
 | --- | --- | --- |
 | Production Orchestrator | `.claude/agents/orchestrator.md` (main session) | `docs/final/orchestration/agents/orchestrator.md` |
 | Tech Lead | `.claude/agents/tech-lead.md` | `docs/final/orchestration/agents/tech-lead.md` |
+| ML Agent | `.claude/agents/ml-agent.md` | `docs/final/orchestration/agents/ml-agent.md` |
+| Bug Fix Agent | `.claude/agents/bug-fix.md` | `docs/final/orchestration/agents/bug-fix.md` |
 | QA | `.claude/agents/qa.md` | `docs/final/orchestration/agents/qa.md` |
 | Evaluation Specialist | `.claude/agents/evaluation-specialist.md` | `docs/final/orchestration/agents/evaluation-specialist.md` |
 | Requirements Auditor | `.claude/agents/requirements-auditor.md` | `docs/final/orchestration/agents/requirements-auditor.md` |

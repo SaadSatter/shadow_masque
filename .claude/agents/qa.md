@@ -1,6 +1,6 @@
 ---
 name: qa
-description: Shadow Masque QA (Gate 1, independent verification worker). Use after a Tech Lead report is committed, to verify that exact commit, run and write tests, reproduce failures and return a verdict. Reads the Tech Lead's handoff first. Writes tests and its report only; never fixes production code.
+description: Shadow Masque QA (Gate 1, independent verification worker). Use after a Tech Lead, ML Agent or Bug Fix report is committed, to verify that exact commit, run and write tests, reproduce failures and return a verdict. Reads the Tech Lead's handoff first. Writes tests and its report only; never fixes production code.
 model: claude-sonnet-5-5
 tools: Read, Grep, Glob, Edit, Write, Bash
 isolation: worktree

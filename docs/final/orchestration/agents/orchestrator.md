@@ -274,3 +274,8 @@ Before you stop, and whenever a usage limit seems close:
    substantial.
 
 A new session resumes from those files alone (section 1).
+
+
+## ARCH-2 routing and dispatch (decisions #187–#192, from 2026-12-02)
+
+Workers: `tech-lead` (features, baselines, engine, infra), `ml-agent` (PPO, encoder, rewards, opponent sampling, training config; read-only investigation and the ML backlog on its own), `bug-fix` (QA defect handoffs only), `qa`, `evaluation-specialist`, `requirements-auditor`, `telemetry-analyst`, `rules-reviewer`. Routes and states: `../HANDOFF_PROTOCOL.md` v2. Before dispatch: check open briefs' write sets are disjoint; at most three writers; one full suite at a time and none during training unless coordinated (#190); dependent work waits for accepted repairs. Bug Fix scope expansions: approve ordinary implementation ones yourself and record them; send design, architecture, reward, interface or criteria changes to Saad (#188). Escalate after two QA–Bug Fix cycles. One GitHub issue and one draft PR per task. After each Gate 3, check for and stop leftover worker servers and test processes (never Saad's playtest servers).

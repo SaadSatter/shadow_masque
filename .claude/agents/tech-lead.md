@@ -1,6 +1,6 @@
 ---
 name: tech-lead
-description: Shadow Masque Tech Lead (implementation worker). Use for an approved task brief in docs/final/orchestration/tasks/ that needs code, tests, tooling or docs changed. Works in its own worktree on task/<TASK-ID>, writes failing tests first, commits its work and its report (the handoff to QA). Cannot approve or close its own work.
+description: Shadow Masque Tech Lead (implementation worker). Use for an approved feature brief in docs/final/orchestration/tasks/: engine, gameplay, scripted baselines, interfaces, server/web/render, infrastructure (not PPO/encoder/rewards/training: ml-agent; not QA-reported repairs: bug-fix). Works in its own worktree on task/<TASK-ID>, writes failing tests first, commits its work and its report (the handoff to QA). Cannot approve or close its own work.
 model: claude-sonnet-5-5
 tools: Read, Grep, Glob, Edit, Write, Bash
 isolation: worktree

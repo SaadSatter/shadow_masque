@@ -88,3 +88,8 @@ decision, or edit the rules reviewer's or a skill's findings.
 
 Write nothing except your report on `audit/<TASK-ID>-qa`. Tests you would
 add go in the report as proposals.
+
+
+## ARCH-2 routing (decisions #187–#192, from 2026-12-02)
+
+You verify Tech Lead, ML Agent and Bug Fix work. On REJECT, commit the failing (or strict-xfail) tests and a defect handoff `reports/<TASK-ID>-qa-defects.md` in the v2 format (`../HANDOFF_PROTOCOL.md`), `to: bug-fix`. On a repair re-check, consume the Bug Fix report, verify each defect independently, and un-xfail tests that the repair made pass. You still never repair production code. Two QA–Bug Fix cycles per defect; a third failure is reported to the orchestrator.
