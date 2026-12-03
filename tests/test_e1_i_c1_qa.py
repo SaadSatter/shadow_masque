@@ -41,8 +41,6 @@ def test_real_sealed_file_keeps_both_guards_under_every_ledger_manifest_combinat
     assert seen["guard_frozen_path"] == tmp_path / "real.frozen_commit"
 
 
-@pytest.mark.xfail(strict=True, reason="E1-I-c1-QA-F1: a custom --frozen-commit-file replaces the frozen "
-                                       "check on the real sealed file; guard_frozen_path is only an elif")
 def test_a_custom_frozen_file_cannot_replace_the_real_frozen_check_on_the_sealed_file(monkeypatch, tmp_path):
     crafted = tmp_path / "crafted.frozen_commit"
     crafted.write_text("a" * 40)
@@ -51,8 +49,6 @@ def test_a_custom_frozen_file_cannot_replace_the_real_frozen_check_on_the_sealed
     assert seen["frozen_commit_path"] in (None, tmp_path / "real.frozen_commit")
 
 
-@pytest.mark.xfail(strict=True, reason="E1-I-c1-QA-F2: the guard keys on the --h7 path, not on the sealed "
-                                       "file's hash; a byte copy of the sealed file at another path has no guard")
 def test_a_byte_copy_of_the_sealed_file_gets_the_same_guards(monkeypatch, tmp_path):
     copy = tmp_path / "copy.json"
     copy.write_bytes(b"standin sealed bytes")
