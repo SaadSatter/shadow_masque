@@ -335,3 +335,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 
 ## 2026-12-03 M3 Gate 3 (orchestrator): ACCEPT WITH NOTES, CLOSED
 - Read M3-ml-agent@7dac1b0, M3-qa@fb05385, M3-eval@4dc8609; chain unbroken. Full suite at 4dc8609: 2814 passed, 33 skipped, 6 xfailed, 21 warnings in 819.52s. PR #32 fast-forwarded and ready; merge Saad's.
+
+## 2026-12-03 T44 Gate 1 (qa, gate/T44-qa d984ab2): ACCEPT WITH NOTES
+- FOLLOW fetch param ruled not a CQ-1 change (MACROS/RESERVED unchanged; seats submit raw legal inputs only; stock executor ignores it). modes.py edit registration only. Real headless-Chromium load of ?play=baseline-weapon passed (screenshot in evidence/T44). Minor: ARM_RANGE 8 inert (sight 4 cols); throws rare (3/16 V7 differ). 5 skips = missing optional packages.
