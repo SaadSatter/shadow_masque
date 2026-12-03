@@ -340,3 +340,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - FOLLOW fetch param ruled not a CQ-1 change (MACROS/RESERVED unchanged; seats submit raw legal inputs only; stock executor ignores it). modes.py edit registration only. Real headless-Chromium load of ?play=baseline-weapon passed (screenshot in evidence/T44). Minor: ARM_RANGE 8 inert (sight 4 cols); throws rare (3/16 V7 differ). 5 skips = missing optional packages.
 
 ## 2026-12-03 T43-browser (qa, 3286e3e): PASS. Headless Chromium: ready, no console errors, label correct, frames 1->26. Closes T43 open note.
+
+## 2026-12-03 M2 Gate 1 (qa, gate/M2-qa c1cb653): ACCEPT WITH NOTES
+- Ran real 4dc8609 train() beside new code (210 updates x 16 eps, seeds 0/3/11 + variants): tasks, log rows, summary identical; config.json adds only opponent_mix. Non-default mix touches only second RNG; new kinds raise. CLI equivalent on all 8 old flags. Notes: bad CLI value gives traceback; snapshot_prob ignored when mix set.
