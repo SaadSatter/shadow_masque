@@ -146,7 +146,6 @@ def test_full_duel_against_baseline4_on_both_seats_completes_without_crash():
         assert r["outcome"] is not None
 
 
-@pytest.mark.xfail(strict=True, reason="QA-F1: tools/web/build.py AGENT_MODULES omits disguise_baseline.py")
 def test_hosted_archive_ships_the_module_the_page_can_select():
     from tools.web import build
     assert "agents/disguise_baseline.py" in {n for n, _ in build.python_files()}
