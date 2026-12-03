@@ -6,7 +6,7 @@ from: evaluation-specialist
 to: orchestrator
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: docs/final/orchestration/tasks/TR-X.md@origin/main (1ddc619); proposals/M4-decision-table.md@2ab4081; reports/M4-T-eval.md@608d4cd; reports/M4-FA-eval.md@41c21fc; reports/M4-FA-c2-qa.md@e09a88b; docs/final/evaluation/PROTOCOL-E1-revised.md@dfdfa23; DECISIONS-2026-11-28.md #202-#204
+consumed: reports/TR-X-review.md@d7061a5 (r1); docs/final/orchestration/tasks/TR-X.md@origin/main (1ddc619); proposals/M4-decision-table.md@2ab4081; reports/M4-T-eval.md@608d4cd; reports/M4-FA-eval.md@41c21fc; reports/M4-FA-c2-qa.md@e09a88b; docs/final/evaluation/PROTOCOL-E1-revised.md@dfdfa23; DECISIONS-2026-11-28.md #202-#204
 source_branch: eval/TR-X
 source_commit: dfdfa23 (base experiment/scroll)
 reviewed_commit: n/a
@@ -19,6 +19,15 @@ student_decision_required: no (protocol only; any inference change, training, or
 # TR-X: Evaluation Specialist report
 
 Status: done. No games, no training, no tests, nothing under `evaluation/heldout/**`, no H7.
+
+## Revision r1 (review notes N1 to N5)
+- N1: section 8 rewritten with operational definitions (table-level shares, strict inequality) and an exhaustive table with a catch-all row.
+- N2: replay set split by arm; greedy replays every game and its seed-30015 repeat; condition-id sort order stated.
+- N3: headline 1 names its unit (table-level shares and a count of conditions with a non-draw replicate); allowed sentence reworded.
+- N4: P6 requires a measured per-game time and total, Saad's approval if over 10 minutes, and a small-slice replay gate first.
+- N5: V7 labelled "validation, previously read".
+- Specialist cut not decided: section 4 lists option 1 (baseline-4 only, 1,584 games), option 2 (plus specialists on V7 only, 2,640), option 3 (full, 4,752), repeats and replay extra. Saad decides; the review recommends option 1.
+- The "specialists as secondary tables" wording in the original summary below is superseded.
 
 ## Work completed
 Wrote `docs/final/orchestration/proposals/TR-X-greedy-vs-sampled.md`, the pre-registered protocol for an exploratory greedy-versus-sampled comparison on the first trained scroll-line checkpoint.
