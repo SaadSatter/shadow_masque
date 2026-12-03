@@ -1,0 +1,3 @@
+# TR-X review (evaluation-specialist, separate instance from the author → Gate 3)
+
+Consume `proposals/TR-X-greedy-vs-sampled.md@869f913` and `reports/TR-X-eval.md@869f913` (branch `eval/TR-X`). Branch `gate/TR-X-review` from 869f913. You did not author it; review it independently against #202 D5/D7, #203 item 5, #204 item 5, `PROTOCOL-E1-revised.md`, `reports/M4-FA-eval.md@41c21fc`: pre-registration completeness, matched conditions, seeds, no pooling, replay gate, cluster rules, decision-rule wording, game budget (~4,750) and whether specialist tables are worth their cost (recommend). No games, no training, no H7. Report `reports/TR-X-review.md` (v2 header): ACCEPT / ACCEPT WITH NOTES / REJECT.

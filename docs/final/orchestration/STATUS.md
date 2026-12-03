@@ -267,3 +267,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M4-FA-c2: Gate 1 ACCEPT (e09a88b). Gate 3 suite running on scroll dfdfa23 + e09a88b trial merge. Merge of PR #42 not yet authorised (#203 named integration for E1 and M3 only).
 - M5: Gate 2 ACCEPT WITH NOTES (53f83f6; divergence fully reproduced; recommends 25/15/10/50 + substitution). Gate 3 suite queued behind M4-FA suite; closure BLOCKED_ON_SAAD: 4 M2 test edits, no-snapshot rule, distribution; merge authorisation for #42/#43.
 - #204 recorded: distribution 25/15/10/50 + substitution approved; 4 M2 test edits approved; #42/#43 merge authorised after Gate 3.
+- TR-X: SUBMITTED eval/TR-X 869f913 (protocol). IN_REVIEW gate/TR-X-review.
