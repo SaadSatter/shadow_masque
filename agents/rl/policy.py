@@ -108,8 +108,10 @@ def load_net(path, sha256: str | None) -> Net:
 class PolicyMacro:
     """Macro policy for MacroController: `choose(obs, legal, status)`."""
 
-    def __init__(self, net: Net, macro_every: int = MACRO_EVERY, decision_every: int = 6) -> None:
-        self.net, self.macro_every = net, macro_every
+    def __init__(self, net: Net, macro_every: int = MACRO_EVERY, decision_every: int = 6,
+                 sampler=None) -> None:
+        # `sampler` (M4-FA, experimental): None keeps the greedy argmax path unchanged.
+        self.net, self.macro_every, self.sampler = net, macro_every, sampler
         self.encoder = Encoder(decision_every)
         self.errors = 0
         self.picks: list[dict] = []
@@ -118,6 +120,8 @@ class PolicyMacro:
     def reset(self, seed: int) -> None:
         self.encoder.reset()
         self.errors, self.picks, self._since = 0, [], 0
+        if self.sampler is not None:
+            self.sampler.reset(seed)
 
     def choose(self, obs: dict, legal: tuple, status: dict):
         try:
@@ -128,12 +132,15 @@ class PolicyMacro:
                     and self._since < self.macro_every):
                 return status["macro"], {"suspects": target}
             x = self.encoder.features(obs, legal, status)
-            a = self.net.act(x, macro_mask(obs, legal))
+            mask = macro_mask(obs, legal)
+            a = self.net.act(x, mask) if self.sampler is None else self.sampler.act(self.net, x, mask)
             self._since = 0
             self.picks.append({"macro": MACRO_SLOTS[a]})
             return MACRO_SLOTS[a], {"suspects": target}
         except Exception:                      # a controller error must not stop the seat
             self.errors += 1
+            if self.sampler is not None:
+                self.sampler.note_fallback("policy_error")
             return "WAIT"
 
 
@@ -149,9 +156,9 @@ def nearest_target(obs: dict) -> list:
 
 
 def make_rl_rival(path, sha256: str, name: str | None = None, decision_every: int = 6,
-                  macro_every: int = MACRO_EVERY) -> MacroController:
+                  macro_every: int = MACRO_EVERY, sampling=None) -> MacroController:
     net = load_net(path, sha256)
-    pm = PolicyMacro(net, macro_every, decision_every)
+    pm = PolicyMacro(net, macro_every, decision_every, sampler=sampling)
     ctrl = MacroController(pm, name=name or f"ppo-{sha256[:8]}", kind="policy",
                            decision_every=decision_every, macro_every=1)
     # T07-E4: an inference error is answered with WAIT (the seat must not stop), so the count
