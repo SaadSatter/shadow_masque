@@ -232,3 +232,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M3-F: Gate 1 ACCEPT WITH NOTES (a7eb1b1; overhead +3-5% re-measured). IN_EVAL gate/M3-F-eval.
 - E1-I: Gate 1 ACCEPT WITH NOTES (eb09cb4). IN_EVAL gate/E1-I-eval.
 - Integration suite at 852d1d7: 2982 passed, 33 skipped, 6 xfailed. INTEG-check (browser + opponent sampling, qa) queued for next slot.
+- M3-F: Gate 2 ACCEPT WITH NOTES (37ea1fb; "start slot" naming, broad pass = repeated fixed set, cost ~3-10% of updates). Gate 3 suite running; closure BLOCKED_ON_SAAD for 3 existing-test edits vs opt-in. INTEG-check dispatching.
