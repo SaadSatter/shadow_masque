@@ -327,3 +327,8 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - N1 default greedy_eval never sees pair 2; N2 learner start order not logged; N3 (medium) no_rival_sight_time_up blind to sight-then-lost stall; N4 broad seeds=2 duplicates (greedy seed-independent); N5 unit mismatch; N6 count ends.time_up for stalemates.
 - Recommendation to Saad (his decision): --broad-eval-every 25 --broad-eval-seeds 1 (~3-10% of an 85-min run). Optional follow-up N2/N3 needs Saad scope approval.
 - Gate 3 pending orchestrator full suite at 4dc8609 (after T43 suite; code unchanged since 11831e9, later commits tests/reports only).
+
+## 2026-12-03 T43 Gate 3 (orchestrator, claude-opus-5-5): ACCEPT WITH NOTES, CLOSED
+- Read all five chain reports (tech-lead da00e71, qa REJECT 91aaa92 + defects, bug-fix a518c71, qa ec1267c, eval 07a141e); consumed refs unbroken.
+- Full suite at 07a141e (orchestrator, load ~25): 2825 passed, 33 skipped, 6 xfailed, 21 warnings in 1452.48s. test_rl_train smoke passed at this load, confirming the earlier failures were load.
+- Open notes: real-browser smoke of ?play=baseline-disguise not run; diversity narrow (8/31) for Saad; arena duel seed-independence to investigate; evaluation/controllers.py entry missing. PR #24 marked ready; merge is Saad's.
