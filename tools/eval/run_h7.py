@@ -276,7 +276,9 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
                           f"git says commit {commit!r}, dirty {git.get('dirty')!r}")
         if frozen_commit_path is not None:
             info["frozen_commit"] = check_frozen(frozen_commit_path, repo_root)
-        elif guard_frozen_path is not None:
+        if guard_frozen_path is not None and (
+                frozen_commit_path is None or Path(guard_frozen_path).resolve() != Path(frozen_commit_path).resolve()):
+            # QA-F1: the real frozen check always applies to the sealed file, in addition to any other
             info["frozen_commit"] = check_frozen(guard_frozen_path, repo_root)
     except H7Error as exc:
         _append(refusals_path(ledger_path), {"status": "refused", "reason": str(exc),
@@ -363,6 +365,30 @@ def non_default_paths(args) -> list[str]:
     return [flag for flag, (got, want) in pairs.items() if Path(got).resolve() != Path(want).resolve()]
 
 
+def is_real_sealed(h7_path) -> bool:
+    """True if `h7_path` is the real sealed file by path or by SHA-256 (the real file's bytes, or the
+    hash the real manifest records). A byte copy elsewhere is the same sealed set (D6 keys on the hash)."""
+    try:
+        if Path(h7_path).resolve() == Path(DEFAULT_H7).resolve():
+            return True
+    except OSError:
+        pass
+    try:
+        got = hashlib.sha256(Path(h7_path).read_bytes()).hexdigest()
+    except OSError:
+        return False
+    known = []
+    try:
+        known.append(hashlib.sha256(Path(DEFAULT_H7).read_bytes()).hexdigest())
+    except OSError:
+        pass
+    try:
+        known.append(str(json.loads(Path(DEFAULT_MANIFEST).read_text())["sha256"]))
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return got in known
+
+
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     bad = non_default_paths(args)
@@ -377,13 +403,16 @@ def main(argv: list[str] | None = None) -> int:
     except (H7Error, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
-    # The frozen check is skipped only for a test run on non-default paths (QA-F2): --test-paths
-    # with every default path still guards the real sealed H7.
-    frozen_path = (Path(args.frozen_commit_file) if args.frozen_commit_file
-                   else None if (args.test_paths and bad) else DEFAULT_FROZEN)
-    # N4: --test-paths with the real sealed file but another ledger would not see the real claim and
-    # (with the frozen check skipped) not the frozen commit either. Keep both guards on the real files.
-    real_sealed = Path(args.h7).resolve() == Path(DEFAULT_H7).resolve()
+    # N4/QA-F1/QA-F2: the guards follow the sealed file's bytes, not its path. A file whose SHA-256 is the
+    # real sealed hash (the real file's, or the real manifest's recorded hash) always gets the real
+    # ledger and the real frozen-commit check, whatever --h7, --ledger, --manifest or
+    # --frozen-commit-file say.
+    real_sealed = is_real_sealed(args.h7)
+    # A custom --frozen-commit-file is honoured only for a file that is not the sealed set; for the
+    # sealed set run_h7 checks DEFAULT_FROZEN through `guard_frozen_path` (QA-F1).
+    custom = Path(args.frozen_commit_file) if args.frozen_commit_file and not real_sealed else None
+    # skipped only for a test run on non-default paths
+    frozen_path = custom if custom else None if (args.test_paths and bad) else DEFAULT_FROZEN
     guard = ({"guard_ledger_path": DEFAULT_LEDGER, "guard_frozen_path": DEFAULT_FROZEN}
              if args.test_paths and real_sealed else {})
     out = Path(args.out) if args.out else ROOT / "evaluation" / "runs" / (suite.new_run_id() + "-h7")
