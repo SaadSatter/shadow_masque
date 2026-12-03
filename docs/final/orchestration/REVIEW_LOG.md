@@ -309,3 +309,8 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 ## 2026-12-03 T43-c1 Gate 1 (qa, gate/T43-c1-qa ec1267c): ACCEPT WITH NOTES
 - Chain: T43-tech-lead@da00e71 -> T43-qa REJECT@91aaa92 -> T43-c1-bug-fix@a518c71 -> T43-c1-qa@ec1267c. First ARCH-2 corrective cycle, passed in c1.
 - Regression test shown red on unfixed build.py. Browser smoke outstanding.
+
+## 2026-12-03 M4 Gate 3 (orchestrator, claude-opus-5-5)
+- Read: reports/M4-ml-agent.md, proposals/M4-stalemate.md, backlog/ML_BACKLOG.md @55dd346; reports/M4-eval.md@8e1e447. Diff ca868ef..8e1e447: 4 doc files only.
+- Gate 2 ACCEPT WITH NOTES (E1 eval-window wording; E2 curve gap not like-for-like, clean demo is same-weights greedy 24 D vs sampled 6 D of 384; E3 loop starts at decision 40/173; E4 options B/C untested not ineffective; E5 sampled-inference replay determinism untested).
+- Gate 3: ACCEPT WITH NOTES. M4 closed. Options A-G all await Saad; none implemented.
