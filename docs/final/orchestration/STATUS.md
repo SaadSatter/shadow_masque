@@ -269,3 +269,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #204 recorded: distribution 25/15/10/50 + substitution approved; 4 M2 test edits approved; #42/#43 merge authorised after Gate 3.
 - TR-X: SUBMITTED eval/TR-X 869f913 (protocol). IN_REVIEW gate/TR-X-review.
 - TR-1: SUBMITTED ml/TR-1 6f48269 (spec; command, ~1.0 s/update lower bound excl. optimiser, 5,100 s cap). IN_EVAL gate/TR-1-eval.
+- TR-X: review ACCEPT WITH NOTES (d7061a5): N1 decision rule not exhaustive, N2 replay-seed wording, N3 comparison unit, N4 runtime/approval, N5 V7 already read. Author revising (TR-X r1). Specialist tables: reviewer recommends cutting (Saad).
