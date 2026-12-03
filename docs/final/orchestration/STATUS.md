@@ -185,3 +185,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T43-c1: IN_REPAIR(c1), bug-fix on fix/T43-c1 from 91aaa92, brief b9734d5.
 - M1: IN_PROGRESS, ml-agent on ml/M1 from aa2c0dd, brief fb9a410. Read-only, no training.
 - Writers: 2 of 3; one full suite max (bug-fix only).
+- #193 verified from metadata (verify_models.py): ml-agent and bug-fix both claude-sonnet-5-5.
+- M1: SUBMITTED ml/M1 ca868ef (reports/M1-ml-agent.md, backlog/ML_BACKLOG.md) -> IN_EVAL, evaluation-specialist on gate/M1-eval. Report lists 5 items for Saad (sec. 10).
