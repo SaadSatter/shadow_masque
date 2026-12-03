@@ -20,8 +20,10 @@ DOWN, SWEEP) are inputs a human sends from the keyboard (R-V08, R-V09, R-V11):
      be blocked: the target is unarmed, or its stance is not the thrower's, or its back is turned
      (a block needs the same height and a face-to-face stance). Not on the last heart, not at a
      knocked-down target (a lunge always hits, R-V12). A hit is one heart and a push (R-V06). The
-     sword lands where it hit: rule 1 then walks to it.
-  3. Fight armed. STRIKE draws at once from eight cells (baseline-4: five), and a seat that has
+     sword lands where it hit: rule 1 then walks to it. T44-c1: only when it can be recovered
+     (see `_recoverable`: solid landing cell and a free floor cell behind the target in view).
+  3. Fight armed. STRIKE draws at once (`ARM_RANGE` 8; baseline-4: 5, but a rival is seen only
+     within four columns, so the two draw at the same moment: no difference in play), and a seat that has
      lost its sword and has a target beside it sweeps (SWEEP needs no sword, R-V11) in place of
      waiting for a sword it cannot draw.
 
@@ -34,7 +36,7 @@ attributes; the `kind` label is used only for a visible "rival", exactly as in `
 
 from __future__ import annotations
 
-from agents.baseline import Pose
+from agents.baseline import COLS, Pose
 from agents.macros import MacroController, MacroExecutor, _facing
 from agents.versus_baseline import VersusBaseline
 from pop.seats import WAIT
@@ -45,6 +47,7 @@ THROW_MIN, THROW_MAX = 3, 6    # cells between thrower and target; closer is a l
 THROW_HP = 2               # a throw leaves the seat unarmed: not on the last heart
 THROWS_PER_MATCH = 4       # a ceiling, so a throw-and-fetch cannot repeat for ever
 DANGER = 2                 # an armed figure this close in my row: do not kneel for a sword now
+PATIENCE = 8               # decisions (6 frames each) of waiting for the danger to pass; then kneel anyway
 
 
 def disarmed(me: dict, legal: tuple) -> bool:
@@ -92,7 +95,24 @@ class WeaponExecutor(MacroExecutor):
             return False                                    # a wall stops the blade
         # R-V08: the blade is deflected only by an armed target in the thrower's stance that faces it.
         faces_me = _facing(t["facing"]) == -want
-        return not (t["armed"] and t["stance"] == me["stance"] and faces_me)
+        if t["armed"] and t["stance"] == me["stance"] and faces_me:
+            return False
+        return self._recoverable(ctx, t, want)
+
+    def _recoverable(self, ctx, t: dict, want: int) -> bool:
+        """T44-c1 (M1). A blade that hits rests on the target's cell and the target is pushed one cell
+        back (R-V06, R-V08), but only into a free supported cell; otherwise the target keeps standing
+        on the sword and no walk can reach it (a body stops a walk). So throw only when the landing
+        cell is solid floor in view and the cell behind the target is free floor in view."""
+        view, row = ctx.view, t["row"]
+        behind = t["col"] + want
+        if not 0 <= behind < COLS:
+            return False
+        if not view.supported(row, t["col"]):
+            return False                                    # it would fall to a row below, unseen
+        if view.blocks(row, behind) or not view.supported(row, behind):
+            return False
+        return not any(f["row"] == row and f["col"] == behind for f in ctx.figures)
 
     def _attack(self, ctx, t: dict) -> str:
         me = ctx.me
@@ -145,18 +165,32 @@ def nearest_loose(obs: dict) -> list[dict]:
 class WeaponBaseline(VersusBaseline):
     """Macro policy. `choose(obs, legal, status)` -> macro name or (macro, params)."""
 
+    def __init__(self, decision_every: int = 6) -> None:
+        super().__init__(decision_every)
+        self.waited = 0
+
+    def reset(self, seed: int) -> None:
+        super().reset(seed)
+        self.waited = 0
+
     def choose(self, obs: dict, legal: tuple, status: dict):
         base = super().choose(obs, legal, status)       # baseline-4's rules, and its bookkeeping
         me = obs["me"]
         if me["disguised"] or not disarmed(me, legal):
+            self.waited = 0
             return base
         loose = nearest_loose(obs)
         if not loose or not self._ok("FOLLOW"):
+            self.waited = 0
             return base
         figs = [f for f in obs["figures"] if f["posture"] == "standing"]
         if any(f["row"] == me["row"] and abs(f["col"] - me["col"]) <= DANGER
                and (f["armed"] or f["kind"] == "rival") for f in figs):
-            return base                                  # kneeling for 6 frames beside it is a loss
+            # Kneeling for 6 frames beside it is a loss, but a rival that never comes (M1, V7-5)
+            # must not keep the seat unarmed for the whole match: after PATIENCE decisions, go.
+            self.waited += 1
+            if self.waited <= PATIENCE:
+                return base
         s = loose[0]
         lo, hi = sorted((me["col"], s["col"]))
         if any(f["row"] == s["row"] == me["row"] and lo <= f["col"] <= hi for f in figs):

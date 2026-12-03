@@ -184,10 +184,14 @@ learned retrieve or throw would need a new macro or action (CQ-1, not approved, 
 | Situation | Baseline-4 | `baseline-weapon` |
 | --- | --- | --- |
 | Sword gone (thrown or knocked away; `me.armed` false, DRAW not legal), a loose sword in view | no way to pick it up; it searches on unarmed | FOLLOW with `fetch`: walk to the sword, DOWN to take it (R-V09, 6 frames). Not while an armed figure or a rival is within two cells in the row, or a standing figure is between it and the sword |
-| Armed, target in its row 3 to 6 cells ahead, no wall between, throw cannot be blocked | walks up and lunges | THROW (R-V08), then retrieve. Cannot be blocked means: the target is unarmed, or its stance is not the thrower's, or its back is turned. Not on the last heart, not at a knocked-down target, at most 4 per duel |
-| Target in its row, not yet armed | draws within 5 cells | draws within 8 cells |
+| Armed, target in its row 3 to 6 cells ahead, no wall between, throw cannot be blocked | walks up and lunges | THROW (R-V08), then retrieve. Cannot be blocked means: the target is unarmed, or its stance is not the thrower's, or its back is turned. Not on the last heart, not at a knocked-down target, at most 4 per duel. T44-c1: only when the sword can be recovered, meaning the target's cell is solid floor in view and the cell behind the target is free floor in view (a hit pushes the target off the sword; otherwise the target would keep standing on it, and a body stops a walk) |
+| Target in its row, not yet armed | draws within 5 cells | draws at once (`ARM_RANGE` is 8, baseline-4's is 5, but a rival is seen only within 4 columns, so both draw at the same moment on every dev start; no behavioural difference, measured: T44 Gate 2, N1) |
 | No sword, a target beside it | waits (a lunge and a draw are both illegal) | SWEEP (needs no sword, R-V11) |
 | Everything else | its rules | the same rules |
+
+T44-c1 (Gate 2 finding M1): a seat that waits to kneel because an armed figure or rival is within two cells
+gives up waiting after 8 decisions (48 frames) and goes for the sword anyway, so a rival that stays near
+without attacking cannot keep it unarmed for the match.
 
 The rival is seen only within four columns and one row (#155), so in practice the throw happens at
 three or four cells and the earlier draw rarely matters; the retrieve and the sweep do the work.
