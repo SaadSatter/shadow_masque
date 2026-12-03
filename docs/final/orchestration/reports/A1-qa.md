@@ -68,3 +68,29 @@ No tests or suite (documents only, as instructed). `.claude/settings.json` has n
 ## Next action
 
 Orchestrator routes F1 and F2 (and preferably F3 to F7) to a documentation fix on `orch/ARCH-2`, then asks for a short re-check. No tests were added, so no failing-test handoff is needed. This is a documents task before the Bug Fix agent exists, so the repair goes to whoever wrote the documents.
+
+## Re-check at ed3b40e (diff 9d50736..ed3b40e)
+
+Re-check verdict: **ACCEPT WITH NOTES**. Documents only; no suite run; reviewed files not edited. consumed: `docs/final/orchestration/reports/A1-qa.md@5a6abcc` (my own first report) and `orch/ARCH-2@ed3b40e`.
+
+| Finding | Status at ed3b40e | Evidence |
+| --- | --- | --- |
+| F1 trap (#191) | Fixed | Sentence "never expand the PPO action interface for trap placement (`RIG_TRAP` stays masked) without a separate proposal and Saad's approval" is in `.claude/agents/ml-agent.md:37`, `agents/ml-agent.md` and `agents/orchestrator.md`; T45 optional stated |
+| F2 escalation and routing | Mostly fixed | `CLAUDE.md:38`, `.claude/agents/orchestrator.md:37` and `agents/orchestrator.md:183` now say the same thing: two failed QA-Bug Fix cycles, stop, evidence to Saad. `.claude/agents/qa.md` now routes REJECT to a Bug Fix defect handoff. `agents/qa.md` consumed path accepts `tech-lead\|ml-agent\|fix-cN`. README worker table lists `ml-agent` and `bug-fix`. Leftovers: see R1 |
+| F3 evaluation-specialist | Fixed | Both evaluation-specialist files carry the ARCH-2 paragraph (ML proposals before training; Gate 2 defects in QA format to Bug Fix) |
+| F4 Tech Lead write set | Fixed | `agents/tech-lead.md` states `pop/**`, `render/**`, `web/**`, `server/**`, `play.py`, `agents/*.py`, `tools/` except `tools/rl/**` and `tools/eval/**`; disjoint from ML Agent |
+| F5 weights | Fixed in procedure, see R3 | `agents/ml-agent.md` "Weights (F5)" names the ML Agent as writer only during a Saad-approved run |
+| F6 investigation wording | Half fixed | "No learning run" is defined as no optimiser step (`max_iters=0`, `total_seconds=0`, fixed or random rollouts). The "no brief needed beyond an investigation task" phrase (`agents/ml-agent.md:17`) and "beyond existing tests" (`.claude/agents/ml-agent.md:27`) are unchanged (R4) |
+| F7 template, un-xfail | Template fixed; un-xfail not | `_TEMPLATE.md` now lists `ml-agent`, `bug-fix`, `scope`, `next_action`, `student_decision_required`. `agents/qa.md:95` still says "un-xfail tests that the repair made pass" without "your own" (R5) |
+| F8 #190 in QA | Fixed | `agents/qa.md` now has the one-full-suite and load-average line |
+
+### Remaining notes (none blocks; all minor)
+
+- **R1** Pre-v2 text still describes the old route and is not marked superseded: `HANDOFF_PROTOCOL.md:43-45` (REJECT becomes `tasks/<ID>-fix<n>.md` "for the Tech Lead"), `README.md:132` and `149-150` (`<ID>-fix<n>`), `agents/orchestrator.md:81` (step 10 writes `<TASK-ID>-fix<n>`), `agents/qa.md:67` (`to:` keyed to "the Tech Lead's handoff"). The escalation recipient is now consistent everywhere (Saad), so the only conflict is who receives a REJECT. The v2 section is dated and later in the file, which makes the intent readable, but one line "superseded for ARCH-2 routes by v2" at each place would remove the ambiguity.
+- **R2** Wording: `agents/qa.md:95` says a third failure "is reported to the orchestrator", and v2 says "the orchestrator escalates". Compatible with Saad-escalation; no action needed.
+- **R3** `.claude/agents/ml-agent.md:29` still says flatly "Never ... modify `agents/rl/weights/**`", while the procedure now allows it during an approved run named in the brief. The native definition is stricter and the brief would override it, so safe, but align it ("unless the brief for a Saad-approved run names you").
+- **R4** F6 residue as above.
+- **R5** F7 residue as above.
+- Fresh grep for "two failed", "failed fixes", "goes back", "back to the Tech Lead", "at most 2": the only remaining hits are R1 items and the README diagram line 132 "at most 2, then escalate to Saad", which now agrees with the rule.
+
+Acceptance criteria 1, 3 and 8 move to Met (3 with R1). F1 and F2 majors are cleared. No new defect handoff is needed.
