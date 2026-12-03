@@ -107,7 +107,6 @@ def test_bad_temperatures_are_refused(bad):
         sampling.SeededSampler(bad, "A")
 
 
-@pytest.mark.xfail(strict=True, reason="QA-M4FA-1: non-finite logits silently pick the last allowed slot")
 @pytest.mark.parametrize("bad_logits", [[math.nan] + [0.0] * (N - 1), [math.inf] + [0.0] * (N - 1)])
 def test_non_finite_logits_are_a_labelled_fallback_not_a_silent_pick(bad_logits):
     """A NaN/inf logit makes the probabilities NaN; the draw must not silently return a slot."""
@@ -147,3 +146,20 @@ def test_paired_table_hand_counted_no_pooling_and_empty_inputs():
     assert e["matched"] == {} and e["greedy_only"] == [] and e["sampled_only"] == []
     only = diag.paired_table(g, [])
     assert only["matched"] == {} and only["greedy_only"] == ["x|gg", "y|gg"]
+
+
+def test_c1_recheck_non_finite_edges():
+    """M4-FA-c1 re-check: -inf-only support raises, -inf mixed with finite is a zero weight,
+    -inf together with NaN raises, masked-out NaN/inf is ignored."""
+    from agents.rl.sampling import masked_probs, sample_index
+
+    ninf = -math.inf
+    with pytest.raises(ValueError):
+        masked_probs([ninf, ninf, 0.0], [True, True, False], 1.0)
+    with pytest.raises(ValueError):
+        masked_probs([ninf, math.nan, 0.0], [True, True, False], 1.0)
+    p = masked_probs([ninf, 1.0, 2.0], [True, True, True], 1.0)
+    assert p[0] == 0.0 and abs(sum(p) - 1.0) < 1e-12
+    p = masked_probs([math.nan, math.inf, 0.0], [False, False, True], 1.0)
+    assert p == [0.0, 0.0, 1.0]
+    assert sample_index([math.nan, 0.0, 0.0], [False, True, False], 1.0, 7) == 1
