@@ -279,3 +279,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - READINESS-TR-1.md written (C = 03ead03; clean run worktree ../sm-run-03ead03). BLOCKED_ON_SAAD: training approval. Running: TR-XR (tech-lead).
 - TR-XR: SUBMITTED task/TR-XR 578cf41 (PR #44; 49 tests; smoke 0.24 s/game; full run projected ~7–22 min → needs Saad approval later). IN_QA gate/TR-XR-qa.
 - TR-XR: Gate 1 ACCEPT WITH NOTES (890aeea) with F2 major (full replay set never replayed), F1, N2 → IN_REPAIR TR-XR-c1.
+- #206: TR-1 run AUTHORISED; preflight passed (RUN-scroll-run-2-preflight.md); RUNNING in ../sm-run-03ead03.
