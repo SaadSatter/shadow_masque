@@ -67,10 +67,17 @@ class TrainConfig:
     #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS only (nothing else is wired).
 
 
-# M2: opponent kinds the trainer can build. A new kind (for example the T43 `baseline-disguise` or the
-# T44 `baseline-weapon`) is added here, with its builder, in a later task that Saad has approved; naming
-# one in `opponent_mix` before that raises.
-OPPONENT_KINDS = ("baseline", "snapshot")
+# M2/M5: opponent kinds the trainer can build (the T43 `baseline-disguise` and T44 `baseline-weapon`
+# specialists were wired in M5, decision #202 item 6). Naming any other kind in `opponent_mix` raises.
+# The default rule (`opponent_mix == ()`) only ever uses the first two.
+OPPONENT_KINDS = ("baseline", "snapshot", "baseline-disguise", "baseline-weapon")
+SEALED_KINDS = ("baseline", "snapshot")
+# M5 (decision #203, "do not silently redistribute unavailable opponent weights"). Stated once, written
+# to config.json and printed when it first applies; every update logs what it did.
+NO_SNAPSHOT_RULE = ("snapshot weight is not redistributed: while the pool is empty a draw of `snapshot` is "
+                    "played by baseline-4 (`baseline`), the sealed no-snapshot opponent; the other weights "
+                    "are never renormalised. Each update logs opponent_sampled (the draw), opponent_mix "
+                    "(what was played), opponent_substituted and snapshot_pool_size.")
 MIX_STREAM_XOR = 0x4D325F4D4958               # second stream: default_rng(seed ^ this); "M2_MIX"
 
 
@@ -90,30 +97,42 @@ def validate_sampling(cfg: "TrainConfig") -> None:
         raise ValueError("opponent_mix weights must sum to more than 0")
 
 
-def plan_opponents(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
-    """Per-update task planning (factored out of train() in M2). Returns (plans, mix).
+def _plan(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
+    """Per-update task planning (factored out of train() in M2). Returns (plans, mix, unavailable).
 
     Each plan holds opponent, starts, seed, learner_seat, rng_seed, learner_first; train() adds the
     parameters, reward and flags. Default (`opponent_mix == ()`): exactly the pre-M2 rule, with the
     same draws from `rng` in the same order (one `random()` per episode once the pool exists, one
-    `integers` per snapshot game). Non-default mix: every draw comes from `rng2`; `rng` is untouched."""
-    plans, mix = [], {"baseline": 0, "snapshot": 0}
+    `integers` per snapshot game); `unavailable` is {}. Non-default mix: every draw comes from `rng2`;
+    `rng` is untouched. The kind is drawn from the full weight list whether or not a snapshot exists
+    (M5); a drawn `snapshot` with an empty pool is played by baseline-4 and counted in `unavailable`
+    (NO_SNAPSHOT_RULE). `mix` counts what was played, keyed by OPPONENT_KINDS."""
+    plans = []
+    unavailable: dict = {}
     if cfg.opponent_mix:
+        mix = {k: 0 for k in OPPONENT_KINDS}
         if rng2 is None:
             raise ValueError("opponent_mix needs the second RNG stream (rng2)")
         validate_sampling(cfg)
-        kinds = [k for k, w in cfg.opponent_mix if k == "baseline" or pool]   # no snapshot yet: skip it
-        weights = np.array([w for k, w in cfg.opponent_mix if k in kinds], dtype=float)
-        if weights.sum() <= 0:
-            kinds, weights = ["baseline"], np.array([1.0])
+        kinds = [k for k, _ in cfg.opponent_mix]
+        weights = np.array([w for _, w in cfg.opponent_mix], dtype=float)
         cum = np.cumsum(weights / weights.sum())
+    else:
+        mix = {k: 0 for k in SEALED_KINDS}
     for k in range(cfg.episodes_per_iter):
         i = episodes + k
         starts, seat, first = _combo(i)
         if cfg.opponent_mix:
             kind = kinds[min(int(np.searchsorted(cum, rng2.random(), side="right")), len(kinds) - 1)]
-            opp = env.snapshot_opponent(pool[int(rng2.integers(len(pool)))]) if kind == "snapshot" \
-                else env.baseline_opponent()
+            if kind == "snapshot" and not pool:
+                unavailable[kind] = unavailable.get(kind, 0) + 1
+                opp = env.baseline_opponent()
+            elif kind == "snapshot":
+                opp = env.snapshot_opponent(pool[int(rng2.integers(len(pool)))])
+            elif kind == "baseline":
+                opp = env.baseline_opponent()
+            else:
+                opp = env.specialist_opponent(kind)
         else:
             use_snap = bool(pool) and rng.random() < cfg.snapshot_prob
             opp = env.snapshot_opponent(pool[int(rng.integers(len(pool)))]) if use_snap \
@@ -121,6 +140,12 @@ def plan_opponents(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None
         mix[opp["kind"]] += 1
         plans.append(dict(opponent=opp, starts=starts, seed=cfg.seed * 100003 + i, learner_seat=seat,
                           rng_seed=cfg.seed * 7919 + i, learner_first=first))
+    return plans, mix, unavailable
+
+
+def plan_opponents(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
+    """(plans, mix) as before M5; see `_plan`."""
+    plans, mix, _ = _plan(cfg, pool, rng, episodes, rng2)
     return plans, mix
 
 
@@ -235,7 +260,10 @@ def train(cfg: TrainConfig) -> dict:
     validate_sampling(cfg)
     out = Path(cfg.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    (out / "config.json").write_text(json.dumps(asdict(cfg), default=str, indent=1))
+    conf = asdict(cfg)
+    if cfg.opponent_mix:
+        conf["opponent_rule"] = NO_SNAPSHOT_RULE            # M5: non-default mixes only
+    (out / "config.json").write_text(json.dumps(conf, default=str, indent=1))
     sizes = (N_FEATURES,) + tuple(cfg.hidden) + (len(MACRO_SLOTS),)
     params = ppo.init_params(sizes, cfg.seed)
     reward = env.RewardConfig(shaping=cfg.shaping)
@@ -250,6 +278,7 @@ def train(cfg: TrainConfig) -> dict:
     log_f = (out / "log.jsonl").open("w")
     stopped = "time_cap"
     policy_errors = 0
+    warned = False
     try:
         while True:
             if cfg.max_iters is not None and update >= cfg.max_iters:
@@ -257,7 +286,7 @@ def train(cfg: TrainConfig) -> dict:
                 break
             if time.time() - t0 >= cfg.total_seconds:
                 break
-            plans, mix = plan_opponents(cfg, pool, rng, episodes, rng2)
+            plans, mix, unavailable = _plan(cfg, pool, rng, episodes, rng2)
             tasks = [dict(params=params, reward=reward, max_frames=cfg.max_frames,
                           diagnostics=cfg.diagnostics, **p) for p in plans]
             base = episodes
@@ -300,6 +329,18 @@ def train(cfg: TrainConfig) -> dict:
                       "draws": sum(e["terminal"] == 0 for e in evs),
                       "losses": sum(e["terminal"] < 0 for e in evs), "n": len(evs)}
             extra = {}
+            if cfg.opponent_mix:             # M5: additive keys, only for a non-default mix
+                sampled = dict(mix)
+                for k, n in unavailable.items():
+                    sampled[k] += n
+                    sampled["baseline"] -= n
+                extra["opponent_sampled"] = sampled
+                extra["opponent_substituted"] = dict(unavailable)
+                extra["snapshot_pool_size"] = len(pool)
+                if unavailable and not warned:
+                    warned = True
+                    print(f"opponent mix: no snapshot in the pool at update {update}; {NO_SNAPSHOT_RULE}",
+                          file=sys.stderr)
             if cfg.diagnostics:
                 # M3: alongside, never replacing. Stochastic = the training rollouts (sampled
                 # policy, all opponents); greedy = the per-update argmax eval above (baseline).
