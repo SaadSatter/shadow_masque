@@ -1,3 +1,5 @@
 task	file	sha256	commit	attachment	description
 T43	T43-browser-baseline-disguise.png	1f9d1d1f0ab8427020a237762637d9ebd3f684ffbfdde3b07812e0882db92ecb	3286e3e	-	headless browser check
 T44	T44-browser-baseline-weapon.png	ac219e199bfb613ce9e78b5a98ca947c84db70aa283a3809fb8c825973e2be12	d984ab2	-	headless browser check
+INTEG-check	INTEG-check-baseline-disguise.png	125746007504530c4ecb717933440f7e29773dbcd75f8685b0669ef03c149dbc	852d1d7	-	headless browser ?play=baseline-disguise
+INTEG-check	INTEG-check-baseline-weapon.png	a59ef5178e58b69b429bf28e1391c8134b2c8ffa2f83b79f51549a38a605f118	852d1d7	-	headless browser ?play=baseline-weapon
