@@ -121,7 +121,7 @@ def check_frozen(frozen_path, repo_root) -> str:
         git("merge-base", "--is-ancestor", frozen, "HEAD")
     except (H7Error, OSError, subprocess.SubprocessError) as exc:
         raise H7Error(f"the frozen commit {frozen[:12]} is unknown or not an ancestor of HEAD ({exc})") from exc
-    changed = [n for n in git("diff", "--name-only", f"{frozen}..HEAD").splitlines() if n]
+    changed = [n for n in git("diff", "--name-only", "--no-renames", f"{frozen}..HEAD").splitlines() if n]
     extra = sorted(set(changed) - allowed_after_seal())
     if extra:
         raise H7Error(f"HEAD differs from the frozen commit {frozen[:12]} outside the sealed data, "
@@ -313,8 +313,10 @@ def main(argv: list[str] | None = None) -> int:
     except (H7Error, OSError, ValueError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    # The frozen check is skipped only for a test run on non-default paths (QA-F2): --test-paths
+    # with every default path still guards the real sealed H7.
     frozen_path = (Path(args.frozen_commit_file) if args.frozen_commit_file
-                   else None if args.test_paths else DEFAULT_FROZEN)
+                   else None if (args.test_paths and bad) else DEFAULT_FROZEN)
     out = Path(args.out) if args.out else ROOT / "evaluation" / "runs" / (suite.new_run_id() + "-h7")
     try:
         report = run_h7(h7_path=args.h7, manifest_path=args.manifest, ledger_path=args.ledger,
