@@ -196,3 +196,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T43: Gate 2 ACCEPT WITH NOTES (07a141e). GATE3 pending full suite after M3 frees slot.
 - M3: SUBMITTED ml/M3 7dac1b0 (code 11831e9, PR #32). Worker full suite: 1 failed (rl smoke 60 s bound, also fails at aa2c0dd), 2794 passed, 33 skipped, 6 xfailed. Overhead ~+8% CPU. IN_QA: qa on gate/M3-qa, targeted only.
 - T43 Gate 3: orchestrator full suite running at 07a141e (holds the single slot).
+- M3: Gate 1 ACCEPT WITH NOTES (fb05385). IN_EVAL: evaluation-specialist on gate/M3-eval.

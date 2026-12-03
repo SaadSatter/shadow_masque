@@ -318,3 +318,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 ## 2026-12-03 T43 Gate 2 (evaluation-specialist, gate/T43-eval 07a141e): ACCEPT WITH NOTES (diversity, #194)
 - Fair, no leak, deterministic, no fallback path. Distinct on 8 of 31 starts (B2 suspicion, F5-b uniform, no draw on standing guard); 23 identical. Counter-findings V7-3 no result, V7-8 higher suspicion. "Takes uniform early" unsupported. Arena duel ignored seed in 12 runs (all same hash): note for follow-up. evaluation/controllers.py has no entry.
 - Gate 3 pending: orchestrator read all five chain reports (headers and verdicts consistent, consumed refs unbroken). Waiting for the single full-suite slot (M3 run in progress) and an idle-machine re-run of test_rl_train smoke.
+
+## 2026-12-03 M3 Gate 1 (qa, gate/M3-qa fb05385): ACCEPT WITH NOTES
+- Independent equivalence harness vs aa2c0dd golden: default, diagnostics off, broad eval on all match. Metrics hand-checked; own-observation only; #47 labelling met. Notes: aborted counted as draws (split only in ends); config.json gains 3 fields; workers>1 and final_check paths untested (sent to Gate 2).
