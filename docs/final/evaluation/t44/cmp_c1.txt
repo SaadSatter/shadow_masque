@@ -1,0 +1,17 @@
+non-weap rows identical: True
+weap rows changed 7
+('tuning', 'F5-c', 'A', 'standin') armed 5 -> 52 throw 1 -> 0 sweep 43 -> 0 draw:time_up 3 2 -> won:A 3 0
+('tuning_ledge', 'F5La', 'A', 'b4') armed 5 -> 118 throw 1 -> 1 sweep 72 -> 2 won:B 0 3 -> won:B 0 2
+('tuning_ledge', 'F5La', 'A', 'standin') armed 5 -> 157 throw 1 -> 0 sweep 227 -> 2 draw:time_up 3 3 -> won:A 3 0
+('tuning_ledge', 'F5Lb', 'A', 'b4') armed 241 -> 1622 throw 2 -> 1 sweep 2 -> 59 won:B 0 2 -> draw:time_up 3 2
+('validation_b', 'V7-5', 'A', 'b4') armed 5 -> 134 throw 1 -> 1 sweep 0 -> 3 draw:time_up 3 3 -> won:A 2 0
+('validation_b', 'V7-6', 'A', 'standin') armed 79 -> 86 throw 1 -> 1 sweep 0 -> 2 won:A 3 0 -> won:A 3 0
+('validation_b', 'V7-7', 'B', 'b4') armed 5 -> 3441 throw 1 -> 0 sweep 506 -> 120 draw:time_up 2 2 -> draw:time_up 2 2
+old throw runs 20 stuck(armed<=10) 5 armed<60 9
+  standin armed weap 5888 b4 6350
+  b4 armed weap 47493 b4 59304
+new throw runs 17 stuck(armed<=10) 0 armed<60 4
+  standin armed weap 6094 b4 6350
+  b4 armed weap 52552 b4 59304
+outcome changes {('draw:time_up', 'won:A'): 3, ('won:B', 'draw:time_up'): 1}
+independent throw situations new ['B2-a', 'B2-c', 'D1-b', 'D1-c', 'F5-a', 'F5La', 'F5Lb', 'V7-1', 'V7-4', 'V7-5', 'V7-6']
