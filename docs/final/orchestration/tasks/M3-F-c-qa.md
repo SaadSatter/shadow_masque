@@ -1,0 +1,3 @@
+# M3-F-c Gate 1 (qa; #203 item 3)
+
+Consume `reports/M3-F-c-ml-agent.md@471300f` (branch `ml/M3-F-c`). Branch `gate/M3-F-c-qa` from 471300f. Verify: defaults are the sealed 0/2 (CLI and TrainConfig) and the aa2c0dd equivalence digests pass; `tests/test_M3_qa_metrics.py` and `tests/test_M2_qa_independent.py` have zero diff from 852d1d7; `--broad-eval-every 25 --broad-eval-seeds 1` enables the check with one fixed dev seed; rename `slot`/`by_slot`/`by_pair_slot` is complete and pre-M3-F keys/meanings are unchanged; no other change in `git diff 37ea1fb..471300f`. No training, no H7. Targeted tests only. Report `reports/M3-F-c-qa.md` (v2 header).

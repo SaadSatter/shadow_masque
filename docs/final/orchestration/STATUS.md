@@ -247,3 +247,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - Briefs: H7-INC2 (auditor, authorised), E1-I-T2 (tech-lead), M3-F-c (ml-agent) dispatching. M5 and M4-FA wait for M3-F-c merge.
 - D1-c: candidate only; weapon specialist unchanged for the first training iteration; no T44 evidence regeneration.
 - Evidence branch evidence/session-cb3e2471 4f84e29: pushed, NOT merged; depends on Saad committing his overlapping Cloudflare edits (docs/agent-sessions/README.md, docs/final/EVIDENCE_INDEX.md).
+- M3-F-c: SUBMITTED ml/M3-F-c 471300f (93 targeted passed). IN_QA gate/M3-F-c-qa.
