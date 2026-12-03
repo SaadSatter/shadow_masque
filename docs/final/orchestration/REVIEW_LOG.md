@@ -363,3 +363,7 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - proposals/E1-revised.md; decisions E1-D1..D7 for Saad. Findings: H7 reference symmetric (W-L of reference = 0 by construction); scripted seed sweeps = 1 trial; 5/8 b4-vs-b4 V7 games time_up; disguise differs from b4 in 0/16 V7 conditions.
 - FLAG: worker reports it read the sealed H7 files as text from origin/experiment/scroll (no runs). Brief said no H7 runs; Saad #196 says do not access or consume H7. Surfaced to Saad; not acted on.
 - Issue #37 missing the eval label: the sandbox blocked the worker; orchestrator did not apply it on the worker's behalf; left for Saad.
+
+## 2026-12-03 T44-c1 Gate 1 (qa, gate/T44-c1-qa 89b43cb): ACCEPT WITH NOTES
+- 5 stuck runs re-run at full duration: all recover or no longer throw; regression red on c4d56d6 (12 failed incl. QA probes), green at 3c2d7c2. 312-run sweep of all 78 dev starts: 300 byte-identical, 12 changed, all with more armed frames. Own-observation only. Scope clean. Notes: D1-c unchanged by design; PATIENCE now kneels beside an armed figure; Gate 2 counts stale.
+- Second ARCH-2 corrective cycle, passed in c1.
