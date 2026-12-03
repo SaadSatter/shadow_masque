@@ -251,3 +251,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - E1-I-T2: SUBMITTED task/E1-I-T2 7285178 (two #203 test edits; strict single-use token). Orchestrator ruling: tests created inside the unmerged E1-I line are not protected existing tests; legacy weak token path to be deleted (sent back to tech-lead); the Evaluation Specialist updates its own 2 Gate 2 tests at Gate 2.
 - E1-I-T2: resubmitted 95aed19 (legacy path removed). IN_QA gate/E1-I-T2-qa.
 - H7-INC2: CLOSED (Gate 3, 876cf61). CONFINED; H7 retained; INCIDENT-H7-2026-12-03.md.
+- E1-I-T2: Gate 1 ACCEPT WITH NOTES (4afa9ec). IN_EVAL gate/E1-I-T2-eval (updates its 2 Gate 2 tests + stale token docs).
