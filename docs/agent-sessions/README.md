@@ -66,3 +66,4 @@ Use the task id as the key. Proposed renames are in the T10b report.
 | [`T22-game-modes.md`](T22-game-modes.md) | T22 session (tech-lead worker) |
 | [`T24-fix1-hang-wins.md`](T24-fix1-hang-wins.md) | T24-fix1 session (tech-lead worker) |
 | [`T24-kneel-takes-uniform.md`](T24-kneel-takes-uniform.md) | T24 session (tech-lead worker) |
+| [`23-orchestrator-ml-readiness-integration.md`](23-orchestrator-ml-readiness-integration.md) | Session 23 (orchestrator): specialists, ML diagnostics, integration, revised E1 |
