@@ -129,6 +129,15 @@ def snapshot_opponent(net_dict: dict) -> dict:
     return {"kind": "snapshot", "net": net_dict}
 
 
+SPECIALIST_KINDS = ("baseline-disguise", "baseline-weapon")     # M5: T43 and T44 scripted specialists
+
+
+def specialist_opponent(kind: str) -> dict:
+    if kind not in SPECIALIST_KINDS:
+        raise ValueError(f"not a specialist opponent kind: {kind!r} (known: {', '.join(SPECIALIST_KINDS)})")
+    return {"kind": kind}
+
+
 def net_from_arrays(layers, sizes) -> Net:
     return Net(sizes, [(w.tolist(), b.tolist()) for w, b in layers])
 
@@ -136,6 +145,12 @@ def net_from_arrays(layers, sizes) -> Net:
 def make_opponent(opp: dict):
     if opp["kind"] == "baseline":
         return make_baseline("baseline")
+    if opp["kind"] == "baseline-disguise":              # M5: a fresh controller per episode
+        from agents.disguise_baseline import make_disguise_baseline
+        return make_disguise_baseline()
+    if opp["kind"] == "baseline-weapon":
+        from agents.weapon_baseline import make_weapon_baseline
+        return make_weapon_baseline()
     net = Net(opp["net"]["sizes"], [(l["w"], l["b"]) for l in opp["net"]["layers"]])
     ctrl = MacroController(PolicyMacro(net), name="ppo-snapshot", kind="policy",
                            decision_every=EVERY, macro_every=1)

@@ -129,10 +129,11 @@ def test_mix_requires_rng2_and_empty_pool_yields_baseline_only():
     with pytest.raises(ValueError):
         new.plan_opponents(cfg, _pool(2), np.random.default_rng(0), 0)
     _, mix = new.plan_opponents(cfg, [], np.random.default_rng(0), 0, np.random.default_rng(1))
-    assert mix == {"baseline": cfg.episodes_per_iter, "snapshot": 0}
+    assert mix == {"baseline": cfg.episodes_per_iter, "snapshot": 0, "baseline-disguise": 0,
+                   "baseline-weapon": 0}      # M5: the counter is built from OPPONENT_KINDS
 
 
-@pytest.mark.parametrize("kind", ["baseline-disguise", "baseline-weapon", "", "Baseline", "rl"])
+@pytest.mark.parametrize("kind", ["", "Baseline", "rl", "baseline-disguises"])      # M5 wired the two specialists
 def test_unwired_kinds_raise_in_every_entry_point(kind, tmp_path):
     cfg = new.TrainConfig(opponent_mix=((kind, 1.0),), out_dir=tmp_path, max_iters=0)
     with pytest.raises(ValueError, match="not wired"):
