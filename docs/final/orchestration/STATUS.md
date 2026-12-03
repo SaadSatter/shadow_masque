@@ -276,3 +276,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-1: CLOSED (Gate 3, ml/TR-1 f970bfe). Open for Saad: folder name, reporter script, optimiser-timing run, keep --seconds 5100.
 - #205: TR-X scope Option 1 (baseline-4, 1,584 games). TR-XR (runner) dispatching to tech-lead. Reporter script / optimiser-timing run not started (optional, #205).
 - M5: CLOSED and integrated. FINAL integrated commit experiment/scroll 03ead03. Readiness package in preparation.
+- READINESS-TR-1.md written (C = 03ead03; clean run worktree ../sm-run-03ead03). BLOCKED_ON_SAAD: training approval. Running: TR-XR (tech-lead).
