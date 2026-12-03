@@ -72,8 +72,14 @@ def masked_probs(logits, mask, temperature: float) -> list[float]:
             # fallback instead of a silent last-slot pick (QA-M4FA-1). A lone -inf is a zero weight.
             raise ValueError("non-finite logit among allowed macros")
     top = max(logits[i] for i in allowed) / temperature
+    if not math.isfinite(top):
+        # finite logits over a tiny temperature overflow to inf (EVAL-M4FA-1); inf - inf would
+        # make every probability NaN and a silent last-slot pick. Refuse: labelled WAIT fallback.
+        raise ValueError("scaled logit overflow (temperature too small for the logits)")
     w = {i: math.exp(logits[i] / temperature - top) for i in allowed}
     total = sum(w.values())
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("softmax normaliser not finite and positive")
     for i in allowed:
         p[i] = w[i] / total
     return p
