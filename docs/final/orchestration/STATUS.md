@@ -217,3 +217,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T44-c1: SUBMITTED fix/T44-c1 3c2d7c2. 5/5 stuck runs recover or no longer throw; regression 5 failed on c4d56d6, 5 passed after. D1-c/D1-c-B unchanged (needs a design call on throw rule). IN_QA gate/T44-c1-qa; Gate 2 diversity re-count to follow.
 - T44-c1: Gate 1 ACCEPT WITH NOTES (89b43cb). IN_EVAL gate/T44-c1-eval (re-count). Gate 3 full suite running at 89b43cb.
 - T44-c1: Gate 2 ACCEPT WITH NOTES (f04df58). Gate 3 pending full suite.
+- T44: Gate 3 REJECT (screenshot PNG). T43 PR #24 head also affected; PR #24 back to draft. IN_REPAIR T43-c2/T44-c2 (#201).

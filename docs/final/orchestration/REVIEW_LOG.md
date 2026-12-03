@@ -371,3 +371,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 ## 2026-12-03 T44-c1 Gate 2 re-count (evaluation-specialist, gate/T44-c1-eval f04df58): ACCEPT WITH NOTES
 - Divergence vs baseline-4 20/94 -> 17/94; vs disguise 38 -> 35; stuck throw runs 5/20 -> 0/17; armed time -20% -> -11%. Outcomes: 3 draws->wins, 1 loss->draw, no new losses (single runs). 188 b4/disguise rows byte-identical. Diversity met (#194). D1-c known limit (Saad design call).
 - These figures supersede the T44-eval (c4d56d6) figures. Gate 3 waits on full suite at 89b43cb.
+
+## 2026-12-03 T44 Gate 3 (orchestrator): REJECT (repo invariant)
+- Full suite at 89b43cb: 1 failed, 2901 passed, 33 skipped, 6 xfailed. test_tracked_images_are_the_bundle_or_nothing: QA-committed PNG screenshots. Same defect now on PR #24 head 3286e3e (orchestrator fast-forward). Route per #201: Bug Fix T43-c2/T44-c2.
