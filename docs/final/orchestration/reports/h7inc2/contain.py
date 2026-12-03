@@ -140,7 +140,9 @@ for name in ("H7.json", "H7.manifest.json"):
     if data is None:
         print("could not load H7 identifiers; stopping")
         sys.exit(2)
+    before = len(digests)
     walk(json.loads(data.decode("utf-8")))
+    print("digests contributed by %s: %d" % (name.split(".")[1], len(digests) - before))
 
 print("identifiers loaded (counts only): seeds=%d cells=%d pairs=%d digests=%d records=%d"
       % (len(seeds), len(cells), len(pairs), len(digests), len(records)))
@@ -319,6 +321,9 @@ for sub, g in (("reports", "3a reports/ on main"), ("proposals", "3b proposals/ 
     run_files(g, "main", ls("main", ORCH + sub))
 run_files("4 experiment/scroll (tree)", BASE_SCROLL,
           [p for p in ls(BASE_SCROLL) if p not in EXCLUDE_SCROLL])
+
+run_files("6 docs/final/** on main (superset: seal and status records)", "main",
+          ls("main", "docs/final"))
 
 pat = re.compile(r"(E1-I|M3-F|M4-T|D1-cP|M[1-4](?![0-9])|E1-P)")
 refs = git("for-each-ref", "--format=%(refname:short) %(objectname)",
