@@ -280,3 +280,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XR: SUBMITTED task/TR-XR 578cf41 (PR #44; 49 tests; smoke 0.24 s/game; full run projected ~7–22 min → needs Saad approval later). IN_QA gate/TR-XR-qa.
 - TR-XR: Gate 1 ACCEPT WITH NOTES (890aeea) with F2 major (full replay set never replayed), F1, N2 → IN_REPAIR TR-XR-c1.
 - #206: TR-1 run AUTHORISED; preflight passed (RUN-scroll-run-2-preflight.md); RUNNING in ../sm-run-03ead03.
+- scroll-run-2: started 2026-12-03T23:01:38Z in ../sm-run-03ead03 (cap 5,100 s; course limit 5,400 s → 00:31:38Z). Monitoring.
+- TR-XR-c1: bug-fix worker stopped by API rate limit (work saved in its worktree); HELD until training ends to keep compute free for the run.
