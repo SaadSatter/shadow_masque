@@ -367,3 +367,7 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 ## 2026-12-03 T44-c1 Gate 1 (qa, gate/T44-c1-qa 89b43cb): ACCEPT WITH NOTES
 - 5 stuck runs re-run at full duration: all recover or no longer throw; regression red on c4d56d6 (12 failed incl. QA probes), green at 3c2d7c2. 312-run sweep of all 78 dev starts: 300 byte-identical, 12 changed, all with more armed frames. Own-observation only. Scope clean. Notes: D1-c unchanged by design; PATIENCE now kneels beside an armed figure; Gate 2 counts stale.
 - Second ARCH-2 corrective cycle, passed in c1.
+
+## 2026-12-03 T44-c1 Gate 2 re-count (evaluation-specialist, gate/T44-c1-eval f04df58): ACCEPT WITH NOTES
+- Divergence vs baseline-4 20/94 -> 17/94; vs disguise 38 -> 35; stuck throw runs 5/20 -> 0/17; armed time -20% -> -11%. Outcomes: 3 draws->wins, 1 loss->draw, no new losses (single runs). 188 b4/disguise rows byte-identical. Diversity met (#194). D1-c known limit (Saad design call).
+- These figures supersede the T44-eval (c4d56d6) figures. Gate 3 waits on full suite at 89b43cb.
