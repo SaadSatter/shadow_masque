@@ -256,3 +256,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M3-F: CLOSED and integrated (experiment/scroll 0fef4a5). M5 and M4-FA dispatching from 0fef4a5. E1: PR #40 head ff to 7d062d6; Gate 3 suite running on trial merge scroll+E1.
 - M4-FA: SUBMITTED ml/M4-FA 1ff9277 (PR #42). F gaps G1 filled, G2 (train.py hook) handed to M5, G3 (trainer logging of sampler stats) open. IN_QA gate/M4-FA-qa.
 - M4-FA: Gate 1 ACCEPT WITH NOTES (242ad54) with reproduced minor QA-M4FA-1 (non-finite logits) → IN_REPAIR M4-FA-c1.
+- M4-FA-c1: SUBMITTED ac53813. IN_QA gate/M4-FA-c1-qa.
