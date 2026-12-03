@@ -1,0 +1,6 @@
+# M4-FA: Option F gap check and experimental seeded sampler (ml-agent → qa → evaluation-specialist → Gate 3; #203 item 5)
+
+Consume `proposals/M4-decision-table.md@2ab4081`, `reports/M4-T-eval.md@608d4cd` (notes T6, T7), `reports/M3-F-eval.md@37ea1fb`. Branch `ml/M4-FA` from `experiment/scroll` after M3-F-c merges (orchestrator gives the base).
+1. **F:** list each Option F requirement and whether accepted M3/M3-F already satisfies it (file:line). Implement only what is missing.
+2. **A (experimental):** a seeded sampler for the policy, off by default; greedy unchanged byte-for-byte when off. Seed derivation with a fixed, separator-safe encoding (T6) from (episode seed, seat, decision index) via sha256, stdlib only; legal-action masking preserved; same seed + same actions = identical trace; WAIT fallback labelled and counted per seat, latency measured (T7). Separate reporting from greedy. Synthetic fixtures only; no checkpoint needed; no experiment run.
+Write set: a new module and tests, plus the minimal hook in the inference path; do **not** edit `tools/rl/train.py` or `tools/rl/env.py` (M5 owns them). No reward, observation, action or shipped-inference change. No H7, no training. Targeted tests only. Report `reports/M4-FA-ml-agent.md` (v2 header).

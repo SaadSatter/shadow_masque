@@ -242,3 +242,8 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M3-F: Gate 3 full suite at 37ea1fb: 3003 passed, 33 skipped, 6 xfailed (722.87s). Closure still BLOCKED_ON_SAAD (3 existing-test edits vs opt-in). M5 waits on M3-F closure.
 - D1-cP: CLOSED (Gate 3, d4018bc; PR #41). R-W1 vs keep vs armed-only BLOCKED_ON_SAAD. Running: none.
 - Session evidence S23 on branch evidence/session-cb3e2471 4f84e29 (not merged; touches docs/agent-sessions/README.md and docs/final/EVIDENCE_INDEX.md, which carry Saad's uncommitted Cloudflare edits; append-only rows, Saad to merge after committing his). Running: none.
+
+## 2026-12-03 directive #203
+- Briefs: H7-INC2 (auditor, authorised), E1-I-T2 (tech-lead), M3-F-c (ml-agent) dispatching. M5 and M4-FA wait for M3-F-c merge.
+- D1-c: candidate only; weapon specialist unchanged for the first training iteration; no T44 evidence regeneration.
+- Evidence branch evidence/session-cb3e2471 4f84e29: pushed, NOT merged; depends on Saad committing his overlapping Cloudflare edits (docs/agent-sessions/README.md, docs/final/EVIDENCE_INDEX.md).
