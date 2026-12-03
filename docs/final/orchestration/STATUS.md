@@ -225,3 +225,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #37 labelled `eval`. Briefs: H7-INC (requirements-auditor), E1-I (tech-lead), M3-F (ml-agent) dispatching; M4-T, D1-cP queued (writer limit); M5 after M3-F.
 - EVIDENCE_STORAGE.md + evidence-artifacts.tsv: screenshots allowed, stored outside git with SHA-256.
 - H7-INC: SUBMITTED audit/H7-INC fb8675a. Verdict CONFINED (provisional): no H7 data returned to E1-P (one call errored, one glob found no files at base a20e9b0); no run_h7/decide executed; heldout blobs identical aa2c0dd vs 852d1d7. Containment count (item 3) NOT done: permission classifier refused loading H7; not worked around. BLOCKED_ON_SAAD for that check. M4-T dispatching (slot freed).
+- M4-T: SUBMITTED ml/M4-T 2ab4081 (PR #38, docs only). IN_EVAL gate/M4-T-eval.

@@ -1,0 +1,4 @@
+# M4-T Gate 2 (evaluation-specialist; #202 item 5)
+
+Consume `reports/M4-T-ml-agent.md@2ab4081` and `proposals/M4-decision-table.md@2ab4081` (branch `ml/M4-T`, PR #38). Branch `gate/M4-T-eval` from 2ab4081.
+Verify: every quoted number against its source file@sha; demonstrated vs hypothesis labels; ranking logic; that the stochastic-inference experiment spec meets #202 (matched dev conditions, pre-fixed seeds, separate reporting, deterministic replay) and E1 D5/D7; seed range 30000–30015 disjoint from dev seeds already used (check against the sealed seed key *ids* recorded in public protocol docs only; never open `evaluation/heldout/H7*` or the ledger). No games unless needed to check a quoted number; no training. Report `reports/M4-T-eval.md` (v2 header): ACCEPT / ACCEPT WITH NOTES / REJECT.
