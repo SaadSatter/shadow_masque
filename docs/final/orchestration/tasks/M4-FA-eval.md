@@ -1,0 +1,4 @@
+# M4-FA Gate 2 (evaluation-specialist; #203 item 5)
+
+Consume `reports/M4-FA-ml-agent.md@1ff9277`, `reports/M4-FA-qa.md@242ad54`, `reports/M4-FA-c1-bug-fix.md@ac53813`, `reports/M4-FA-c1-qa.md@d559ca6`, and `reports/M4-T-eval.md@608d4cd` (T6, T7). Branch `gate/M4-FA-eval` from d559ca6.
+Assess against #203: greedy remains default and shipped inference unchanged; reproducible seed derivation; same-seed replay; legal-action masking; separate greedy/sampled reporting (`paired_table`, no pooling); fallback labelling; that the design supports a later matched, pre-fixed greedy-vs-sampled experiment on dev scenarios once a checkpoint exists; carried notes (decision index not advancing after a failure; overflow at tiny temperature; single-platform float reproducibility). Option F gap list adequacy. No experiment, no training, no H7. Targeted tests only. Report `reports/M4-FA-eval.md` (v2 header).
