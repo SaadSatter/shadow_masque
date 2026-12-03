@@ -212,3 +212,17 @@ def duplicate_label(recs: list[dict]) -> dict:
     return {"games": len(recs), "distinct_combos": len(combos), "repeated_games": len(recs) - len(combos),
             "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed "
                     "are duplicates, not independent evidence"}
+
+
+def paired_table(greedy_recs: list[dict], sampled_recs: list[dict]) -> dict:
+    """M4-FA, Option F gap: greedy and sampled results on the same (opponent, pair group) conditions
+    side by side, never pooled. The training rollouts are sampled over a different mix than the
+    greedy eval (M4-E E2), so only conditions present in both are comparable; the rest are listed,
+    not dropped. Keys are `opponent|group`, as in `aggregate`."""
+    def by(recs):
+        keys = sorted({f"{r['opponent']}|{r['group']}" for r in recs})
+        return {k: cell([r for r in recs if f"{r['opponent']}|{r['group']}" == k], False) for k in keys}
+    g, s = by(greedy_recs), by(sampled_recs)
+    return {"matched": {k: {"greedy": g[k], "sampled": s[k]} for k in sorted(g.keys() & s.keys())},
+            "greedy_only": sorted(g.keys() - s.keys()), "sampled_only": sorted(s.keys() - g.keys()),
+            "note": "separate columns, no pooled row; a draw is draw:time_up unless `aborts` says otherwise"}
