@@ -218,3 +218,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T44-c1: Gate 1 ACCEPT WITH NOTES (89b43cb). IN_EVAL gate/T44-c1-eval (re-count). Gate 3 full suite running at 89b43cb.
 - T44-c1: Gate 2 ACCEPT WITH NOTES (f04df58). Gate 3 pending full suite.
 - T44: Gate 3 REJECT (screenshot PNG). T43 PR #24 head also affected; PR #24 back to draft. IN_REPAIR T43-c2/T44-c2 (#201).
+- T44: CLOSED (Gate 3; PR #34 ready at 7032d8f). T43: PR #24 ready at 8077c4a. Running: none.

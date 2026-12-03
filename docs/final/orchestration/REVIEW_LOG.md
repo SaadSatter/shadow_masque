@@ -374,3 +374,9 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 
 ## 2026-12-03 T44 Gate 3 (orchestrator): REJECT (repo invariant)
 - Full suite at 89b43cb: 1 failed, 2901 passed, 33 skipped, 6 xfailed. test_tracked_images_are_the_bundle_or_nothing: QA-committed PNG screenshots. Same defect now on PR #24 head 3286e3e (orchestrator fast-forward). Route per #201: Bug Fix T43-c2/T44-c2.
+
+## 2026-12-03 T43-c2 / T44-c2 and T44 Gate 3 (orchestrator)
+- QA gate/SCREENSHOTS-c-qa 7032d8f: ACCEPT both, no findings.
+- Full suite T44 at 3190d1d: 2902 passed, 33 skipped, 6 xfailed, 21 warnings in 784.06s. T43 at 8077c4a: 2825 passed, 33 skipped, 6 xfailed, 21 warnings in 723.13s.
+- T44 Gate 3: ACCEPT WITH NOTES, CLOSED. Read all reports in chain (tech-lead, qa, eval, c1 bug-fix, c1 qa, c1 eval, Gate 3 defect, c2 bug-fix, c2 qa). Known limit D1-c. PR #34 -> 7032d8f ready; PR #24 -> 8077c4a ready again. Merges Saad's.
+- Lesson: QA evidence must not include image files (image rule); add to QA brief template.
