@@ -179,3 +179,9 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 
 `docs/agent-sessions/README.md`, `docs/final/EVIDENCE_INDEX.md` (modified),
 `docs/agent-sessions/13-flip-audit-review-fixes.md` (untracked), as of 2026-11-24.
+
+## 2026-12-02 resume (session cb3e2471, claude-opus-5-5)
+- ml-agent and bug-fix listed as dispatchable types; first dispatches below are the #193 verification (model to be confirmed with verify_models.py at return).
+- T43-c1: IN_REPAIR(c1), bug-fix on fix/T43-c1 from 91aaa92, brief b9734d5.
+- M1: IN_PROGRESS, ml-agent on ml/M1 from aa2c0dd, brief fb9a410. Read-only, no training.
+- Writers: 2 of 3; one full suite max (bug-fix only).
