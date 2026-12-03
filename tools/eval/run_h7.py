@@ -21,8 +21,8 @@ Refuses, before any game and without using the run:
     test files (T41-fix4 F2).
 E1-I (decision #202, D3, D6): H7 is played against baseline-4 only (`opponent` is checked and any
 other name is refused), and ONE H7 claim is allowed per sealed file, for any weights hash: a second
-claim is refused unless an owner-authorisation token file is present (`H7.second_claim_authorisation.json`
-at the repository root, untracked), and the refusal says that the earlier result must be disclosed with
+claim is refused unless a strict owner-authorisation token is supplied (see E1-I-T2 below; the old
+three-field token no longer exists), and the refusal says that the earlier result must be disclosed with
 any later claim. The reference is reported as a "symmetry reference"; the decision rule is untouched.
 E1-I-T2 (decision #203): that token must name the candidate's weights SHA-256 and the sealed file's
 SHA-256, cite a recorded decision id, and is single use: the claim line carries its digest and the

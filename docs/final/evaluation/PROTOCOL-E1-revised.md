@@ -109,9 +109,10 @@ exist as code and tests only.
 
 H7 is read once, for **one H7 claim for one final frozen candidate across all weights files**. The
 ledger refuses a second claim on the same sealed file for any weights SHA-256, not only the same one,
-unless the owner's authorisation token file is present
-(`H7.second_claim_authorisation.json` at the repository root, untracked, JSON with non-empty
-`authorised_by`, `date` and `disclosure`). The refusal message requires that the earlier result be
+unless the owner's strict authorisation token is supplied (decision #203, E1-I-T2: JSON with non-empty
+`authorised_by`, `date` and `disclosure`, plus `weights_sha256` equal to the candidate's weights hash,
+`sealed_sha256` equal to the sealed file's hash and a recorded `decision_id`; single use, moved aside
+atomically with the claim line; no token exists now). The refusal message requires that the earlier result be
 disclosed with any later claim; a second claim that is allowed writes `second_claim`, `earlier_runs`
 and the token into its ledger line. A crash consumes the claim. No candidate is chosen on H7. The
 pre-run checklist of the proposal (weights SHA-256, frozen commit, seed key id, exact command, report
