@@ -272,3 +272,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-X: review ACCEPT WITH NOTES (d7061a5): N1 decision rule not exhaustive, N2 replay-seed wording, N3 comparison unit, N4 runtime/approval, N5 V7 already read. Author revising (TR-X r1). Specialist tables: reviewer recommends cutting (Saad).
 - M4-FA: CLOSED and integrated (5942015). M5: PR #43 head ff to 53f83f6; Gate 3 suite running on 5942015 + M5.
 - TR-X: CLOSED (Gate 3, eval/TR-X 769e06c). Scope option BLOCKED_ON_SAAD.
+- TR-1: Gate 2 ACCEPT WITH NOTES (7fda35f). Author revising (r1): seed label [A], learning-signal confound, final-check comparability, cap margin. Reporter script and optimiser-timing run: Saad.
