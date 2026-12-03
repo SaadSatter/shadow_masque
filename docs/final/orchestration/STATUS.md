@@ -231,3 +231,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M4-T: CLOSED (Gate 3, 608d4cd; PR #38 ready). A–G and sampler brief BLOCKED_ON_SAAD. D1-cP dispatching.
 - M3-F: Gate 1 ACCEPT WITH NOTES (a7eb1b1; overhead +3-5% re-measured). IN_EVAL gate/M3-F-eval.
 - E1-I: Gate 1 ACCEPT WITH NOTES (eb09cb4). IN_EVAL gate/E1-I-eval.
+- Integration suite at 852d1d7: 2982 passed, 33 skipped, 6 xfailed. INTEG-check (browser + opponent sampling, qa) queued for next slot.
