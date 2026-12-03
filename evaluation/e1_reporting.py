@@ -114,8 +114,14 @@ def start_table(rows) -> list[dict]:
         else:
             cls = "net positive" if net > 1e-12 else "net negative" if net < -1e-12 else "neutral"
         score = sum(_value(u) / len(us) for _, _, us in conds for u in us if u["result"] != "aborted")
+        # D1: a deterministic condition whose rows end in different states is flagged, never averaged:
+        # "class" keeps the plain mean for the table, "summary_class" is what the start-level counts use.
+        flagged = [(start, seat, opp) for seat, opp, us in conds
+                   if len(us) > 1 and not any(u.get("stochastic") for u in us)]
+        summary_cls = "aborted" if cls == "aborted" else "flagged" if flagged else cls
         out.append({"start": start, "results": results, "seats": [s for s, _, us in conds for _ in us],
-                    "net": net, "score": score, "n_conditions": len(conds), "class": cls})
+                    "net": net, "score": score, "n_conditions": len(conds), "class": cls,
+                    "flagged_conditions": flagged, "summary_class": summary_cls})
     return out
 
 
@@ -167,18 +173,21 @@ def cluster_wilson(start_scores: list[float]) -> dict:
 
 
 def start_level_summary(rows) -> dict:
+    """Start counts. An aborted start (D7) and a start with a flagged nondeterministic condition (D1)
+    are counted apart and are never "not net negative": they stay in the denominator of the exact
+    intervals as failures, so they cannot flatter them."""
     table = start_table(rows)
     n = len(table)
-    pos = sum(1 for t in table if t["class"] == "net positive")
-    neg = sum(1 for t in table if t["class"] == "net negative")
-    out = {"n_starts": n, "net_positive": pos, "net_negative": neg,
-           "neutral": sum(1 for t in table if t["class"] == "neutral"),
-           "aborted": sum(1 for t in table if t["class"] == "aborted"),
-           "not_net_negative": n - neg, "table": table,
+    cnt = lambda c: sum(1 for t in table if t["summary_class"] == c)      # noqa: E731
+    pos, neg, aborted, flagged = cnt("net positive"), cnt("net negative"), cnt("aborted"), cnt("flagged")
+    not_neg = n - neg - aborted - flagged
+    out = {"n_starts": n, "net_positive": pos, "net_negative": neg, "neutral": cnt("neutral"),
+           "aborted": aborted, "flagged_nondeterministic": flagged,
+           "not_net_negative": not_neg, "table": table,
            "exact_not_net_negative": None, "exact_net_positive": None, "cluster_wilson": None,
            "sign_test": sign_test(pos, neg)}
     if n >= MIN_STARTS_FOR_INTERVAL:
-        out["exact_not_net_negative"] = clopper_pearson(n - neg, n)
+        out["exact_not_net_negative"] = clopper_pearson(not_neg, n)
         out["exact_net_positive"] = clopper_pearson(pos, n)
         shares = [t["score"] / t["n_conditions"] for t in table]
         out["cluster_wilson"] = cluster_wilson(shares)

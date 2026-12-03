@@ -232,7 +232,7 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
            seed_key: bytes, key_id: str, git: dict, trial_runner=suite.run_trial,
            seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY,
            frozen_commit_path=None, repo_root=ROOT, opponent: str = controllers.H7_OPPONENT,
-           owner_token_path=None) -> dict:
+           owner_token_path=None, guard_ledger_path=None, guard_frozen_path=None) -> dict:
     ledger_path, out_dir = Path(ledger_path), Path(out_dir)
     policy_key = str(policy_key).strip().lower()      # one canonical key (F1)
     info = {"policy_key": policy_key, "commit": git.get("commit")}
@@ -246,11 +246,17 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
         info["h7_sha256"] = h7_sha
         check_policy(policy_factory())
         # The ledger before the tree, so a second run is told "already run", not "dirty".
-        for line in _lines(ledger_path):
+        # N4: a test ledger must not hide the real one. `guard_ledger_path` is a second ledger read
+        # for claims on this sealed file and written with every claim; `guard_frozen_path` is a
+        # frozen-commit file checked even when `frozen_commit_path` is None.
+        guard_ledger = (Path(guard_ledger_path) if guard_ledger_path is not None
+                        and Path(guard_ledger_path).resolve() != ledger_path.resolve() else None)
+        all_lines = _lines(ledger_path) + (_lines(guard_ledger) if guard_ledger else [])
+        for line in all_lines:
             if line.get("policy_key") == policy_key and line.get("h7_sha256") == h7_sha:
                 raise H7Error(f"H7 already run for policy key {policy_key[:16]}... on this sealed "
                               f"file (run {line.get('run_id')}); one run per policy, no rerun")
-        earlier = [line for line in _lines(ledger_path)
+        earlier = [line for line in all_lines
                    if line.get("h7_sha256") == h7_sha and line.get("status") == "claimed"]
         if earlier:                                           # D6: one claim per sealed file
             token = read_owner_token(owner_token_path if owner_token_path is not None
@@ -270,6 +276,8 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
                           f"git says commit {commit!r}, dirty {git.get('dirty')!r}")
         if frozen_commit_path is not None:
             info["frozen_commit"] = check_frozen(frozen_commit_path, repo_root)
+        elif guard_frozen_path is not None:
+            info["frozen_commit"] = check_frozen(guard_frozen_path, repo_root)
     except H7Error as exc:
         _append(refusals_path(ledger_path), {"status": "refused", "reason": str(exc),
                                              "refused_at_unix": int(time.time()), **info})
@@ -278,6 +286,9 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
     run_id = suite.new_run_id() + "-h7"
     _append(ledger_path, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
                           **info, **extra})                                   # before the first game
+    if guard_ledger is not None:
+        _append(guard_ledger, {"status": "claimed", "run_id": run_id, "claimed_at_unix": int(time.time()),
+                               **info, **extra})
 
     limits = VersusLimits(timeout_s=TIMEOUT_S)
     trial_rows: list[dict] = []
@@ -370,12 +381,17 @@ def main(argv: list[str] | None = None) -> int:
     # with every default path still guards the real sealed H7.
     frozen_path = (Path(args.frozen_commit_file) if args.frozen_commit_file
                    else None if (args.test_paths and bad) else DEFAULT_FROZEN)
+    # N4: --test-paths with the real sealed file but another ledger would not see the real claim and
+    # (with the frozen check skipped) not the frozen commit either. Keep both guards on the real files.
+    real_sealed = Path(args.h7).resolve() == Path(DEFAULT_H7).resolve()
+    guard = ({"guard_ledger_path": DEFAULT_LEDGER, "guard_frozen_path": DEFAULT_FROZEN}
+             if args.test_paths and real_sealed else {})
     out = Path(args.out) if args.out else ROOT / "evaluation" / "runs" / (suite.new_run_id() + "-h7")
     try:
         report = run_h7(h7_path=args.h7, manifest_path=args.manifest, ledger_path=args.ledger,
                         out_dir=out, policy_key=policy_key, policy_factory=factory, seed_key=key,
                         key_id=suite.seed_key_id(key), git=suite.git_state(), seed=args.seed,
-                        frozen_commit_path=frozen_path)
+                        frozen_commit_path=frozen_path, **guard)
     except H7Error as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
