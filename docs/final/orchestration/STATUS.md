@@ -1,3 +1,13 @@
+# Orchestration status: 2026-12-02 (ARCH-2 migration under way)
+
+- **ARCH-2 approved** (#187–#192). New native agents `ml-agent`, `bug-fix` written on `orch/ARCH-2` 9d50736 (under QA review A1-QA, issue #20); **not spawnable until merged to `main` and the orchestrator session is restarted**.
+- **G4 = Fri 2026-12-11** (confirmed). Alpha/Beta/Gold: **pending clarification**. 12-10–12-11 reserved for submission.
+- **Running:** T43 disguise baseline (tech-lead, #21), AUD-ROLES (auditor, #23), A1-QA (qa, #20). Queued: M1 PPO audit (#22, needs `ml-agent`), T44, T45 (optional), M2, M3, E1.
+- **Training:** none authorised. `experiment/scroll` = aa2c0dd (sealed fallback; H7 63c61cd6…). H7 reserved for one final frozen candidate.
+- Playtest servers 8000/8765 running from `.claude/worktrees/play-scroll`. Obsolete 8791 server stopped. Uncommitted Cloudflare changes in the main checkout left untouched (#192).
+
+---
+
 # Orchestration status: 2026-11-28 (G2/G3 submitted; official main frozen)
 
 **Read this block first; older sections below are history and partly stale.**
