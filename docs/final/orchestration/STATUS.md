@@ -253,3 +253,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - H7-INC2: CLOSED (Gate 3, 876cf61). CONFINED; H7 retained; INCIDENT-H7-2026-12-03.md.
 - E1-I-T2: Gate 1 ACCEPT WITH NOTES (4afa9ec). IN_EVAL gate/E1-I-T2-eval (updates its 2 Gate 2 tests + stale token docs).
 - E1-I-T2: Gate 2 ACCEPT WITH NOTES (7d062d6; 197 targeted passed). Gate 3 suite queued behind M3-F-c suite.
+- M3-F: CLOSED and integrated (experiment/scroll 0fef4a5). M5 and M4-FA dispatching from 0fef4a5. E1: PR #40 head ff to 7d062d6; Gate 3 suite running on trial merge scroll+E1.
