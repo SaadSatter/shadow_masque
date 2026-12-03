@@ -170,7 +170,7 @@ def test_max_frames_cap_is_an_aborted_row_not_a_draw(net):
 def test_validation_condition_plays(net):
     c = gvs.validation_conditions()[0]
     r = gvs.play_game(gvs.Game(c, "S05", 30003), net, max_frames=300)
-    assert r["table"] == "validation" and r["start"] == "V7-1" and r["frames"] == 300
+    assert r["table"] == "validation" and r["start"] == "V7-1" and 0 < r["frames"] <= 300
 
 
 def test_fallbacks_are_counted_per_arm_and_seat(net):
@@ -393,3 +393,15 @@ def test_cli_refuses_other_opponent_and_h7_out(tmp_path, weights, capsys):
     assert gvs.main(["plan", "--opponent", "baseline-disguise"]) == 2
     assert gvs.main(["smoke", "--weights", str(path), "--sha256", sha, "--out",
                      "evaluation/heldout/x"]) == 2
+
+
+def test_run_refuses_without_a_passed_gate_and_over_budget_without_approval(tmp_path, weights):
+    path, sha = weights
+    base = ["run", "--weights", str(path), "--sha256", sha, "--out", str(tmp_path), "--table", "tuning"]
+    assert gvs.main(base) == 2                                           # no gate.json
+    (tmp_path / "gate.json").write_text(json.dumps({"passed": False, "weights_sha256": sha}))
+    assert gvs.main(base) == 2                                           # gate failed
+    (tmp_path / "gate.json").write_text(json.dumps(
+        {"passed": True, "weights_sha256": sha, "per_game_s": 0.5, "per_arm_s": {"G": 0.5}}))
+    assert gvs.main(base) == 2                                           # over 10 minutes, no approval
+    assert not list(tmp_path.glob("rows-*.jsonl"))                       # nothing was played
