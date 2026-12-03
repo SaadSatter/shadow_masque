@@ -239,3 +239,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - E1-I-c1: Gate 1 ACCEPT WITH NOTES (856dc76). QA-F1/F2 guard bypasses → IN_REPAIR E1-I-c2.
 - E1-I-c2: SUBMITTED fix/E1-I-c2 0223355 (QA-F1/F2). Existing test_t41_fix5::test_explicit_frozen_commit_file_is_used now fails by design (needs Saad). IN_QA gate/E1-I-c2-qa.
 - E1-I-c2: Gate 1 ACCEPT WITH NOTES (8ac4e43; no bypass found). E1-I Gate 3 BLOCKED_ON_SAAD: 2 existing tests superseded by D6 (test_t41_fix2_run_h7::test_a_different_policy_may_still_run; test_t41_fix5::test_explicit_frozen_commit_file_is_used, QA recommends retarget to non-sealed stand-in); M1 token; new freeze.
+- M3-F: Gate 3 full suite at 37ea1fb: 3003 passed, 33 skipped, 6 xfailed (722.87s). Closure still BLOCKED_ON_SAAD (3 existing-test edits vs opt-in). M5 waits on M3-F closure.
