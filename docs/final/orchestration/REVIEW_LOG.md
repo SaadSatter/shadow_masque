@@ -332,3 +332,6 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 - Read all five chain reports (tech-lead da00e71, qa REJECT 91aaa92 + defects, bug-fix a518c71, qa ec1267c, eval 07a141e); consumed refs unbroken.
 - Full suite at 07a141e (orchestrator, load ~25): 2825 passed, 33 skipped, 6 xfailed, 21 warnings in 1452.48s. test_rl_train smoke passed at this load, confirming the earlier failures were load.
 - Open notes: real-browser smoke of ?play=baseline-disguise not run; diversity narrow (8/31) for Saad; arena duel seed-independence to investigate; evaluation/controllers.py entry missing. PR #24 marked ready; merge is Saad's.
+
+## 2026-12-03 M3 Gate 3 (orchestrator): ACCEPT WITH NOTES, CLOSED
+- Read M3-ml-agent@7dac1b0, M3-qa@fb05385, M3-eval@4dc8609; chain unbroken. Full suite at 4dc8609: 2814 passed, 33 skipped, 6 xfailed, 21 warnings in 819.52s. PR #32 fast-forwarded and ready; merge Saad's.
