@@ -207,3 +207,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T43-browser: qa loading ?play=baseline-disguise in headless Chromium at 07a141e (gate/T43-browser).
 - Writers: M2, T44-eval, T43-browser = 3.
 - T43-browser: PASS (gate/T43-browser 3286e3e, docs only). Last T43 open item closed; PR #24 head fast-forwarded to 3286e3e.
+- M2: SUBMITTED ml/M2 a9ece55 (PR #36). Targeted 19 + 60 passed. One pre-existing M3 unit test takes a single optimiser step on a toy net (not training). IN_QA on gate/M2-qa.
