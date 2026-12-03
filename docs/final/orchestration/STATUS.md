@@ -219,3 +219,8 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T44-c1: Gate 2 ACCEPT WITH NOTES (f04df58). Gate 3 pending full suite.
 - T44: Gate 3 REJECT (screenshot PNG). T43 PR #24 head also affected; PR #24 back to draft. IN_REPAIR T43-c2/T44-c2 (#201).
 - T44: CLOSED (Gate 3; PR #34 ready at 7032d8f). T43: PR #24 ready at 8077c4a. Running: none.
+
+## 2026-12-03 directive #202 (session cb3e2471)
+- Integration: PRs #24, #32, #36, #34 merged to experiment/scroll (852d1d7), order T43, M3, M2, T44; heads verified (--match-head-commit); trial merge clean; T44 7032d8f = 3190d1d + QA report only. Combined full suite running at 852d1d7.
+- #37 labelled `eval`. Briefs: H7-INC (requirements-auditor), E1-I (tech-lead), M3-F (ml-agent) dispatching; M4-T, D1-cP queued (writer limit); M5 after M3-F.
+- EVIDENCE_STORAGE.md + evidence-artifacts.tsv: screenshots allowed, stored outside git with SHA-256.
