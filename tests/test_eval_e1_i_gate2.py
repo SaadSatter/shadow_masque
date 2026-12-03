@@ -1,7 +1,7 @@
 """E1-I Gate 2 (evaluation specialist). Synthetic data only: no H7 file, ledger or real run is touched.
 
 Characterisation tests record what the code does today, so the report's findings are reproducible.
-The one xfail states the behaviour the protocol document promises and the code does not give.
+F1 (aborted start) is fixed in E1-I-c1; its xfail marker was removed by QA.
 """
 
 from __future__ import annotations
@@ -65,8 +65,6 @@ def test_aborted_starts_are_a_separate_class():
     assert s["aborted"] == 2 and s["net_negative"] == 6
 
 
-@pytest.mark.xfail(strict=True, reason="E1-I-eval F1: an aborted start is counted as 'not net negative', "
-                                       "which flatters the exact interval; D7 keeps aborts separate")
 def test_an_aborted_start_is_not_counted_as_not_net_negative():
     s = E.start_level_summary(_eight_starts_two_aborted())
     assert s["not_net_negative"] == 0
@@ -80,7 +78,9 @@ def test_start_class_merges_opponents_so_callers_must_filter_by_opponent():
     assert len(E.start_table([r for r in rows if r["opponent"] == "baseline-4"])) == 1
 
 
-def test_a_deterministic_condition_with_two_outcomes_is_flagged_but_still_averaged():
+def test_a_deterministic_condition_with_two_outcomes_is_flagged_in_the_summary_not_averaged():
+    """E1-I-c1 (N1): the table row keeps the plain mean in `class`; the summary uses `summary_class`."""
     rows = [row("s", "A", "win"), {**row("s", "A", "loss"), "state_hash": "other"}]
     assert E.execution_kinds(rows)["nondeterministic_conditions"] == [("s", "A", "baseline-4")]
-    assert E.start_table(rows)[0]["class"] == "neutral"       # the doc says "never averaged"
+    t = E.start_table(rows)[0]
+    assert t["class"] == "neutral" and t["summary_class"] == "flagged"
