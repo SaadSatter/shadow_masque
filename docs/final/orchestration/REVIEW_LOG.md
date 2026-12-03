@@ -343,3 +343,8 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 
 ## 2026-12-03 M2 Gate 1 (qa, gate/M2-qa c1cb653): ACCEPT WITH NOTES
 - Ran real 4dc8609 train() beside new code (210 updates x 16 eps, seeds 0/3/11 + variants): tasks, log rows, summary identical; config.json adds only opponent_mix. Non-default mix touches only second RNG; new kinds raise. CLI equivalent on all 8 old flags. Notes: bad CLI value gives traceback; snapshot_prob ignored when mix set.
+
+## 2026-12-03 M2 Gate 2 (evaluation-specialist, gate/M2-eval df61fc8): ACCEPT WITH NOTES
+- Sealed default preserved (planning in parent before worker pool; zero-update workers=2 ok). Mix sound (0.6/0.4 realised 60.4% over 400 updates; primary RNG untouched). A 0.5/0.5 mix is not a regression check for the sealed run. Hook adequate; mix counter must come from OPPONENT_KINDS before wiring new kinds.
+- N1 snapshot_prob ignored with a mix (reject or log); N2 CLI traceback; N3 pool index/size not logged; N4 duplicate kinds summed; N5 no real-update workers>1 equivalence test. Section 5 lists what a mix proposal must specify.
+- Gate 3: full suite running at df61fc8.
