@@ -236,3 +236,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - E1-I: Gate 2 ACCEPT WITH NOTES (64dd109) with defect F1 + N1, N4 → IN_REPAIR E1-I-c1 (bug-fix). M1 token semantics BLOCKED_ON_SAAD.
 - INTEG-check: ACCEPT (3713793). Integration complete.
 - E1-I-c1: SUBMITTED fix/E1-I-c1 0adcb50 (F1, N1, N4). IN_QA gate/E1-I-c1-qa.
+- E1-I-c1: Gate 1 ACCEPT WITH NOTES (856dc76). QA-F1/F2 guard bypasses → IN_REPAIR E1-I-c2.
