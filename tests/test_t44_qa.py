@@ -1,0 +1,129 @@
+"""T44 QA (independent): byte identity against the base commit, hidden-information injection,
+determinism, seat swap, legal-list fuzz, evidence hygiene. Synthetic starts only; never heldout/H7."""
+
+from __future__ import annotations
+
+import copy
+import json
+import random
+import subprocess
+from pathlib import Path
+
+import pytest
+
+from agents.macros import MACROS, RESERVED
+from agents.versus_baseline import make_baseline
+from agents.weapon_baseline import make_weapon_baseline
+from tests.test_t44_support import episode, run, start
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "07a141e"
+FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
+          "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
+          "pop/interface.py", "pop/versus_runner.py")
+
+
+def _git(*a) -> bytes | None:
+    r = subprocess.run(("git", *a), cwd=ROOT, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+@pytest.mark.parametrize("path", FROZEN)
+def test_frozen_files_equal_the_base_commit_byte_for_byte(path):
+    old = _git("show", f"{BASE}:{path}")
+    if old is None:
+        pytest.skip("base commit not in this clone")
+    assert (ROOT / path).read_bytes() == old
+
+
+def test_macro_vocabulary_unchanged():
+    assert MACROS == ("BLEND", "DISGUISE", "WAIT", "FOLLOW", "STRIKE", "FLEE", "CLIMB", "SEARCH")
+    assert RESERVED == ("RIG_TRAP",)
+
+
+class _Inject:
+    """Wraps a controller; hands it the observation plus junk 'hidden' keys. A policy that read
+    them (or whose output depended on them) would diverge from the clean run."""
+
+    def __init__(self, inner):
+        self.inner, self.name, self.kind = inner, inner.name, inner.kind
+
+    def reset(self, seed):
+        self.inner.reset(seed)
+
+    def decide(self, obs, legal):
+        o = copy.deepcopy(obs)
+        o.update({"_seed": 12345, "_other": {"me": {"disguised": True, "col": 0}}, "_trap_owner": "A",
+                  "_game_state": object(), "_rooms": {"x": 1}})
+        return self.inner.decide(o, legal)
+
+
+ST = start()
+FRAMES = 500
+
+
+def test_hidden_keys_in_the_observation_change_nothing():
+    ef = episode(ST, FRAMES)
+    clean = run(make_weapon_baseline, ef, FRAMES, opponent=make_baseline())
+    dirty = run(lambda: _Inject(make_weapon_baseline()), ef, FRAMES, opponent=make_baseline())
+    assert clean["inputs"] == dirty["inputs"]
+
+
+def test_same_seed_twice_is_identical_and_seat_swap_runs():
+    for subject in ("A", "B"):
+        ef = episode(ST, FRAMES)
+        a = run(make_weapon_baseline, ef, FRAMES, opponent=make_baseline(), seed=3, subject=subject)
+        b = run(make_weapon_baseline, ef, FRAMES, opponent=make_baseline(), seed=3, subject=subject)
+        assert a["inputs"] == b["inputs"] and a["final_sha"] == b["final_sha"]
+        assert a["inputs"], f"seat {subject} sent nothing"
+
+
+def test_a_reused_controller_after_reset_replays_exactly():
+    ctrl = make_weapon_baseline()
+    ef = episode(ST, FRAMES)
+    a = run(lambda: ctrl, ef, FRAMES, opponent=make_baseline(), seed=1)
+    b = run(lambda: ctrl, ef, FRAMES, opponent=make_baseline(), seed=1)
+    assert a["inputs"] == b["inputs"]
+
+
+def test_decisions_survive_random_legal_lists_and_stay_inside_them():
+    """Fuzz: replay real observations with randomly reduced legal lists. The output is always a
+    member of the legal list (or WAIT) and nothing raises."""
+    frames = []
+
+    class Rec:
+        name, kind = "rec", "scripted"
+
+        def __init__(self):
+            self.c = make_weapon_baseline()
+
+        def reset(self, s):
+            self.c.reset(s)
+
+        def decide(self, o, legal):
+            frames.append((copy.deepcopy(o), tuple(legal)))
+            return self.c.decide(o, legal)
+
+    run(Rec, episode(ST, 400, disarmed=("A",)), 400, opponent=make_baseline())
+    assert len(frames) > 20
+    rng = random.Random(7)
+    ctrl = make_weapon_baseline()
+    ctrl.reset(0)
+    for obs, legal in frames:
+        sub = tuple(a for a in legal if rng.random() < 0.6) or legal[:1]
+        out = ctrl.decide(copy.deepcopy(obs), sub)
+        assert out in sub or out == "WAIT", (out, sub)
+
+
+def test_committed_evidence_names_no_heldout_or_h7():
+    base = ROOT / "docs/final/orchestration/evidence/T44"
+    text = (base / "episodes.json").read_text() + (base / "summary.txt").read_text()
+    low = text.lower()
+    assert "heldout" not in low and "h7" not in low
+    json.loads((base / "episodes.json").read_text())
+
+
+def test_default_rival_ids_and_modes_unchanged():
+    from agents import modes
+    assert len(modes.MODE_IDS) == 3
+    assert "baseline-weapon" in modes.RIVAL_IDS and "baseline-weapon" not in modes.MODE_IDS
