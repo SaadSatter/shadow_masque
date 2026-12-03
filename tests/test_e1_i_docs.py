@@ -1,0 +1,73 @@
+"""E1-I: the new protocol document, and the sealed artifacts untouched (no H7 file is opened:
+blob ids are compared through git, names only)."""
+
+from __future__ import annotations
+
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+DOC = ROOT / "docs" / "final" / "evaluation" / "PROTOCOL-E1-revised.md"
+SEAL = "aa2c0dd"
+
+
+def git(*a):
+    return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
+
+
+def test_the_document_states_every_rule_and_the_qualifications():
+    t = DOC.read_text()
+    for needle in ("E1-1", "E1-2", "section 3 supplement", "D1", "D2", "D3", "D4", "D5", "D6", "D7",
+                   "approximate sensitivity summary, not a formally valid cluster-adjusted binomial interval",
+                   "baseline-4 only", "e = 0.05", "keep-out", "greedy", "not deployable",
+                   "draw:time_up", "one H7 claim", "symmetry reference"):
+        assert needle in t, needle
+
+
+def test_the_document_corrects_the_62_percent_wording():
+    t = DOC.read_text()
+    assert "62 %" in t and "measured on V7" in t
+    assert "computed from H7's own reference games only at the authorised final evaluation" in t
+
+
+def test_the_document_is_a_separate_seal_line_and_overwrites_nothing():
+    t = DOC.read_text()
+    assert "separate line" in t and SEAL in t and "PROTOCOL.md" in t and "not overwritten" in t
+
+
+def test_the_document_records_its_inputs_and_decision_202():
+    t = DOC.read_text()
+    assert "f05a7ab" in t and "#202" in t and "E1-revised.md" in t and "E1-P-eval.md" in t
+
+
+def test_the_document_does_not_claim_a_training_or_h7_authorisation():
+    assert "training is still not authorised" in DOC.read_text().lower()
+
+
+def _blob(ref, path):
+    r = git("rev-parse", f"{ref}:{path}")
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def _sealed_paths():
+    r = git("ls-tree", "-r", "--name-only", SEAL, "--", "evaluation/heldout", "docs/final/evaluation/PROTOCOL.md")
+    if r.returncode != 0:
+        pytest.skip(f"seal commit {SEAL} not available in this clone")
+    return [p for p in r.stdout.split()
+            if Path(p).name.startswith("H7") or p.endswith("PROTOCOL.md") or p.endswith("ledger.jsonl")]
+
+
+def test_every_h7_artifact_and_the_old_protocol_are_byte_identical_to_the_seal():
+    paths = _sealed_paths()
+    assert any("H7.json" in p for p in paths) and any(p.endswith("PROTOCOL.md") for p in paths)
+    for p in paths:
+        assert _blob("HEAD", p) == _blob(SEAL, p), p
+
+
+def test_the_sealed_decision_code_is_byte_identical_to_the_seal():
+    for p in ("evaluation/h7_decision.py", "evaluation/stats.py"):
+        if _blob(SEAL, p) is None:
+            pytest.skip("not in seal")
+        assert _blob("HEAD", p) == _blob(SEAL, p), p
