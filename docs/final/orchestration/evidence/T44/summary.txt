@@ -1,0 +1,17 @@
+T44 recorded episodes: baseline-4 vs baseline-weapon on the same start and seed
+
+fetch: A has lost its sword, one lies four cells ahead, B is in the next room (frames 400, seed 0)
+  baseline-4       outcome draw:time_up first_draw None first_armed None armed_frames 0 throws 0 kneels 0 lunges 0 sweeps 0
+  baseline-weapon  outcome draw:time_up first_draw None first_armed 30 armed_frames 153 throws 0 kneels 1 lunges 0 sweeps 0
+
+throw: B stands unarmed four cells ahead in A's row (frames 600, seed 0)
+  baseline-4       outcome won:A first_draw 0 first_armed 3 armed_frames 60 throws 0 kneels 0 lunges 3 sweeps 0
+  baseline-weapon  outcome won:A first_draw 0 first_armed 3 armed_frames 32 throws 1 kneels 1 lunges 2 sweeps 1
+
+validation_b V7-4 against baseline-4 (frames 1200, seed 0)
+  baseline-4       outcome won:B first_draw 36 first_armed None armed_frames None throws 0 kneels 0 lunges 1 sweeps 4
+  baseline-weapon  outcome won:A first_draw 36 first_armed None armed_frames None throws 1 kneels 1 lunges 5 sweeps 7
+
+Arena duels, final-state hash by seed (same hash for every seed = the seed does not reach the play):
+  baseline-weapon (A) vs baseline-4 (B): 1 distinct hash(es) over seeds 0, 1, 2, 3
+  baseline-4 (A) vs baseline-4 (B): 1 distinct hash(es) over seeds 0, 1, 2, 3

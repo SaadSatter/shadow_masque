@@ -47,6 +47,7 @@ MODE_IDS: tuple[str, ...] = tuple(m.id for m in MODES)
 # not menu modes: the menu, the manifest and MODE_IDS stay the three of T22.
 EXTRA_RIVALS: tuple[Mode, ...] = (
     Mode("baseline-disguise", "Baseline, disguise specialist (scripted)", True),
+    Mode("baseline-weapon", "Baseline, weapon specialist (scripted)", True),     # T44
 )
 RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
@@ -130,6 +131,9 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
     if m.id == "baseline-disguise":
         from agents.disguise_baseline import make_disguise_baseline
         return make_disguise_baseline()
+    if m.id == "baseline-weapon":
+        from agents.weapon_baseline import make_weapon_baseline
+        return make_weapon_baseline()
     policy = _policy()
     path = Path(weights) if weights is not None else Path(policy.SHIPPED_WEIGHTS)
     if not path.is_file():

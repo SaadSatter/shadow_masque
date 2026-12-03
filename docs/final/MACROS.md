@@ -165,3 +165,49 @@ suspicion 24 against 88 for baseline-4 and all six starts under 50. Where baseli
 uniform (D1, F5) the two take it at the same frame. It does not search for guards or for the rival
 better than baseline-4: both inherit SEARCH, which can pace one room for the rest of a duel when no
 guard is in view (V7-1, V7-2, V7-7 in 3,600 frames).
+
+## `baseline-weapon`: the weapon specialist (task T44, ARCH-2 backlog)
+
+A third scripted opponent, `agents/weapon_baseline.py`, labelled `kind: scripted`, name
+`baseline-weapon`, for diversity of play style in the opponent pool (#194), not dominance: it is not
+meant to beat baseline-4. Baseline-4 and `baseline-disguise` are unchanged byte for byte (a test pins
+the hashes of their sources and their input traces on fixed starts). No engine, observation,
+action-contract or macro-vocabulary change: the same eight macro names, the same `MacroController`,
+and the same inputs a human sends (DRAW, THROW, DOWN, SWEEP).
+
+How it is built: the policy (`WeaponBaseline`) is baseline-4's rule list plus one override, and the
+executor (`WeaponExecutor`) plays three existing macros a little differently, as `DisguiseExecutor`
+does. Nothing is added to `MACROS`. A scripted-only parameter, `FOLLOW` with `fetch: True`, means
+"walk to the nearest loose sword in view and kneel for it"; the PPO policy cannot ask for it, and a
+learned retrieve or throw would need a new macro or action (CQ-1, not approved, #197).
+
+| Situation | Baseline-4 | `baseline-weapon` |
+| --- | --- | --- |
+| Sword gone (thrown or knocked away; `me.armed` false, DRAW not legal), a loose sword in view | no way to pick it up; it searches on unarmed | FOLLOW with `fetch`: walk to the sword, DOWN to take it (R-V09, 6 frames). Not while an armed figure or a rival is within two cells in the row, or a standing figure is between it and the sword |
+| Armed, target in its row 3 to 6 cells ahead, no wall between, throw cannot be blocked | walks up and lunges | THROW (R-V08), then retrieve. Cannot be blocked means: the target is unarmed, or its stance is not the thrower's, or its back is turned. Not on the last heart, not at a knocked-down target, at most 4 per duel. T44-c1: only when the sword can be recovered, meaning the target's cell is solid floor in view and the cell behind the target is free floor in view (a hit pushes the target off the sword; otherwise the target would keep standing on it, and a body stops a walk) |
+| Target in its row, not yet armed | draws within 5 cells | draws at once (`ARM_RANGE` is 8, baseline-4's is 5, but a rival is seen only within 4 columns, so both draw at the same moment on every dev start; no behavioural difference, measured: T44 Gate 2, N1) |
+| No sword, a target beside it | waits (a lunge and a draw are both illegal) | SWEEP (needs no sword, R-V11) |
+| Everything else | its rules | the same rules |
+
+T44-c1 (Gate 2 finding M1): a seat that waits to kneel because an armed figure or rival is within two cells
+gives up waiting after 8 decisions (48 frames) and goes for the sword anyway, so a rival that stays near
+without attacking cannot keep it unarmed for the match.
+
+The rival is seen only within four columns and one row (#155), so in practice the throw happens at
+three or four cells and the earlier draw rarely matters; the retrieve and the sweep do the work.
+
+Selectable by name beside baseline-4, defaults unchanged: `agents.modes.make_controller("baseline-weapon")`,
+`python -m server --rival baseline-weapon`, `web.bridge.make_game(rival="baseline-weapon")`, page
+`?play=baseline-weapon` (or `?rival=baseline-weapon`); it ships in `game.zip` (`AGENT_MODULES`, with a
+test that the unpacked archive loads it). Not a menu mode.
+
+Measured (recorded episodes in `docs/final/orchestration/evidence/T44/`, replayed by
+`tests/test_t44_evidence.py`; synthetic starts and validation-b V7-4 only): after it loses its sword
+it re-arms in 30 frames where baseline-4 never does; against an unarmed rival four cells ahead it
+throws once, takes the sword back and wins as baseline-4 does; on V7-4 against baseline-4 it wins where
+baseline-4 (as A) loses. On the validation-b V7 starts (seed 0, 1,200 frames, against the start's stand-in and against
+baseline-4) its trace differs from baseline-4's in 3 of 16 runs (V7-4, V7-5, V7-6; the other starts are identical,
+because no rival comes within four columns or no sword is lost), and it throws only in those. Known limits: it throws
+rarely (the rival must be visible, so within four columns); it re-sheathes when SEARCH asks for UP
+(the executor's stock rule), so it is not armed all the time; a thrown sword that lands behind a
+standing rival is not fetched until the rival moves or is swept.
