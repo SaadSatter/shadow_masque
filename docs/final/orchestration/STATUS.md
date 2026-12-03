@@ -189,3 +189,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - M1: SUBMITTED ml/M1 ca868ef (reports/M1-ml-agent.md, backlog/ML_BACKLOG.md) -> IN_EVAL, evaluation-specialist on gate/M1-eval. Report lists 5 items for Saad (sec. 10).
 - M1: CLOSED (Gate 3 ACCEPT WITH NOTES; gate/M1-eval 95cdc57). BLOCKED_ON_SAAD for training go, worker count, mix/reward/draw/eval-set changes, CQ-1 sword/target, M3 Gate 2.
 - #196–198 recorded. M3 BRIEFED (ml/M3, owns tools/rl/train.py). M4 BRIEFED (read-only stalemate investigation). M2 queued behind M3 (shared train.py write set). T44 waits for T43-c1 acceptance. Writers: bug-fix, M3, M4 = 3.
+- T43-c1: SUBMITTED fix/T43-c1 a518c71 (reports/T43-c1-bug-fix.md; QA-F1 fixed in tools/web/build.py). Bug-fix full run: 4 failed (heldout CLI exit 2 x3, rl smoke time bound), cause unconfirmed. IN_QA: qa on gate/T43-c1-qa, triaging those 4 at 91aaa92 vs a518c71, targeted only.
