@@ -179,4 +179,4 @@ def test_the_report_carries_the_supplement_after_the_decision(tmp_path):
 def test_the_printed_line_uses_the_new_wording():
     import inspect
     src = inspect.getsource(R.main)
-    assert "symmetry reference" in src and "reference wins-minus-losses" not in src
+    assert "symmetry reference wins-minus-losses" in src and "matched reference" not in src

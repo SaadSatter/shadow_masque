@@ -150,6 +150,15 @@ def test_stalemate_table_counts_conditions_not_duplicate_executions():
 
 
 # ---- the H7 supplement ---------------------------------------------------------------------------
+def test_h7_supplement_reports_the_reference_stalemates_from_its_own_rows():
+    pol = [{"start": f"h7-{k}", "subject_seat": s, "result": "draw", "reason": "draw:time_up"}
+           for k in range(1, 9) for s in "AB"]
+    ref = [{**g, "result": "win" if g["start"] == "h7-1" else "draw"} for g in pol]
+    sup = E.h7_supplement(pol, ref)
+    assert sup["stalemate"]["draw_time_up"] == 16 and sup["reference_stalemate"]["draw_time_up"] == 14
+    assert E.h7_supplement(pol)["reference_stalemate"] is None
+
+
 def test_h7_supplement_from_decision_rows():
     pol = [{"start": f"h7-{k}", "subject_seat": s, "result": r}
            for k in range(1, 9) for s, r in (("A", "win"), ("B", "draw"))]

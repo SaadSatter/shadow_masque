@@ -10,9 +10,8 @@ import pytest
 from evaluation import controllers, e1_variants as V, spec
 
 # world columns of the arena rooms are checked by V.rules_ok; this start is a legal one
-RAW_START = {"id": "T-1", "rivals": {"A": [5, 0, 3, -1], "B": [2, 1, 6, 1]},
-             "hearts": {"A": 3, "B": 3}, "disguised": {"A": False, "B": False},
-             "guards": {"g1": [5, 0, [7, 9], -1]}}
+RAW_START = {"id": "T-1", "rivals": {"A": [5, 0, 1, -1], "B": [2, 0, 2, 1]},
+             "hearts": {"A": 3, "B": 3}, "disguised": {"A": False, "B": False}, "guards": {}}
 FAR = frozenset({(9, 9, 9)})
 
 
@@ -74,12 +73,15 @@ def test_the_rival_separation_and_guard_distance_rules_still_hold():
     # world separation must stay >= 9 columns and a guard span >= 5 columns from a rival (#165)
     for v in V.jitter_starts([parsed()], keepout()):
         assert V.rules_ok(v.start)
-    close = spec.parse_start({**RAW_START, "id": "T-2", "rivals": {"A": [1, 0, 8, 1], "B": [1, 1, 9, -1]}})
+    close = spec.parse_start({**RAW_START, "id": "T-2", "rivals": {"A": [2, 0, 2, 1], "B": [2, 0, 4, -1]}})
     assert not V.rules_ok(close)
+    guarded = {**RAW_START, "id": "T-3", "guards": {"g1": [5, 0, [6, 8], -1]}}
+    assert V.rules_ok(spec.parse_start({**guarded, "rivals": {"A": [5, 0, 1, -1], "B": [2, 0, 2, 1]}}))
+    assert not V.rules_ok(spec.parse_start({**guarded, "rivals": {"A": [5, 0, 2, -1], "B": [2, 0, 2, 1]}}))
 
 
 def test_leaving_the_room_is_rejected():
-    raw = {**RAW_START, "rivals": {"A": [5, 0, 0, 1], "B": [2, 1, 6, 1]}}
+    raw = {**RAW_START, "rivals": {"A": [5, 0, 0, 1], "B": [2, 0, 2, 1]}}
     res = V.jitter_report([spec.parse_start(raw)], keepout())
     assert any(r["reason"] == "leaves room" for r in res["rejected"])
 
