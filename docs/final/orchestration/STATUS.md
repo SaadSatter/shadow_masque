@@ -194,3 +194,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - T43-c1: Gate 1 ACCEPT WITH NOTES (gate/T43-c1-qa ec1267c). Browser/Pyodide smoke of ?play=baseline-disguise NOT run (no Playwright, CDN 403): open item. 3 heldout/ledger failures not reproduced; rl smoke 60 s bound fails at both 91aaa92 and a518c71 under load ~320 (pre-existing flake; re-run on idle machine before Gate 3). IN_EVAL: evaluation-specialist on gate/T43-eval (diversity, #194).
 - M4: CLOSED (Gate 3 ACCEPT WITH NOTES; gate/M4-eval 8e1e447). Proposal options A-G BLOCKED_ON_SAAD.
 - T43: Gate 2 ACCEPT WITH NOTES (07a141e). GATE3 pending full suite after M3 frees slot.
+- M3: SUBMITTED ml/M3 7dac1b0 (code 11831e9, PR #32). Worker full suite: 1 failed (rl smoke 60 s bound, also fails at aa2c0dd), 2794 passed, 33 skipped, 6 xfailed. Overhead ~+8% CPU. IN_QA: qa on gate/M3-qa, targeted only.
+- T43 Gate 3: orchestrator full suite running at 07a141e (holds the single slot).
