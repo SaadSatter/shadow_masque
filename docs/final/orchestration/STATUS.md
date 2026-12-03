@@ -249,3 +249,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - Evidence branch evidence/session-cb3e2471 4f84e29: pushed, NOT merged; depends on Saad committing his overlapping Cloudflare edits (docs/agent-sessions/README.md, docs/final/EVIDENCE_INDEX.md).
 - M3-F-c: SUBMITTED ml/M3-F-c 471300f (93 targeted passed). IN_QA gate/M3-F-c-qa.
 - E1-I-T2: SUBMITTED task/E1-I-T2 7285178 (two #203 test edits; strict single-use token). Orchestrator ruling: tests created inside the unmerged E1-I line are not protected existing tests; legacy weak token path to be deleted (sent back to tech-lead); the Evaluation Specialist updates its own 2 Gate 2 tests at Gate 2.
+- E1-I-T2: resubmitted 95aed19 (legacy path removed). IN_QA gate/E1-I-T2-qa.
