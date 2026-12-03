@@ -15,7 +15,14 @@ from tests.test_t41_fix2_run_h7 import fake_runner, kwargs, seal
 from tools.eval import run_h7 as R
 
 TOKEN = {"authorised_by": "Saad Satter", "date": "2026-12-04",
-         "disclosure": "earlier claim for key k... was INCONCLUSIVE; disclosed with this claim"}
+         "disclosure": "earlier claim for key k... was INCONCLUSIVE; disclosed with this claim",
+         "weights_sha256": "b" * 64, "decision_id": 151}     # E1-I-T2 (#203): strict token; sealed hash added per file
+
+
+def strict_token(tmp_path, path, **over):
+    sealed = json.loads((tmp_path / "H7.manifest.json").read_text())["sha256"]
+    path.write_text(json.dumps({**TOKEN, "sealed_sha256": sealed, **over}))
+    return path
 
 
 def first_claim(tmp_path, key="k" * 64):
@@ -29,7 +36,7 @@ def test_a_second_claim_with_another_weights_hash_is_refused(tmp_path):
     first_claim(tmp_path)
     log: list = []
     with pytest.raises(R.H7Error, match="second claim"):
-        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"),
+        R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"),
                  trial_runner=fake_runner({}, log))
     assert log == []
     assert len((tmp_path / "ledger.jsonl").read_text().splitlines()) == 1     # no new claim line
@@ -38,7 +45,7 @@ def test_a_second_claim_with_another_weights_hash_is_refused(tmp_path):
 def test_the_refusal_requires_disclosure_of_the_earlier_result(tmp_path):
     first_claim(tmp_path)
     with pytest.raises(R.H7Error) as exc:
-        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"),
+        R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"),
                  trial_runner=fake_runner({}))
     msg = str(exc.value)
     assert "disclose" in msg and "earlier result" in msg and "k" * 16 in msg
@@ -47,7 +54,7 @@ def test_the_refusal_requires_disclosure_of_the_earlier_result(tmp_path):
 def test_the_refusal_is_recorded_beside_the_ledger(tmp_path):
     first_claim(tmp_path)
     with pytest.raises(R.H7Error):
-        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"),
+        R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"),
                  trial_runner=fake_runner({}))
     assert "second claim" in (tmp_path / "ledger.refusals.jsonl").read_text()
 
@@ -55,17 +62,17 @@ def test_the_refusal_is_recorded_beside_the_ledger(tmp_path):
 def test_the_same_key_is_still_told_already_run_even_with_a_token(tmp_path):
     first_claim(tmp_path)
     tok = tmp_path / "token.json"
-    tok.write_text(json.dumps(TOKEN))
+    strict_token(tmp_path, tok)
     with pytest.raises(R.H7Error, match="already run"):
-        R.run_h7(**kwargs(tmp_path, out_dir=tmp_path / "r2"), owner_token_path=tok,
+        R.run_h7(**kwargs(tmp_path, out_dir=tmp_path / "r2"), second_claim_token_path=tok,
                  trial_runner=fake_runner({}))
 
 
 def test_an_owner_token_allows_a_second_claim_and_the_ledger_says_so(tmp_path):
     first_claim(tmp_path)
     tok = tmp_path / "token.json"
-    tok.write_text(json.dumps(TOKEN))
-    R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"), owner_token_path=tok,
+    strict_token(tmp_path, tok)
+    R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"), second_claim_token_path=tok,
              trial_runner=fake_runner({}))
     lines = [json.loads(x) for x in (tmp_path / "ledger.jsonl").read_text().splitlines()]
     assert len(lines) == 2 and lines[1]["second_claim"] is True
@@ -81,22 +88,22 @@ def test_an_empty_or_incomplete_token_does_not_count(tmp_path, content):
     tok = tmp_path / "token.json"
     tok.write_text(content)
     with pytest.raises(R.H7Error, match="second claim"):
-        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"),
-                 owner_token_path=tok, trial_runner=fake_runner({}))
+        R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"),
+                 second_claim_token_path=tok, trial_runner=fake_runner({}))
 
 
 def test_a_missing_token_file_does_not_count(tmp_path):
     first_claim(tmp_path)
     with pytest.raises(R.H7Error, match="second claim"):
-        R.run_h7(**kwargs(tmp_path, policy_key="z" * 64, out_dir=tmp_path / "r2"),
-                 owner_token_path=tmp_path / "nope.json", trial_runner=fake_runner({}))
+        R.run_h7(**kwargs(tmp_path, policy_key="b" * 64, out_dir=tmp_path / "r2"),
+                 second_claim_token_path=tmp_path / "nope.json", trial_runner=fake_runner({}))
 
 
 def test_a_claim_on_a_different_sealed_file_is_not_a_second_claim(tmp_path):
     first_claim(tmp_path)
     other = tmp_path / "other"
     other.mkdir()
-    kw = kwargs(other, policy_key="z" * 64, ledger_path=tmp_path / "ledger.jsonl")
+    kw = kwargs(other, policy_key="b" * 64, ledger_path=tmp_path / "ledger.jsonl")
     kw["out_dir"] = tmp_path / "r3"
     raw = json.loads(kw["h7_path"].read_text())
     raw["scenarios"][0]["duration_frames"] = 61            # a different sealed file, a different SHA

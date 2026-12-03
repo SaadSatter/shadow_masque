@@ -202,20 +202,6 @@ def refusals_path(ledger: Path) -> Path:
     return ledger.with_name(ledger.stem + ".refusals.jsonl")
 
 
-def read_owner_token(path) -> dict | None:
-    """The token if the file holds a JSON object with non-empty string `authorised_by`, `date` and
-    `disclosure`; else None (a missing, empty or incomplete file never counts)."""
-    try:
-        raw = Path(path).read_bytes()
-        data = json.loads(raw)
-    except (OSError, ValueError, TypeError):
-        return None
-    if not isinstance(data, dict) or not all(isinstance(data.get(k), str) and data[k].strip()
-                                             for k in TOKEN_FIELDS):
-        return None
-    return {**{k: data[k] for k in TOKEN_FIELDS}, "sha256": hashlib.sha256(raw).hexdigest()}
-
-
 # ---------------------------------------------------------------------------- second-claim token (E1-I-T2, #203)
 def _hex64(value) -> str | None:
     if not isinstance(value, str):
@@ -322,7 +308,7 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
            seed_key: bytes, key_id: str, git: dict, trial_runner=suite.run_trial,
            seed: int = 0, decision_every: int = suite.DEFAULT_DECISION_EVERY,
            frozen_commit_path=None, repo_root=ROOT, opponent: str = controllers.H7_OPPONENT,
-           owner_token_path=None, guard_ledger_path=None, guard_frozen_path=None,
+           guard_ledger_path=None, guard_frozen_path=None,
            second_claim_token_path=None, decision_files=None) -> dict:
     ledger_path, out_dir = Path(ledger_path), Path(out_dir)
     policy_key = str(policy_key).strip().lower()      # one canonical key (F1)
@@ -350,23 +336,12 @@ def run_h7(*, h7_path, manifest_path, ledger_path, out_dir, policy_key: str, pol
         earlier = [line for line in all_lines
                    if line.get("h7_sha256") == h7_sha and line.get("status") == "claimed"]
         token_file = None
-        if earlier and owner_token_path is None:             # D6 + E1-I-T2 (#203): the strict token
+        if earlier:             # D6 + E1-I-T2 (#203): the strict token
             token_file = Path(second_claim_token_path if second_claim_token_path is not None
                               else DEFAULT_OWNER_TOKEN)
             token = check_second_claim_token(token_file, policy_key=policy_key, sealed_sha256=h7_sha,
                                              ledger_lines=all_lines, earlier=earlier,
                                              decision_files=decision_files)
-            extra = {"second_claim": True, "earlier_runs": [e.get("run_id") for e in earlier],
-                     "owner_token": token}
-        elif earlier:        # legacy three-field token: only for a caller that passes owner_token_path
-            token = read_owner_token(owner_token_path)
-            if token is None:
-                prior = "; ".join(f"run {e.get('run_id')}, policy {str(e.get('policy_key'))[:16]}"
-                                  for e in earlier)
-                raise H7Error("H7 second claim refused: this sealed file already carries a claim "
-                              f"({prior}). One H7 claim for one final frozen candidate (D6); a later "
-                              "claim needs the owner's authorisation token file, and any later claim "
-                              "must disclose the earlier result alongside it")
             extra = {"second_claim": True, "earlier_runs": [e.get("run_id") for e in earlier],
                      "owner_token": token}
         commit = git.get("commit")

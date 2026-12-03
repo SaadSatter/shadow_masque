@@ -43,11 +43,11 @@ Never opened `evaluation/heldout/H7*` or any ledger; never ran `run_h7` on H7. S
 ## Tests run
 ```
 uv run --all-extras pytest -q tests/test_e1_i_t2.py tests/test_t41_fix2_run_h7.py tests/test_t41_fix5.py tests/test_t41_fix4.py tests/test_t41_fix4_qa.py tests/test_e1_i_h7.py tests/test_eval_e1_i_gate2.py tests/test_e1_i_qa.py tests/test_e1_i_c1_qa.py tests/test_e1_i_c1_fixes.py tests/test_e1_i_c2_qa.py tests/test_e1_i_c2_fix.py
-174 passed in 4.01s
+1 failed, 173 passed in 3.52s (the failure is the Gate 2 file above)
 ```
 
 ## Findings
-Needs a ruling (conflict with "no other existing test changes"): three existing tests encode the old, weak token (`test_e1_i_h7.py::test_an_owner_token_allows_a_second_claim_and_the_ledger_says_so`, `test_eval_e1_i_gate2.py::test_one_token_authorises_every_later_claim_whatever_the_weights`, `test_the_token_has_no_field_that_names_a_weights_hash`). To keep them passing unedited I left the old three-field path reachable only when a caller passes the keyword `owner_token_path` to `run_h7`. `main()` and the default token path never do, so the real CLI uses only the strict token. But that is a programmatic back door in `run_h7`. If Saad authorises retiring those tests, the legacy branch (`elif earlier:` in `run_h7`, `read_owner_token`, `TOKEN_FIELDS` use) should be deleted.
+Orchestrator ruling applied (after the first report): the legacy three-field path is deleted (`read_owner_token`, the `owner_token_path` parameter and its branch in `run_h7`). `tests/test_e1_i_h7.py` (this line's own file) now uses the strict token. `tests/test_eval_e1_i_gate2.py` is not edited, as instructed. Left failing, for the Evaluation Specialist at Gate 2: `test_eval_e1_i_gate2.py::test_one_token_authorises_every_later_claim_whatever_the_weights` (TypeError, it passes `owner_token_path`). `test_the_token_has_no_field_that_names_a_weights_hash` still passes only because `TOKEN_FIELDS` (the three base fields) is unchanged; it is now stale in meaning.
 
 ## Known limitations
 - Token validity does not check that the cited decision actually authorises a second claim, only that the row exists (decision #203 itself would pass once it is on the base). The owner's authority is the token's existence.
@@ -55,13 +55,13 @@ Needs a ruling (conflict with "no other existing test changes"): three existing 
 - This base (8ac4e43) holds decisions up to 151; the default-lookup test uses 151.
 
 ## Unresolved findings
-The legacy back door above.
+`test_eval_e1_i_gate2.py::test_one_token_authorises_every_later_claim_whatever_the_weights` fails until the Evaluation Specialist updates it.
 
 ## Requested next action
 Commit to review: 1430f52f0e9308fe122465c46f7df12610846060 on task/E1-I-T2
 What changed: second-claim token is now bound to weights hash, sealed hash and a recorded decision, single use, consumed with the claim line; two authorised test edits.
 How to check it: the targeted command above; `tests/test_e1_i_t2.py` per case.
-What I am unsure about: the legacy `owner_token_path` branch; decision check is existence only; no concurrency stress test beyond `os.replace` semantics.
+What I am unsure about: decision check is existence only; no concurrency stress test beyond `os.replace` semantics.
 Touches the knowledge boundary or AI seat: no (evaluation tooling; guards a hidden-set claim, so Evaluation Specialist review is suggested)
 
 ## Student decision required
