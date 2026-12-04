@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/ML-SD1-3.md@6264ae6 (origin/main); backlog/ML_BACKLOG.md@ef65746 (ML-SD1-3); reports/SD-1-ml-agent.md@ef65746 (4.3); reports/SD-1-eval.md@70e60de; DECISIONS #208 item 6
 source_branch: ml/ML-SD1-3
-source_commit: SEE_COMMIT_LINE_BELOW
+source_commit: dd922c4 (scripts and data; this report was edited after)
 reviewed_commit: n/a
 verdict: n/a
 scope: read-only diagnosis of why the BLEND leg loops (turn in place) on the SD-1 replays; options and acceptance criteria proposed, none implemented
@@ -161,7 +161,13 @@ Not predicted: whether the shipped policy, which learned under the old executor,
 uv run --frozen --all-extras pytest -q -rfs
 ```
 
-RESULT_LINE_PLACEHOLDER
+Run on the committed tree dd922c4 (before this line was added, report-only change):
+
+```
+3376 passed, 33 skipped, 6 xfailed, 21 warnings in 525.34s (0:08:45)
+```
+
+Skips include `tests/test_web_build.py:122` (PIL not installed).
 
 ## Paths
 
