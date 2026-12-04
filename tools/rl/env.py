@@ -289,6 +289,10 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
             "snapshot_sha": res["final_snapshot_sha256"], "learner_seat": learner_seat,
             "fallbacks": res["seats"][learner_seat]["fallbacks"], "policy_errors": policy_errors,
             "opponent": opponent["kind"]}
+    # ML-SD1-6: additive keys for the replay log (read-only; cost measured in the report)
+    from tools.rl.provenance import trace_sha256
+    out["seat_decisions"] = {s: res["seats"][s]["decisions"] for s in ("A", "B")}
+    out["trace_sha256"] = trace_sha256(res["traces"])
     if pol.probe is not None:                 # M3: additive key; every other key is as before
         out["diag"] = {**pol.probe.summary(), "shaping": dict(shaper.totals),
                        "learner_first": bool(learner_first)}     # M3-F
