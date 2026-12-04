@@ -319,3 +319,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2-P-r1: CLOSED (Gate 3) as decision paper; awaits Saad.
 - TR-XF: plan + harness submitted (eval/TR-XF 5ad4b04; 3,000 games; projected 413 s, range 335–540 s). IN_QA.
 - TR-XF: Gate 1 ACCEPT WITH NOTES (0373d23; suite 3419 passed, 33 skipped, 7 xfailed). IN_EVAL.
+- TR-XF: CLOSED at Gate 3; EXECUTING under #210 (600 s cap).
