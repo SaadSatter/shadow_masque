@@ -1,0 +1,22 @@
+games 248 Counter({('b4', 'win'): 73, ('dis', 'win'): 60, ('wpn', 'win'): 60, ('self', 'draw'): 38, ('b4', 'draw'): 6, ('dis', 'draw'): 4, ('wpn', 'draw'): 4, ('self', 'loss'): 2, ('b4', 'loss'): 1})
+opp/set Counter({('train', 'b4'): 64, ('train', 'dis'): 64, ('train', 'wpn'): 64, ('selfplay', 'self'): 32, ('V7', 'b4'): 16, ('V7', 'self'): 8})
+sets seen ['V7', 'selfplay', 'train']
+b4 games 80
+b4 draws 6 never sighted 6
+draw rows vs scripted opponents 14 never sighted 14
+distinct draw trace hashes vs scripted 6
+starts of b4 draws [('(3, 2, 1, 1)|(6, 2, 6, -1)|first=True', 'A'), ('(3, 2, 1, 1)|(6, 2, 6, -1)|first=True', 'B'), ('(6, 2, 6, -1)|(1, 1, 5, 1)|first=False', 'A'), ('(6, 2, 6, -1)|(1, 1, 5, 1)|first=False', 'B'), ('V7-1', 'B'), ('V7-5', 'A')]
+non-self games Counter({'b4': 80, 'dis': 64, 'wpn': 64, 'self': 40})
+losses ['V:V7-6:B:b4', 'S:V7-1:A:self', 'S:V7-6:A:self'] count 3
+picks total 28846 no live figure 26098
+argmax among no-figure picks {'BLEND': 7687, 'SEARCH': 32, 'WAIT': 18347, 'DISGUISE': 32}
+SEARCH share 0.0012261475975170512
+mean prob among no-figure picks {'BLEND': 0.394, 'DISGUISE': 0.001, 'WAIT': 0.412, 'FOLLOW': 0.0, 'STRIKE': 0.0, 'FLEE': 0.0, 'CLIMB': 0.012, 'SEARCH': 0.181, 'RIG_TRAP': 0.0}
+SEARCH prob median / p99 / max 0.2428 0.3772 0.5941
+in view picks 2748
+median ptop in view 0.9986
+median ptop no figure 0.6173 share >=0.99 0.0
+wins 193 mutual SWEEP>=20 78
+b4 wins 73 clash among them 28 distinct starts 15
+learner THROW games 0 sword lost games 0
+policy_errors 0 fallbacks 0
