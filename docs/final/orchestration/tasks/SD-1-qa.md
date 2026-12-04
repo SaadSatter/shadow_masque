@@ -1,0 +1,7 @@
+# SD-1 Gate 1 (qa; #207 item 2)
+
+Consume `reports/SD-1-ml-agent.md@1105c84` (branch `ml/SD-1`). Branch `gate/SD-1-qa` from 1105c84. Checkpoint read-only at `/Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-03ead03/tools/rl/logs/scroll-run-2/weights.json` (verify SHA a6fac3c8…89eb45).
+1. Reproduce: `check_vs_tr1a.py` (80/80), `REPLAY one "T:p11l:A:b4" 3000 3600` (state b46d4e03b95a9866, trace b00217227917775b), `sd1_controls.py` (6 C2 draws); recompute a sample of the report's counts (never-sighted draws 6/80 and 14 rows; SEARCH argmax 32 of 26,098; WAIT-lock 500 picks; SWEEP 78/193; 248 games 1 loss) with your own script.
+2. Confirm the branch diff vs 03ead03 is docs-only and the backlog file reconciles with main's template.
+3. The ML Agent's full suite reported 3 failures (`tests/test_eval_suite.py::test_a_real_heldout_run_is_claimed_once_per_frozen_policy`, two `tests/test_qa_T08_probes.py` ledger tests); the orchestrator's suite at 03ead03+TR-XR passed with 0 failures. Re-run those three tests only (they use a temporary ledger; do not run any real held-out evaluation, do not read or consume H7) at 03ead03 and at 1105c84, in a worktree outside `.claude/worktrees` and in one inside it, and report whether the failure is environmental (path, concurrency, load) or real.
+Labels observed / demonstrated / hypothesis checked. Game time under 10 min; no training, no sampled inference, no H7. Report `reports/SD-1-qa.md` (v2 header).
