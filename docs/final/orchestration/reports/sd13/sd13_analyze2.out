@@ -1,0 +1,25 @@
+== leg_done 1179
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('RIGHT', 'waited', 4, 'turned', 4) 450
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('LEFT', 'waited', 2, 'turned', 2) 262
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('RIGHT', 'waited', 2, 'turned', 2) 259
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('LEFT', 'waited', 4, 'turned', 4) 208
+== timeout 518
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('LEFT', 'waited', 6, None, None) 263
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('RIGHT', 'waited', 6, None, None) 255
+== replaced 136
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('LEFT', 'waited', 6, None, None) 77
+  prev_out, prev_effect, prev_mframe, effect_now, mframe_now = ('RIGHT', 'waited', 6, None, None) 59
+== what the NEXT decision sees (effect, phase) by end
+  ('leg_done', None, None) 1179
+  ('timeout', None, 'turn') 518
+  ('replaced', None, 'turn') 128
+  ('replaced', None, None) 8
+== leg outcome by steps taken in the walk phase, mod 3 (3 careful steps = 24 frames = 4 decisions)
+  (0, 'leg_done') 189
+  (0, 'replaced') 120
+  (0, 'timeout') 484
+  (1, 'leg_done') 488
+  (1, 'replaced') 8
+  (2, 'leg_done') 502
+  (2, 'replaced') 8
+  (2, 'timeout') 34

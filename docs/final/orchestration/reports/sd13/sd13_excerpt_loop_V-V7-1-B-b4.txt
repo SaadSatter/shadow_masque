@@ -1,0 +1,12 @@
+{"id": "V:V7-1:B:b4", "result": "draw", "frames": 3600, "state_hash": "a757c92ebcc319a8bd0d98346f7abebcbd566fe81f92a3742824ff642ab40f27", "trace_hash": "76dd4b6e3593bf16a401b2bc9a46a7b6c4648613a8696daf40552ba142185368"}
+3300 BLEND running -> running None n 32 me [1, 4, 'left'] ph turn > turn ahead None  nosup eff None last turned mf None -> RIGHT 13
+3306 BLEND running -> running None n 33 me [1, 4, 'right'] ph turn > turn ahead None  nosup eff None last turned mf None -> LEFT 14
+3312 BLEND running -> running None n 34 me [1, 4, 'left'] ph turn > turn ahead None  nosup eff None last turned mf None -> RIGHT 13
+3318 BLEND running -> running None n 35 me [1, 4, 'right'] ph turn > turn ahead None  nosup eff None last turned mf None -> LEFT 14
+3324 BLEND running -> running None n 36 me [1, 4, 'left'] ph turn > turn ahead None  nosup eff None last turned mf None -> RIGHT 13
+3330 BLEND running -> running None n 37 me [1, 4, 'right'] ph turn > turn ahead None  nosup eff None last turned mf None -> LEFT 14
+3336 BLEND running -> running None n 38 me [1, 4, 'left'] ph turn > turn ahead None  nosup eff None last turned mf None -> RIGHT 13
+3342 BLEND running -> running None n 39 me [1, 4, 'right'] ph turn > turn ahead None  nosup eff None last turned mf None -> LEFT 14
+3348 BLEND running -> running None n 40 me [1, 4, 'left'] ph turn > turn ahead None  nosup eff None last turned mf None -> RIGHT 13
+3354 BLEND running -> failed timeout n 41 me [1, 4, 'right'] ph None > None ahead None  nosup eff None last turned mf None -> WAIT 14
+3360 BLEND failed -> failed timeout n 41 me [1, 4, 'right'] ph None > None ahead None  nosup eff waited last turned mf 6 -> WAIT 14

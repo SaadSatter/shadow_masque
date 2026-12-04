@@ -1,0 +1,8 @@
+{"id": "T:p03l:A:b4", "result": "win", "frames": 1611, "state_hash": "04d84d9a8e50ff472d1b16cbd617619e28e34eac45b02ec26b4b1c7277524a75", "trace_hash": "78130b786ee0a1e5db2ab0749c06bf7e2ec6191de0548fab95f1a954d05ca73a"}
+60 DISGUISE running -> done None n 4 me [2, 7, 'right'] ph None > None ahead None  nosup eff waited last took_uniform mf 4 -> WAIT 13
+66 BLEND running -> running None n 1 me [2, 7, 'right'] ph walk > walk ahead _  sup eff waited last waited mf 4 -> STEP_RIGHT 13
+72 BLEND running -> running None n 2 me [2, 7, 'right'] ph walk > pause ahead #  nosup eff moved last waited mf 4 -> WAIT 13
+78 BLEND running -> running None n 3 me [2, 8, 'right'] ph pause > pause ahead None  nosup eff waited last moved mf 2 -> WAIT 13
+84 BLEND running -> running None n 4 me [2, 8, 'right'] ph pause > turn ahead None  nosup eff waited last waited mf 2 -> LEFT 13
+90 BLEND running -> done leg_done n 5 me [2, 8, 'left'] ph turn > turn ahead None  nosup eff turned last waited mf 2 -> WAIT 13
+96 BLEND running -> running None n 1 me [2, 8, 'left'] ph walk > walk ahead _  sup eff waited last turned mf 4 -> STEP_LEFT 13

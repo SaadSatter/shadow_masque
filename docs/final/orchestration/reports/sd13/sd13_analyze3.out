@@ -1,0 +1,30 @@
+timeout episodes: 518 decisions inside them: 21238
+in timeout episodes, turn-phase decisions: 17895 of which the observation's last_result said 'turned': 17895 facing flips between consecutive turn decisions: 17377
+leg_done episodes: 1179 turn decisions: 1179
+all timeouts: steps histogram [(0, 252), (2, 34), (3, 76), (6, 156)] turn_decisions histogram [(30, 156), (33, 76), (34, 34), (37, 25), (38, 227)]
+timeouts located in roles: Counter({'learner': 518})
+('V7', 'b4') {'games': 16, 'episodes': 25, 'timeouts': 12, 'games_with_timeout': 1, 'frames_in_timeout_episodes': 2952, 'frames': 16491}
+('V7', 'self') {'games': 8, 'episodes': 66, 'timeouts': 22, 'games_with_timeout': 2, 'frames_in_timeout_episodes': 5412, 'frames': 47562}
+('selfplay', 'self') {'games': 32, 'episodes': 1944, 'timeouts': 358, 'games_with_timeout': 22, 'frames_in_timeout_episodes': 88068, 'frames': 230400}
+('train', 'b4') {'games': 64, 'episodes': 194, 'timeouts': 42, 'games_with_timeout': 16, 'frames_in_timeout_episodes': 10332, 'frames': 76526}
+('train', 'dis') {'games': 64, 'episodes': 194, 'timeouts': 42, 'games_with_timeout': 16, 'frames_in_timeout_episodes': 10332, 'frames': 74534}
+('train', 'wpn') {'games': 64, 'episodes': 194, 'timeouts': 42, 'games_with_timeout': 16, 'frames_in_timeout_episodes': 10332, 'frames': 76798}
+per result (non-self games): games, games with timeout, share of frames in timeout episodes
+  win {'games': 193, 'with_timeout': 42, 'frames_in_timeout': 13284, 'frames': 193256}
+  draw {'games': 14, 'with_timeout': 7, 'frames_in_timeout': 20664, 'frames': 50400}
+  loss {'games': 1, 'with_timeout': 0, 'frames_in_timeout': 0, 'frames': 693}
+draw games detail (non-self):
+  T:p04f:A:b4 BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p04f:A:dis BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p04f:A:wpn BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p04f:B:b4 BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p04f:B:dis BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p04f:B:wpn BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  T:p11l:A:b4 BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  T:p11l:A:dis BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  T:p11l:A:wpn BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  T:p11l:B:b4 BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  T:p11l:B:dis BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  T:p11l:B:wpn BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600
+  V:V7-1:B:b4 BLEND episodes 17 timeouts 12 frames in timeouts 2952 of 3600
+  V:V7-5:A:b4 BLEND episodes 0 timeouts 0 frames in timeouts 0 of 3600

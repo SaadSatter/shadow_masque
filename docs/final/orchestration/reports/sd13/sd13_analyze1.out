@@ -1,0 +1,12 @@
+hash identical to SD-1: 248 of 248
+BLEND episodes by seat role: {'learner': 2617, 'scripted': 90}
+steps>0 {('leg_done', 'turned_seen'): 1156, ('timeout', 'turned_not_seen'): 266, ('replaced', 'turned_not_seen'): 54}
+never reached turn phase {'replaced': 784}
+steps==0 {('replaced', 'turned_not_seen'): 82, ('timeout', 'turned_not_seen'): 252, ('leg_done', 'turned_seen'): 23}
+first blocking cell (tile, why) -> episode end
+  ('.', 'unsupported') {'leg_done': 310, 'timeout': 316, 'replaced': 90}
+  ('#', 'unsupported') {'leg_done': 387, 'timeout': 30, 'replaced': 4}
+  ('^', 'walkable-but-?') {'replaced': 12, 'timeout': 74, 'leg_done': 214}
+  ('G', 'walkable-but-?') {'leg_done': 252, 'replaced': 14, 'timeout': 28}
+  ('L', 'walkable-but-?') {'leg_done': 16, 'timeout': 46, 'replaced': 8}
+  ('p', 'walkable-but-?') {'replaced': 8, 'timeout': 24}
