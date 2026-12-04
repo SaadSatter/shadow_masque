@@ -283,3 +283,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - scroll-run-2: started 2026-12-03T23:01:38Z in ../sm-run-03ead03 (cap 5,100 s; course limit 5,400 s → 00:31:38Z). Monitoring.
 - TR-XR-c1: bug-fix worker stopped by API rate limit (work saved in its worktree); HELD until training ends to keep compute free for the run.
 - scroll-run-2: COMPLETED exit 0 (time_cap, 324 updates, 342,733 steps, 0 policy errors); completion successful, floor met. Record RUN-scroll-run-2-record.md. TR-1A analysis dispatching. TR-XR-c1 resumes.
+- TR-XR-c1: SUBMITTED b03534c (F2 verify sub-command, F1, N2). IN_QA gate/TR-XR-c1-qa.
