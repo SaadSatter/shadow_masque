@@ -297,3 +297,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - SD-1: SUBMITTED ml/SD-1 1105c84 (diagnosis + backlog ML-SD1-1..9). IN_QA gate/SD-1-qa (includes 3 ledger-test failures seen in worker suite).
 - SD-1: Gate 1 ACCEPT WITH NOTES (ac00797; all reproduced; ledger-test failures environmental: dirty tracked tree during suite). IN_EVAL gate/SD-1-eval.
 - SD-1: CLOSED (Gate 3). SD-1-r1 docs revision dispatching. Waiting on Saad: Option 1 runtime approval + cap.
+- SD-1-r1: docs revision ef65746 on ml/SD-1 (fast-forward, docs-only, checked by orchestrator). Note: proposed ML-SD1-1 threshold (≥20 sampled games per draw start per arm) exceeds Option 1 scope (16 seeds per condition) — thresholds are proposals pending Saad; Option 1 settings unchanged.
