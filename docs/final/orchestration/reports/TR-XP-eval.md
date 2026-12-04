@@ -1,76 +1,106 @@
 ---
-handoff_id: HO-TR-XP-evaluation-specialist
+handoff_id: HO-TR-XP-evaluation-specialist-gate2
 task_id: TR-XP
-date: 2026-12-03 ET
+date: 2026-12-04 ET
 from: evaluation-specialist
 to: orchestrator
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: tasks/TR-XP.md@origin/main (55749d0); proposals/TR-X-greedy-vs-sampled.md@769e06c; reports/TR-XR-c2-eval.md@0e5417f; RUN-scroll-run-2-record.md@origin/main
-source_branch: eval/TR-XP
-source_commit: d0c6b86
-reviewed_commit: d0c6b86
-verdict: n/a
-scope: execution package for Option 1 (baseline-4 only); replay gate and runtime projection only, no run
-next_action: Saad approves or declines the run (projection exceeds 10 minutes, so a quoted approval is required)
+consumed: RUN-TR-XP-record.md@origin/main (ed19185); reports/TR-XP-qa.md@99d86ec (gate/TR-XP-qa); proposals/TR-X-greedy-vs-sampled.md@769e06c; reports/SD-1-eval.md@70e60de; backlog/ML_BACKLOG.md@ef65746; tasks/TR-XP-eval.md@origin/main (ed19185); output folder sm-xp-runs/TR-XP-d0c6b86 (read-only)
+source_branch: gate/TR-XP-eval
+source_commit: 99d86ecd1e90aea11adbec64211719e5fd88e74e
+reviewed_commit: 2088faf668be1fe754accf7ad177a2538cc39c7e (code d0c6b86)
+verdict: ACCEPT WITH NOTES
+scope: Gate 2 of the TR-XP Option 1 run (greedy vs sampled, baseline-4): method, validity, classification, interpretation, follow-up proposal
+next_action: orchestrator takes reports/TR-XP-results.md to Saad with the criterion-ambiguity questions (its section 8) and the unauthorised follow-up proposal (section 9)
 student_decision_required: no
 ---
 
-# TR-XP: execution package, Option 1
+# TR-XP Gate 2: Evaluation Specialist report
 
-Status: done. Gate passed on the checkpoint, projection measured. `run`, `verify` and `report` were NOT started. No training, no H7, no specialists, no setting changes. Nothing in the repository was edited (this file is the only addition).
+This file replaces the earlier execution-package report at this path (`eval/TR-XP`, commit 2088faf); that text stays in git history and QA's `consumed:` line still resolves to it. The interpretation is in `reports/TR-XP-results.md` (same branch).
 
-## Gate result
-- Checkpoint: `/Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-03ead03/tools/rl/logs/scroll-run-2/weights.json`, read in place (not copied, not committed). SHA-256 verified a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45 (`shasum -a 256` and `load_net` both).
-- Code: `experiment/scroll` d0c6b86, worktree branch `eval/TR-XP`, clean.
-- Gate: **passed true**, failed [], skipped []. All six items passed: same_process, fresh_processes (PYTHONHASHSEED 1 and 2), greedy_path, replay_without_policy, liveness, stream_independence (see `gate.json`).
-- Slice (the gate's defaults, uncapped, full 3,600-frame limit): 24 games = 4 conditions (tuning/T0/A/first, tuning/T0/A/second, validation/V7-1/A, validation/V7-1/B) x seeds 30000, 30001 x arms G, S1, S05.
-- Wall time of the gate: 91 s (budget 10 min respected).
-- Scope: reproducibility verified on macOS-26.5.2-arm64, Python 3.13.5, numpy 2.5.5 only.
+Status: done. No new game, no training, no H7, no paid call, nothing under `evaluation/heldout/**` opened. My only computation was a stdlib read of the two rows files in the output folder (scratchpad script, not committed), which reproduced the runner's twelve W/D/L figures.
 
-## Runtime projection (the runner's own `project_runtime`, from the gate's measured per-game cost)
-Gate per-game cost: G 1.176 s, S1 0.761 s, S05 0.642 s; mean 0.860 s. Total games-equivalent 2,880 (1,584 main + 48 greedy repeats + 1,248 replay re-plays).
+## Verdict
 
-| Estimate | Basis | run + verify |
-| --- | --- | --- |
-| Central | per-arm weighted mean, 0.70 s per game-equivalent | **35.0 min** (2,101 s) |
-| Conservative | dearest arm (G, 1.18 s) for every game; this is what `run` itself prints | **56.4 min** (3,386 s) |
-| Upper bound | every game replayed three times (6,528 games) | 79 min central, 128 min conservative |
+**ACCEPT WITH NOTES.** The run follows the pre-registered protocol: arms, seeds, conditions, replay gate, hash-before-validation order, and the section 8 wording. All six cells are labelled by the pre-registered rule and the result is reported as mixed (catch-all line). No leak, no held-out contact, no production change, no Gate 2 defect for the Bug Fix Agent. Notes are about reading the result, not about the run.
 
-Both exceed the 10 minute budget, so `run` refuses without `--approval` quoting Saad. Caveats: the gate slice is two starts only (T0, V7-1), so per-arm cost may differ on other starts; outcome-driven replays (every sampled loss, draw and abort) are excluded from the central and conservative figures and are what the upper bound covers. The machine was heavily loaded during the gate (load average 65 at start, 36 at end, 10 cores), so measured cost is probably pessimistic; the projection has not been re-measured on an idle machine.
+## Work completed
 
-## Resources
-- Machine: Apple arm64, 10 CPUs, 24 GB RAM. `run` plays games sequentially in one Python process (one core); `verify` spawns fresh processes for its fresh-process item. No GPU, no network, no API key, no paid call.
-- Disk: gate output is 12 KB; full output is expected to be small (JSONL rows and JSON reports, order of megabytes). 545 GB free.
-- Output folder (outside git): `/Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR-XP-d0c6b86` (already holds `gate.json`, `gate.stdout`, `start.txt`). `refuse_h7_path` blocks any `heldout` path.
+Consumed the run record, QA's Gate 1, the TR-X protocol, the SD-1 Gate 2 and ML-SD1-1. Recomputed per-cell, per-start and per-condition draw and loss counts from the rows; checked them against `report.txt` and QA's recompute (agree). Wrote the interpretation report with per-cell wording unchanged, E1 counts, N1 robustness, tuning versus validation, the F3 disclosure verbatim, the ML-SD1-1 comparison and a follow-up proposal.
 
-## Exact commands (run from the `eval/TR-XP` worktree at d0c6b86)
-```sh
-W=/Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-03ead03/tools/rl/logs/scroll-run-2/weights.json
-S=a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45
-OUT=/Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR-XP-d0c6b86
-R="uv run --all-extras python -m evaluation.greedy_vs_sampled"   # --all-extras is needed for numpy
+## Paths
 
-$R plan                                                           # 1,584 games; 1,632 with greedy repeats (executed here)
-$R gate --weights $W --sha256 $S --out $OUT                       # executed here: passed, 91 s
-# --- not executed; need Saad's approval, quoted in --approval ---
-$R run --table tuning     --weights $W --sha256 $S --out $OUT --approval "<Saad's quoted approval>"
-# commit the tuning table record (hash of rows-tuning.jsonl) first; V7 refuses without a valid commit
-$R run --table validation --weights $W --sha256 $S --out $OUT --approval "<Saad's quoted approval>" --tuning-commit <sha>
-$R verify --weights $W --sha256 $S --out $OUT
-$R report --out $OUT
-```
-Settings are the module constants, unchanged: opponent baseline-4 only, arms G (greedy, `sampler=None`), S1 (T=1.0), S05 (T=0.5), seeds 30000 to 30015, greedy repeat seed 30015, 32 tuning conditions (in-sample) and 16 V7 conditions (validation, previously read), 3,600-frame limit. Order: tuning, then validation, then verify, then report. `run` re-checks the gate SHA and refuses a capped gate.
+- `docs/final/orchestration/reports/TR-XP-results.md` (new)
+- `docs/final/orchestration/reports/TR-XP-eval.md` (this file, replaces the package report)
 
-Process note: `--tuning-commit` only checks that the sha is a commit in this repository; the rows live outside git. The orchestrator should commit a record of the tuning rows' SHA-256 before the V7 run so the "written and committed first" rule of section 2 is meaningful.
+## Acceptance criteria to evidence
 
-## F3 disclosure (required text for the real-run report, from reports/TR-XR-c2-eval.md@0e5417f)
-"Outcomes of non-replayed rows were not independently re-derived; only replay-set rows had result, reason, status and fallback counts checked."
-
-## Findings
-- [info] Gate-slice cost may not represent the whole set; see caveats.
-- [info] Machine load during measurement was high; an idle-machine re-measure would likely lower the projection.
-- [info] `plan` and the gate need `--all-extras` (numpy); plain `uv run` fails with ModuleNotFoundError.
+| # | Criterion (brief) | Met? | Evidence |
+| --- | --- | --- | --- |
+| 1 | Per-cell outcomes, pre-registered wording unchanged | met | results section 1; text copied from `report.txt` |
+| 2 | E1 reporting: starts, conditions, replicates | met | results section 2 (8 starts, 32 and 16 conditions, 16 replicates, greedy duplicates counted once) |
+| 3 | Per-start draw and loss rates | met | results section 3, plus per-condition table for the greedy-draw conditions |
+| 4 | QA N1 robustness | met | results section 4; S1 label rests on greedy's single V7-6 loss; S05 label rests on greedy's exact draw count (note E3 below) |
+| 5 | Tuning in-sample vs validation | met | results section 5; the two tables disagree in direction and are not combined |
+| 6 | F3 disclosure verbatim | met | results section 6 |
+| 7 | ML-SD1-1 against the provisional 20-per-draw-start threshold, and the criterion ambiguity | met | results sections 7 and 8; no pass or fail declared |
+| 8 | Follow-up proposed, not authorised, frozen criteria | met | results section 9 |
+| 9 | No recommendation to change inference; greedy default; no new games, training or H7 | met | stated in both reports |
 
 ## Tests run
-No pytest run (task is gate and projection only). Commands executed: `plan` and `gate` above (`gate` exit 0).
+
+```
+python3 -I <scratchpad>/an.py   (stdlib; reads rows-tuning.jsonl and rows-validation.jsonl)
+rows 1632, main 1584: win 1424, draw 119, loss 41; per-cell counts equal report.txt
+```
+No pytest run: no code changed.
+
+## Findings
+
+No blocker, major or minor defect. Notes:
+
+- **E1 [note]** The result is mixed and must stay per cell. Tuning (in-sample) shows no reduction; validation shows fewer draws. The T4 start (a training start) shows S1 at 42 % and S05 at 50 % of games drawn against greedy's 2 of 4 conditions, so the validation reduction does not carry over to every draw start. Say "per cell, as observed" and nothing across cells.
+- **E2 [note]** The validation draw effect is carried by two starts (V7-1 and V7-5), and differs between them (V7-5 seat A: S1 1 of 16 drawn; V7-1 seat B: 8 of 16; S05 15 and 9 of 16). Do not quote the table-level share as a general rate.
+- **E3 [note, extends QA N1]** The S1 "without more losses" half rests on one greedy loss (V7-6 B). The S05 "fewer draws" half is as fragile: 0.1055 against 0.125, and one fewer greedy draw (1 of 16) would flip it to "No reduction". Both labels are correct under the rule and neither supports a stronger statement than the cell text.
+- **E4 [note]** Sampled inference produced draws and losses on starts greedy wins: S1 17 losses in tuning (0 for greedy), 15 of them in the second start order (cause unverified); 10 new draws on 4 tuning starts. Any reading of "fewer draws" must carry this cost beside it.
+- **E5 [note]** Option 1 covers 3 of ML-SD1-1's 4 draw starts (`p11l` is not in the tuning pairs, an inference from `TUNING_STARTS` being the first 8 `TRAIN_STARTS`; hashes not compared), with 16 replicates per condition. It cannot meet the provisional 20-per-draw-start threshold in the condition reading, and the threshold's unit is ambiguous (results section 8). Preliminary evidence only (#208).
+- **E6 [note]** The SEARCH share of sampled picks was not recorded, so the proposed mechanism (SEARCH reaching the exit) is untested. The pattern S05 resolving less than S1 is consistent with SD-1's E7 arithmetic, nothing more.
+- **QA N2 and N3** carried: `report.json` key order is not byte-reproducible (values equal); the F3 limits are in the results report.
+
+## Known limitations
+
+Reproducibility verified on macOS-26.5.2-arm64, Python 3.13.5, numpy 2.5.5 only. The 1,208 non-replayed games were not independently re-derived. One checkpoint, one opponent, 8 starts per table, V7 previously read. Held-out and H7 not touched, so nothing here is out-of-distribution evidence.
+
+## Unresolved findings
+
+None for the Bug Fix Agent. Open for Saad: the five clarification questions in results section 8, and whether to authorise the follow-up in section 9.
+
+## Requested next action
+
+Orchestrator: bring `reports/TR-XP-results.md` sections 1, 4, 7 and 8 to Saad; do not turn the follow-up into a brief without his decision on the "start" unit.
+
+## Student decision required
+
+No.
+
+## Gate 2 headings
+
+Leak findings: none found. Probed: the output folder only (rows, headers, replay record); no encoder or observation code was changed or re-read for this run, and the SD-1 Gate 2 probe of `PolicyMacro.choose` stands for the same checkpoint. Not a re-audit of the encoder.
+
+Baseline fairness: baseline-4 only, same macro executor and `_attack` rule as the policy (SD-1 Gate 2). Its SEARCH does not find a stationary rival (SD-1 C2 control), a limit of the reference that shares a blind spot with the learner. Specialists were not run (Option 1).
+
+Reward and training method: not touched by this run. The checkpoint is the last exported weights of the TR-1 line (`INVALID_FOR_ENCODER` run-1 weights not used); sampled inference changes only the action choice at evaluation time, not the weights.
+
+Checkpoint reproducibility: SHA-256 `a6fac3c8…89eb45` in both headers and in every row; QA re-hashed the file. Replay gate passed on 424 games (same process, fresh processes, replay without the policy), recorded platform only.
+
+Train / held-out separation: tuning table is in-sample (training starts, labelled). Validation V7 is a dev file, previously read, labelled so. Seeds 30000 to 30015 were checked against public seeds in the protocol (P4). No held-out file opened by the run or by me; H7 untouched.
+
+Evaluation validity and confounds: the unit is the start (8 per table); replicates and greedy duplicates are not independent starts. The greedy arm is one game per condition (n = 16 and 32), so every greedy share moves by 0.03 to 0.0625 per game. Draw effect on 3 starts. Confounds: nearest-figure targeting, baseline-4's shared blind spot, start-order asymmetry in sampled losses (unverified cause), mixed tables not pooled.
+
+Local inference performance: measured on this machine under load, from per-game latency in the rows: median per-game decision latency 0.10 to 0.15 ms in all arms; worst per-game p95 6.3 ms (S05 tuning); worst single decision 29.6 ms. Pure-Python `Net.logits`. Not a claim for the browser build or another machine.
+
+Replay and fallback: 0 fallbacks, 0 sampler fallbacks, 0 policy errors, 0 aborted in 1,584 main games. A replay is not counted as new evidence. Every draw, loss, abort or fallback sampled game is in the replay set (424 ids).
+
+Training-run readiness: not asserted and not in scope. No training approval follows from this run.
