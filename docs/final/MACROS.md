@@ -211,3 +211,19 @@ because no rival comes within four columns or no sword is lost), and it throws o
 rarely (the rival must be visible, so within four columns); it re-sheathes when SEARCH asks for UP
 (the executor's stock rule), so it is not armed all the time; a thrown sword that lands behind a
 standing rival is not fetched until the rival moves or is swept.
+
+## `baseline-lurk` and the WAIT-only seat: training and evaluation references (task TR-2-I, #210, #211)
+
+Two scripted seats in `agents/lurk_baseline.py`, both labelled `kind: scripted`. Neither is a baseline in the
+sense of the headline comparisons, neither is a strength claim, and neither is offered in `agents.modes`, the
+server or the web build. Baseline-4 (`agents/versus_baseline.py`) is not edited: a test pins its outcome hashes
+on fixed starts and that the file is identical to its 8e35b97 text.
+
+| Seat | Name | What it does | Why it exists |
+| --- | --- | --- | --- |
+| Lurker | `baseline-lurk` | Baseline-4's rule list with exactly one change: its last rule, the fallback `SEARCH` when it has no information about a rival, answers `WAIT`. It keeps FOLLOW of tracked maybes, the STRIKE chase of a last-seen rival and CLIMB toward an off-floor rival, and it fights as baseline-4 does once a rival is in view or has been seen. It does not go looking for a rival it has never found, so first contact has to be initiated by the other seat; after first contact it can approach and chase | A training opponent for TR-2 (`tools.rl.train --opponent-mix baseline-lurk=...`) and a diagnostic evaluation stratum. Against the TR-1 checkpoint (greedy) it drew 78 of 80 development conditions in the proposal's read-only check, which is the weakness the opponent exposes |
+| WAIT-only | `wait-only` | Answers `WAIT` to every decision for the whole game (`make_wait_only()`; the same as `pop.seats.WaitController` at the input level, wrapped as a macro seat so it runs next to a macro controller) | An out-of-distribution evaluation probe for discovery. It never moves, so any first sight of it and any win against it is the other seat's own initiative. Baseline-4 does not find it on some starts (SD-1: 6 of 6 draws on the four problem starts), so it is a hard target for a seat that does not search, not a measure of fighting strength |
+
+Both read one seat's observation and legal list and import neither the engine nor the duel. The WAIT-only seat
+and the lurker are disclosed here and frozen before any evaluation table includes them (Gate 2). Any table that
+uses them says so in its title; no number from them is pooled with a baseline-4 result.

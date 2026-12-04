@@ -138,6 +138,39 @@ def test_discovery_scores_headroom_and_improvement(ev):
     assert d["V7"] == {"headroom": 1, "improved": 1, "worsened": 0}
 
 
+def test_discovery_excludes_starts_where_the_wait_only_seat_died_unaided(ev):
+    tr1 = [row("p02f", "A", "wait", result="win", frames=46, block="greedy-wait"),
+           row("p02f", "B", "wait", result="win", frames=46, block="greedy-wait"),
+           row("p00f", "A", "wait", block="greedy-wait"), row("p00f", "B", "wait", block="greedy-wait")]
+    tr2 = [row("p02f", "A", "wait", result="win", frames=46, block="greedy-wait"),
+           row("p02f", "B", "wait", result="win", frames=46, block="greedy-wait"),
+           row("p00f", "A", "wait", sighted=True, first=90, block="greedy-wait"),
+           row("p00f", "B", "wait", sighted=True, first=90, block="greedy-wait")]
+    by = {r["start"]: r for r in ev.discovery_table(tr1, tr2)["starts"]}
+    assert by["p02f"]["headroom"] is False and by["p02f"]["unaided_end"] is True
+    assert by["p00f"]["headroom"] is True and by["p00f"]["unaided_end"] is False
+
+
+def test_discovery_verdict_needs_27_starts_and_6_v7(ev):
+    def probe(n_train, n_v7, sighted):
+        rows = []
+        for i in range(n_train):
+            for seat in "AB":
+                rows.append(row(f"p{i:02d}f", seat, "wait", sighted=sighted, first=90 if sighted else None))
+        for i in range(n_v7):
+            for seat in "AB":
+                rows.append(row(f"V7-{i + 1}", seat, "wait", sighted=sighted, first=90 if sighted else None, kind="V7"))
+        return rows
+    ctl = probe(28, 8, False)
+    assert ev.discovery_table(ctl, probe(28, 8, True))["verdict"] == "pass"       # 36 improved, 8 V7
+    mixed = probe(21, 6, True) + probe(28, 8, False)[2 * 21:2 * 28] + probe(28, 8, False)[2 * 28 + 12:]
+    d = ev.discovery_table(ctl, [r for r in mixed])
+    assert d["improved_total"] == 27 and d["V7"]["improved"] == 6 and d["verdict"] == "pass"
+    short = ev.discovery_table(ctl, probe(21, 5, True) + probe(28, 8, False)[2 * 21:2 * 28]
+                               + probe(28, 8, False)[2 * 28 + 10:])
+    assert short["improved_total"] == 26 and short["verdict"] == "fail"
+
+
 def test_discovery_first_sight_frames_use_jointly_sighted_conditions(ev):
     tr1 = [row("p00f", "A", "wait", sighted=True, first=300), row("p00f", "B", "wait", sighted=False)]
     tr2 = [row("p00f", "A", "wait", sighted=True, first=120), row("p00f", "B", "wait", sighted=True, first=600)]
@@ -146,6 +179,17 @@ def test_discovery_first_sight_frames_use_jointly_sighted_conditions(ev):
 
 
 # ------------------------------------------------------------------ initiation share
+def test_initiation_pass_needs_the_floor_and_non_overlapping_intervals(ev):
+    def share(k, n):
+        lo, hi = ev.wilson(k, n)
+        return {"share": k / n, "wilson": (lo, hi)}
+    assert ev.initiation_pass(share(285, 1000), share(480, 1000)) is True
+    assert ev.initiation_pass(share(285, 1000), share(380, 1000)) is False          # below the 0.385 floor
+    assert ev.initiation_pass(share(285, 1000), share(40, 100)) is False            # above the floor, intervals overlap
+    assert ev.initiation_pass(share(30, 100), share(45, 100)) is False           # wide intervals overlap
+    assert ev.initiation_pass({"share": None, "wilson": (0, 1)}, share(400, 1000)) is False
+
+
 def test_initiation_share_counts_ties_and_unsighted_separately(ev):
     rows = ([row(sighted=True, first=60, init="learner")] * 3 + [row(sighted=True, first=60, init="opponent")]
             + [row(sighted=True, first=60, init="tie")] + [row(sighted=False)] * 2)
@@ -208,6 +252,8 @@ def test_combat_summary_reports_mean_share_and_length(ev):
                 for i, (h, f) in enumerate(zip(hearts, frames))]
     c = ev.combat_summary(wins([0, 1, 2, 3], [1000, 1000, 1000, 1000]), wins([0, 1, 2, 3], [1000, 1000, 1000, 1000]))
     assert c["n_paired"] == 4 and c["tr1_mean_hearts"] == 1.5 and c["tr1_share_ge2"] == 0.5
+    ok = ev.combat_summary(wins([0, 1, 2, 3], [1000] * 4), wins([0, 1, 2, 3], [1100] * 4))
+    assert ok["fails"] == []                                                        # +10% length is inside 1.25
     worse = ev.combat_summary(wins([0, 1, 2, 3], [1000] * 4), wins([2, 2, 2, 3], [1300] * 4))
     assert worse["mean_hearts_diff"] == pytest.approx(2.25 - 1.5)
     assert worse["share_ge2_diff"] == pytest.approx(0.5)
@@ -216,7 +262,7 @@ def test_combat_summary_reports_mean_share_and_length(ev):
     assert c["fails"] == []
 
 
-def test_failing_starts_use_a_ten_point_rise_and_allow_one(ev):
+def test_failing_starts_use_a_ten_point_rise_and_allow_two(ev):
     def start(name, ctl_bad, cand_bad, n=40):
         def mk(bad):
             return [row(name, "A", "b4", "S1", 60_000 + i, "draw" if i < bad else "win") for i in range(n)]
@@ -231,7 +277,10 @@ def test_failing_starts_use_a_ten_point_rise_and_allow_one(ev):
     assert [r["start"] for r in out["failing"]] == ["s2"] and out["n_failing"] == 1 and out["pass"] is True
     c, k = start("s4", 0, 8)
     out2 = ev.failing_starts(ctl + c, cand + k, success | {"s4"})
-    assert out2["n_failing"] == 2 and out2["pass"] is False
+    assert out2["n_failing"] == 2 and out2["pass"] is True                          # two are allowed
+    c5, k5 = start("s5", 1, 9)
+    out3 = ev.failing_starts(ctl + c + c5, cand + k + k5, success | {"s4", "s5"})
+    assert out3["n_failing"] == 3 and out3["pass"] is False
 
 
 def test_greedy_loss_limits(ev):
@@ -296,3 +345,16 @@ def test_checkpoint_load_requires_the_hash_and_refuses_run1(ev, weights):
     from agents.rl.policy import SHIPPED_SHA256, SHIPPED_WEIGHTS
     with pytest.raises(ev.RefusedError):
         ev.load_checkpoint(SHIPPED_WEIGHTS, SHIPPED_SHA256)
+
+
+def test_evaluate_returns_one_verdict_per_criterion_on_synthetic_rows(ev):
+    ctl = (sampled_start("p04f", 14, 13) + sampled_start("p11l", 10, 10) + sampled_start("V7-1", 2, 14, kind="V7")
+           + sampled_start("V7-5", 1, 1, kind="V7"))
+    for r in ctl:
+        r["block"] = "sampled-problem"
+        r["sighted"], r["first_sight"], r["init"] = True, 120, "opponent"
+    out = ev.evaluate(ctl, ctl)
+    assert set(out["verdicts"]) == {"discovery_wait_only", "learner_initiated_share", "draws_problem_starts",
+                                    "greedy_losses", "previously_successful_starts", "hearts_and_length"}
+    assert out["verdicts"]["draws_problem_starts"] == "fail"           # same rows: nothing halves
+    assert out["verdicts"]["learner_initiated_share"] == "fail"

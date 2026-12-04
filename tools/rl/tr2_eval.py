@@ -63,15 +63,19 @@ INIT_WINDOW = 60                           # frames before first sight in which 
 WORLD = build_world(arena.situation("A").links)
 
 # --- frozen thresholds (proposal r2, section 6; every one is a post-hoc proposal for Saad) ------------
-HEADROOM_MIN = Fraction(1, 5)              # a start has headroom when the control's draw rate is >= 20%
+# Values were set from the TR-1 control measured by this tool (reports/TR-2-I-ml-agent.md), before any TR-2 row exists.
+DISC_STARTS_REQUIRED = 27                  # WAIT-only probe: >= 27 of the 36 testable starts sight more seats than TR-1
+DISC_V7_REQUIRED = 6                       # ... of which at least 6 of the 8 V7 starts (all 8 are testable)
+INIT_MIN_SHARE = 0.385                     # learner-initiated share of sighted sampled baseline-4 games: TR-1 0.285 + 10 points
+HEADROOM_MIN = Fraction(1, 5)              # draws: a start has headroom when the control's draw rate is >= 20%
 DRAW_HALVING = Fraction(1, 2)              # a start passes when the candidate rate < half the control rate
-DRAW_STARTS_REQUIRED = 3                   # of the 4 problem starts, at least 1 of them a V7 start
+DRAW_STARTS_REQUIRED = 3                   # of the 4 problem starts (all of those with headroom), one of them a V7 start
 NEW_FAIL_RISE = Fraction(1, 10)            # a previously successful start fails at +10 points draw+loss
-NEW_FAIL_ALLOWED = 1
-LOSSES_TRAIN, LOSSES_V7 = 1, 2             # greedy baseline-4 losses allowed: of 64 and of 16
-HEARTS_MEAN_TOL = 0.25                     # paired wins: candidate mean hearts lost <= control + 0.25
-HEARTS_SHARE_TOL = 0.10                    # paired wins: share losing >= 2 hearts <= control + 10 points
-LENGTH_TOL = 1.25                          # paired wins: mean win length <= 1.25 x control
+NEW_FAIL_ALLOWED = 2                       # at most 2 failing starts (about 0.9 expected by chance at n 40, 35 starts)
+LOSSES_TRAIN, LOSSES_V7 = 1, 2             # greedy baseline-4 losses allowed: of 64 and of 16 (TR-1: 0 and 1)
+HEARTS_MEAN_TOL = 0.15                     # paired wins: candidate mean hearts lost < control + 0.15 (TR-1: about 0.55)
+HEARTS_SHARE_TOL = 0.05                    # paired wins: share losing >= 2 hearts < control + 5 points (TR-1: about 9%)
+LENGTH_TOL = 1.25                          # paired wins: mean win length <= 1.25 x control (TR-1: about 840 frames)
 
 
 class RefusedError(ValueError):
@@ -334,26 +338,33 @@ def _median(xs):
 
 def discovery_table(control, cand) -> dict:
     """WAIT-only probe, greedy, per start: how many of its 2 seat conditions held a sight of the rival.
-    A start has headroom when the control sighted fewer than 2 seats; it improves when the candidate
-    sighted more, worsens when fewer. Training and V7 starts are separate."""
+    A start is testable (has headroom) when the control sighted fewer than 2 seats AND no control game on it
+    ended unaided, i.e. a win with no sight of the rival (the WAIT-only seat died on its own, within about 100
+    frames, so nothing could be found). It improves when the candidate sighted more seats, worsens when fewer.
+    Training and V7 starts are separate. Verdict: pass when at least 27 testable starts improve, 6 of them V7."""
     def score(rows):
         out = {}
         for (start,), rs in _by(rows, "start").items():
-            out[start] = (sum(bool(r["sighted"]) for r in rs), rs[0]["set"])
+            unaided = any(r["result"] == "win" and not r["sighted"] for r in rs)
+            out[start] = (sum(bool(r["sighted"]) for r in rs), rs[0]["set"], unaided)
         return out
     a, b = score(control), score(cand)
     starts, summary = [], {"train": {"headroom": 0, "improved": 0, "worsened": 0},
                            "V7": {"headroom": 0, "improved": 0, "worsened": 0}}
     for s in sorted(set(a) & set(b)):
-        (sa, kind), (sb, _) = a[s], b[s]
-        head, ch = sa < 2, sb - sa
-        starts.append({"start": s, "set": kind, "control": sa, "candidate": sb, "headroom": head, "change": ch})
+        (sa, kind, unaided), (sb, _, _) = a[s], b[s]
+        head, ch = sa < 2 and not unaided, sb - sa
+        starts.append({"start": s, "set": kind, "control": sa, "candidate": sb, "headroom": head,
+                       "unaided_end": unaided, "change": ch})
         summary[kind]["headroom"] += head
         summary[kind]["improved"] += head and ch > 0
-        summary[kind]["worsened"] += ch < 0
+        summary[kind]["worsened"] += head and ch < 0
     ca, cb = {r["gid"]: r for r in control}, {r["gid"]: r for r in cand}
     joint = [g for g in ca if g in cb and ca[g]["sighted"] and cb[g]["sighted"]]
-    return {"starts": starts, "train": summary["train"], "V7": summary["V7"],
+    imp = summary["train"]["improved"] + summary["V7"]["improved"]
+    verdict = "pass" if imp >= DISC_STARTS_REQUIRED and summary["V7"]["improved"] >= DISC_V7_REQUIRED else "fail"
+    return {"starts": starts, "train": summary["train"], "V7": summary["V7"], "improved_total": imp,
+            "verdict": verdict,
             "first_sight_joint": {"n": len(joint), "tr1_median": _median([ca[g]["first_sight"] for g in joint]),
                                   "tr2_median": _median([cb[g]["first_sight"] for g in joint])}}
 
@@ -366,6 +377,12 @@ def initiation_share(rows) -> dict:
     return {"learner": c["learner"], "opponent": c["opponent"], "tie": c["tie"], "undefined": c["undefined"],
             "sighted": n, "never_sighted": len(rows) - n, "n": len(rows),
             "share": c["learner"] / n if n else None, "wilson": (round(lo, 4), round(hi, 4))}
+
+
+def initiation_pass(control: dict, cand: dict) -> bool:
+    """Learner-initiated share of sighted games: at least 0.385 and the Wilson intervals do not overlap."""
+    return bool(control["share"] is not None and cand["share"] is not None
+                and cand["share"] >= INIT_MIN_SHARE and cand["wilson"][0] > control["wilson"][1])
 
 
 def start_draw_rate(rows, start: str) -> float:
@@ -500,8 +517,18 @@ def evaluate(control, cand) -> dict:
            "failing_starts": failing_starts(blocks_in(control, "sampled-collateral"),
                                             blocks_in(cand, "sampled-collateral"), success_starts(gc))}
     ic, ik = out["initiation_control"], out["initiation_candidate"]
-    out["initiation_pass"] = bool(ic["share"] is not None and ik["share"] is not None
-                                  and ik["wilson"][0] > ic["wilson"][1])
+    out["initiation_pass"] = initiation_pass(ic, ik)
+    out["lurker_diagnostic"] = {"greedy": outcome_counts(blocks_in(cand, "greedy-lurk")),
+                                "sampled": outcome_counts(blocks_in(cand, "sampled-lurk")),
+                                "control_greedy": outcome_counts(blocks_in(control, "greedy-lurk")),
+                                "control_sampled": outcome_counts(blocks_in(control, "sampled-lurk"))}
+    combat_fails = out["combat_sampled"].get("fails", []) + out["combat_greedy"].get("fails", [])
+    out["verdicts"] = {"discovery_wait_only": out["discovery_wait"]["verdict"],
+                       "learner_initiated_share": "pass" if out["initiation_pass"] else "fail",
+                       "draws_problem_starts": out["draws"]["verdict"],
+                       "greedy_losses": "pass" if out["greedy_losses"]["pass"] else "fail",
+                       "previously_successful_starts": "pass" if out["failing_starts"]["pass"] else "fail",
+                       "hearts_and_length": "pass" if not combat_fails else "fail: " + ", ".join(sorted(set(combat_fails)))}
     return out
 
 
