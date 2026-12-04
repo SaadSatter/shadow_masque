@@ -314,3 +314,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2-P: submitted (ml/TR-2-P 9dfa68c; lurker opponent recommended). IN_QA.
 - TR-2-P: Gate 1 ACCEPT WITH NOTES (1a99099; reruns exact; N1 directive text, N2 eval cost 17–22 min, N3 lurker wording). IN_EVAL.
 - TR-2-P: Gate 2 ACCEPT WITH NOTES (137868c); Gate 3 ACCEPT WITH NOTES as recommendation; revision r1 for E1–E7 dispatched.
+- TR-2-P-r1: submitted (c4c2a34). IN_QA.
