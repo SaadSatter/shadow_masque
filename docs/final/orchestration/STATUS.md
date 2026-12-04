@@ -321,3 +321,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XF: Gate 1 ACCEPT WITH NOTES (0373d23; suite 3419 passed, 33 skipped, 7 xfailed). IN_EVAL.
 - TR-XF: CLOSED at Gate 3; EXECUTING under #210 (600 s cap).
 - TR-XF: EXECUTED 432 s, replay passed; criterion (a) NOT MET (S1 2 of 4, S05 0 of 4). Record RUN-TR-XF-record.md.
+- #211 recorded. TR-XF-res-qa and TR-2-I dispatched.
