@@ -285,3 +285,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - scroll-run-2: COMPLETED exit 0 (time_cap, 324 updates, 342,733 steps, 0 policy errors); completion successful, floor met. Record RUN-scroll-run-2-record.md. TR-1A analysis dispatching. TR-XR-c1 resumes.
 - TR-XR-c1: SUBMITTED b03534c (F2 verify sub-command, F1, N2). IN_QA gate/TR-XR-c1-qa.
 - TR-1A: SUBMITTED ml/TR-1A d007e7c (training report). IN_QA gate/TR-1A-qa (artifact integrity + completion checks).
+- TR-XR-c1: Gate 1 ACCEPT WITH NOTES (6179260; F3 verify ignores result, F4 no completeness check). IN_EVAL gate/TR-XR-eval.
