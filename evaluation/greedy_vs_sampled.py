@@ -227,7 +227,8 @@ def play_game(game: Game, net, *, sha: str = "0" * 64, max_frames: int | None = 
     t0 = time.perf_counter()
     row = {"game_id": game.gid, "table": c.table, "start": c.start_id, "subject_seat": seat,
            "start_order": c.order, "arm": game.arm, "temperature": game.temperature, "seed": game.seed,
-           "kind": game.kind, "opponent": OPPONENT_LABEL, "stochastic": game.arm != "G"}
+           "kind": game.kind, "opponent": OPPONENT_LABEL, "stochastic": game.arm != "G",
+           "weights_sha256": sha}
     sampler = None if game.temperature is None else SeededSampler(game.temperature, seat)
     ctrl = (subject_factory or (lambda n, s: policy_controller(n, s, sampler)))(net, sha)
     try:
@@ -282,6 +283,9 @@ def run_games(games, net, out_path, *, sha: str = "0" * 64, max_frames: int | No
         for line in out_path.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
+                if r.get("weights_sha256") != sha:       # F1: never mix checkpoints in one table
+                    raise RefusedError(f"{out_path.name}: row {r.get('game_id')} was produced with weights "
+                                       f"{r.get('weights_sha256')!r}, not {sha!r}; refusing to resume")
                 have[r["game_id"]] = r
     with out_path.open("a") as f:
         for i, g in enumerate(games):
@@ -478,10 +482,33 @@ def _headline(g_rows, s_rows) -> dict:
                            Fraction(g_loss, ng) if ng else Fraction(0), Fraction(s_loss, ns) if ns else Fraction(0))}
 
 
-def build_report(rows, gate) -> dict:
+def full_replay_ok(rows, gate, full) -> tuple[bool, str]:
+    """F2: is `full` (replay-full.json) a passing verification of every member of `replay_set(rows)`
+    for the same weights SHA as the gate and the rows?"""
+    if not full:
+        return False, "replay not verified: no replay-full.json (run `verify`)"
+    if not full.get("passed"):
+        return False, "replay not verified: replay-full.json did not pass"
+    shas = {r.get("weights_sha256") for r in rows}
+    if shas != {full.get("weights_sha256")} or (gate and gate.get("weights_sha256") != full.get("weights_sha256")):
+        return False, "replay not verified: replay-full.json is for different weights than the rows or the gate"
+    need = {r["game_id"] for r in replay_set(rows)}
+    if not need <= set(full.get("verified_game_ids") or ()):
+        return False, "replay not verified: replay-full.json does not cover the replay set of these rows"
+    return True, ""
+
+
+def build_report(rows, gate, full=None, require_full: bool = False) -> dict:
     """Separate tables per arm and development table; nothing is pooled. Sampled arms are
-    unreadable unless `gate["passed"]` (section 5)."""
+    unreadable unless `gate["passed"]` (section 5). With `require_full` they are also unreadable
+    unless a passing full replay (`verify`) covers the replay set for the same weights SHA."""
     gate_ok = bool(gate and gate.get("passed"))
+    why = "replay gate not passed"
+    row_shas = {r.get("weights_sha256") for r in rows}
+    if gate_ok and gate.get("weights_sha256") is not None and (row_shas - {None}) - {gate["weights_sha256"]}:
+        gate_ok, why = False, "rows were produced with different weights than the gate"
+    if gate_ok and require_full:
+        gate_ok, why = full_replay_ok(rows, gate, full)
     by: dict = defaultdict(list)
     for r in rows:
         by[(r["arm"], r["table"])].append(r)
@@ -491,7 +518,7 @@ def build_report(rows, gate) -> dict:
         for table in TABLES:
             rs = by.get((arm, table), [])
             if arm in SAMPLED_ARMS and not gate_ok:
-                cells[arm][table] = {"readable": False, "reason": "replay gate not passed"}
+                cells[arm][table] = {"readable": False, "reason": why}
             else:
                 cells[arm][table] = _cell(rs) if rs else {"n_games": 0, "note": "no rows"}
     headline: dict = {}
@@ -500,7 +527,7 @@ def build_report(rows, gate) -> dict:
         headline[arm], outcome_rows[arm] = {}, {}
         for table in TABLES:
             if not gate_ok:
-                outcome_rows[arm][table] = {"recorded_as": "Unreadable: replay gate not passed; sampled rows not read."}
+                outcome_rows[arm][table] = {"recorded_as": f"Unreadable: {why}; sampled rows not read."}
                 continue
             g_rows, s_rows = by.get(("G", table), []), by.get((arm, table), [])
             if not g_rows or not s_rows:
@@ -517,7 +544,8 @@ def build_report(rows, gate) -> dict:
                 outcome_rows[arm][table] = {"recorded_as": classify_cell(*fr)}
     return {"cells": cells, "headline": headline, "outcome_rows": outcome_rows,
             "fallbacks": fallback_table(rows), "labels": dict(LABELS),
-            "gate": None if gate is None else {"passed": gate_ok, "failed": gate.get("failed", [])},
+            "gate": None if gate is None else {"passed": gate_ok, "failed": gate.get("failed", []),
+                                               "full_replay_required": require_full},
             "cross_cell_note": "Reported as observed, per cell. No recommendation, and no summary across cells.",
             "wording": "Greedy stays the default and the only deployed and H7 mode. Exploratory and descriptive."}
 
@@ -680,6 +708,65 @@ def replay_gate(weights, sha: str, conditions, seeds=(GREEDY_SEED, 30001), max_f
             "scope": "reproducibility verified on this platform and Python build only (M4-FA note 3)"}
 
 
+# ------------------------------------------------------------------ full replay (section 5, F2)
+def _fresh_digest_gids(weights, sha, gids, max_frames, hashseed) -> dict:
+    cmd = [PYTHON_FRESH, "-m", "evaluation.greedy_vs_sampled", "digest", "--weights", str(weights),
+           "--sha256", sha, "--gids", ",".join(gids)]
+    if max_frames:
+        cmd += ["--max-frames", str(max_frames)]
+    p = subprocess.run(cmd, cwd=ROOT, env={**os.environ, "PYTHONHASHSEED": str(hashseed)},
+                       capture_output=True, text=True, timeout=7200)
+    if p.returncode != 0:
+        raise RuntimeError(f"fresh process failed: {p.stderr[-400:]}")
+    return json.loads(p.stdout.strip().splitlines()[-1])
+
+
+def verify_replay_set(weights, sha: str, rows, max_frames: int | None = None, fresh_process: bool = True,
+                      games_lookup=None) -> dict:
+    """Replay `replay_set(rows)` in this process, in two fresh processes (PYTHONHASHSEED 1 and 2),
+    and without the policy (`runner_replay`), comparing each against the recorded `state_hash` and
+    `trace_sha`. Passes only if every member passes; a skipped item is not a pass."""
+    net, sha = load_checkpoint(weights, sha)
+    lookup = games_lookup or {g.gid: g for g in plan_games(all_conditions())}
+    members = replay_set(rows)
+    items: dict = {}
+    wrong = sorted(r["game_id"] for r in members if r.get("weights_sha256") != sha)
+    unknown = sorted(r["game_id"] for r in members if r["game_id"] not in lookup)
+    items["rows_checkpoint"] = {"passed": not wrong and not unknown, "mismatches": wrong, "unknown": unknown}
+    members = [r for r in members if r["game_id"] in lookup]
+    want = {r["game_id"]: [r["state_hash"], r["trace_sha"]] for r in members}
+    bad_same, bad_nopol = [], []
+    for r in members:
+        g = lookup[r["game_id"]]
+        again = play_game(g, net, sha=sha, max_frames=max_frames, keep_result=True)
+        if [again["state_hash"], again["trace_sha"]] != want[g.gid]:
+            bad_same.append(g.gid)
+        if again["result"] == "aborted" and again["status"] != "aborted:max_frames":
+            bad_nopol.append(g.gid)
+            continue
+        got = runner_replay(_episode_factory(g.cond), again["_result"])
+        if digest(got) != r["state_hash"]:
+            bad_nopol.append(g.gid)
+    items["same_process"] = {"passed": not bad_same, "mismatches": bad_same}
+    items["replay_without_policy"] = {"passed": not bad_nopol, "mismatches": bad_nopol}
+    if fresh_process and want:
+        try:
+            d = [_fresh_digest_gids(weights, sha, list(want), max_frames, hs) for hs in (1, 2)]
+            miss = sorted(k for k in want if d[0].get(k) != want[k] or d[1].get(k) != want[k])
+            items["fresh_processes"] = {"passed": not miss, "pythonhashseeds": [1, 2], "mismatches": miss}
+        except Exception as exc:
+            items["fresh_processes"] = {"passed": False, "error": f"{type(exc).__name__}: {exc}"}
+    else:
+        items["fresh_processes"] = {"passed": None, "skipped": "fresh_process=False or empty set"}
+    failed = [k for k, v in items.items() if v["passed"] is False]
+    skipped = [k for k, v in items.items() if v["passed"] is None]
+    return {"passed": not failed and not skipped and bool(members), "failed": failed, "skipped": skipped,
+            "items": items, "weights_sha256": sha, "n_rows": len(rows), "n_replayed": len(members),
+            "verified_game_ids": sorted(want), "max_frames": max_frames,
+            "python": platform.python_version(), "platform": platform.platform(), "machine": platform.machine(),
+            "scope": "reproducibility verified on this platform and Python build only (M4-FA note 3)"}
+
+
 class _StubNet_at:
     """A net whose logits depend only on a fixed index, so two samplers can be compared."""
 
@@ -774,11 +861,16 @@ def build_parser() -> argparse.ArgumentParser:
     rp = sub.add_parser("report")
     rp.add_argument("--out", default=str(ROOT / "evaluation" / "runs" / "greedy-vs-sampled"))
     rp.add_argument("--opponent", default=OPPONENT_LABEL)
+    v = sub.add_parser("verify")
+    _common(v)
+    v.add_argument("--max-frames", type=int, default=None)
+    v.add_argument("--no-fresh-process", action="store_true")
     d = sub.add_parser("digest")
     d.add_argument("--weights", required=True)
     d.add_argument("--sha256", required=True)
-    d.add_argument("--cids", required=True)
-    d.add_argument("--seeds", required=True)
+    d.add_argument("--cids", default=None)
+    d.add_argument("--seeds", default=None)
+    d.add_argument("--gids", default=None, help="explicit game ids (used by `verify`)")
     d.add_argument("--max-frames", type=int, default=None)
     return p
 
@@ -807,8 +899,15 @@ def _main(a) -> int:
         return 0
     if a.cmd == "digest":
         net, sha = load_checkpoint(a.weights, a.sha256)
-        lookup = {c.cid: c for c in all_conditions()}
         out = {}
+        if a.gids:
+            glk = {g.gid: g for g in plan_games(all_conditions())}
+            for gid in a.gids.split(","):
+                r = play_game(glk[gid], net, sha=sha, max_frames=a.max_frames)
+                out[gid] = {"state_hash": r["state_hash"], "trace_sha": r["trace_sha"]}
+            print(json.dumps({k: [v["state_hash"], v["trace_sha"]] for k, v in out.items()}))
+            return 0
+        lookup = {c.cid: c for c in all_conditions()}
         for cid in a.cids.split(","):
             for arm in ARMS:
                 for s in (int(x) for x in a.seeds.split(",")):
@@ -832,6 +931,14 @@ def _main(a) -> int:
         print(json.dumps({"gate_passed": res["gate"]["passed"], "games": res["games_played"],
                           "per_game_s": res["per_game_s"], "projection": res["projection"]}, indent=1))
         return 0
+    if a.cmd == "verify":
+        rows = load_rows(out / "rows-tuning.jsonl") + load_rows(out / "rows-validation.jsonl")
+        if not rows:
+            raise RefusedError("no result rows to verify")
+        full = verify_replay_set(a.weights, a.sha256, rows, a.max_frames, not a.no_fresh_process)
+        (out / "replay-full.json").write_text(json.dumps(full, indent=1))
+        print(json.dumps({k: full[k] for k in ("passed", "failed", "skipped", "n_replayed")}))
+        return 0 if full["passed"] else 1
     if a.cmd == "run":
         net, sha = load_checkpoint(a.weights, a.sha256)
         gf = out / "gate.json"
@@ -840,6 +947,10 @@ def _main(a) -> int:
             raise RefusedError("run the replay gate first (a passed gate.json for these weights); "
                                "sampled rows are not read without it")
         # Conservative: the dearest arm's measured cost for every game (a full-length greedy game).
+        mf = (gate.get("slice") or {}).get("max_frames")
+        if mf is not None and mf < LIMIT_FRAMES:      # N2: a capped gate understates per-arm cost
+            raise RefusedError(f"the gate was produced with --max-frames {mf} (< {LIMIT_FRAMES}); its per-arm "
+                               "cost understates the projection. Re-run the gate without --max-frames")
         proj = project_runtime(max(gate["per_arm_s"].values()))
         print(f"projected {proj['projected_s'] / 60:.1f} min (upper bound {proj['upper_bound_s'] / 60:.1f} min)")
         require_runtime_approval(proj, a.approval)
@@ -861,7 +972,9 @@ def _main(a) -> int:
         gf = out / "gate.json"
         gate = json.loads(gf.read_text()) if gf.exists() else None
         rows = load_rows(out / "rows-tuning.jsonl") + load_rows(out / "rows-validation.jsonl")
-        rep = build_report(rows, gate)
+        ff = out / "replay-full.json"
+        full = json.loads(ff.read_text()) if ff.exists() else None
+        rep = build_report(rows, gate, full, require_full=True)
         (out / "report.json").write_text(json.dumps(rep, indent=1, default=str))
         (out / "report.txt").write_text(format_report(rep) + "\n")
         print(format_report(rep))
