@@ -317,3 +317,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2-P-r1: submitted (c4c2a34). IN_QA.
 - TR-2-P-r1: Gate 1 ACCEPT WITH NOTES (79fa872; F1 control-eval count 4,248). IN_EVAL.
 - TR-2-P-r1: CLOSED (Gate 3) as decision paper; awaits Saad.
+- TR-XF: plan + harness submitted (eval/TR-XF 5ad4b04; 3,000 games; projected 413 s, range 335–540 s). IN_QA.
