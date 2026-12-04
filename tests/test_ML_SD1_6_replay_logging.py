@@ -28,8 +28,11 @@ def _cfg(tmp_path, name, **kw):
     base = dict(seed=3, out_dir=tmp_path / name, workers=1, max_iters=4, episodes_per_iter=4,
                 max_frames=240, eval_episodes=0, final_eval_seeds=0, snapshot_every=1,
                 snapshot_prob=1.0, diagnostics=False)
+    prov = kw.pop("provenance", True)
     base.update(kw)
-    return train.TrainConfig(**base)
+    cfg = train.TrainConfig(**base)
+    cfg.provenance = prov
+    return cfg
 
 
 def _rows(out):
@@ -107,7 +110,7 @@ def test_every_training_game_has_a_complete_record(tmp_path, stub_update):
     assert len(games) == 16
     need = {"update", "episode", "seed", "rng_seed", "pair_id", "starts", "learner_first", "learner_seat",
             "opponent_kind", "opponent_snapshot_sha256", "learner_sha256", "max_frames", "time_limit",
-            "decisions", "frames", "outcome", "final_snapshot_sha256", "trace_sha256"}
+            "macro_decisions", "seat_decisions", "frames", "outcome", "final_snapshot_sha256", "trace_sha256"}
     for g in games:
         assert need <= set(g)
         assert g["seed"] == 3 * 100003 + g["episode"] and g["rng_seed"] == 3 * 7919 + g["episode"]
@@ -151,4 +154,6 @@ def test_specialist_and_substituted_opponents_are_logged(tmp_path, stub_update):
 
 
 def test_default_config_logs_provenance():
+    from dataclasses import asdict
     assert train.TrainConfig().provenance is True
+    assert "provenance" not in asdict(train.TrainConfig())          # sealed config shape

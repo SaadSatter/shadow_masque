@@ -27,6 +27,7 @@ from agents.rl.encoder import MACRO_SLOTS, N_FEATURES
 from agents.rl.policy import file_sha256, load_net, make_rl_rival
 from tools.rl import diagnostics as diag
 from tools.rl import env, ppo
+from tools.rl import provenance as prov
 
 
 class TrainingError(RuntimeError):
@@ -36,6 +37,11 @@ class TrainingError(RuntimeError):
 
 @dataclass
 class TrainConfig:
+    # ML-SD1-6: games.jsonl + snapshot store; logging only, no RNG, no reward. Deliberately a plain class
+    # attribute, not a dataclass field: the config, config.json and the CLI keep their sealed shape
+    # (tests compare asdict(cfg) with the pre-M2 trainer). Switch off per instance: `cfg.provenance = False`.
+    provenance = True
+
     seed: int = 0
     total_seconds: float = 5100.0          # 85 min; the course cap is 90
     episodes_per_iter: int = 16
@@ -206,6 +212,21 @@ def _final_errors(n: int) -> dict:
     return {"policy_errors": int(n), "failed": n > 0}
 
 
+def _game_records(plog, cfg, update, base, plans, eps, learner_sha) -> list:
+    """ML-SD1-6: one provenance record per training game of this update (logging only)."""
+    recs = []
+    for k, (p, ep) in enumerate(zip(plans, eps)):
+        i = base + k
+        if "trace_sha256" not in ep:          # a stubbed episode (tests); nothing to replay
+            continue
+        pair = env.TRAIN_COMBOS[i % len(env.TRAIN_COMBOS)][0]
+        recs.append(prov.game_record(
+            update=update, episode=i, plan=p, pair_index=pair, pair_id=env.TRAIN_IDS[pair],
+            opp_sha=prov.opponent_sha(p["opponent"], plog.cache), learner_sha=learner_sha,
+            max_frames=cfg.max_frames, time_limit=3600, ep=ep))
+    return recs
+
+
 def _batch(episodes, gamma, lam):
     xs, ms, acts, lps, advs, rets = [], [], [], [], [], []
     for ep in episodes:
@@ -276,6 +297,10 @@ def train(cfg: TrainConfig) -> dict:
     t0 = time.time()
     steps = episodes = update = 0
     log_f = (out / "log.jsonl").open("w")
+    plog = None
+    if cfg.provenance:                                           # ML-SD1-6: logging only
+        from pop.versus_runner import GAME_VERSION
+        plog = prov.ProvenanceLog(out, _git_head(), GAME_VERSION)
     stopped = "time_cap"
     policy_errors = 0
     warned = False
@@ -289,8 +314,12 @@ def train(cfg: TrainConfig) -> dict:
             plans, mix, unavailable = _plan(cfg, pool, rng, episodes, rng2)
             tasks = [dict(params=params, reward=reward, max_frames=cfg.max_frames,
                           diagnostics=cfg.diagnostics, **p) for p in plans]
+            if plog is not None:
+                learner_sha = plog.learner(ppo.actor_dict(params))   # the weights that play this update
             base = episodes
             eps = mapper(tasks)
+            if plog is not None:
+                plog.games(_game_records(plog, cfg, update + 1, base, plans, eps, learner_sha))
             episodes += len(eps)
             steps += sum(len(e["actions"]) for e in eps)
             errs = _error_total(eps)
@@ -375,8 +404,12 @@ def train(cfg: TrainConfig) -> dict:
             if update % cfg.snapshot_every == 0:
                 pool.append(ppo.actor_dict(params))
                 pool = pool[-cfg.snapshot_pool:]
+                if plog is not None:
+                    plog.snapshot_added(update, pool[-1], len(pool))
     finally:
         log_f.close()
+        if plog is not None:
+            plog.close()
         if pw:
             pw.close(); pw.join()
     if stopped == "policy_error":
