@@ -1,0 +1,59 @@
+{
+ "passed": true,
+ "failed": [],
+ "skipped": [],
+ "items": {
+  "same_process": {
+   "passed": true,
+   "mismatches": [],
+   "note": "instrumented first run versus plain rerun: equal hashes, so the instrumentation also changes no trace"
+  },
+  "fresh_processes": {
+   "passed": true,
+   "pythonhashseeds": [
+    1,
+    2
+   ]
+  },
+  "greedy_path": {
+   "passed": true,
+   "mismatches": []
+  },
+  "replay_without_policy": {
+   "passed": true,
+   "mismatches": []
+  },
+  "liveness": {
+   "passed": true,
+   "different_seeds_differ": true
+  },
+  "stream_independence": {
+   "passed": true
+  }
+ },
+ "slice": {
+  "games": 22,
+  "conditions": [
+   "xf-draw/V7-1/A/-",
+   "xf-draw/V7-1/B/-",
+   "xf-coll/V7-2/A/-",
+   "xf-coll/V7-2/B/-"
+  ],
+  "seeds": [
+   40000,
+   40001
+  ],
+  "arms": [
+   "G",
+   "S1",
+   "S05"
+  ],
+  "max_frames": null
+ },
+ "per_game_s": 0.2430766723647883,
+ "weights_sha256": "a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45",
+ "python": "3.13.5",
+ "platform": "macOS-26.5.2-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "scope": "reproducibility verified on this platform and Python build only (M4-FA note 3)"
+}

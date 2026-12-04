@@ -1,0 +1,105 @@
+{
+ "slice_games": 600,
+ "stride": 5,
+ "workers": 8,
+ "slice_wall_s": 29.594213208998553,
+ "slice_cpu_s": 192.2942,
+ "effective_parallelism": 6.497695973263115,
+ "load_average_before": [
+  4.91357421875,
+  12.15087890625,
+  12.08349609375
+ ],
+ "load_average_after": [
+  21.4970703125,
+  15.51806640625,
+  13.30712890625
+ ],
+ "wall_cost_by_class": {
+  "xf-draw/G": 1.2911,
+  "xf-draw/sampled": 1.0477504854368933,
+  "xf-coll/G": 0.22851379310344827,
+  "xf-coll/sampled": 0.21352934782608696,
+  "sampled_nonwin": 1.3494064102564103,
+  "n_nonwin_seen": 78
+ },
+ "cpu_cost_by_class": {
+  "xf-draw/G": 1.1126375,
+  "xf-draw/sampled": 0.9081339805825243,
+  "xf-coll/G": 0.1956206896551724,
+  "xf-coll/sampled": 0.183005,
+  "sampled_nonwin": 1.1654602564102563,
+  "n_nonwin_seen": 78
+ },
+ "rates": {
+  "nonwin_share_draw_starts": 0.6310679611650486,
+  "nonwin_share_collateral": 0.02826086956521739,
+  "source": "slice (shifted seeds): 103 sampled draw-start and 460 collateral games"
+ },
+ "projection": {
+  "workers": 8,
+  "speedup_used": 6.497695973263115,
+  "main_games": 2920,
+  "total_games": 3000,
+  "play_cpu_s": 959.2829973685973,
+  "replay_cpu_s": 1722.0188969900337,
+  "replay_set": {
+   "greedy": 184,
+   "first2": 320,
+   "rest_nonwin": 360,
+   "total": 864
+  },
+  "play_s": 147.6343308945016,
+  "verify_s": 265.01992461263825,
+  "projected_s": 412.65425550713985,
+  "budget_s": 600.0,
+  "within_budget": true,
+  "costs": {
+   "xf-draw/G": 1.1126375,
+   "xf-draw/sampled": 0.9081339805825243,
+   "xf-coll/G": 0.1956206896551724,
+   "xf-coll/sampled": 0.183005,
+   "sampled_nonwin": 1.1654602564102563,
+   "n_nonwin_seen": 78
+  },
+  "rates": {
+   "nonwin_share_draw_starts": 0.6310679611650486,
+   "nonwin_share_collateral": 0.02826086956521739,
+   "source": "slice (shifted seeds): 103 sampled draw-start and 460 collateral games"
+  },
+  "play_s_from_slice_wall": 147.97106604499277,
+  "projected_s_from_slice_wall": 412.990990657631
+ },
+ "projection_ideal_parallelism": {
+  "workers": 8,
+  "speedup_used": 8.0,
+  "main_games": 2920,
+  "total_games": 3000,
+  "play_cpu_s": 959.2829973685973,
+  "replay_cpu_s": 1722.0188969900337,
+  "replay_set": {
+   "greedy": 184,
+   "first2": 320,
+   "rest_nonwin": 360,
+   "total": 864
+  },
+  "play_s": 119.91037467107466,
+  "verify_s": 215.2523621237542,
+  "projected_s": 335.1627367948289,
+  "budget_s": 600.0,
+  "within_budget": true,
+  "costs": {
+   "xf-draw/G": 1.1126375,
+   "xf-draw/sampled": 0.9081339805825243,
+   "xf-coll/G": 0.1956206896551724,
+   "xf-coll/sampled": 0.183005,
+   "sampled_nonwin": 1.1654602564102563,
+   "n_nonwin_seen": 78
+  },
+  "rates": {
+   "nonwin_share_draw_starts": 0.6310679611650486,
+   "nonwin_share_collateral": 0.02826086956521739,
+   "source": "slice (shifted seeds): 103 sampled draw-start and 460 collateral games"
+  }
+ }
+}
