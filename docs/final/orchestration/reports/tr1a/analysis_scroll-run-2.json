@@ -1,0 +1,2187 @@
+{
+ "updates": 324,
+ "episodes": 5184,
+ "steps": 342733,
+ "wall_seconds": 5133.9,
+ "last_elapsed_s": 5101.0,
+ "mean_s_per_update": 15.743827160493828,
+ "elapsed_at": {
+  "1": 2.7,
+  "5": 15.2,
+  "6": 17.7,
+  "25": 113.6,
+  "100": 2438.1,
+  "300": 4944.4,
+  "324": 5101.0
+ },
+ "steps_per_update_first20_last20": [
+  7964.3,
+  327282.55
+ ],
+ "opponents": {
+  "requested_pct": {
+   "baseline": 0.25,
+   "baseline-disguise": 0.15,
+   "baseline-weapon": 0.1,
+   "snapshot": 0.5
+  },
+  "episodes": 5184,
+  "sampled": {
+   "baseline": {
+    "count": 1301,
+    "share": 0.2509645061728395
+   },
+   "baseline-disguise": {
+    "count": 766,
+    "share": 0.14776234567901234
+   },
+   "baseline-weapon": {
+    "count": 466,
+    "share": 0.08989197530864197
+   },
+   "snapshot": {
+    "count": 2651,
+    "share": 0.5113811728395061
+   }
+  },
+  "played": {
+   "baseline": {
+    "count": 1348,
+    "share": 0.26003086419753085
+   },
+   "baseline-disguise": {
+    "count": 766,
+    "share": 0.14776234567901234
+   },
+   "baseline-weapon": {
+    "count": 466,
+    "share": 0.08989197530864197
+   },
+   "snapshot": {
+    "count": 2604,
+    "share": 0.5023148148148148
+   }
+  },
+  "substituted_episodes": {
+   "snapshot": 47
+  },
+  "substituted_updates": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "first_update_with_pool": 6,
+  "pool_empty_updates": 5,
+  "pool_empty_played": {
+   "baseline": {
+    "count": 64,
+    "share": 0.8
+   },
+   "baseline-disguise": {
+    "count": 7,
+    "share": 0.0875
+   },
+   "baseline-weapon": {
+    "count": 9,
+    "share": 0.1125
+   },
+   "snapshot": {
+    "count": 0,
+    "share": 0.0
+   }
+  },
+  "pool_nonempty_played": {
+   "baseline": {
+    "count": 1284,
+    "share": 0.25156739811912227
+   },
+   "baseline-disguise": {
+    "count": 759,
+    "share": 0.14870689655172414
+   },
+   "baseline-weapon": {
+    "count": 457,
+    "share": 0.08953761755485894
+   },
+   "snapshot": {
+    "count": 2604,
+    "share": 0.5101880877742947
+   }
+  },
+  "pool_nonempty_sampled": {
+   "baseline": {
+    "count": 1284,
+    "share": 0.25156739811912227
+   },
+   "baseline-disguise": {
+    "count": 759,
+    "share": 0.14870689655172414
+   },
+   "baseline-weapon": {
+    "count": 457,
+    "share": 0.08953761755485894
+   },
+   "snapshot": {
+    "count": 2604,
+    "share": 0.5101880877742947
+   }
+  },
+  "final_pool_size": 6
+ },
+ "per_opponent_total": {
+  "baseline": {
+   "n": 1348,
+   "W": 1047,
+   "D": 46,
+   "L": 255,
+   "stalemates": 46,
+   "aborts": 0,
+   "ends": {
+    "loss": 255,
+    "win": 1047,
+    "time_up": 46
+   }
+  },
+  "baseline-disguise": {
+   "n": 766,
+   "W": 631,
+   "D": 18,
+   "L": 117,
+   "stalemates": 18,
+   "aborts": 0,
+   "ends": {
+    "loss": 117,
+    "time_up": 18,
+    "win": 631
+   }
+  },
+  "baseline-weapon": {
+   "n": 466,
+   "W": 372,
+   "D": 16,
+   "L": 78,
+   "stalemates": 16,
+   "aborts": 0,
+   "ends": {
+    "loss": 78,
+    "win": 372,
+    "time_up": 16
+   }
+  },
+  "snapshot": {
+   "n": 2604,
+   "W": 949,
+   "D": 976,
+   "L": 679,
+   "stalemates": 976,
+   "aborts": 0,
+   "ends": {
+    "loss": 679,
+    "win": 949,
+    "time_up": 976
+   }
+  }
+ },
+ "per_opponent_windows": [
+  {
+   "updates": "1-25",
+   "n_updates": 25,
+   "baseline": {
+    "n": 149,
+    "W": 35,
+    "D": 4,
+    "L": 110,
+    "win_rate": 0.2348993288590604,
+    "stalemates": 4,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 57,
+    "W": 20,
+    "D": 2,
+    "L": 35,
+    "win_rate": 0.3508771929824561,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 36,
+    "W": 8,
+    "D": 4,
+    "L": 24,
+    "win_rate": 0.2222222222222222,
+    "stalemates": 4,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 158,
+    "W": 56,
+    "D": 21,
+    "L": 81,
+    "win_rate": 0.35443037974683544,
+    "stalemates": 21,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "26-50",
+   "n_updates": 25,
+   "baseline": {
+    "n": 95,
+    "W": 65,
+    "D": 4,
+    "L": 26,
+    "win_rate": 0.6842105263157895,
+    "stalemates": 4,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 53,
+    "W": 37,
+    "D": 1,
+    "L": 15,
+    "win_rate": 0.6981132075471698,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 31,
+    "W": 23,
+    "D": 0,
+    "L": 8,
+    "win_rate": 0.7419354838709677,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 221,
+    "W": 150,
+    "D": 7,
+    "L": 64,
+    "win_rate": 0.6787330316742082,
+    "stalemates": 7,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "51-75",
+   "n_updates": 25,
+   "baseline": {
+    "n": 101,
+    "W": 68,
+    "D": 2,
+    "L": 31,
+    "win_rate": 0.6732673267326733,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 56,
+    "W": 37,
+    "D": 0,
+    "L": 19,
+    "win_rate": 0.6607142857142857,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 31,
+    "W": 19,
+    "D": 0,
+    "L": 12,
+    "win_rate": 0.6129032258064516,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 212,
+    "W": 160,
+    "D": 3,
+    "L": 49,
+    "win_rate": 0.7547169811320755,
+    "stalemates": 3,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "76-100",
+   "n_updates": 25,
+   "baseline": {
+    "n": 103,
+    "W": 66,
+    "D": 3,
+    "L": 34,
+    "win_rate": 0.6407766990291263,
+    "stalemates": 3,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 66,
+    "W": 50,
+    "D": 0,
+    "L": 16,
+    "win_rate": 0.7575757575757576,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 41,
+    "W": 29,
+    "D": 1,
+    "L": 11,
+    "win_rate": 0.7073170731707317,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 190,
+    "W": 120,
+    "D": 17,
+    "L": 53,
+    "win_rate": 0.631578947368421,
+    "stalemates": 17,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "101-125",
+   "n_updates": 25,
+   "baseline": {
+    "n": 118,
+    "W": 96,
+    "D": 6,
+    "L": 16,
+    "win_rate": 0.8135593220338984,
+    "stalemates": 6,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 58,
+    "W": 44,
+    "D": 3,
+    "L": 11,
+    "win_rate": 0.7586206896551724,
+    "stalemates": 3,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 38,
+    "W": 29,
+    "D": 2,
+    "L": 7,
+    "win_rate": 0.7631578947368421,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 186,
+    "W": 88,
+    "D": 44,
+    "L": 54,
+    "win_rate": 0.4731182795698925,
+    "stalemates": 44,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "126-150",
+   "n_updates": 25,
+   "baseline": {
+    "n": 91,
+    "W": 75,
+    "D": 5,
+    "L": 11,
+    "win_rate": 0.8241758241758241,
+    "stalemates": 5,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 54,
+    "W": 46,
+    "D": 2,
+    "L": 6,
+    "win_rate": 0.8518518518518519,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 44,
+    "W": 42,
+    "D": 0,
+    "L": 2,
+    "win_rate": 0.9545454545454546,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 211,
+    "W": 88,
+    "D": 57,
+    "L": 66,
+    "win_rate": 0.41706161137440756,
+    "stalemates": 57,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "151-175",
+   "n_updates": 25,
+   "baseline": {
+    "n": 88,
+    "W": 82,
+    "D": 0,
+    "L": 6,
+    "win_rate": 0.9318181818181818,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 76,
+    "W": 73,
+    "D": 2,
+    "L": 1,
+    "win_rate": 0.9605263157894737,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 36,
+    "W": 31,
+    "D": 3,
+    "L": 2,
+    "win_rate": 0.8611111111111112,
+    "stalemates": 3,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 200,
+    "W": 52,
+    "D": 88,
+    "L": 60,
+    "win_rate": 0.26,
+    "stalemates": 88,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "176-200",
+   "n_updates": 25,
+   "baseline": {
+    "n": 100,
+    "W": 89,
+    "D": 6,
+    "L": 5,
+    "win_rate": 0.89,
+    "stalemates": 6,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 58,
+    "W": 53,
+    "D": 1,
+    "L": 4,
+    "win_rate": 0.9137931034482759,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 41,
+    "W": 36,
+    "D": 0,
+    "L": 5,
+    "win_rate": 0.8780487804878049,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 201,
+    "W": 28,
+    "D": 132,
+    "L": 41,
+    "win_rate": 0.13930348258706468,
+    "stalemates": 132,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "201-225",
+   "n_updates": 25,
+   "baseline": {
+    "n": 103,
+    "W": 97,
+    "D": 2,
+    "L": 4,
+    "win_rate": 0.941747572815534,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 74,
+    "W": 69,
+    "D": 2,
+    "L": 3,
+    "win_rate": 0.9324324324324325,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 41,
+    "W": 40,
+    "D": 0,
+    "L": 1,
+    "win_rate": 0.975609756097561,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 182,
+    "W": 29,
+    "D": 106,
+    "L": 47,
+    "win_rate": 0.15934065934065933,
+    "stalemates": 106,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "226-250",
+   "n_updates": 25,
+   "baseline": {
+    "n": 112,
+    "W": 106,
+    "D": 3,
+    "L": 3,
+    "win_rate": 0.9464285714285714,
+    "stalemates": 3,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 58,
+    "W": 56,
+    "D": 0,
+    "L": 2,
+    "win_rate": 0.9655172413793104,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 38,
+    "W": 35,
+    "D": 1,
+    "L": 2,
+    "win_rate": 0.9210526315789473,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 192,
+    "W": 44,
+    "D": 113,
+    "L": 35,
+    "win_rate": 0.22916666666666666,
+    "stalemates": 113,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "251-275",
+   "n_updates": 25,
+   "baseline": {
+    "n": 97,
+    "W": 92,
+    "D": 0,
+    "L": 5,
+    "win_rate": 0.9484536082474226,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 49,
+    "W": 47,
+    "D": 1,
+    "L": 1,
+    "win_rate": 0.9591836734693877,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 25,
+    "W": 23,
+    "D": 1,
+    "L": 1,
+    "win_rate": 0.92,
+    "stalemates": 1,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 229,
+    "W": 60,
+    "D": 102,
+    "L": 67,
+    "win_rate": 0.26200873362445415,
+    "stalemates": 102,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "276-300",
+   "n_updates": 25,
+   "baseline": {
+    "n": 107,
+    "W": 99,
+    "D": 5,
+    "L": 3,
+    "win_rate": 0.9252336448598131,
+    "stalemates": 5,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 60,
+    "W": 57,
+    "D": 2,
+    "L": 1,
+    "win_rate": 0.95,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 33,
+    "W": 32,
+    "D": 0,
+    "L": 1,
+    "win_rate": 0.9696969696969697,
+    "stalemates": 0,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 200,
+    "W": 45,
+    "D": 122,
+    "L": 33,
+    "win_rate": 0.225,
+    "stalemates": 122,
+    "aborts": 0
+   }
+  },
+  {
+   "updates": "301-324",
+   "n_updates": 24,
+   "baseline": {
+    "n": 84,
+    "W": 77,
+    "D": 6,
+    "L": 1,
+    "win_rate": 0.9166666666666666,
+    "stalemates": 6,
+    "aborts": 0
+   },
+   "baseline-disguise": {
+    "n": 47,
+    "W": 42,
+    "D": 2,
+    "L": 3,
+    "win_rate": 0.8936170212765957,
+    "stalemates": 2,
+    "aborts": 0
+   },
+   "baseline-weapon": {
+    "n": 31,
+    "W": 25,
+    "D": 4,
+    "L": 2,
+    "win_rate": 0.8064516129032258,
+    "stalemates": 4,
+    "aborts": 0
+   },
+   "snapshot": {
+    "n": 222,
+    "W": 29,
+    "D": 164,
+    "L": 29,
+    "win_rate": 0.13063063063063063,
+    "stalemates": 164,
+    "aborts": 0
+   }
+  }
+ ],
+ "series": [
+  {
+   "updates": "1-25",
+   "train_win_rate": 0.3021831501831502,
+   "mean_terminal": -0.3275,
+   "mean_return": -0.37425,
+   "greedy_eval8_win": 0.31,
+   "greedy_eval8_W_D_L": [
+    62,
+    0,
+    138
+   ],
+   "entropy": 1.3970844,
+   "value_loss": 0.1927996,
+   "train_ends": {
+    "loss": 250,
+    "win": 119,
+    "time_up": 31
+   }
+  },
+  {
+   "updates": "26-50",
+   "train_win_rate": 0.6873333333333334,
+   "mean_terminal": 0.405,
+   "mean_return": 0.45075000000000004,
+   "greedy_eval8_win": 0.55,
+   "greedy_eval8_W_D_L": [
+    110,
+    0,
+    90
+   ],
+   "entropy": 1.0977196,
+   "value_loss": 0.0742796,
+   "train_ends": {
+    "loss": 113,
+    "time_up": 12,
+    "win": 275
+   }
+  },
+  {
+   "updates": "51-75",
+   "train_win_rate": 0.6639047619047619,
+   "mean_terminal": 0.4325,
+   "mean_return": 0.493375,
+   "greedy_eval8_win": 0.5,
+   "greedy_eval8_W_D_L": [
+    100,
+    2,
+    98
+   ],
+   "entropy": 0.9166916,
+   "value_loss": 0.0776124,
+   "train_ends": {
+    "loss": 111,
+    "time_up": 5,
+    "win": 284
+   }
+  },
+  {
+   "updates": "76-100",
+   "train_win_rate": 0.6358571428571428,
+   "mean_terminal": 0.3775,
+   "mean_return": 0.425625,
+   "greedy_eval8_win": 0.41,
+   "greedy_eval8_W_D_L": [
+    82,
+    2,
+    116
+   ],
+   "entropy": 1.0082768,
+   "value_loss": 0.08686999999999999,
+   "train_ends": {
+    "loss": 114,
+    "time_up": 21,
+    "win": 265
+   }
+  },
+  {
+   "updates": "101-125",
+   "train_win_rate": 0.8338095238095238,
+   "mean_terminal": 0.4225,
+   "mean_return": 0.475375,
+   "greedy_eval8_win": 0.89,
+   "greedy_eval8_W_D_L": [
+    178,
+    2,
+    20
+   ],
+   "entropy": 0.9583812,
+   "value_loss": 0.0613288,
+   "train_ends": {
+    "loss": 88,
+    "time_up": 55,
+    "win": 257
+   }
+  },
+  {
+   "updates": "126-150",
+   "train_win_rate": 0.81875,
+   "mean_terminal": 0.415,
+   "mean_return": 0.471625,
+   "greedy_eval8_win": 0.86,
+   "greedy_eval8_W_D_L": [
+    172,
+    0,
+    28
+   ],
+   "entropy": 0.8248936,
+   "value_loss": 0.0565712,
+   "train_ends": {
+    "loss": 85,
+    "time_up": 64,
+    "win": 251
+   }
+  },
+  {
+   "updates": "151-175",
+   "train_win_rate": 0.9406666666666667,
+   "mean_terminal": 0.4225,
+   "mean_return": 0.48362499999999997,
+   "greedy_eval8_win": 0.97,
+   "greedy_eval8_W_D_L": [
+    194,
+    4,
+    2
+   ],
+   "entropy": 0.7784612,
+   "value_loss": 0.0418164,
+   "train_ends": {
+    "loss": 69,
+    "time_up": 93,
+    "win": 238
+   }
+  },
+  {
+   "updates": "176-200",
+   "train_win_rate": 0.89,
+   "mean_terminal": 0.3775,
+   "mean_return": 0.439,
+   "greedy_eval8_win": 1.0,
+   "greedy_eval8_W_D_L": [
+    200,
+    0,
+    0
+   ],
+   "entropy": 0.6004568,
+   "value_loss": 0.0333996,
+   "train_ends": {
+    "loss": 55,
+    "time_up": 139,
+    "win": 206
+   }
+  },
+  {
+   "updates": "201-225",
+   "train_win_rate": 0.9326666666666666,
+   "mean_terminal": 0.45,
+   "mean_return": 0.526875,
+   "greedy_eval8_win": 0.96,
+   "greedy_eval8_W_D_L": [
+    192,
+    8,
+    0
+   ],
+   "entropy": 0.5173616,
+   "value_loss": 0.035699999999999996,
+   "train_ends": {
+    "time_up": 110,
+    "win": 235,
+    "loss": 55
+   }
+  },
+  {
+   "updates": "226-250",
+   "train_win_rate": 0.9685714285714286,
+   "mean_terminal": 0.4975,
+   "mean_return": 0.57975,
+   "greedy_eval8_win": 0.89,
+   "greedy_eval8_W_D_L": [
+    178,
+    22,
+    0
+   ],
+   "entropy": 0.40670720000000005,
+   "value_loss": 0.0303216,
+   "train_ends": {
+    "time_up": 117,
+    "win": 241,
+    "loss": 42
+   }
+  },
+  {
+   "updates": "251-275",
+   "train_win_rate": 0.9466666666666668,
+   "mean_terminal": 0.37,
+   "mean_return": 0.4435,
+   "greedy_eval8_win": 0.99,
+   "greedy_eval8_W_D_L": [
+    198,
+    2,
+    0
+   ],
+   "entropy": 0.364576,
+   "value_loss": 0.041760399999999996,
+   "train_ends": {
+    "loss": 74,
+    "time_up": 104,
+    "win": 222
+   }
+  },
+  {
+   "updates": "276-300",
+   "train_win_rate": 0.9336666666666666,
+   "mean_terminal": 0.4875,
+   "mean_return": 0.56225,
+   "greedy_eval8_win": 1.0,
+   "greedy_eval8_W_D_L": [
+    200,
+    0,
+    0
+   ],
+   "entropy": 0.33482280000000003,
+   "value_loss": 0.027893599999999998,
+   "train_ends": {
+    "loss": 38,
+    "time_up": 129,
+    "win": 233
+   }
+  },
+  {
+   "updates": "301-324",
+   "train_win_rate": 0.9173611111111111,
+   "mean_terminal": 0.359375,
+   "mean_return": 0.42578125,
+   "greedy_eval8_win": 0.9791666666666666,
+   "greedy_eval8_W_D_L": [
+    188,
+    4,
+    0
+   ],
+   "entropy": 0.3285183333333333,
+   "value_loss": 0.017240833333333334,
+   "train_ends": {
+    "loss": 35,
+    "time_up": 176,
+    "win": 173
+   }
+  }
+ ],
+ "broad": [
+  {
+   "update": 25,
+   "n": 64,
+   "W": 42,
+   "D": 6,
+   "L": 16,
+   "stalemates": 6,
+   "stalemate_share": 0.09375,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 0,
+   "aborts": 0,
+   "mean_frames": 934.0312,
+   "wait_share": 0.1357,
+   "macro_share": {
+    "BLEND": 0.4699,
+    "WAIT": 0.1357,
+    "STRIKE": 0.1683,
+    "CLIMB": 0.226
+   },
+   "max_same_macro_run": 24.8125,
+   "max_same_position_run": 75.125,
+   "mean_first_rival_sight_frame": 546.6667,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 20,
+     "draws": 2,
+     "losses": 10,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 8,
+     "draws": 2,
+     "losses": 6,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 21,
+     "draws": 3,
+     "losses": 8,
+     "stalemates": 3
+    },
+    "B": {
+     "n": 32,
+     "wins": 21,
+     "draws": 3,
+     "losses": 8,
+     "stalemates": 3
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 24,
+     "draws": 4,
+     "losses": 4,
+     "stalemates": 4
+    },
+    "second": {
+     "n": 32,
+     "wins": 18,
+     "draws": 2,
+     "losses": 12,
+     "stalemates": 2
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "11": 2,
+    "13": 2
+   },
+   "loss_pairs": {
+    "0": 2,
+    "1": 2,
+    "3": 2,
+    "5": 2,
+    "6": 2,
+    "8": 2,
+    "10": 2,
+    "11": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 50,
+   "n": 64,
+   "W": 48,
+   "D": 8,
+   "L": 8,
+   "stalemates": 8,
+   "stalemate_share": 0.125,
+   "no_rival_sight_time_up": 8,
+   "time_up_after_sight": 0,
+   "aborts": 0,
+   "mean_frames": 1137.3125,
+   "wait_share": 0.8638,
+   "macro_share": {
+    "DISGUISE": 0.04,
+    "WAIT": 0.8638,
+    "STRIKE": 0.0956,
+    "SEARCH": 0.0007
+   },
+   "max_same_macro_run": 112.625,
+   "max_same_position_run": 155.75,
+   "mean_first_rival_sight_frame": 510.2308,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 24,
+     "draws": 2,
+     "losses": 6,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 2,
+     "losses": 2,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 24,
+     "draws": 4,
+     "losses": 4,
+     "stalemates": 4
+    },
+    "B": {
+     "n": 32,
+     "wins": 24,
+     "draws": 4,
+     "losses": 4,
+     "stalemates": 4
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "second": {
+     "n": 32,
+     "wins": 22,
+     "draws": 2,
+     "losses": 8,
+     "stalemates": 2
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "11": 2,
+    "13": 2,
+    "15": 2
+   },
+   "loss_pairs": {
+    "0": 2,
+    "1": 2,
+    "5": 2,
+    "8": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 75,
+   "n": 64,
+   "W": 46,
+   "D": 4,
+   "L": 14,
+   "stalemates": 4,
+   "stalemate_share": 0.0625,
+   "no_rival_sight_time_up": 2,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 845.1875,
+   "wait_share": 0.73,
+   "macro_share": {
+    "BLEND": 0.0249,
+    "DISGUISE": 0.0211,
+    "WAIT": 0.73,
+    "STRIKE": 0.1803,
+    "SEARCH": 0.0438
+   },
+   "max_same_macro_run": 61.9062,
+   "max_same_position_run": 91.0625,
+   "mean_first_rival_sight_frame": 283.2,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 22,
+     "draws": 2,
+     "losses": 8,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 10,
+     "draws": 0,
+     "losses": 6,
+     "stalemates": 0
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 23,
+     "draws": 2,
+     "losses": 7,
+     "stalemates": 2
+    },
+    "B": {
+     "n": 32,
+     "wins": 23,
+     "draws": 2,
+     "losses": 7,
+     "stalemates": 2
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 26,
+     "draws": 0,
+     "losses": 6,
+     "stalemates": 0
+    },
+    "second": {
+     "n": 32,
+     "wins": 20,
+     "draws": 4,
+     "losses": 8,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "0": 2,
+    "8": 2
+   },
+   "loss_pairs": {
+    "1": 2,
+    "2": 2,
+    "4": 2,
+    "5": 2,
+    "12": 2,
+    "14": 2,
+    "15": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 100,
+   "n": 64,
+   "W": 50,
+   "D": 10,
+   "L": 4,
+   "stalemates": 10,
+   "stalemate_share": 0.15625,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 4,
+   "aborts": 0,
+   "mean_frames": 1735.5938,
+   "wait_share": 0.0145,
+   "macro_share": {
+    "BLEND": 0.146,
+    "DISGUISE": 0.0034,
+    "WAIT": 0.0145,
+    "FOLLOW": 0.0338,
+    "STRIKE": 0.3714,
+    "FLEE": 0.0015,
+    "CLIMB": 0.235,
+    "SEARCH": 0.1944
+   },
+   "max_same_macro_run": 22.8125,
+   "max_same_position_run": 157.3438,
+   "mean_first_rival_sight_frame": 521.1111,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 22,
+     "draws": 6,
+     "losses": 4,
+     "stalemates": 6
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 25,
+     "draws": 5,
+     "losses": 2,
+     "stalemates": 5
+    },
+    "B": {
+     "n": 32,
+     "wins": 25,
+     "draws": 5,
+     "losses": 2,
+     "stalemates": 5
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 24,
+     "draws": 6,
+     "losses": 2,
+     "stalemates": 6
+    },
+    "second": {
+     "n": 32,
+     "wins": 26,
+     "draws": 4,
+     "losses": 2,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "5": 2,
+    "7": 2,
+    "11": 2,
+    "15": 2
+   },
+   "loss_pairs": {
+    "1": 2,
+    "5": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 125,
+   "n": 64,
+   "W": 52,
+   "D": 6,
+   "L": 6,
+   "stalemates": 6,
+   "stalemate_share": 0.09375,
+   "no_rival_sight_time_up": 4,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 1151.7812,
+   "wait_share": 0.0173,
+   "macro_share": {
+    "BLEND": 0.2759,
+    "DISGUISE": 0.006,
+    "WAIT": 0.0173,
+    "FOLLOW": 0.0376,
+    "STRIKE": 0.2895,
+    "CLIMB": 0.2541,
+    "SEARCH": 0.1195
+   },
+   "max_same_macro_run": 11.4062,
+   "max_same_position_run": 68.1875,
+   "mean_first_rival_sight_frame": 371.1429,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 24,
+     "draws": 4,
+     "losses": 4,
+     "stalemates": 4
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 0,
+     "losses": 2,
+     "stalemates": 0
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 26,
+     "draws": 3,
+     "losses": 3,
+     "stalemates": 3
+    },
+    "B": {
+     "n": 32,
+     "wins": 26,
+     "draws": 3,
+     "losses": 3,
+     "stalemates": 3
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "second": {
+     "n": 32,
+     "wins": 22,
+     "draws": 4,
+     "losses": 6,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "6": 2,
+    "11": 2
+   },
+   "loss_pairs": {
+    "0": 2,
+    "1": 2,
+    "14": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 150,
+   "n": 64,
+   "W": 58,
+   "D": 6,
+   "L": 0,
+   "stalemates": 6,
+   "stalemate_share": 0.09375,
+   "no_rival_sight_time_up": 4,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 1120.9062,
+   "wait_share": 0.0342,
+   "macro_share": {
+    "BLEND": 0.3047,
+    "DISGUISE": 0.0509,
+    "WAIT": 0.0342,
+    "FOLLOW": 0.0596,
+    "STRIKE": 0.3091,
+    "CLIMB": 0.1404,
+    "SEARCH": 0.1011
+   },
+   "max_same_macro_run": 13.3125,
+   "max_same_position_run": 108.0312,
+   "mean_first_rival_sight_frame": 320.5714,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 16,
+     "draws": 0,
+     "losses": 0,
+     "stalemates": 0
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    },
+    "B": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "second": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "8": 2,
+    "11": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 175,
+   "n": 64,
+   "W": 56,
+   "D": 8,
+   "L": 0,
+   "stalemates": 8,
+   "stalemate_share": 0.125,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 1377.9375,
+   "wait_share": 0.4507,
+   "macro_share": {
+    "BLEND": 0.2809,
+    "DISGUISE": 0.0077,
+    "WAIT": 0.4507,
+    "FOLLOW": 0.0211,
+    "STRIKE": 0.2339,
+    "FLEE": 0.0012,
+    "SEARCH": 0.0045
+   },
+   "max_same_macro_run": 56.5625,
+   "max_same_position_run": 133.625,
+   "mean_first_rival_sight_frame": 377.7778,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "B": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "second": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "7": 2,
+    "11": 2,
+    "13": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 200,
+   "n": 64,
+   "W": 50,
+   "D": 12,
+   "L": 2,
+   "stalemates": 12,
+   "stalemate_share": 0.1875,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 6,
+   "aborts": 0,
+   "mean_frames": 1535.4375,
+   "wait_share": 0.3357,
+   "macro_share": {
+    "BLEND": 0.4168,
+    "DISGUISE": 0.0039,
+    "WAIT": 0.3357,
+    "FOLLOW": 0.0188,
+    "STRIKE": 0.2178,
+    "SEARCH": 0.0071
+   },
+   "max_same_macro_run": 56.0,
+   "max_same_position_run": 140.7812,
+   "mean_first_rival_sight_frame": 333.7778,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 24,
+     "draws": 6,
+     "losses": 2,
+     "stalemates": 6
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 25,
+     "draws": 6,
+     "losses": 1,
+     "stalemates": 6
+    },
+    "B": {
+     "n": 32,
+     "wins": 25,
+     "draws": 6,
+     "losses": 1,
+     "stalemates": 6
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 22,
+     "draws": 10,
+     "losses": 0,
+     "stalemates": 10
+    },
+    "second": {
+     "n": 32,
+     "wins": 28,
+     "draws": 2,
+     "losses": 2,
+     "stalemates": 2
+    }
+   },
+   "draw_pairs": {
+    "3": 2,
+    "4": 2,
+    "7": 2,
+    "9": 2,
+    "10": 2,
+    "13": 2
+   },
+   "loss_pairs": {
+    "5": 2
+   },
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 225,
+   "n": 64,
+   "W": 52,
+   "D": 12,
+   "L": 0,
+   "stalemates": 12,
+   "stalemate_share": 0.1875,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 6,
+   "aborts": 0,
+   "mean_frames": 1382.9688,
+   "wait_share": 0.1452,
+   "macro_share": {
+    "BLEND": 0.6647,
+    "DISGUISE": 0.0035,
+    "WAIT": 0.1452,
+    "FOLLOW": 0.0188,
+    "STRIKE": 0.159,
+    "SEARCH": 0.0089
+   },
+   "max_same_macro_run": 46.1875,
+   "max_same_position_run": 122.2812,
+   "mean_first_rival_sight_frame": 296.6667,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 10,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 16,
+     "draws": 0,
+     "losses": 0,
+     "stalemates": 0
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "B": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 24,
+     "draws": 8,
+     "losses": 0,
+     "stalemates": 8
+    },
+    "second": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "1": 2,
+    "3": 2,
+    "4": 2,
+    "9": 2,
+    "10": 2,
+    "11": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 250,
+   "n": 64,
+   "W": 52,
+   "D": 12,
+   "L": 0,
+   "stalemates": 12,
+   "stalemate_share": 0.1875,
+   "no_rival_sight_time_up": 6,
+   "time_up_after_sight": 6,
+   "aborts": 0,
+   "mean_frames": 1358.2188,
+   "wait_share": 0.2607,
+   "macro_share": {
+    "BLEND": 0.5154,
+    "DISGUISE": 0.0038,
+    "WAIT": 0.2607,
+    "FOLLOW": 0.0194,
+    "STRIKE": 0.1852,
+    "SEARCH": 0.0156
+   },
+   "max_same_macro_run": 47.3125,
+   "max_same_position_run": 124.3125,
+   "mean_first_rival_sight_frame": 264.0,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    },
+    "B": {
+     "n": 32,
+     "wins": 26,
+     "draws": 6,
+     "losses": 0,
+     "stalemates": 6
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 24,
+     "draws": 8,
+     "losses": 0,
+     "stalemates": 8
+    },
+    "second": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "1": 2,
+    "3": 2,
+    "4": 2,
+    "9": 2,
+    "11": 2,
+    "12": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 275,
+   "n": 64,
+   "W": 58,
+   "D": 6,
+   "L": 0,
+   "stalemates": 6,
+   "stalemate_share": 0.09375,
+   "no_rival_sight_time_up": 4,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 1158.9062,
+   "wait_share": 0.0026,
+   "macro_share": {
+    "BLEND": 0.5069,
+    "DISGUISE": 0.1781,
+    "WAIT": 0.0026,
+    "FOLLOW": 0.0236,
+    "STRIKE": 0.2659,
+    "CLIMB": 0.0026,
+    "SEARCH": 0.0203
+   },
+   "max_same_macro_run": 34.125,
+   "max_same_position_run": 90.9375,
+   "mean_first_rival_sight_frame": 299.7857,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 14,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    },
+    "B": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "second": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "11": 2,
+    "12": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  },
+  {
+   "update": 300,
+   "n": 64,
+   "W": 58,
+   "D": 6,
+   "L": 0,
+   "stalemates": 6,
+   "stalemate_share": 0.09375,
+   "no_rival_sight_time_up": 4,
+   "time_up_after_sight": 2,
+   "aborts": 0,
+   "mean_frames": 1134.1875,
+   "wait_share": 0.2116,
+   "macro_share": {
+    "BLEND": 0.5296,
+    "DISGUISE": 0.0045,
+    "WAIT": 0.2116,
+    "FOLLOW": 0.0236,
+    "STRIKE": 0.2192,
+    "SEARCH": 0.0115
+   },
+   "max_same_macro_run": 31.2812,
+   "max_same_position_run": 83.5,
+   "mean_first_rival_sight_frame": 313.2857,
+   "by_group": {
+    "ground-ground": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "ground-ledge": {
+     "n": 16,
+     "wins": 12,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    },
+    "ledge-ledge": {
+     "n": 16,
+     "wins": 16,
+     "draws": 0,
+     "losses": 0,
+     "stalemates": 0
+    }
+   },
+   "by_seat": {
+    "A": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    },
+    "B": {
+     "n": 32,
+     "wins": 29,
+     "draws": 3,
+     "losses": 0,
+     "stalemates": 3
+    }
+   },
+   "by_slot": {
+    "first": {
+     "n": 32,
+     "wins": 30,
+     "draws": 2,
+     "losses": 0,
+     "stalemates": 2
+    },
+    "second": {
+     "n": 32,
+     "wins": 28,
+     "draws": 4,
+     "losses": 0,
+     "stalemates": 4
+    }
+   },
+   "draw_pairs": {
+    "4": 2,
+    "9": 2,
+    "11": 2
+   },
+   "loss_pairs": {},
+   "duplicates": {
+    "games": 64,
+    "distinct_combos": 64,
+    "repeated_games": 0,
+    "note": "deterministic repeated evaluation: repeats and re-evaluations at a fixed dev seed are duplicates, not independent evidence"
+   }
+  }
+ ],
+ "loops": {
+  "train_game_ends_total": {
+   "loss": 1129,
+   "win": 2999,
+   "time_up": 1056
+  },
+  "first20_vs_last20": {
+   "wait": [
+    0.18736999999999998,
+    0.085705
+   ],
+   "same_macro_run": [
+    3.615625,
+    29.509375
+   ],
+   "same_pos_run": [
+    49.190625,
+    132.109375
+   ]
+  }
+ },
+ "macro_use_first20": {
+  "BLEND": 0.28312,
+  "CLIMB": 0.23196499999999998,
+  "DISGUISE": 0.00452,
+  "FLEE": 0.020515,
+  "FOLLOW": 0.021310000000000003,
+  "SEARCH": 0.18623499999999998,
+  "STRIKE": 0.06495500000000001,
+  "WAIT": 0.18736999999999998
+ },
+ "macro_use_last20": {
+  "BLEND": 0.6415449999999999,
+  "CLIMB": 0.012105,
+  "DISGUISE": 0.008069999999999999,
+  "FLEE": 3.5e-05,
+  "FOLLOW": 0.020274999999999998,
+  "SEARCH": 0.05144,
+  "STRIKE": 0.180845,
+  "WAIT": 0.085705
+ },
+ "first20_last20_train_win": [
+  0.26522893772893774,
+  0.9108333333333333
+ ],
+ "first20_last20_greedy8": [
+  0.2875,
+  0.975
+ ],
+ "first20_opponent_played": {
+  "baseline": 133,
+  "baseline-disguise": 42,
+  "baseline-weapon": 30,
+  "snapshot": 115
+ },
+ "last20_opponent_played": {
+  "baseline": 66,
+  "snapshot": 183,
+  "baseline-disguise": 44,
+  "baseline-weapon": 27
+ },
+ "first20_baseline_only_train_win": null,
+ "baseline4_only_train_win_first20_last20": [
+  {
+   "wins": 28,
+   "n": 133,
+   "rate": 0.21052631578947367
+  },
+  {
+   "wins": 60,
+   "n": 66,
+   "rate": 0.9090909090909091
+  }
+ ],
+ "baseline4_only_train_win_first20_updates6plus": {
+  "wins": 29,
+  "n": 85,
+  "rate": 0.3411764705882353
+ }
+}
