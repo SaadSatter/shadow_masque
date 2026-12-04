@@ -303,3 +303,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XP Option 1: COMPLETED 368 s (cap 3,600). Record RUN-TR-XP-record.md. IN_QA gate/TR-XP-qa. ML-SD1-3 read-only diagnosis now dispatchable.
 - ML-SD1-3: read-only BLEND diagnosis dispatching (TR-XP execution finished).
 - TR-XP run: Gate 1 ACCEPT WITH NOTES (99d86ec; all counts, hashes, verify reproduced; classification correct; N1 robustness). IN_EVAL gate/TR-XP-eval.
+- TR-XP run: CLOSED (Gate 3). BLOCKED_ON_SAAD: 5 criterion questions + follow-up proposal. Running: ML-SD1-6, ML-SD1-3.
