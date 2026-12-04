@@ -290,3 +290,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XR: Gate 2 ACCEPT WITH NOTES (1ee4769) conditional on F4 (incomplete tables read as definitive) → IN_REPAIR TR-XR-c2 (F4 + F3).
 - TR-1A: CLOSED (Gate 3). Results and next-experiment recommendation BLOCKED_ON_SAAD. Running: TR-XR-c2.
 - TR-XR-c2: SUBMITTED 0301796 (F4 completeness, F3 recorded outcomes). IN_QA gate/TR-XR-c2-qa.
+- TR-XR-c2: Gate 1 ACCEPT (13527f3). IN_EVAL re-check gate/TR-XR-c2-eval.
