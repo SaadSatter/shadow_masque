@@ -57,7 +57,22 @@ def test_verify_passes_and_report_requires_it(weights, rows):
     unread = gvs.build_report(rows, gate, None, require_full=True)
     assert unread["cells"]["S1"]["tuning"]["readable"] is False
     assert "replay not verified" in unread["cells"]["S1"]["tuning"]["reason"]
-    good = gvs.build_report(rows, gate, dict(full, passed=True), require_full=True)
+    # c2 (orchestrator ruling): a partial table is never readable (F4); the readable case needs a complete planned table.
+    partial = gvs.build_report(rows, gate, dict(full, passed=True), require_full=True)
+    assert partial["cells"]["S1"]["tuning"]["readable"] is False
+    assert "incomplete" in partial["cells"]["S1"]["tuning"]["reason"]
+
+
+def test_complete_table_with_passing_verify_is_read(weights, tmp_path, monkeypatch):
+    p, sha = weights
+    c = gvs.tuning_conditions()[:1]
+    monkeypatch.setattr(gvs, "tuning_conditions", lambda: c)
+    net, _ = gvs.load_checkpoint(p, sha)
+    full_rows = gvs.run_games(gvs.plan_games(c), net, tmp_path / "r.jsonl", sha=sha, max_frames=CAP)
+    gate = {"passed": True, "weights_sha256": sha}
+    ids = sorted(r["game_id"] for r in gvs.replay_set(full_rows))
+    ok = {"passed": True, "weights_sha256": sha, "verified_game_ids": ids}
+    good = gvs.build_report(full_rows, gate, ok, require_full=True)
     assert good["cells"]["S1"]["tuning"].get("readable") is not False
 
 

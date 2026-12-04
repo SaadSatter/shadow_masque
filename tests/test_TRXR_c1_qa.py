@@ -66,7 +66,6 @@ def test_appended_row_after_verify_is_unreadable(weights, rows):
     assert gvs.build_report(rows + [extra], gate, full, require_full=True)["cells"]["S1"]["tuning"]["readable"] is False
 
 
-@pytest.mark.xfail(strict=True, reason="F3: verify compares state_hash/trace_sha only, not the row result")
 def test_verify_detects_edited_result_field(weights, rows):
     """F3: a row whose recorded result was edited (state_hash/trace_sha untouched) must fail verification."""
     p, sha = weights
@@ -77,7 +76,6 @@ def test_verify_detects_edited_result_field(weights, rows):
     assert full["failed"], "edited result field not detected by verify (replay compares hashes only)"
 
 
-@pytest.mark.xfail(strict=True, reason="F3: verify compares state_hash/trace_sha only, not the row result")
 def test_edited_outcome_of_non_member_sampled_row_is_not_read(weights, rows):
     """F3: an edited sampled outcome (here an aborted replay-set row turned into a win) is read after verify passes."""
     p, sha = weights
