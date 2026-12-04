@@ -292,3 +292,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XR-c2: SUBMITTED 0301796 (F4 completeness, F3 recorded outcomes). IN_QA gate/TR-XR-c2-qa.
 - TR-XR-c2: Gate 1 ACCEPT (13527f3). IN_EVAL re-check gate/TR-XR-c2-eval.
 - #207: TR-XR merge authorised after Gate 3; SD-1 stalemate diagnosis dispatching (ml-agent); sampled inference approved for Option 1 — execution package (command, checkpoint SHA, projected runtime) to Saad before any run.
+- TR-XR: CLOSED (Gate 3), PR #44 merged → experiment/scroll d0c6b86 (#207). TR-XP execution package dispatching (gate + projection only). SD-1 running.
