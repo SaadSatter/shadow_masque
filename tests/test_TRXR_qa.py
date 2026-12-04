@@ -104,7 +104,6 @@ def test_outcome_rows_section_8(gd, sd, gl, sl, expect):
     assert gvs.classify_cell(gd, sd, gl, sl).startswith(expect)
 
 
-@pytest.mark.xfail(strict=True, reason="F1: result rows carry no weights SHA, so a resumed file can mix checkpoints")
 def test_rows_record_checkpoint_identity(weights, tmp_path):
     p, sha = weights
     net, _ = gvs.load_checkpoint(p, sha)
