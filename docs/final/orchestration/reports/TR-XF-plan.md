@@ -164,10 +164,20 @@ reason, status and fallback counts) are the same.
 
 ```
 uv run --extra train --group dev pytest -q tests/test_TRXF_harness.py tests/test_TRXR_runner.py
-65 passed, 1 failed (before the arithmetic fix in my own test)
+(an arithmetic slip in my own test was fixed before the final run below)
 uv run --extra train --group dev pytest -q tests/test_TRXF_harness.py
 17 passed in 2.24s
-FULL_SUITE_PLACEHOLDER
+uv run --extra train --group dev pytest -q        (clean tree, at 0d946ea)
+5 failed, 3022 passed, 86 skipped, 5 xfailed, 20 warnings in 594.93s (0:09:54)
+```
+
+The 5 failures are all in `tests/test_t38_rig_key.py` and fail with `ModuleNotFoundError: No module
+named 'pygame'` (I ran without the `play` extra). They do not touch this change; I did not run them at
+the base with pygame installed. An earlier run on an uncommitted tree also failed
+`test_a_real_heldout_run_is_claimed_once_per_frozen_policy` because it refuses a dirty tree; it passes
+on the clean tree.
+
+```
 ```
 
 ## Findings
