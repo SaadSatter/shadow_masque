@@ -41,7 +41,7 @@ The rows below the line "SD-1 entries" use the labels observed / demonstrated ca
 ### ML-SD1-2: a WAIT lock is a fixed point of the greedy policy
 
 - **Demonstrated weakness (observed).** In 3 of 80 distinct baseline-4 games (`T:p11l` seat A and B, `V7-5` seat A) the learner answers WAIT at every decision for the whole game (600 of 600 picks, one cell, 0 inputs other than WAIT). Checkpoint against itself: 9 of 40 games all-WAIT for the whole game, 6 more in the last 600 frames.
-- **Evidence.** Report §4.2. `sd1_fixedpoint.json`: in `T:p11l:A:b4` the policy saw 1 distinct 251-feature input vector in 500 consecutive picks and chose WAIT each time. The median top probability in the draw games' last 600 frames is about 0.5 (`sd1_summary.json` `logits`).
+- **Evidence.** Report §4.2. `sd1_fixedpoint.json`: in `T:p11l:A:b4` the policy saw 1 distinct 251-feature input vector in 500 consecutive picks and chose WAIT each time. The median top probability in the draw games' last 600 frames is 0.571 (`sd1_summary.json` `logits`).
 - **Demonstrated cause.** Same input vector, deterministic net, same argmax. The input stays the same because nothing moves and the only history features (`last_macro`, status, figure tracks) are unchanged.
 - **Intervention.** History the policy can use to leave the lock: an observation feature for time without sighting or without change (CQ-1); or entropy kept above a floor in training so that sampled play is not near-greedy; or sampled inference (no retraining).
 - **Retraining required.** Yes for the observation feature and the entropy floor; no for sampling.
