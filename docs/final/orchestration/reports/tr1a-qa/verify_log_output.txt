@@ -1,0 +1,28 @@
+rows 324 updates 1 324
+episodes 842400 steps 51172755
+fallbacks 0 policy_errors 0
+opponent_sampled {'baseline': 1301, 'baseline-disguise': 766, 'baseline-weapon': 466, 'snapshot': 2651} 5184
+opponent_mix {'baseline': 1348, 'baseline-disguise': 766, 'baseline-weapon': 466, 'snapshot': 2604} 5184
+substituted {'snapshot': 47} updates with sub [1, 2, 3, 4, 5]
+pool sizes first nonzero update 6 max pool 6
+played mix updates 1-5 {'baseline': 64, 'snapshot': 0, 'baseline-disguise': 7, 'baseline-weapon': 9}
+played mix updates 6+ {'baseline': 1284, 'snapshot': 2604, 'baseline-disguise': 759, 'baseline-weapon': 457} 5104
+per-opponent n,W,D,L {'baseline': [1348, 1047, 46, 255], 'baseline-disguise': [766, 631, 18, 117], 'baseline-weapon': [466, 372, 16, 78], 'snapshot': [2604, 949, 976, 679]}
+ends {'loss': 1129, 'win': 2999, 'time_up': 1056}
+all-opponent no_rival_sight_time_up 274 time_up_after_sight 782
+first20 0.26522893772893774 last20 0.9108333333333333
+broad 25 42 6 16 stale 6 nosight 6 after 0 aborts 0
+broad 50 48 8 8 stale 8 nosight 8 after 0 aborts 0
+broad 75 46 4 14 stale 4 nosight 2 after 2 aborts 0
+broad 100 50 10 4 stale 10 nosight 6 after 4 aborts 0
+broad 125 52 6 6 stale 6 nosight 4 after 2 aborts 0
+broad 150 58 6 0 stale 6 nosight 4 after 2 aborts 0
+broad 175 56 8 0 stale 8 nosight 6 after 2 aborts 0
+broad 200 50 12 2 stale 12 nosight 6 after 6 aborts 0
+broad 225 52 12 0 stale 12 nosight 6 after 6 aborts 0
+broad 250 52 12 0 stale 12 nosight 6 after 6 aborts 0
+broad 275 58 6 0 stale 6 nosight 4 after 2 aborts 0
+broad 300 58 6 0 stale 6 nosight 4 after 2 aborts 0
+slow >40s 13 [(32, 604.6), (44, 402.7), (57, 95.8), (70, 79.4), (84, 99.5), (95, 759.9), (125, 384.3), (192, 182.5), (250, 246.1), (260, 44.2), (261, 42.3), (267, 71.9), (273, 47.7)] sum 3060.9
+final elapsed 5101.0
+others mean 6.56
