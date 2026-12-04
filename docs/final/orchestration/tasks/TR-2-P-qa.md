@@ -1,0 +1,3 @@
+# TR-2-P-qa: Gate 1 on the iteration-2 proposal (qa; #210)
+
+handoff_id: HO-TR-2-P-qa · Verify `ml/TR-2-P` at 9dfa68c: `proposals/TR-2-intervention.md`, `reports/TR-2-P-ml-agent.md`, `reports/tr2p/*`. Check: every number traces to a file@sha or reproduces (re-run `lurk_check.py` and `lurk_sampled.py`, each about 1 min; confirm W/D/L tables); the three #210 interventions evaluated separately; the four #210 investigation questions answered with evidence vs hypothesis labelled; all 14 #210 readiness items present; criteria consistent with #210 units and thresholds and labelled post-hoc; no code outside reports/tr2p, no training, no H7. Report `reports/TR-2-P-qa.md` on branch `gate/TR-2-P-qa`; commit, push.
