@@ -482,6 +482,39 @@ def _headline(g_rows, s_rows) -> dict:
                            Fraction(g_loss, ng) if ng else Fraction(0), Fraction(s_loss, ns) if ns else Fraction(0))}
 
 
+def _table_conditions(table: str) -> list[Condition]:
+    return tuning_conditions() if table == "tuning" else validation_conditions()
+
+
+def completeness(rows, tables=None) -> dict:
+    """F4: per table that has any rows, compare the recorded `game_id`s with `plan_games` for that
+    table. `{table: {"planned": N, "have": n, "missing": [...], "per_arm": {arm: (n, N)}}}`. A table
+    with no rows is "not run" and is not listed. Rows outside the plan do not count towards `have`."""
+    out: dict = {}
+    for table in tables or TABLES:
+        trs = [r for r in rows if r.get("table") == table]
+        if not trs:
+            continue
+        planned = plan_games(_table_conditions(table))
+        want = {g.gid: g.arm for g in planned}
+        got = {r["game_id"] for r in trs}
+        per_arm = {a: (sum(1 for k, v in want.items() if v == a and k in got),
+                       sum(1 for v in want.values() if v == a)) for a in ARMS}
+        out[table] = {"planned": len(want), "have": sum(1 for k in want if k in got),
+                      "missing": sorted(k for k in want if k not in got), "per_arm": per_arm}
+    return out
+
+
+def _incomplete(comp: dict, table: str, arm: str | None = None) -> str | None:
+    c = comp.get(table)
+    if not c or not c["missing"]:
+        return None
+    if arm is not None:
+        n, N = c["per_arm"][arm]
+        return f"Unreadable: incomplete ({n} of {N} planned {arm} games; table {c['have']} of {c['planned']})"
+    return f"Unreadable: incomplete ({c['have']} of {c['planned']} planned games)"
+
+
 def full_replay_ok(rows, gate, full) -> tuple[bool, str]:
     """F2: is `full` (replay-full.json) a passing verification of every member of `replay_set(rows)`
     for the same weights SHA as the gate and the rows?"""
@@ -512,12 +545,16 @@ def build_report(rows, gate, full=None, require_full: bool = False) -> dict:
     by: dict = defaultdict(list)
     for r in rows:
         by[(r["arm"], r["table"])].append(r)
+    comp = completeness(rows) if require_full else {}
     cells: dict = {}
     for arm in ARMS:
         cells[arm] = {}
         for table in TABLES:
             rs = by.get((arm, table), [])
-            if arm in SAMPLED_ARMS and not gate_ok:
+            inc = _incomplete(comp, table, arm)
+            if inc and (arm == "G" or gate_ok):
+                cells[arm][table] = {"readable": False, "reason": inc, "incomplete": True}
+            elif arm in SAMPLED_ARMS and not gate_ok:
                 cells[arm][table] = {"readable": False, "reason": why}
             else:
                 cells[arm][table] = _cell(rs) if rs else {"n_games": 0, "note": "no rows"}
@@ -526,8 +563,12 @@ def build_report(rows, gate, full=None, require_full: bool = False) -> dict:
     for arm in SAMPLED_ARMS:
         headline[arm], outcome_rows[arm] = {}, {}
         for table in TABLES:
+            inc = _incomplete(comp, table)
             if not gate_ok:
                 outcome_rows[arm][table] = {"recorded_as": f"Unreadable: {why}; sampled rows not read."}
+                continue
+            if inc:
+                outcome_rows[arm][table] = {"recorded_as": f"{inc}; rows not read, no outcome row."}
                 continue
             g_rows, s_rows = by.get(("G", table), []), by.get((arm, table), [])
             if not g_rows or not s_rows:
@@ -546,6 +587,8 @@ def build_report(rows, gate, full=None, require_full: bool = False) -> dict:
             "fallbacks": fallback_table(rows), "labels": dict(LABELS),
             "gate": None if gate is None else {"passed": gate_ok, "failed": gate.get("failed", []),
                                                "full_replay_required": require_full},
+            "completeness": {t: {k: v for k, v in c.items() if k != "missing"} | {"n_missing": len(c["missing"])}
+                             for t, c in comp.items()},
             "cross_cell_note": "Reported as observed, per cell. No recommendation, and no summary across cells.",
             "wording": "Greedy stays the default and the only deployed and H7 mode. Exploratory and descriptive."}
 
@@ -557,6 +600,9 @@ def format_report(rep: dict) -> str:
         L.append(f"== {table} table ({rep['labels'][table]}) ==")
         for arm in ARMS:
             c = rep["cells"][arm][table]
+            if c.get("incomplete"):
+                L.append(f"  {arm}: {c['reason']}; rows not read")
+                continue
             if c.get("readable") is False:
                 L.append(f"  {arm}: replay not verified ({c['reason']}); rows not read")
                 continue
@@ -721,11 +767,17 @@ def _fresh_digest_gids(weights, sha, gids, max_frames, hashseed) -> dict:
     return json.loads(p.stdout.strip().splitlines()[-1])
 
 
+_RECORDED = ("result", "reason", "status", "fallbacks", "sampler_fallbacks", "policy_errors")
+
+
 def verify_replay_set(weights, sha: str, rows, max_frames: int | None = None, fresh_process: bool = True,
-                      games_lookup=None) -> dict:
+                      games_lookup=None, require_complete: bool = False) -> dict:
     """Replay `replay_set(rows)` in this process, in two fresh processes (PYTHONHASHSEED 1 and 2),
     and without the policy (`runner_replay`), comparing each against the recorded `state_hash` and
-    `trace_sha`. Passes only if every member passes; a skipped item is not a pass."""
+    `trace_sha`, and (F3) the recorded result, reason, status and fallback counts against the replay.
+    With `require_complete` (the `verify` CLI) every table that has rows must hold exactly its planned
+    set (F4). Passes only if every member passes; a skipped item is not a pass. Outcomes of rows
+    outside the replay set are as recorded and are not re-derived."""
     net, sha = load_checkpoint(weights, sha)
     lookup = games_lookup or {g.gid: g for g in plan_games(all_conditions())}
     members = replay_set(rows)
@@ -733,14 +785,21 @@ def verify_replay_set(weights, sha: str, rows, max_frames: int | None = None, fr
     wrong = sorted(r["game_id"] for r in members if r.get("weights_sha256") != sha)
     unknown = sorted(r["game_id"] for r in members if r["game_id"] not in lookup)
     items["rows_checkpoint"] = {"passed": not wrong and not unknown, "mismatches": wrong, "unknown": unknown}
+    if require_complete:
+        comp = completeness(rows)
+        items["rows_complete"] = {"passed": bool(comp) and all(not c["missing"] for c in comp.values()),
+                                  "tables": {t: {"have": c["have"], "planned": c["planned"],
+                                                 "missing_sample": c["missing"][:10]} for t, c in comp.items()}}
     members = [r for r in members if r["game_id"] in lookup]
     want = {r["game_id"]: [r["state_hash"], r["trace_sha"]] for r in members}
-    bad_same, bad_nopol = [], []
+    bad_same, bad_nopol, bad_rec = [], [], []
     for r in members:
         g = lookup[r["game_id"]]
         again = play_game(g, net, sha=sha, max_frames=max_frames, keep_result=True)
         if [again["state_hash"], again["trace_sha"]] != want[g.gid]:
             bad_same.append(g.gid)
+        if any(again.get(k) != r.get(k) for k in _RECORDED):
+            bad_rec.append(g.gid)
         if again["result"] == "aborted" and again["status"] != "aborted:max_frames":
             bad_nopol.append(g.gid)
             continue
@@ -748,6 +807,7 @@ def verify_replay_set(weights, sha: str, rows, max_frames: int | None = None, fr
         if digest(got) != r["state_hash"]:
             bad_nopol.append(g.gid)
     items["same_process"] = {"passed": not bad_same, "mismatches": bad_same}
+    items["recorded_outcome"] = {"passed": not bad_rec, "mismatches": bad_rec, "fields": list(_RECORDED)}
     items["replay_without_policy"] = {"passed": not bad_nopol, "mismatches": bad_nopol}
     if fresh_process and want:
         try:
@@ -935,7 +995,8 @@ def _main(a) -> int:
         rows = load_rows(out / "rows-tuning.jsonl") + load_rows(out / "rows-validation.jsonl")
         if not rows:
             raise RefusedError("no result rows to verify")
-        full = verify_replay_set(a.weights, a.sha256, rows, a.max_frames, not a.no_fresh_process)
+        full = verify_replay_set(a.weights, a.sha256, rows, a.max_frames, not a.no_fresh_process,
+                                 require_complete=True)
         (out / "replay-full.json").write_text(json.dumps(full, indent=1))
         print(json.dumps({k: full[k] for k in ("passed", "failed", "skipped", "n_replayed")}))
         return 0 if full["passed"] else 1
