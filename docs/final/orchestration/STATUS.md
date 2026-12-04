@@ -304,3 +304,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - ML-SD1-3: read-only BLEND diagnosis dispatching (TR-XP execution finished).
 - TR-XP run: Gate 1 ACCEPT WITH NOTES (99d86ec; all counts, hashes, verify reproduced; classification correct; N1 robustness). IN_EVAL gate/TR-XP-eval.
 - TR-XP run: CLOSED (Gate 3). BLOCKED_ON_SAAD: 5 criterion questions + follow-up proposal. Running: ML-SD1-6, ML-SD1-3.
+- ML-SD1-6: SUBMITTED a3a9dc0 (PR #45; 10/10 replay on non-learning harness; worker full suite 3384 passed). IN_QA gate/ML-SD1-6-qa.
