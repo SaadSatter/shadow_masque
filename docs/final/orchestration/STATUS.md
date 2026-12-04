@@ -300,3 +300,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - SD-1-r1: docs revision ef65746 on ml/SD-1 (fast-forward, docs-only, checked by orchestrator). Note: proposed ML-SD1-1 threshold (≥20 sampled games per draw start per arm) exceeds Option 1 scope (16 seeds per condition) — thresholds are proposals pending Saad; Option 1 settings unchanged.
 - #208 recorded. TR-XP: load 3.4 (10 CPUs), SD-1 work finished; starting Option 1 with 3,600 s combined cap. ML-SD1-6 dispatching (targeted tests only while TR-XP runs). ML-SD1-3 diagnosis queued until TR-XP ends. Consolidated TR-1 report: orchestrator assembling.
 - TR-XP tuning table complete: rows-tuning.jsonl SHA-256 559ce41713a353b43f953049a4e391b8cc4f4f737f1a87ef66d29b12dfb491e4 (committed before the V7 run, #208).
+- TR-XP Option 1: COMPLETED 368 s (cap 3,600). Record RUN-TR-XP-record.md. IN_QA gate/TR-XP-qa. ML-SD1-3 read-only diagnosis now dispatchable.
