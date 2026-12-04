@@ -287,3 +287,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-1A: SUBMITTED ml/TR-1A d007e7c (training report). IN_QA gate/TR-1A-qa (artifact integrity + completion checks).
 - TR-XR-c1: Gate 1 ACCEPT WITH NOTES (6179260; F3 verify ignores result, F4 no completeness check). IN_EVAL gate/TR-XR-eval.
 - TR-1A: Gate 1 ACCEPT WITH NOTES (c156280; all hashes and numbers reproduce). IN_EVAL gate/TR-1A-eval.
+- TR-XR: Gate 2 ACCEPT WITH NOTES (1ee4769) conditional on F4 (incomplete tables read as definitive) → IN_REPAIR TR-XR-c2 (F4 + F3).
