@@ -307,3 +307,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - ML-SD1-6: SUBMITTED a3a9dc0 (PR #45; 10/10 replay on non-learning harness; worker full suite 3384 passed). IN_QA gate/ML-SD1-6-qa.
 - ML-SD1-6: Gate 1 ACCEPT WITH NOTES (9c3451b; equivalence, 24/24 replay, tamper probes; QA-1 seed not tamper-evident; N-1 default-on unrecorded; N-2 storage uncapped). IN_EVAL.
 - ML-SD1-3: SUBMITTED 21322d3 (BLEND loop = macro-executor turn-phase/cadence interaction; options 0/A/B/C/D proposed, none implemented). IN_QA gate/ML-SD1-3-qa.
+- ML-SD1-3: Gate 1 ACCEPT WITH NOTES (dea51e2; mechanism, separator, size reproduced; script-only probe: loop gone, draws remain). IN_EVAL.
