@@ -7,5 +7,5 @@
 - Aborts 0 in every arm (E1 readings coincide).
 - Criterion (a), post-hoc, seat-equal: p04f G 1.0 / S1 0.859 / S05 1.0; p11l 1.0 / 0.594 / 0.875; V7-1 0.5 / 0.203 (pass) / 0.297; V7-5 0.5 / 0.078 (pass) / 0.359. Starts passing S1 2, S05 0; need 3 of 4: NOT MET for both arms (S1 primary).
 - Criterion (b): S1 newly failing p07f, p08l, p10l of 35; S05 V7-3, p07f of 35.
-- Cost: collateral win rate greedy 0.986, S1 0.959 (38 sampled losses), S05 0.970 (25).
+- Cost: collateral win rate greedy 0.986, S1 0.959, S05 0.970. Sampled losses: all starts 38 (S1) and 25 (S05); collateral only 30 and 19 (QA d757a3d). V7-6 excluded from (b): greedy lost its single seat-B game (E5).
 - Interpretation review (QA recompute, Evaluation Specialist) not yet run.
