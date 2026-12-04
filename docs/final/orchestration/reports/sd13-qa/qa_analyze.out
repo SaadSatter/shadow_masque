@@ -1,0 +1,18 @@
+identical 248
+learner BLEND eps 2617 scripted 90
+ends learner Counter({'done': 1179, 'replaced': 920, 'timeout': 518})
+turn-phase reached by end Counter({('done', True): 1179, ('replaced', True): 572, ('timeout', True): 518, ('replaced', False): 348})
+separator: (end, issue_mf) for eps reaching turn [(('done', 2), 521), (('done', 4), 658), (('replaced', 2), 8), (('replaced', 4), 428), (('replaced', 6), 136), (('timeout', 6), 518)]
+timeouts 518 decisions inside 21238 turn decisions 18931 lr turned 18413 flips 18413 turned_seen 0
+games w/ learner timeout 73 of 248
+scripted ends Counter({'replaced': 84, 'done': 6}) by opp Counter({('dis', 'replaced'): 50, ('b4', 'replaced'): 18, ('wpn', 'replaced'): 16, ('dis', 'done'): 6})
+b4 games 80 with timeout 17
+distinct b4 starts (pair,start) 40 with timeout 9
+distinct b4 starts ignoring seat, by start label only 40 with timeout 9
+b4 draws with timeout (id, frames in timeout eps, BLEND eps, timeouts) [('T:p04f:A:b4', 2952, 17, 12), ('T:p04f:B:b4', 2952, 17, 12), ('V:V7-1:B:b4', 2952, 17, 12)]
+all b4 draws ['T:p04f:A:b4', 'T:p04f:B:b4', 'T:p11l:A:b4', 'T:p11l:B:b4', 'V:V7-1:B:b4', 'V:V7-5:A:b4']
+post-issue decisions in timeouts 18413 of which last_result turned 18413 consecutive pairs 17895 facing flips 17895
+post-issue excl. final (timeout) decision: 17895
+steps mod 3 x end [((0, 'done'), 189), ((0, 'replaced'), 234), ((0, 'timeout'), 484), ((1, 'done'), 488), ((1, 'replaced'), 631), ((2, 'done'), 502), ((2, 'replaced'), 55), ((2, 'timeout'), 34)]
+walk-only replaced (no issue): 348
+turn issued then replaced before any later decision: 436

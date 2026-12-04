@@ -1,0 +1,38 @@
+T:p03l:A:b4 won:A 1611 kid=(room,row,col,posture,facing)
+   60 kid=(5, 2, 7, 'standing', 1)   | DECISION DISGUISE n=4 phase walk>walk me.motion=(waited,4) last_result=took_uniform facing=right -> WAIT [done None]
+   61 kid=(5, 2, 7, 'standing', 1)
+   62 kid=(5, 2, 7, 'standing', 1)
+   63 kid=(5, 2, 7, 'standing', 1)
+   64 kid=(5, 2, 7, 'standing', 1)
+   65 kid=(5, 2, 7, 'standing', 1)
+   66 kid=(5, 2, 7, 'standing', 1)   | DECISION BLEND n=1 phase walk>walk me.motion=(waited,4) last_result=waited facing=right -> STEP_RIGHT [running None]
+   67 kid=(5, 2, 7, 'standing', 1)
+   68 kid=(5, 2, 7, 'standing', 1)
+   69 kid=(5, 2, 7, 'standing', 1)
+   70 kid=(5, 2, 7, 'standing', 1)
+   71 kid=(5, 2, 7, 'standing', 1)
+   72 kid=(5, 2, 7, 'standing', 1)   | DECISION BLEND n=2 phase walk>pause me.motion=(moved,4) last_result=waited facing=right -> WAIT [running None]
+   73 kid=(5, 2, 7, 'standing', 1)
+   74 kid=(5, 2, 7, 'standing', 1)
+   75 kid=(5, 2, 7, 'standing', 1)
+   76 kid=(5, 2, 7, 'standing', 1)
+   77 kid=(5, 2, 8, 'standing', 1)
+   78 kid=(5, 2, 8, 'standing', 1)   | DECISION BLEND n=3 phase pause>pause me.motion=(waited,2) last_result=moved facing=right -> WAIT [running None]
+   79 kid=(5, 2, 8, 'standing', 1)
+   80 kid=(5, 2, 8, 'standing', 1)
+   81 kid=(5, 2, 8, 'standing', 1)
+   82 kid=(5, 2, 8, 'standing', 1)
+   83 kid=(5, 2, 8, 'standing', 1)
+   84 kid=(5, 2, 8, 'standing', 1)   | DECISION BLEND n=4 phase pause>turn me.motion=(waited,2) last_result=waited facing=right -> LEFT [running None]
+   85 kid=(5, 2, 8, 'standing', 1)
+   86 kid=(5, 2, 8, 'standing', 1)
+   87 kid=(5, 2, 8, 'standing', 1)
+   88 kid=(5, 2, 8, 'standing', 1)
+   89 kid=(5, 2, 8, 'standing', -1)
+   90 kid=(5, 2, 8, 'standing', -1)   | DECISION BLEND n=5 phase turn>turn me.motion=(turned,2) last_result=waited facing=left -> WAIT [done leg_done]
+   91 kid=(5, 2, 8, 'standing', -1)
+   92 kid=(5, 2, 8, 'standing', -1)
+   93 kid=(5, 2, 8, 'standing', -1)
+   94 kid=(5, 2, 8, 'standing', -1)
+   95 kid=(5, 2, 8, 'standing', -1)
+   96 kid=(5, 2, 8, 'standing', -1)   | DECISION BLEND n=1 phase walk>walk me.motion=(waited,4) last_result=turned facing=left -> STEP_LEFT [running None]

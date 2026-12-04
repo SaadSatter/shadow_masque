@@ -1,0 +1,50 @@
+T:p04f:A:b4 draw:time_up 3600 kid=(room,row,col,posture,facing)
+ 3084 kid=(2, 2, 9, 'standing', -1)   | DECISION WAIT n=1 phase walk>walk me.motion=(moved,8) last_result=moved facing=left -> WAIT [done None]
+ 3085 kid=(2, 2, 8, 'standing', -1)
+ 3086 kid=(2, 2, 8, 'standing', -1)
+ 3087 kid=(2, 2, 8, 'standing', -1)
+ 3088 kid=(2, 2, 8, 'standing', -1)
+ 3089 kid=(2, 2, 8, 'standing', -1)
+ 3090 kid=(2, 2, 8, 'standing', -1)   | DECISION BLEND n=1 phase walk>pause me.motion=(waited,6) last_result=moved facing=left -> WAIT [running None]
+ 3091 kid=(2, 2, 8, 'standing', -1)
+ 3092 kid=(2, 2, 8, 'standing', -1)
+ 3093 kid=(2, 2, 8, 'standing', -1)
+ 3094 kid=(2, 2, 8, 'standing', -1)
+ 3095 kid=(2, 2, 8, 'standing', -1)
+ 3096 kid=(2, 2, 8, 'standing', -1)   | DECISION BLEND n=2 phase pause>turn me.motion=(waited,6) last_result=waited facing=left -> RIGHT [running None]
+ 3097 kid=(2, 2, 8, 'standing', 1)
+ 3098 kid=(2, 2, 8, 'standing', 1)
+ 3099 kid=(2, 2, 8, 'standing', 1)
+ 3100 kid=(2, 2, 8, 'standing', 1)
+ 3101 kid=(2, 2, 8, 'standing', 1)
+ 3102 kid=(2, 2, 8, 'standing', 1)   | DECISION BLEND n=3 phase turn>turn me.motion=(None,None) last_result=turned facing=right -> LEFT [running None]
+ 3103 kid=(2, 2, 8, 'standing', -1)
+ 3104 kid=(2, 2, 8, 'standing', -1)
+ 3105 kid=(2, 2, 8, 'standing', -1)
+ 3106 kid=(2, 2, 8, 'standing', -1)
+ 3107 kid=(2, 2, 8, 'standing', -1)
+ 3108 kid=(2, 2, 8, 'standing', -1)   | DECISION BLEND n=4 phase turn>turn me.motion=(None,None) last_result=turned facing=left -> RIGHT [running None]
+ 3109 kid=(2, 2, 8, 'standing', 1)
+ 3110 kid=(2, 2, 8, 'standing', 1)
+ 3111 kid=(2, 2, 8, 'standing', 1)
+ 3112 kid=(2, 2, 8, 'standing', 1)
+ 3113 kid=(2, 2, 8, 'standing', 1)
+ 3114 kid=(2, 2, 8, 'standing', 1)   | DECISION BLEND n=5 phase turn>turn me.motion=(None,None) last_result=turned facing=right -> LEFT [running None]
+ 3115 kid=(2, 2, 8, 'standing', -1)
+ 3116 kid=(2, 2, 8, 'standing', -1)
+ 3117 kid=(2, 2, 8, 'standing', -1)
+ 3118 kid=(2, 2, 8, 'standing', -1)
+ 3119 kid=(2, 2, 8, 'standing', -1)
+ 3120 kid=(2, 2, 8, 'standing', -1)   | DECISION BLEND n=6 phase turn>turn me.motion=(None,None) last_result=turned facing=left -> RIGHT [running None]
+ 3121 kid=(2, 2, 8, 'standing', 1)
+ 3122 kid=(2, 2, 8, 'standing', 1)
+ 3123 kid=(2, 2, 8, 'standing', 1)
+ 3124 kid=(2, 2, 8, 'standing', 1)
+ 3125 kid=(2, 2, 8, 'standing', 1)
+ 3126 kid=(2, 2, 8, 'standing', 1)   | DECISION BLEND n=7 phase turn>turn me.motion=(None,None) last_result=turned facing=right -> LEFT [running None]
+ 3127 kid=(2, 2, 8, 'standing', -1)
+ 3128 kid=(2, 2, 8, 'standing', -1)
+ 3129 kid=(2, 2, 8, 'standing', -1)
+ 3130 kid=(2, 2, 8, 'standing', -1)
+ 3131 kid=(2, 2, 8, 'standing', -1)
+ 3132 kid=(2, 2, 8, 'standing', -1)   | DECISION BLEND n=8 phase turn>turn me.motion=(None,None) last_result=turned facing=left -> RIGHT [running None]
