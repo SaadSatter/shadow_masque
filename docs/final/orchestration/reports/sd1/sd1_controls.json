@@ -1,0 +1,113 @@
+{
+ "seconds": 6.7,
+ "rows": [
+  {
+   "id": "T:p04f:A:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "win",
+   "reason": "won:A",
+   "frames": 123,
+   "min_dist": 1,
+   "state_hash": "4a8e0731024bcd5400d4aeef59025386bb1d11f04c1f9dc4260fd00c126a67a6"
+  },
+  {
+   "id": "T:p04f:A:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 12,
+   "state_hash": "0566af9c62d117ce4c56f4b551d13e74c298443a7e218ccec0ec155d66611258"
+  },
+  {
+   "id": "T:p04f:B:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "win",
+   "reason": "won:B",
+   "frames": 123,
+   "min_dist": 1,
+   "state_hash": "92c418a7bf4549a97b482dfb45d5f3693fa8887103877d4be990ef3de2a2f58d"
+  },
+  {
+   "id": "T:p04f:B:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 12,
+   "state_hash": "112ffcefc663965f9267741d3d0404c36f5a3a4e0d16c8400e7c3192fe3424d1"
+  },
+  {
+   "id": "T:p11l:A:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "win",
+   "reason": "won:A",
+   "frames": 183,
+   "min_dist": 1,
+   "state_hash": "aaac43b4e2055cc7eb632d2ff75b09c9f90633abbfcc1a5ccd9ae6216f1f92f5"
+  },
+  {
+   "id": "T:p11l:A:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 27,
+   "state_hash": "b46d4e03b95a9866bf8cb920a0047707e64f45091b62f73a73ea5e13a0689c6e"
+  },
+  {
+   "id": "T:p11l:B:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "win",
+   "reason": "won:B",
+   "frames": 183,
+   "min_dist": 1,
+   "state_hash": "787c711fe8d7d937dff69ab05726d0636d184aaf199ff4c56917f56ef6f30c7b"
+  },
+  {
+   "id": "T:p11l:B:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 27,
+   "state_hash": "81c4b772036cd711894481428df978e78715e34720a8fceb40a0e6e830282475"
+  },
+  {
+   "id": "V:V7-1:B:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "win",
+   "reason": "won:B",
+   "frames": 381,
+   "min_dist": 1,
+   "state_hash": "ded924dcae232e56a9eb617865d752ff3add4e226025dc59e4e4c804164c6ae4"
+  },
+  {
+   "id": "V:V7-1:B:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 16,
+   "state_hash": "6569904592f3ad51ae624129ba06e8852daf31b232e78253990c49ac4408c034"
+  },
+  {
+   "id": "V:V7-5:A:b4",
+   "control": "C1_baseline_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 1,
+   "state_hash": "83e950da706fdaaf2752c773e2aade73bbb3c5c7fc0e31996502a01a7470a1a1"
+  },
+  {
+   "id": "V:V7-5:A:b4",
+   "control": "C2_waitonly_vs_baseline",
+   "result": "draw",
+   "reason": "draw:time_up",
+   "frames": 3600,
+   "min_dist": 14,
+   "state_hash": "24c4424ffa87f1ee58e88aa87e0f08929a4674a9ec2ee9e5882dae1f52eb531c"
+  }
+ ]
+}

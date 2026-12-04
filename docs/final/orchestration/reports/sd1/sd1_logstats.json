@@ -1,0 +1,341 @@
+{
+ "updates": 324,
+ "totals_by_opponent": {
+  "baseline": {
+   "n": 1348,
+   "wins": 1047,
+   "draws": 46,
+   "losses": 255,
+   "no_rival_sight_time_up": 25,
+   "time_up_after_sight": 21,
+   "stalemates": 46,
+   "aborts": 0
+  },
+  "baseline-disguise": {
+   "n": 766,
+   "wins": 631,
+   "draws": 18,
+   "losses": 117,
+   "no_rival_sight_time_up": 10,
+   "time_up_after_sight": 8,
+   "stalemates": 18,
+   "aborts": 0
+  },
+  "baseline-weapon": {
+   "n": 466,
+   "wins": 372,
+   "draws": 16,
+   "losses": 78,
+   "no_rival_sight_time_up": 7,
+   "time_up_after_sight": 9,
+   "stalemates": 16,
+   "aborts": 0
+  },
+  "snapshot": {
+   "n": 2604,
+   "wins": 949,
+   "draws": 976,
+   "losses": 679,
+   "no_rival_sight_time_up": 232,
+   "time_up_after_sight": 744,
+   "stalemates": 976,
+   "aborts": 0
+  }
+ },
+ "windows_of_50_updates": {
+  "1-50": {
+   "baseline": {
+    "n": 244,
+    "draws": 8,
+    "draw_share": 0.033,
+    "no_rival_sight_time_up": 7,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.211,
+    "entropy_mean": 1.308,
+    "episodes_with_rival_seen": 215
+   },
+   "baseline-disguise": {
+    "n": 110,
+    "draws": 3,
+    "draw_share": 0.027,
+    "no_rival_sight_time_up": 1,
+    "time_up_after_sight": 2,
+    "wait_share_mean": 0.226,
+    "entropy_mean": 1.238,
+    "episodes_with_rival_seen": 100
+   },
+   "baseline-weapon": {
+    "n": 67,
+    "draws": 4,
+    "draw_share": 0.06,
+    "no_rival_sight_time_up": 3,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.188,
+    "entropy_mean": 1.221,
+    "episodes_with_rival_seen": 56
+   },
+   "snapshot": {
+    "n": 379,
+    "draws": 28,
+    "draw_share": 0.074,
+    "no_rival_sight_time_up": 17,
+    "time_up_after_sight": 11,
+    "wait_share_mean": 0.236,
+    "entropy_mean": 1.179,
+    "episodes_with_rival_seen": 349
+   }
+  },
+  "51-100": {
+   "baseline": {
+    "n": 204,
+    "draws": 5,
+    "draw_share": 0.025,
+    "no_rival_sight_time_up": 1,
+    "time_up_after_sight": 4,
+    "wait_share_mean": 0.19,
+    "entropy_mean": 0.896,
+    "episodes_with_rival_seen": 190
+   },
+   "baseline-disguise": {
+    "n": 122,
+    "draws": 0,
+    "draw_share": 0.0,
+    "no_rival_sight_time_up": 0,
+    "time_up_after_sight": 0,
+    "wait_share_mean": 0.17,
+    "entropy_mean": 0.887,
+    "episodes_with_rival_seen": 111
+   },
+   "snapshot": {
+    "n": 402,
+    "draws": 20,
+    "draw_share": 0.05,
+    "no_rival_sight_time_up": 7,
+    "time_up_after_sight": 13,
+    "wait_share_mean": 0.239,
+    "entropy_mean": 0.933,
+    "episodes_with_rival_seen": 395
+   },
+   "baseline-weapon": {
+    "n": 72,
+    "draws": 1,
+    "draw_share": 0.014,
+    "no_rival_sight_time_up": 0,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.169,
+    "entropy_mean": 0.825,
+    "episodes_with_rival_seen": 68
+   }
+  },
+  "101-150": {
+   "baseline": {
+    "n": 209,
+    "draws": 11,
+    "draw_share": 0.053,
+    "no_rival_sight_time_up": 8,
+    "time_up_after_sight": 3,
+    "wait_share_mean": 0.082,
+    "entropy_mean": 0.883,
+    "episodes_with_rival_seen": 185
+   },
+   "baseline-disguise": {
+    "n": 112,
+    "draws": 5,
+    "draw_share": 0.045,
+    "no_rival_sight_time_up": 3,
+    "time_up_after_sight": 2,
+    "wait_share_mean": 0.08,
+    "entropy_mean": 0.878,
+    "episodes_with_rival_seen": 102
+   },
+   "snapshot": {
+    "n": 397,
+    "draws": 101,
+    "draw_share": 0.254,
+    "no_rival_sight_time_up": 18,
+    "time_up_after_sight": 83,
+    "wait_share_mean": 0.079,
+    "entropy_mean": 0.821,
+    "episodes_with_rival_seen": 378
+   },
+   "baseline-weapon": {
+    "n": 82,
+    "draws": 2,
+    "draw_share": 0.024,
+    "no_rival_sight_time_up": 2,
+    "time_up_after_sight": 0,
+    "wait_share_mean": 0.081,
+    "entropy_mean": 0.839,
+    "episodes_with_rival_seen": 75
+   }
+  },
+  "151-200": {
+   "baseline": {
+    "n": 188,
+    "draws": 6,
+    "draw_share": 0.032,
+    "no_rival_sight_time_up": 1,
+    "time_up_after_sight": 5,
+    "wait_share_mean": 0.073,
+    "entropy_mean": 0.625,
+    "episodes_with_rival_seen": 174
+   },
+   "baseline-disguise": {
+    "n": 134,
+    "draws": 3,
+    "draw_share": 0.022,
+    "no_rival_sight_time_up": 2,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.091,
+    "entropy_mean": 0.672,
+    "episodes_with_rival_seen": 120
+   },
+   "baseline-weapon": {
+    "n": 77,
+    "draws": 3,
+    "draw_share": 0.039,
+    "no_rival_sight_time_up": 1,
+    "time_up_after_sight": 2,
+    "wait_share_mean": 0.074,
+    "entropy_mean": 0.595,
+    "episodes_with_rival_seen": 75
+   },
+   "snapshot": {
+    "n": 401,
+    "draws": 220,
+    "draw_share": 0.549,
+    "no_rival_sight_time_up": 40,
+    "time_up_after_sight": 180,
+    "wait_share_mean": 0.089,
+    "entropy_mean": 0.632,
+    "episodes_with_rival_seen": 360
+   }
+  },
+  "201-250": {
+   "baseline": {
+    "n": 215,
+    "draws": 5,
+    "draw_share": 0.023,
+    "no_rival_sight_time_up": 2,
+    "time_up_after_sight": 3,
+    "wait_share_mean": 0.051,
+    "entropy_mean": 0.415,
+    "episodes_with_rival_seen": 203
+   },
+   "baseline-disguise": {
+    "n": 132,
+    "draws": 2,
+    "draw_share": 0.015,
+    "no_rival_sight_time_up": 0,
+    "time_up_after_sight": 2,
+    "wait_share_mean": 0.062,
+    "entropy_mean": 0.455,
+    "episodes_with_rival_seen": 122
+   },
+   "baseline-weapon": {
+    "n": 79,
+    "draws": 1,
+    "draw_share": 0.013,
+    "no_rival_sight_time_up": 0,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.06,
+    "entropy_mean": 0.432,
+    "episodes_with_rival_seen": 71
+   },
+   "snapshot": {
+    "n": 374,
+    "draws": 219,
+    "draw_share": 0.586,
+    "no_rival_sight_time_up": 30,
+    "time_up_after_sight": 189,
+    "wait_share_mean": 0.055,
+    "entropy_mean": 0.443,
+    "episodes_with_rival_seen": 341
+   }
+  },
+  "251-300": {
+   "baseline": {
+    "n": 204,
+    "draws": 5,
+    "draw_share": 0.025,
+    "no_rival_sight_time_up": 3,
+    "time_up_after_sight": 2,
+    "wait_share_mean": 0.043,
+    "entropy_mean": 0.337,
+    "episodes_with_rival_seen": 188
+   },
+   "snapshot": {
+    "n": 429,
+    "draws": 224,
+    "draw_share": 0.522,
+    "no_rival_sight_time_up": 42,
+    "time_up_after_sight": 182,
+    "wait_share_mean": 0.034,
+    "entropy_mean": 0.33,
+    "episodes_with_rival_seen": 386
+   },
+   "baseline-disguise": {
+    "n": 109,
+    "draws": 3,
+    "draw_share": 0.028,
+    "no_rival_sight_time_up": 2,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.04,
+    "entropy_mean": 0.336,
+    "episodes_with_rival_seen": 97
+   },
+   "baseline-weapon": {
+    "n": 58,
+    "draws": 1,
+    "draw_share": 0.017,
+    "no_rival_sight_time_up": 0,
+    "time_up_after_sight": 1,
+    "wait_share_mean": 0.043,
+    "entropy_mean": 0.341,
+    "episodes_with_rival_seen": 55
+   }
+  },
+  "301-350": {
+   "baseline": {
+    "n": 84,
+    "draws": 6,
+    "draw_share": 0.071,
+    "no_rival_sight_time_up": 3,
+    "time_up_after_sight": 3,
+    "wait_share_mean": 0.067,
+    "entropy_mean": 0.285,
+    "episodes_with_rival_seen": 76
+   },
+   "baseline-disguise": {
+    "n": 47,
+    "draws": 2,
+    "draw_share": 0.043,
+    "no_rival_sight_time_up": 2,
+    "time_up_after_sight": 0,
+    "wait_share_mean": 0.084,
+    "entropy_mean": 0.31,
+    "episodes_with_rival_seen": 44
+   },
+   "baseline-weapon": {
+    "n": 31,
+    "draws": 4,
+    "draw_share": 0.129,
+    "no_rival_sight_time_up": 1,
+    "time_up_after_sight": 3,
+    "wait_share_mean": 0.062,
+    "entropy_mean": 0.269,
+    "episodes_with_rival_seen": 28
+   },
+   "snapshot": {
+    "n": 222,
+    "draws": 164,
+    "draw_share": 0.739,
+    "no_rival_sight_time_up": 78,
+    "time_up_after_sight": 86,
+    "wait_share_mean": 0.08,
+    "entropy_mean": 0.316,
+    "episodes_with_rival_seen": 141
+   }
+  }
+ }
+}

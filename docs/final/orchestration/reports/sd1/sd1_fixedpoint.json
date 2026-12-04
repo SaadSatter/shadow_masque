@@ -1,0 +1,98 @@
+{
+ "T:p11l:A:b4": {
+  "frames": 3600,
+  "picks_after_pick_100": 500,
+  "distinct_input_vectors": 1,
+  "choices_per_vector": {
+   "a2a7ff52b81c": [
+    "WAIT"
+   ]
+  },
+  "one_choice_per_vector": true
+ },
+ "T:p04f:A:b4": {
+  "frames": 3600,
+  "picks_after_pick_100": 98,
+  "distinct_input_vectors": 9,
+  "choices_per_vector": {
+   "60d83860977c": [
+    "BLEND"
+   ],
+   "f86a25b2fd74": [
+    "BLEND"
+   ],
+   "8d8214c40dd0": [
+    "BLEND"
+   ],
+   "b8cd28db3e41": [
+    "BLEND"
+   ],
+   "b20873150239": [
+    "WAIT"
+   ],
+   "e7996b69d336": [
+    "BLEND"
+   ],
+   "167344edf1d0": [
+    "BLEND"
+   ],
+   "7fa54a8ddd42": [
+    "BLEND"
+   ],
+   "3ededf8caf00": [
+    "BLEND"
+   ]
+  },
+  "one_choice_per_vector": true
+ },
+ "S:p00f:A:self": {
+  "frames": 3600,
+  "picks_after_pick_100": 288,
+  "distinct_input_vectors": 14,
+  "choices_per_vector": {
+   "cfbf150d7f71": [
+    "BLEND"
+   ],
+   "a84a60d46940": [
+    "BLEND"
+   ],
+   "afd8c16ac2b1": [
+    "BLEND"
+   ],
+   "bd6d45ca9ee9": [
+    "BLEND"
+   ],
+   "5ecce516eb55": [
+    "BLEND"
+   ],
+   "cca28c7437b1": [
+    "BLEND"
+   ],
+   "5db855f96aa6": [
+    "BLEND"
+   ],
+   "019b804de262": [
+    "BLEND"
+   ],
+   "42382a980456": [
+    "BLEND"
+   ],
+   "1e068a08d3ac": [
+    "BLEND"
+   ],
+   "58b1c9cbe91d": [
+    "BLEND"
+   ],
+   "2886ebc95809": [
+    "BLEND"
+   ],
+   "7a038749b9ad": [
+    "BLEND"
+   ],
+   "a036a3061d7f": [
+    "BLEND"
+   ]
+  },
+  "one_choice_per_vector": true
+ }
+}
