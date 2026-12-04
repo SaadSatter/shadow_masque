@@ -1,0 +1,3 @@
+# TR-2-P-r1-eval: Gate 2 on the revised proposal (evaluation-specialist)
+
+handoff_id: HO-TR-2-P-r1-eval · Review `ml/TR-2-P` c4c2a34 after QA `reports/TR-2-P-r1-qa.md@79fa872` (ACCEPT WITH NOTES F1–F3). Confirm E1–E7 from your `reports/TR-2-P-eval.md@137868c` are satisfied in substance; judge the new initiation pass rule (30 of 40 starts vs WAIT-only probe), the V7 headroom rule, hearts-lost +25 % limit and whether the proposal is ready to go to Saad for a decision (not training-ready: TR-2-I freeze and TR-1 baseline values still needed). Note F1 (control eval 4,248 games, 106–115 min) for correction. Report `reports/TR-2-P-r1-eval.md` on `gate/TR-2-P-r1-eval` from 79fa872; commit, push. No training, no H7.
