@@ -320,3 +320,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-XF: plan + harness submitted (eval/TR-XF 5ad4b04; 3,000 games; projected 413 s, range 335–540 s). IN_QA.
 - TR-XF: Gate 1 ACCEPT WITH NOTES (0373d23; suite 3419 passed, 33 skipped, 7 xfailed). IN_EVAL.
 - TR-XF: CLOSED at Gate 3; EXECUTING under #210 (600 s cap).
+- TR-XF: EXECUTED 432 s, replay passed; criterion (a) NOT MET (S1 2 of 4, S05 0 of 4). Record RUN-TR-XF-record.md.
