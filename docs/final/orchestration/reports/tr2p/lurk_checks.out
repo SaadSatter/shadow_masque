@@ -1,0 +1,9 @@
+# TR-2-P read-only checks (no training, no optimiser step, no H7, development conditions only). Worktree at 8e35b97.
+# Harness: sd1_replay.py from ml/SD-1 ef65746 (docs/final/orchestration/reports/sd1/), with only its ROOT line pointed at the worktree.
+# Checkpoint a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45 (scroll-run-2).
+# Lurker = baseline-4 with its final SEARCH replaced by WAIT (scratch class inside lurk_check.py; not repo code).
+# lurk_check.py (greedy, seed 10000; 64 training combos + 16 V7 conditions = 80 games per row; runtime 64.8 s):
+ckpt (greedy) vs lurker   W/D/L 2 78 0   n 80   starts with a draw: 40 of 40   win frames median 693
+baseline-4 vs lurker      W/D/L 16 30 34 n 80   starts with a draw: 17 of 40   win frames median 567
+# lurk_sampled.py (checkpoint sampled at T=1.0, seeds 50000 and 50001, same 80 conditions; 160 games; runtime 48.3 s):
+sampled T=1 vs lurker     W/D/L 47 111 2 n 160  conditions with at least one decisive replicate: 34 of 80   win frames median 1047
