@@ -130,7 +130,7 @@ def test_mix_requires_rng2_and_empty_pool_yields_baseline_only():
         new.plan_opponents(cfg, _pool(2), np.random.default_rng(0), 0)
     _, mix = new.plan_opponents(cfg, [], np.random.default_rng(0), 0, np.random.default_rng(1))
     assert mix == {"baseline": cfg.episodes_per_iter, "snapshot": 0, "baseline-disguise": 0,
-                   "baseline-weapon": 0}      # M5: the counter is built from OPPONENT_KINDS
+                   "baseline-weapon": 0, "baseline-lurk": 0}      # M5: the counter is built from OPPONENT_KINDS (TR-2-I: +lurk)
 
 
 @pytest.mark.parametrize("kind", ["", "Baseline", "rl", "baseline-disguises"])      # M5 wired the two specialists

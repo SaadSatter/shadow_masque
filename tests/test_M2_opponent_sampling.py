@@ -101,13 +101,15 @@ def test_unwired_kinds_are_rejected_by_name():
         cfg = train.TrainConfig(opponent_mix=((kind, 1.0),))
         with pytest.raises(ValueError, match=kind):
             train.plan_opponents(cfg, [], np.random.default_rng(0), 0, rng2=np.random.default_rng(1))
-    assert set(train.OPPONENT_KINDS) == {"baseline", "snapshot", "baseline-disguise", "baseline-weapon"}   # M5
+    assert set(train.OPPONENT_KINDS) == {"baseline", "snapshot", "baseline-disguise", "baseline-weapon",
+                                         "baseline-lurk"}   # M5; TR-2-I added baseline-lurk
 
 
 def test_mix_with_empty_pool_falls_back_to_baseline():
     cfg = train.TrainConfig(opponent_mix=(("snapshot", 1.0),))
     _, mix = train.plan_opponents(cfg, [], np.random.default_rng(0), 0, rng2=np.random.default_rng(1))
-    assert mix == {"baseline": 16, "snapshot": 0, "baseline-disguise": 0, "baseline-weapon": 0}   # M5: 4 keys
+    assert mix == {"baseline": 16, "snapshot": 0, "baseline-disguise": 0, "baseline-weapon": 0,
+                   "baseline-lurk": 0}   # M5: 4 keys; TR-2-I: 5
 
 
 def test_defaults_are_the_sealed_values():
