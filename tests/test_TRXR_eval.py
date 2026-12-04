@@ -11,7 +11,6 @@ from tools.rl import ppo
 SIZES = (N_FEATURES, 64, 64, len(MACRO_SLOTS))
 
 
-@pytest.mark.xfail(strict=True, reason="TR-XR Gate 2 F4: report reads a table that is not the planned set")
 def test_partial_table_is_not_read_as_a_finished_table(tmp_path):
     sha = ppo.export_json(ppo.init_params(SIZES, seed=5), tmp_path / "w.json")
     net, _ = gvs.load_checkpoint(tmp_path / "w.json", sha)
