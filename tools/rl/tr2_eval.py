@@ -46,7 +46,7 @@ from evaluation.spec import episode_factory, load_scenario_file
 from evaluation.stats import wilson
 from pop import arena
 from pop.versus import VersusEpisode
-from pop.versus_runner import VersusLimits, VersusRunner
+from pop.versus_runner import EpisodeView, VersusLimits, VersusRunner
 from pop.window import build_world
 from tools.rl import env
 
@@ -238,20 +238,30 @@ def play_game(g: Game, net, sha: str, max_frames: int | None = None) -> dict:
     clock = {"f": 0}
     pos, hp = {}, []
 
-    def on_frame(frame, view):
-        clock["f"] = frame
-        if frame % EVERY:
-            return
-        s = view.snapshot()
-        ka, kb = s["rivals"][seat]["kid"], s["rivals"][other]["kid"]
+    def note(frame, snap):
+        ka, kb = snap["rivals"][seat]["kid"], snap["rivals"][other]["kid"]
         pos[frame] = (_xy(ka), _xy(kb))
         hp.append((ka["hp"], kb["hp"]))
+
+    def on_frame(frame, view):
+        clock["f"] = frame
+        if frame % EVERY == 0:
+            note(frame, view.snapshot())
+
+    make, first_episode = _factory(c), []
+
+    def factory():                                  # frame 0 is not reported by on_frame: read it once here
+        ep = make()
+        if not first_episode:
+            first_episode.append(1)
+            note(0, EpisodeView(ep).snapshot())
+        return ep
 
     sampler = None if g.arm == "G" else SeededSampler(TEMPERATURE, seat)
     probe = _Probe(net, clock, sampler)
     ctrl = MacroController(probe, name=f"ppo-{sha[:8]}", kind="policy", decision_every=EVERY, macro_every=1)
     t0 = time.perf_counter()
-    runner = VersusRunner(_factory(c), {seat: ctrl, other: OPPONENTS[g.opp]()}, decision_every=EVERY,
+    runner = VersusRunner(factory, {seat: ctrl, other: OPPONENTS[g.opp]()}, decision_every=EVERY,
                           limits=VersusLimits(max_frames=max_frames), copy_mode="json", threaded=False,
                           on_frame=on_frame, clock=lambda: 0.0)
     res = runner.run(g.seed)
