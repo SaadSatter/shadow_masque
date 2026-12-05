@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/TR-2-I.md@66748ca; proposals/TR-2-intervention.md@c4c2a34; reports/TR-2-P-eval.md@137868c; reports/TR-2-P-r1-eval.md@fb1d239; reports/TR-2-P-r1-qa.md@79fa872; DECISIONS-2026-11-28.md rows 210, 211 @66748ca
 source_branch: ml/TR-2-I
-source_commit: 89a8e6cc4120153919c1be4c59b963ac222214c9 (frozen implementation commit; the report and proposal commits after it change documents only)
+source_commit: 88e997892c84c115f67f1aa3f7e8a492e594d3c9 (frozen implementation commit; the report and proposal commits after it change documents only)
 reviewed_commit: n/a
 verdict: n/a
 ---
@@ -18,14 +18,14 @@ verdict: n/a
 Status: done. No training, no H7, no held-out file, no weights written, no merge. The TR-1 checkpoint was only read (SHA-256 `a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45` checked at load by the tool).
 
 ## Work completed
-- Tests first (`d0a24f9`, failing on import), then `baseline-lurk` and the WAIT-only seat, registration, the criteria tool `evaluation/tr2_eval.py` with its tests, and the `MACROS.md` disclosure. Last code commit **89a8e6c**.
+- Tests first (`d0a24f9`, failing on import), then `baseline-lurk` and the WAIT-only seat, registration, the criteria tool `evaluation/tr2_eval.py` with its tests, and the `MACROS.md` disclosure. Last code commit **88e9978**.
 - Measured the TR-1 control with the tool (1,296 games) and set every threshold from it, before any TR-2 row exists.
 - Revised `proposals/TR-2-intervention.md` to r2 (section 6 rewritten; 5.1, 5.2, 9, 12 updated).
 
 ## Paths
 - `agents/lurk_baseline.py` (new): `LurkBaseline`, `make_lurk_baseline`, `make_wait_only`. `agents/versus_baseline.py` untouched.
 - `tools/rl/env.py` (+4 lines), `tools/rl/train.py` (`OPPONENT_KINDS` +1 name). Default config byte-identical in behaviour (golden test).
-- `evaluation/tr2_eval.py` (new, the criteria tool; reuses the SD-1 condition plan and harness settings, `evaluation.stats.wilson`; imports no trainer and no `evaluation.manifest`).
+- `evaluation/tr2_eval.py` (new, the criteria tool; **placed in `evaluation/`, not `tools/rl/`, because three existing boundary tests forbid `tools/rl` from importing `evaluation` or naming held-out paths; the full suite caught this at 89a8e6c**; reuses the SD-1 condition plan and harness settings, `evaluation.stats.wilson`; imports no trainer and no `evaluation.manifest`).
 - `tests/test_TR2I_lurk.py`, `tests/test_TR2I_eval.py` (new). **Four existing one-line assertions changed** (they enumerated the opponent kinds or the counter keys): `tests/test_M2_opponent_sampling.py` (2), `tests/test_M2_qa_independent.py`, `tests/test_M5_opponents.py`. The only log effect: a non-default mix logs one more key, `baseline-lurk`, value 0 (TR-1's mix draws are unchanged).
 - `docs/final/MACROS.md` (disclosure), `docs/final/orchestration/proposals/TR-2-intervention.md` (r2).
 - `docs/final/orchestration/reports/tr2i/`: the 1,296 TR-1 rows (`*.jsonl`), `control_summary.json`, `measure.sh`, `analyze_control.py`. (The scripts name scratch paths of this machine; they are provenance, not part of the tool.)
