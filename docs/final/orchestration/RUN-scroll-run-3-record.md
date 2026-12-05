@@ -32,3 +32,7 @@
 - Size: snapshots 1,270,164 KB → 579,452 KB; run folder 1.3 GB → 638 MB (still above 500 MB under the one-time exception). Weights, log.jsonl and games.jsonl hashes unchanged after compression.
 - To use with the replay tool: decompress `snapshots/*.json.gz` (e.g. `gunzip -k`) first; the tool reads `.json`.
 - Why the estimate was wrong: it assumed TR-1's throughput (≈15.7 s/update, 270–330 updates); TR-2 ran ≈1.7 s/update with no stalls and saved one snapshot (≈0.42 MB) per update for 3,018 updates. Storage was not monitored during the run. General N-2 policy unchanged.
+
+## Closure and lesson (#214)
+- Storage issue CLOSED under the one-time exception; manifest, compressed snapshots and restore instructions retained.
+- Production-process lesson: storage was not monitored during TR-2 and the estimate assumed TR-1's throughput. Future estimates must use the maximum plausible throughput (no stalls), and the orchestrator checks run-folder size during monitored runs. No new storage infrastructure.

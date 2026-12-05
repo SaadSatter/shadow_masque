@@ -332,3 +332,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2-R: Gate 1 ACCEPT WITH NOTES (e2019b7; all six criteria and extras recomputed independently; 31/31 replays). IN_EVAL.
 - TR-2: CLOSED at Gate 3, verdict PASS (provisional claims scope per Gate 2). Awaiting Saad: next action, storage, PR #46.
 - #213 recorded. TR-2 snapshot compression running. TR-2-R-r1 (wording) and INT-P (integration proposal) dispatched.
+- #214: TR-2 storage CLOSED (lesson recorded). G4-AUDIT dispatched; INT-P priorities extended.
