@@ -2,6 +2,10 @@
 
 Author: ml-agent (claude-sonnet-5-5), 2026-12-05. Branch `ml/TR-2-R` from `ml/TR-2-I` d046f33. Sources are read-only: run `sm-run-88e9978/tools/rl/logs/scroll-run-3` (+ `.stdout.log`, `.driver.log`), comparison `sm-xp-runs/TR2-cmp` (`report.json`, rows), `RUN-scroll-run-3-record.md` and decision #212 at origin/main 32c67e6, `TR-1-CONSOLIDATED-REPORT.md` for TR-1 numbers. No training, no H7, no held-out file, no weights written, no threshold changed.
 
+> **Read first (#213 claim and disclosure).** The only claim this report makes is: "the TR-2 training configuration produced a substantially improved candidate in this single-seed experiment". **The TR-2 run completed 3,018 updates against 324 for TR-1 (9.3 times as many; 6.1 times the macro decisions), so every comparison with TR-1 is confounded with about nine times more training.** Only a matched-budget control run could separate the mix from the budget, and that run was not authorised.
+>
+> **PASS wording (Gate 2).** PASS on the pre-registered pooled point estimates. Descriptive start-clustered intervals (starts resampled, 10,000 draws) are weaker: the TR-2 learner-initiated share of sighted baseline-4 games has a clustered lower bound of 36.3% (QA 36.5%), below the 38.5% threshold, although the improvement over TR-1 stays positive (+9.3 to +28.2 points on the conditional share; +11.1 to +31.4 on all games); the sampled combat upper bounds are 0.144 to 0.148 hearts (limit 0.15) and 4.6 to 4.7 points (limit 5), just inside the limits. Criterion 1 and D2 use probes (WAIT-only, baseline-4) that TR-2 partly trained against (the lurker), so the discovery gain is partly in-distribution by design. PASS does not authorise deployment, replacing the shipped policy, or running H7.
+
 ## 0. Wording and scope
 
 Every improvement below is **associated with the TR-2 opponent distribution in a single training run**. There is no causal claim. Confounds (all three apply to every comparison here):
@@ -126,7 +130,7 @@ Thresholds are exactly those in `evaluation/tr2_eval.py` at 88e9978 and proposal
 | 5 | Previously successful starts (35) | <= 2 starts with draw+loss up by >= 10 points | **1** failing start: p02f 2 to 9 of 40 (+17.5 points) | pass |
 | 6 | Hearts and length on paired wins | hearts +<0.15, share>=2 +<5 pts, length <= 1.25x | sampled (n 1,433): hearts 0.529 to 0.537 (+0.008); share >=2 7.9% to 8.5% (+0.6 pts); length ratio 0.681. Greedy (n 72): 0.458 to 0.444; 4.2% to 5.6%; 0.688 | pass |
 
-**Overall (#212 rule: PASS = all six pass): PASS**, on the pre-registered development-start criteria, with the confounds in section 0. It is the ML Agent's measurement, not an acceptance; QA and Gate 2 decide. The tool's six verdicts are all "pass", provisional per the run record; my independent recomputation agrees. This is not a deployment authorisation.
+**Overall (#212 rule: PASS = all six pass): PASS on the pre-registered pooled point estimates**, on development starts, with the confounds in section 0. The descriptive start-clustered intervals are weaker (see the PASS wording at the top and the sensitivity paragraph below: the clustered lower bound of the TR-2 learner-initiated share is 36.3%, below 38.5%; combat upper bounds 0.144 to 0.148 hearts and 4.6 to 4.7 points, just inside the limits); the discovery probes are ones TR-2 partly trained against. It is the ML Agent's measurement, not an acceptance; QA and Gate 2 decide. The tool's six verdicts are all "pass", provisional per the run record; my independent recomputation agrees. This is not a deployment authorisation.
 
 Sensitivity (not criteria): the thresholds are applied to pooled point estimates. With starts as the resampling unit (10,000 bootstrap draws over the 40 starts), the 95% interval of the sampled hearts difference is -0.126 to +0.148 (limit +0.15) and of the share>=2 difference -3.2 to +4.6 points (limit +5): the combat criterion passes on the point estimate and the start-clustered upper bounds sit close to the limits. Greedy (n 72, 40 starts): hearts -0.29 to +0.27, share -8.1 to +10.8 points; this test cannot discriminate.
 
@@ -230,7 +234,7 @@ Common-win n (the same game id won by both): **72** greedy (TR-1 won 73, TR-2 79
 | 3001-3018 | 77 | 47 | 0 | 47 |
 | **Whole run** | **14,476** | **5,471 (37.8%)** | **55 (1.0%)** | **5,416 (99.0%)** |
 
-TR-1: 976 self-play time-ups of 2,604 (37.5%), of which 232 (24%) before and 744 (76%) after a sighting. So TR-2 nearly eliminated self-play stalemates that happen before the rivals meet (232 of 976 to 55 of 5,471; share 24% to 1%), but the overall self-play draw share is **not lower** (37.8% vs 37.5%) and rises over the run from 15% to about 50% (61% in the last 18 updates; TR-1's last window was 74%). The self-play draws of TR-2 are post-contact stalemates (section 11). Non-self-play draws: TR-2 547 of 33,812 (1.6%) against scripted opponents, TR-1 80 of 2,580 (3.1%).
+TR-1: 976 self-play time-ups of 2,604 (37.5%), of which 232 (24%) before and 744 (76%) after a sighting. The pre-contact share of self-play time-ups was lower in TR-2 (24% to 1%; 232 of 976 against 55 of 5,471, from runs with 2,604 and 14,476 self-play games and a 9.3x different update budget, so the counts are not like for like), but the overall self-play draw share is **not lower** (37.8% vs 37.5%) and rises over the run from 15% to about 50% (61% in the last 18 updates; TR-1's last window was 74%). The self-play draws of TR-2 are post-contact stalemates (section 11). Non-self-play draws: TR-2 547 of 33,812 (1.6%) against scripted opponents, TR-1 80 of 2,580 (3.1%).
 
 ## 11. Replay-based analysis of the remaining stalemates
 
@@ -260,15 +264,19 @@ Repetition warning: games with identical trace hashes recur because the policy i
 
 Demonstrated in this report:
 
-1. **Self-play stalemates after contact** (5,416 time-ups, 37.8% of self-play games, rising to about 50% late). Cause in the replays: an adjacent standing duel in which neither side finishes. Not measured: whether any human or scripted opponent induces it (the scripted draw share is 1.6%). The shipped game does not use self-play.
+1. **Self-play stalemates after contact** (5,416 time-ups, 37.8% of self-play games, rising to about 50% late). Observed in the replays: an adjacent standing duel in which neither side finishes. Not measured: whether any human or scripted opponent induces it (the scripted draw share is 1.6%). The shipped game does not use self-play.
 2. **WAIT lock after finding a passive rival** (6 of 19 WAIT-only draws, 3 starts, both seats; greedy only).
 3. **Late or no discovery on some starts**: 6 WAIT-only starts with zero sightings (4 unaided), lurker draws.
 4. **p02f**: a single start went from 2 to 9 non-wins of 40 (all one losing line). This is the one failing start; it passed the allowance.
 5. **Low policy entropy (0.15) and repeated games**: 26% of training games repeat another game's trace, so sampled replicates are not independent games; this inflates counts but not the start-level conclusions.
 6. **Losses did not fall as draws did**: sampled losses to baseline-4 38 to 35 of 1,600; V7-1 weapon 3 to 6 and V7-5 1 to 3 (small n).
-7. Procedural: the run folder is 1.3 GB against the 500 MB N-2 budget (orchestrator's record; nothing deleted).
+7. Procedural: the run folder is 1.3 GB against the 500 MB N-2 budget (orchestrator's record; nothing deleted). See section 12a.
 
 Hypotheses (not demonstrated): that the lurker, not the 9x training budget or the lower self-play share, produced the discovery gain; that the self-play standoff would be reduced by a stalemate-aware reward or a different opponent pool; that p02f is a gap in the training starts.
+
+## 12a. Storage
+
+The run folder exceeded the 500 MB N-2 budget (orchestrator's record: `RUN-scroll-run-3-record.md` on `main`, "STORAGE OVERRUN"). The estimate was wrong because it assumed 270 to 330 updates (the TR-1 rate of about 15.7 s per update) whereas the run completed 3,018 updates at about 1.7 s each, so about nine times as many snapshot files were written; storage was also not monitored during the run. The compression result, the reason the size estimate failed and the decision on what to keep are recorded in `RUN-scroll-run-3-record.md` on `main`; this report gives no storage figure beyond the one quoted above, does not restate or verify the compression result, and the ML Agent compressed and deleted nothing. A future run's budget should be set from the expected number of updates at the measured seconds per update, not from the previous run's rate.
 
 ## 13. Weights and provenance (#209 item 4)
 

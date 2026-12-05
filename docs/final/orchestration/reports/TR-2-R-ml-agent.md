@@ -8,8 +8,8 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/TR-2-R.md@32c67e6; RUN-scroll-run-3-record.md@32c67e6; DECISIONS-2026-11-28.md row 212 @32c67e6; TR-1-CONSOLIDATED-REPORT.md@32c67e6; reports/TR-2-I-ml-agent.md and proposals/TR-2-intervention.md at d046f33
 source_branch: ml/TR-2-R
-source_commit: d046f33 (base; the report commit is the head of ml/TR-2-R)
-reviewed_commit: n/a
+source_commit: the commit that holds this file (head of ml/TR-2-R after TR-2-R-r1; the original handoff was 4b7b441, base d046f33)
+reviewed_commit: n/a (QA reviewed 4b7b441; Gate 2 reviewed e2019b7)
 verdict: n/a
 ---
 
@@ -24,8 +24,10 @@ Status: done. No training, no H7/H6/held-out file, no weights written, no thresh
 - Read-only re-plays (about 2.5 minutes in total): 320 greedy evaluation games (160 per checkpoint) with a guard-sight probe, 27 training-game replays, 45 evaluation-game replays. Every replay matched its stored hashes.
 
 ## Headline (no performance claim)
-- Overall #212 verdict: **PASS** (all six criteria pass; measured: D1 33 of 36 starts improved, V7 7 of 8; D2 48.3% vs TR-1 29.6%, Wilson 45.8 to 50.8 vs upper 32.0; draws at p04f, p11l, V7-1 each 0 of 40; greedy losses train 0, V7 1; one failing previously-successful start, p02f; combat hearts +0.008, share>=2 +0.6 points, length 0.68x).
+- Claim (#213): "the TR-2 training configuration produced a substantially improved candidate in this single-seed experiment". **Disclosure: 3,018 updates for TR-2 against 324 for TR-1 (9.3x); every TR-1 comparison is confounded with about nine times more training.**
+- Overall #212 verdict: **PASS on the pre-registered pooled point estimates** (descriptive start-clustered intervals are weaker: D2 clustered lower bound 36.3% < 38.5%; combat upper bounds 0.144 to 0.148 hearts, 4.6 to 4.7 points, just inside the limits; discovery probes partly trained against; PASS is not deployment or H7 authorisation) (all six criteria pass; measured: D1 33 of 36 starts improved, V7 7 of 8; D2 48.3% vs TR-1 29.6%, Wilson 45.8 to 50.8 vs upper 32.0; draws at p04f, p11l, V7-1 each 0 of 40; greedy losses train 0, V7 1; one failing previously-successful start, p02f; combat hearts +0.008, share>=2 +0.6 points, length 0.68x).
 - Wording: improvement associated with the TR-2 opponent distribution in a single training run. Confounds: one seed, self-play 50 to 30, 3,018 vs 324 updates.
+- Storage: section 12a of the consolidated report (pointer to `RUN-scroll-run-3-record.md` on `main`).
 - Remaining: self-play stalemates after contact (5,416 of 5,471 time-ups, adjacent standing duel in 12 of 12 replays), WAIT lock after finding a passive rival, p02f.
 
 ## Paths
@@ -47,7 +49,7 @@ Status: done. No training, no H7/H6/held-out file, no weights written, no thresh
 
 ## Tests run
 ```
-uv run --frozen --all-extras pytest -q -rfs   (once, on the clean tree at 206b129, before this line was added)
+uv run --frozen --all-extras pytest -q -rfs   (once, on the clean tree at 206b129; not re-run at 4b7b441 or later, the diff since is documents only)
 3448 passed, 33 skipped, 7 xfailed, 21 warnings in 875.44s (0:14:35)
 ```
 The change is documents and analysis scripts only; no source or test file changed.
