@@ -1,0 +1,231 @@
+From 518c998a2d87aa898e8bdfc6a4096b875f1ea8db Mon Sep 17 00:00:00 2001
+From: qa <q@q>
+Date: Sat, 5 Dec 2026 15:04:53 -0500
+Subject: [PATCH] tests: QA tests for production-agent registry (TOOL-X Gate 1)
+
+---
+ tests/test_team_agents_qa.py | 212 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 212 insertions(+)
+ create mode 100644 tests/test_team_agents_qa.py
+
+diff --git a/tests/test_team_agents_qa.py b/tests/test_team_agents_qa.py
+new file mode 100644
+index 0000000..d56ac83
+--- /dev/null
++++ b/tests/test_team_agents_qa.py
+@@ -0,0 +1,212 @@
++"""QA (Gate 1) tests for the TOOL-X production-agent registry.
++
++Part A fills coverage gaps against the full #221 case list. Part B tries to
++break the extension. A failing test in part B is a finding.
++"""
++
++import json
++import os
++import unittest
++
++from team import render
++from tests.test_team_agents import ORIGIN, REGISTRATION, STRICT, RegistryCase
++from tests.test_team_render import TODAY
++from tests.test_team_validate import LINKS
++
++
++class A_Coverage(RegistryCase):
++    def test_predefined_role_registration_via_other_roles_agent_line_still_counts(self):
++        self.definition("bi-agent")
++        other = self.team / "other-roles.md"
++        other.write_text(other.read_text(encoding="utf-8").replace(
++            "- bi: student\n", "- bi: agent .claude/agents/bi-agent.md\n"), encoding="utf-8")
++        (self.team / "handoffs" / "2026-12-05-student-to-bi.md").write_text(
++            ORIGIN.format(to="bi", links=LINKS), encoding="utf-8")
++        rep = self.run_v(STRICT)
++        self.assertEqual((rep.agents, rep.origin_notes, rep.errors), (3, 1, []))
++
++    def test_registered_agent_reaches_the_floor_with_two_role_agents(self):
++        self.register()
++        rep = self.run_v(STRICT)
++        self.assertEqual([m for m in rep.errors + rep.warnings if m.startswith("floor")], [])
++
++    def test_floor_not_met_without_the_registered_agent(self):
++        rep = self.run_v(STRICT)
++        self.assertEqual(len([m for m in rep.errors if m.startswith("floor")]), 1)
++
++    def test_origin_note_for_registered_agent_with_zero_links_is_rejected(self):
++        self.register()
++        (self.team / "handoffs" / "2026-12-05-student-to-ml-agent.md").write_text(
++            ORIGIN.format(to="ml-agent", links="no links here"), encoding="utf-8")
++        self.assertEqual(len([m for m in self.run_v(STRICT).errors if "two links" in m]), 1)
++
++    def test_origin_note_must_be_kind_origin(self):
++        self.register(origin=False)
++        (self.team / "handoffs" / "n.md").write_text(
++            ORIGIN.format(to="ml-agent", links=LINKS).replace("kind: origin", "kind: note"), encoding="utf-8")
++        self.assertEqual(len([m for m in self.run_v(STRICT).errors if "no origin note" in m]), 1)
++
++    def test_origin_note_for_another_agent_does_not_count_for_this_one(self):
++        self.register("ml-agent", origin=False)
++        self.register("bug-fix", "Bug Fix", covers="")
++        rep = self.run_v(STRICT)
++        self.assertEqual(len([m for m in rep.errors if "ml-agent has no origin note" in m]), 1)
++        self.assertEqual(rep.origin_notes, 1)
++
++    def test_existing_invalid_configs_stay_invalid_with_a_registry_present(self):
++        self.register()
++        (self.team / "handoffs" / "bad.md").write_text(
++            "---\nfrom: wizard\nto: qa\ncolumn: G4\ndate: 2026-12-05\n---\nx\n", encoding="utf-8")
++        other = self.team / "other-roles.md"
++        other.write_text(other.read_text(encoding="utf-8").replace("- bi: student\n", "- bi: whatever\n"),
++                         encoding="utf-8")
++        errs = self.run_v().errors
++        self.assertTrue(any("'wizard' is not a role or person" in m for m in errs))
++        self.assertTrue(any("bi must be student" in m for m in errs))
++
++    def test_invalid_registration_never_counts_even_with_origin_note(self):
++        self.register(status="paused")
++        rep = self.run_v()
++        self.assertEqual(rep.agents, 2)
++        self.assertTrue(rep.errors)
++
++    def test_deadline_behaviour_is_a_pure_function_of_today(self):
++        self.register(origin=False)
++        first = [(r.errors, r.warnings) for r in (self.run_v(TODAY), self.run_v(STRICT))]
++        again = [(r.errors, r.warnings) for r in (self.run_v(TODAY), self.run_v(STRICT))]
++        self.assertEqual(first, again)
++        self.assertEqual(first[0][0], [])
++        self.assertTrue(first[1][0])
++
++    def test_retired_registration_leaves_validation_identical_to_no_registry(self):
++        before = self.run_v()
++        self.register(status="retired", origin=False)
++        after = self.run_v()
++        self.assertEqual((before.agents, before.origin_notes, before.errors),
++                         (after.agents, after.origin_notes, after.errors))
++
++    def test_inventory_is_labelled_and_separate_from_role_entries(self):
++        self.register()
++        render.render(self.root, TODAY)
++        text = (self.team / "coverage-map.md").read_text(encoding="utf-8")
++        lines = text.splitlines()
++        self.assertEqual(len([ln for ln in lines if ln.startswith("| production-agent: ")]), 1)
++        role_rows = [ln for ln in lines
++                     if ln.startswith("| ") and not ln.startswith(("| Role", "| production-agent"))]
++        self.assertEqual(len(role_rows), 8)
++        data = json.loads((self.team / "team.json").read_text(encoding="utf-8"))
++        listed = set(data["roles"]) | {o["id"] for o in data["others"]}
++        self.assertNotIn("ml-agent", listed)
++        self.assertEqual({"tech", "qa", "bi", "producer", "design", "art", "narrative", "release"} - listed, set())
++        self.assertEqual(len(data["production_agents"]), 1)
++
++    @unittest.expectedFailure  # finding QX-1: reproduced, see TOOL-X-qa.md
++    def test_board_template_draws_registered_agents(self):
++        # #221 s4: custom agents appear in the board. Finding QX-1 if this fails.
++        tpl = os.path.join(os.path.dirname(render.__file__), "board", "template.html")
++        with open(tpl, encoding="utf-8") as f:
++            self.assertIn("production_agents", f.read())
++
++
++class B_BreakIt(RegistryCase):
++    @unittest.expectedFailure  # finding QX-2: reproduced, see TOOL-X-qa.md
++    def test_definition_may_not_be_a_generated_role_file(self):
++        (self.root / ".claude" / "agents" / "team-qa.md").write_text("generated\n", encoding="utf-8")
++        self.register("ml-agent", definition=".claude/agents/team-qa.md")
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents} errors={rep.errors}")
++
++    @unittest.expectedFailure  # finding QX-3: reproduced, see TOOL-X-qa.md
++    def test_render_does_not_delete_a_registered_definition_of_an_unused_role_file(self):
++        target = self.root / ".claude" / "agents" / "team-bi.md"
++        target.write_text("mine\n", encoding="utf-8")
++        self.register("bi-helper", definition=".claude/agents/team-bi.md", covers="bi")
++        try:
++            render.render(self.root, TODAY)
++        except render.RenderRefused:
++            return
++        self.assertTrue(target.is_file(), "render deleted a registered agent's definition")
++
++    @unittest.expectedFailure  # finding QX-4: reproduced, see TOOL-X-qa.md
++    def test_case_variant_of_same_definition_counts_once(self):
++        self.definition("alpha")
++        folder = self.team / "production-agents"
++        folder.mkdir()
++        for rid, d in (("one", ".claude/agents/alpha.md"), ("two", ".claude/agents/Alpha.md")):
++            (folder / f"{rid}.md").write_text(REGISTRATION.format(
++                id=rid, name=rid, definition=d, status="active", covers="", resp="x"), encoding="utf-8")
++            (self.team / "handoffs" / f"2026-12-05-student-to-{rid}.md").write_text(
++                ORIGIN.format(to=rid, links=LINKS), encoding="utf-8")
++        if not (self.root / ".claude" / "agents" / "Alpha.md").exists():
++            self.skipTest("case-sensitive filesystem")
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents == 3, f"agents={rep.agents}")
++
++    def test_dot_segments_in_definition_are_normalised(self):
++        self.register("one")
++        self.register("two", definition="./.claude/agents/../agents/one.md")
++        self.assertTrue(any("same definition" in m for m in self.run_v().errors))
++
++    @unittest.expectedFailure  # finding QX-5: reproduced, see TOOL-X-qa.md
++    def test_definition_cannot_be_the_registration_file_itself(self):
++        self.register("self-ref", definition="agent-team/production-agents/self-ref.md")
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents}")
++
++    @unittest.expectedFailure  # finding QX-6: reproduced, see TOOL-X-qa.md
++    def test_definition_symlink_pointing_outside_the_repository(self):
++        outside = self.root.parent / "outside-agent.md"
++        outside.write_text("x\n", encoding="utf-8")
++        self.addCleanup(lambda: outside.unlink(missing_ok=True))
++        (self.root / ".claude" / "agents" / "ext.md").symlink_to(outside)
++        self.register("ext", definition=".claude/agents/ext.md")
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents}")
++
++    def test_id_cannot_collide_with_a_generated_team_file(self):
++        self.register("team-qa", definition=".claude/agents/team-qa.md")
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents} errors={rep.errors}")
++
++    def test_twenty_registrations_with_one_definition_count_once(self):
++        self.definition("one")
++        folder = self.team / "production-agents"
++        folder.mkdir()
++        for i in range(20):
++            (folder / f"a{i}.md").write_text(REGISTRATION.format(
++                id=f"a{i}", name="x", definition=".claude/agents/one.md", status="active", covers="",
++                resp="x"), encoding="utf-8")
++        self.assertLessEqual(self.run_v().agents, 3)
++
++    def test_crlf_and_bom_registration_does_not_crash(self):
++        self.register()
++        p = self.team / "production-agents" / "ml-agent.md"
++        p.write_bytes(b"\xef\xbb\xbf" + p.read_bytes().replace(b"\n", b"\r\n"))
++        self.assertIn(self.run_v().agents, (2, 3))
++
++    def test_binary_registration_file_is_an_error_not_a_crash(self):
++        folder = self.team / "production-agents"
++        folder.mkdir()
++        (folder / "x.md").write_bytes(b"\xff\xfe\x00bad")
++        self.assertTrue(self.run_v().errors)
++
++    def test_production_agents_path_being_a_file_does_not_crash(self):
++        (self.team / "production-agents").write_text("not a folder\n", encoding="utf-8")
++        self.assertEqual(self.run_v().agents, 2)
++
++    def test_origin_note_to_retired_agent_does_not_inflate_counts(self):
++        self.register(status="retired")
++        rep = self.run_v()
++        self.assertEqual((rep.agents, rep.origin_notes), (2, 0))
++
++    def test_render_twice_is_stable_and_validate_clean(self):
++        self.register()
++        render.render(self.root, TODAY)
++        first = (self.team / "team.json").read_bytes()
++        render.render(self.root, TODAY)
++        self.assertEqual(first, (self.team / "team.json").read_bytes())
++        self.assertEqual(self.run_v().errors, [])
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.5 (Apple Git-154)
+
