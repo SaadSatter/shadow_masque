@@ -354,3 +354,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - CI-T: CLOSED at Gate 3 (PR #48 CI green). Merge #48 → task/CI-T, then #47, awaits Saad.
 - #222 recorded. TOOL-X-c1 submitted (fix/TOOL-X-c1 340549a; 173 tests OK, original 113 OK). IN_QA (2nd check; REJECT escalates). RV-TL (auditor) running. PR package prepared: #48→task/CI-T then #47→scroll (merge-tree clean), #49→main (clean). INT-I QA still running.
 - RV-TL: received (469a457): no Tech Lead revision; brief-practice fix proposed to Saad. Running: TOOL-X-c1 QA, INT-I QA.
+- TOOL-X: chain TL 0aed5df → QA 6b3b56b REJECT → BF 340549a → QA 8c534ac ACCEPT WITH NOTES → auditor d7ee450. Gate 3 HELD for Saad (QX-8, ML covers, staff message).
