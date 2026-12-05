@@ -1,19 +1,21 @@
-From 518c998a2d87aa898e8bdfc6a4096b875f1ea8db Mon Sep 17 00:00:00 2001
-From: qa <q@q>
-Date: Sat, 5 Dec 2026 15:04:53 -0500
-Subject: [PATCH] tests: QA tests for production-agent registry (TOOL-X Gate 1)
+From c25f7105bbdccb644e3422446e3b98f74d1f50f4 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (bug-fix worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 15:09:01 -0500
+Subject: [PATCH] tests: QA tests for production-agent registry (TOOL-X Gate 1;
+ defects repaired in c1)
 
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---
- tests/test_team_agents_qa.py | 212 +++++++++++++++++++++++++++++++++++
- 1 file changed, 212 insertions(+)
+ tests/test_team_agents_qa.py | 206 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 206 insertions(+)
  create mode 100644 tests/test_team_agents_qa.py
 
 diff --git a/tests/test_team_agents_qa.py b/tests/test_team_agents_qa.py
 new file mode 100644
-index 0000000..d56ac83
+index 0000000..2697445
 --- /dev/null
 +++ b/tests/test_team_agents_qa.py
-@@ -0,0 +1,212 @@
+@@ -0,0 +1,206 @@
 +"""QA (Gate 1) tests for the TOOL-X production-agent registry.
 +
 +Part A fills coverage gaps against the full #221 case list. Part B tries to
@@ -116,7 +118,6 @@ index 0000000..d56ac83
 +        self.assertEqual({"tech", "qa", "bi", "producer", "design", "art", "narrative", "release"} - listed, set())
 +        self.assertEqual(len(data["production_agents"]), 1)
 +
-+    @unittest.expectedFailure  # finding QX-1: reproduced, see TOOL-X-qa.md
 +    def test_board_template_draws_registered_agents(self):
 +        # #221 s4: custom agents appear in the board. Finding QX-1 if this fails.
 +        tpl = os.path.join(os.path.dirname(render.__file__), "board", "template.html")
@@ -125,14 +126,12 @@ index 0000000..d56ac83
 +
 +
 +class B_BreakIt(RegistryCase):
-+    @unittest.expectedFailure  # finding QX-2: reproduced, see TOOL-X-qa.md
 +    def test_definition_may_not_be_a_generated_role_file(self):
 +        (self.root / ".claude" / "agents" / "team-qa.md").write_text("generated\n", encoding="utf-8")
 +        self.register("ml-agent", definition=".claude/agents/team-qa.md")
 +        rep = self.run_v()
 +        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents} errors={rep.errors}")
 +
-+    @unittest.expectedFailure  # finding QX-3: reproduced, see TOOL-X-qa.md
 +    def test_render_does_not_delete_a_registered_definition_of_an_unused_role_file(self):
 +        target = self.root / ".claude" / "agents" / "team-bi.md"
 +        target.write_text("mine\n", encoding="utf-8")
@@ -143,7 +142,6 @@ index 0000000..d56ac83
 +            return
 +        self.assertTrue(target.is_file(), "render deleted a registered agent's definition")
 +
-+    @unittest.expectedFailure  # finding QX-4: reproduced, see TOOL-X-qa.md
 +    def test_case_variant_of_same_definition_counts_once(self):
 +        self.definition("alpha")
 +        folder = self.team / "production-agents"
@@ -163,13 +161,11 @@ index 0000000..d56ac83
 +        self.register("two", definition="./.claude/agents/../agents/one.md")
 +        self.assertTrue(any("same definition" in m for m in self.run_v().errors))
 +
-+    @unittest.expectedFailure  # finding QX-5: reproduced, see TOOL-X-qa.md
 +    def test_definition_cannot_be_the_registration_file_itself(self):
 +        self.register("self-ref", definition="agent-team/production-agents/self-ref.md")
 +        rep = self.run_v()
 +        self.assertTrue(rep.errors or rep.agents == 2, f"agents={rep.agents}")
 +
-+    @unittest.expectedFailure  # finding QX-6: reproduced, see TOOL-X-qa.md
 +    def test_definition_symlink_pointing_outside_the_repository(self):
 +        outside = self.root.parent / "outside-agent.md"
 +        outside.write_text("x\n", encoding="utf-8")

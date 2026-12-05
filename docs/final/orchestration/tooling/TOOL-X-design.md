@@ -57,7 +57,7 @@ Rules (all enforced, all errors unless stated; `team/agents.py`):
 - A retired agent is not counted, needs no origin note, and keeps its history valid.
 - Counting: `agents = role files + other-roles agent lines + active registered agents`.
 - Which Markdown counts: only files directly inside `production-agents/` other than `README.md` and `_*.md`, and those must be valid. Markdown elsewhere (including the definition files in `.claude/agents/`, notes, subfolders) is never counted.
-- Render: a row per registered agent after the eight, `Covered by` of each covered role gains "; production agent: <id>", `team.json` gains `production_agents`, no assistant files are written for it, and the definition file is never deleted. The eight-row coverage table and the three-agent floor wording are unchanged.
+- Render: a separate "Production agents" section of the coverage map after the eight-row table (c1, QX-7), a block on the board (c1, QX-1), `Covered by` of each covered role gains "; production agent: <id>", `team.json` gains `production_agents`, no assistant files are written for it, and the definition file is never deleted. The eight-row coverage table and the three-agent floor wording are unchanged.
 
 ## 3. Before and after (fixture: Tech Lead, QA, ML Agent, Bug Fix; real evidence links only)
 
@@ -67,7 +67,7 @@ Same files, `python -m team validate --today 2026-12-17` (`TOOL-X-fixture/valida
 | --- | --- | --- |
 | result | rc=1; 4 errors ("'bug-fix' is not a role or person" x3 and 'ml-agent' x1), 2 "origin note ... not an added role", floor error | no errors, no warnings |
 | counted | `agents=2 origin_notes=0` | `agents=4 origin_notes=2` |
-| coverage map | not rendered (render refuses on errors) | 8 role rows + 2 `production-agent:` rows; `bi` row says "student; production agent: ml-agent"; "Agents: 4 of 3 by G4. Origin notes: 2 of 1 by G4." |
+| coverage map | not rendered (render refuses on errors) | 8 role rows, then a separate "Production agents" section with 2 `production-agent:` rows; `bi` row says "student; production agent: ml-agent"; "Agents: 4 of 3 by G4. Origin notes: 2 of 1 by G4." |
 
 The fixture's origin notes carry only the links G4-PKG and G4-PKG-r1 verified; every sentence that must be Saad's reads "Saad writes". Its three T43 chain notes cite shas `da00e71`, `91aaa92`, `a518c71`; the fixture is evidence of the format, not an assertion about Saad's decisions.
 
@@ -76,7 +76,7 @@ The fixture's origin notes carry only the links G4-PKG and G4-PKG-r1 verified; e
 - No `production-agents/` folder: `validate` and `render` output is byte-identical (test `NoRegistryTests`; `team.json` gains no key). All 113 original tests pass unchanged against the extended code.
 - No existing check was weakened. The eight role ids remain mandatory coverage (test: a registered agent covering `bi` does not remove the missing-`bi`-line error). The floor is unchanged. Role files may not use a custom id (`id 'ml-agent' is not a role id`). The strict date is unchanged. The new checks only add errors (for example a missing definition file is an error, where the older `agent <path>` line only warns).
 - `python -m team add` is unchanged (still the eight roles). There is no `add-agent` command: files are written by hand; adding the command is a small follow-up.
-- `serve` and the board template are unchanged. The board does not draw registered agents yet; it ignores `production_agents`.
+- `serve` is unchanged. Repair cycle 1 (QX-1) adds a labelled "Production agents" block to the board template, drawn from `production_agents`. A definition may not be a render-owned `team-*` file, inside `agent-team/`, outside the repository (symlinks resolved), or the same file as another agent by case or identity (QX-2 to QX-6); render never removes a registered definition.
 - Residual risk: a team that already has a `production-agents/` folder of its own would now see its files validated. This is unlikely, and the folder name is a one-line constant in `team/agents.py`.
 
 ## 5. Why extension, not bypass
@@ -86,5 +86,5 @@ The audit's alternatives all leave the agent out of the tool: F12/F13 (companion
 ## 6. Not done / open
 
 - The pasted directive's section 5 test list was not available to me; tests derive from the decision row 221 text in `DECISIONS-2026-11-28.md`. If section 5 names a case not listed in the report, it is not covered.
-- No edit to the official CI workflow, board template, or `serve`. No contact with course staff; Saad decides whether to send `TOOL-X-staff-message.md`.
+- No edit to the official CI workflow or `serve` (the board template gained the c1 block). No contact with course staff; Saad decides whether to send `TOOL-X-staff-message.md`.
 - The extension is the instructor's tool; whether it may be used for grading is theirs to decide.

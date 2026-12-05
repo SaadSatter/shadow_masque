@@ -1,7 +1,7 @@
-From 7c90fad0813c490b0086577f924bfb0d4bc7d507 Mon Sep 17 00:00:00 2001
+From 633f723692cb2eb78015605d1ddeffd377378ca3 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:48:52 -0500
-Subject: [PATCH 1/3] tests: failing tests for the production-agent registry
+Subject: [PATCH 1/4] tests: failing tests for the production-agent registry
  (TOOL-X)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -305,10 +305,10 @@ index 0000000..8658bac
 2.39.5 (Apple Git-154)
 
 
-From dd54f0d3f314d197d269c9ffd56d65f6887c568f Mon Sep 17 00:00:00 2001
+From 544756d6bbabae0cf4e62d6a2744fc82f2a09184 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:49:48 -0500
-Subject: [PATCH 2/3] team: production-agent registry
+Subject: [PATCH 2/4] team: production-agent registry
  (agent-team/production-agents/<id>.md)
 
 Adds ids beyond the eight roles without relaxing any check. Counts each
@@ -559,10 +559,10 @@ index 37da944..2ddf30f 100644
 2.39.5 (Apple Git-154)
 
 
-From 2b6ccbd7a4791d11d7fc6a7bd2064c0f597e92b9 Mon Sep 17 00:00:00 2001
+From 01b1a0756b853bfd018eb878b5d6f902a6023264 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:50:08 -0500
-Subject: [PATCH 3/3] team/README: document production-agents/
+Subject: [PATCH 3/4] team/README: document production-agents/
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---
@@ -599,6 +599,260 @@ index 3fd9013..d9c217d 100644
  To retire an added role and keep its file, set `not_used:` in its frontmatter to the reason, for example `not_used: "the tech agent covers rules"`. The role then has no assistant files and stops counting toward the three agents.
  
  ## A first chain
+-- 
+2.39.5 (Apple Git-154)
+
+
+From 47dbfeea631c8ee09484dd10e3a88aacd297b185 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (bug-fix worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 15:08:29 -0500
+Subject: [PATCH 4/4] team: reject render-owned team-* definitions, path
+ identity, board and inventory (TOOL-X c1: QX-1 to QX-7)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ team/README.md               |  2 +-
+ team/agents.py               | 46 ++++++++++++++++++++++++++---
+ team/board/template.html     |  8 +++++
+ team/render.py               | 16 ++++++++--
+ tests/test_team_agents_c1.py | 57 ++++++++++++++++++++++++++++++++++++
+ 5 files changed, 121 insertions(+), 8 deletions(-)
+ create mode 100644 tests/test_team_agents_c1.py
+
+diff --git a/team/README.md b/team/README.md
+index d9c217d..9b73878 100644
+--- a/team/README.md
++++ b/team/README.md
+@@ -86,7 +86,7 @@ covers: []
+ What it does and what it never does.
+ ```
+ 
+-`id` is lowercase letters, digits, and hyphens, is not a role or person id, and matches the file name. `definition` is a file in your repository that no other agent line names. `status` is `active` or `retired`. `covers` lists zero or more of the eight role ids. An active agent counts once toward the three, needs an origin note in `handoffs/` (`to: <id>`), and may be named in handoff `from` and `to`. A retired agent stops counting and keeps its history. `README.md` and `_*.md` files in the folder are ignored; any other file there must be valid. `render` adds a coverage-map row and `production_agents` in `team.json`, and writes no assistant files for it.
++`id` is lowercase letters, digits, and hyphens, is not a role or person id, and matches the file name. `definition` is a file in your repository that no other agent line names. `status` is `active` or `retired`. `covers` lists zero or more of the eight role ids. An active agent counts once toward the three, needs an origin note in `handoffs/` (`to: <id>`), and may be named in handoff `from` and `to`. A retired agent stops counting and keeps its history. `README.md` and `_*.md` files in the folder are ignored; any other file there must be valid. `definition` may not be a `team-*` file under `.claude/agents/` or `.agents/skills/` (render owns and regenerates those), may not be inside `agent-team/`, and must resolve inside the repository; two paths that differ only in case, or reach the same file, count once. `render` adds a separate "Production agents" section to the coverage map (after the eight role rows), a block on the board, and `production_agents` in `team.json`, and writes no assistant files for it.
+ 
+ To retire an added role and keep its file, set `not_used:` in its frontmatter to the reason, for example `not_used: "the tech agent covers rules"`. The role then has no assistant files and stops counting toward the three agents.
+ 
+diff --git a/team/agents.py b/team/agents.py
+index 0615b61..86ff18f 100644
+--- a/team/agents.py
++++ b/team/agents.py
+@@ -23,6 +23,7 @@ A file counts only when it sits directly in ``production-agents/``, is not
+ ``README.md`` or named ``_*.md``, and passes every check below.
+ """
+ 
++import os
+ import posixpath
+ import re
+ from dataclasses import dataclass, field
+@@ -55,6 +56,27 @@ def _ignored(path):
+     return path.name == "README.md" or path.name.startswith("_")
+ 
+ 
++def _render_owned(norm):
++    """True for the files render writes and removes: team-<name>.md agents, team-<name> skills."""
++    parts = norm.casefold().split("/")
++    if len(parts) >= 3 and parts[:2] == [".claude", "agents"] and parts[2].startswith("team-"):
++        return True
++    return len(parts) >= 3 and parts[:2] == [".agents", "skills"] and parts[2].startswith("team-")
++
++
++def _owner(taken, norm, real):
++    """Who already names this file: same path ignoring case, or the same file on disk."""
++    for (n, r), who in taken.items():
++        if n == norm.casefold():
++            return who
++        try:
++            if r is not None and real.exists() and os.path.samefile(r, real):
++                return who
++        except OSError:
++            pass
++    return None
++
++
+ def _check(meta, rel, path, repo_root, taken, errors):
+     """Return a record for one registration file, or None after reporting errors."""
+     start = len(errors)
+@@ -73,6 +95,8 @@ def _check(meta, rel, path, repo_root, taken, errors):
+         errors.append(f"{rel}: kind must be production-agent")
+     if not ID_SHAPE.fullmatch(rid):
+         errors.append(f"{rel}: id '{rid}' must be lowercase letters, digits, and hyphens, starting with a letter")
++    elif rid.startswith("team-"):
++        errors.append(f"{rel}: id '{rid}' is in the team-* namespace that render owns; choose another id")
+     elif rid in ROLE_IDS or rid in PEOPLE_IDS:
+         errors.append(f"{rel}: id '{rid}' is reserved for a role or person; choose another id")
+     elif rid != path.stem:
+@@ -91,15 +115,25 @@ def _check(meta, rel, path, repo_root, taken, errors):
+     norm = posixpath.normpath(definition)
+     if definition.startswith("/") or norm == ".." or norm.startswith("../") or norm == ".":
+         errors.append(f"{rel}: definition must be a relative path inside the repository")
++    elif _render_owned(norm):
++        errors.append(f"{rel}: definition {definition} is in the team-* namespace that render owns "
++                      "(generated role files); name your own agent file")
++    elif norm.casefold().startswith("agent-team/"):
++        errors.append(f"{rel}: definition {definition} is inside agent-team/; name an agent file, not a team record")
+     else:
+         target = repo_root / norm
+-        if not target.is_file():
++        real = target.resolve()
++        if not real.is_relative_to(repo_root.resolve()):
++            errors.append(f"{rel}: definition {definition} resolves outside the repository")
++        elif not target.is_file():
+             errors.append(f"{rel}: definition names {definition}, which does not exist")
+-        owner = taken.get(norm)
++        elif real == path.resolve():
++            errors.append(f"{rel}: definition is the registration file itself")
++        owner = _owner(taken, norm, real)
+         if owner:
+             errors.append(f"{rel}: names the same definition as {owner}; one agent file counts once")
+         else:
+-            taken[norm] = rel
++            taken[(norm.casefold(), real)] = rel
+     if len(errors) > start:
+         return None
+     return {"id": rid, "name": meta["name"], "definition": norm, "status": meta["status"],
+@@ -113,7 +147,11 @@ def load(team, external, errors):
+     reg = Registry()
+     if not folder.is_dir():
+         return reg
+-    taken = {posixpath.normpath(p): "other-roles.md" for p in external.values()}
++    root = team.parent.resolve()
++    taken = {}
++    for p in external.values():
++        n = posixpath.normpath(p)
++        taken[(n.casefold(), (root / n).resolve())] = "other-roles.md"
+     for path in sorted(folder.glob("*.md")):
+         if _ignored(path):
+             continue
+diff --git a/team/board/template.html b/team/board/template.html
+index 0e8fe80..b34ef67 100644
+--- a/team/board/template.html
++++ b/team/board/template.html
+@@ -380,6 +380,14 @@ body.sample .does { display: block; -webkit-line-clamp: unset; overflow: visible
+         '<span class="lane-sub">Roles you did not add as agents, and who covers each.</span></button>' +
+         (othersOpen ? '<ul class="others-list">' + oth.map(function (o) { return "<li><b>" + esc(o.title) + ":</b> covered by " + esc(o.covered_by) + "</li>"; }).join("") + "</ul>" : "") + "</div>");
+     }
++    var prod = DATA.production_agents || [];
++    if (prod.length) {
++      h.push('<div class="others" data-production-agents><div class="others-toggle"><span class="lane-name">Production agents (' + prod.length + ")</span>" +
++        '<span class="lane-sub">Agents the team directs that are not one of the eight roles. Listed separately from the roles above.</span></div>' +
++        '<ul class="others-list">' + prod.map(function (a) {
++          return "<li><b>" + esc(a.name) + "</b> (" + esc(a.id) + ", " + esc(a.status) + "): " + esc(a.definition) +
++            (a.covers && a.covers.length ? "; also covers " + esc(a.covers.join(", ")) : "") + "</li>"; }).join("") + "</ul></div>");
++    }
+     board.innerHTML = h.join("");
+     board.classList.toggle("dimmed", !!sel);
+   }
+diff --git a/team/render.py b/team/render.py
+index efee63c..711fc52 100644
+--- a/team/render.py
++++ b/team/render.py
+@@ -205,16 +205,17 @@ def render(root, today):
+             if also:
+                 covered += "; production agent: " + ", ".join(also)
+             rows.append([rid, covered] + ["n/a"] * 8)
++    inv = []
+     for a in production:
+         talks = sorted({x for n in notes for x in (n["from"], n["to"])
+                         if a["id"] in (n["from"], n["to"]) and x != a["id"]})
+-        rows.append([f"production-agent: {a['id']}", a["name"], a["definition"],
+-                     _first_sentence(a["responsibilities"]), "n/a", "n/a", "n/a",
+-                     ", ".join(talks) or "n/a", a["status"], "n/a"])
++        inv.append([f"production-agent: {a['id']}", a["name"], a["definition"],
++                    _first_sentence(a["responsibilities"]), ", ".join(talks) or "n/a", a["status"]])
+     # Only team-<id> files for a fixed role id that is not in use are stale; any other
+     # team-*.md agent or team-* skill is the student's own and stays.
+     gone = [f"team-{r}" for r in ROLE_IDS if r not in roles or stat[r] == "not used"]
+     stale = []
++    kept = {(root / a["definition"]).resolve() for a in production}  # registered files are never removed
+     if agents_dir.is_dir() and not agents_dir.is_symlink():
+         stale += [p for p in (agents_dir / f"{n}.md" for n in gone) if p.is_file() and not p.is_symlink()]
+     if skills_dir.is_dir() and not skills_dir.is_symlink():
+@@ -223,6 +224,14 @@ def render(root, today):
+     lines = ["# Coverage map", "", "| " + " | ".join(COVERAGE_COLUMNS) + " |",
+              "|" + "---|" * len(COVERAGE_COLUMNS)]
+     lines += ["| " + " | ".join(_cell(x) for x in r) + " |" for r in rows]
++    if inv:
++        cols_ = ["Role id (production agents; none of the eight roles)", "Name", "Definition", "Purpose",
++                 "Talks to", "Status"]
++        lines += ["", "## Production agents", "",
++                  "Agents registered in production-agents/. Not one of the eight roles above; "
++                  "they never satisfy a role's coverage.", "",
++                  "| " + " | ".join(cols_) + " |", "|" + "---|" * len(cols_)]
++        lines += ["| " + " | ".join(_cell(x) for x in r) + " |" for r in inv]
+     if rep.warnings:
+         lines += ["", "Warnings:", ""] + [f"- {w}" for w in rep.warnings]
+     lines += ["", f"Agents: {rep.agents} of 3 by G4. Origin notes: {rep.origin_notes} of 1 by G4."]
+@@ -231,6 +240,7 @@ def render(root, today):
+     written.append(cov)
+     for path, _ in pending:
+         _check_inside(root, path)
++    stale = [p for p in stale if p.resolve() not in kept]
+     for path in stale:
+         _check_inside(root, path)
+     for path, text in pending:
+diff --git a/tests/test_team_agents_c1.py b/tests/test_team_agents_c1.py
+new file mode 100644
+index 0000000..53176d1
+--- /dev/null
++++ b/tests/test_team_agents_c1.py
+@@ -0,0 +1,57 @@
++"""Repair cycle 1 regression tests (QX-2 to QX-7): the render-owned namespace,
++path identity, and the separate inventory section."""
++
++import unittest
++
++from team import render
++from tests.test_team_agents import RegistryCase
++from tests.test_team_render import TODAY
++
++
++class C1Tests(RegistryCase):
++    def test_skill_file_of_a_generated_role_is_not_a_definition(self):
++        skill = self.root / ".agents" / "skills" / "team-qa" / "SKILL.md"
++        skill.parent.mkdir(parents=True, exist_ok=True)
++        skill.write_text("generated\n", encoding="utf-8")
++        self.register("ml-agent", definition=".agents/skills/team-qa/SKILL.md")
++        rep = self.run_v()
++        self.assertTrue([m for m in rep.errors if "team-* namespace" in m])
++        self.assertEqual(rep.agents, 2)
++
++    def test_team_namespace_check_ignores_case(self):
++        (self.root / ".claude" / "agents" / "Team-QA.md").write_text("x\n", encoding="utf-8")
++        self.register("ml-agent", definition=".claude/agents/Team-QA.md")
++        self.assertTrue([m for m in self.run_v().errors if "team-* namespace" in m])
++
++    def test_unused_role_file_survives_render_when_registration_is_rejected(self):
++        target = self.root / ".claude" / "agents" / "team-bi.md"
++        target.write_text("mine\n", encoding="utf-8")
++        self.register("bi-helper", definition=".claude/agents/team-bi.md", covers="bi")
++        try:
++            render.render(self.root, TODAY)
++        except render.RenderRefused:
++            pass
++        self.assertTrue(target.is_file())
++
++    def test_inventory_is_its_own_section_after_the_role_table(self):
++        self.register()
++        render.render(self.root, TODAY)
++        text = (self.team / "coverage-map.md").read_text(encoding="utf-8")
++        head, _, tail = text.partition("\n## Production agents\n")
++        self.assertIn("| production-agent: ml-agent |", tail)
++        self.assertNotIn("production-agent:", head)
++
++    def test_no_registry_means_no_inventory_section(self):
++        render.render(self.root, TODAY)
++        self.assertNotIn("Production agents", (self.team / "coverage-map.md").read_text(encoding="utf-8"))
++
++    def test_board_shows_registered_agents_in_their_own_block(self):
++        self.register()
++        render.render(self.root, TODAY)
++        html = (self.team / "board.html").read_text(encoding="utf-8")
++        self.assertIn("data-production-agents", html)
++        self.assertIn('"production_agents"', html)
++
++
++if __name__ == "__main__":
++    unittest.main()
 -- 
 2.39.5 (Apple Git-154)
 
