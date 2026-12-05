@@ -16,9 +16,9 @@ any held-out or H7 path. The policy sees only its own observation; positions and
 trusted observer from the engine snapshot (as `diagnostics.py` and the SD-1 replay do) and never reach it.
 Rows are resumable JSON lines. A run that projects above ten minutes needs a quoted `--approval` (#208).
 
-    python -m tools.rl.tr2_eval plan
-    python -m tools.rl.tr2_eval run --block greedy-b4 --weights W.json --sha HEX --out DIR [--reps K]
-    python -m tools.rl.tr2_eval report --control DIR [--candidate DIR]
+    python -m evaluation.tr2_eval plan
+    python -m evaluation.tr2_eval run --block greedy-b4 --weights W.json --sha HEX --out DIR [--reps K]
+    python -m evaluation.tr2_eval report --control DIR [--candidate DIR]
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ from pop.versus_runner import EpisodeView, VersusLimits, VersusRunner
 from pop.window import build_world
 from tools.rl import env
 
-ROOT = Path(__file__).resolve().parent.parent.parent
+ROOT = Path(__file__).resolve().parent.parent
 V7_PATH = ROOT / "evaluation" / "scenarios" / "validation_b.json"
 EVERY = 6
 LIMIT_FRAMES = 3600

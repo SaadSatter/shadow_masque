@@ -18,14 +18,14 @@ verdict: n/a
 Status: done. No training, no H7, no held-out file, no weights written, no merge. The TR-1 checkpoint was only read (SHA-256 `a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45` checked at load by the tool).
 
 ## Work completed
-- Tests first (`d0a24f9`, failing on import), then `baseline-lurk` and the WAIT-only seat, registration, the criteria tool `tools/rl/tr2_eval.py` with its tests, and the `MACROS.md` disclosure. Last code commit **89a8e6c**.
+- Tests first (`d0a24f9`, failing on import), then `baseline-lurk` and the WAIT-only seat, registration, the criteria tool `evaluation/tr2_eval.py` with its tests, and the `MACROS.md` disclosure. Last code commit **89a8e6c**.
 - Measured the TR-1 control with the tool (1,296 games) and set every threshold from it, before any TR-2 row exists.
 - Revised `proposals/TR-2-intervention.md` to r2 (section 6 rewritten; 5.1, 5.2, 9, 12 updated).
 
 ## Paths
 - `agents/lurk_baseline.py` (new): `LurkBaseline`, `make_lurk_baseline`, `make_wait_only`. `agents/versus_baseline.py` untouched.
 - `tools/rl/env.py` (+4 lines), `tools/rl/train.py` (`OPPONENT_KINDS` +1 name). Default config byte-identical in behaviour (golden test).
-- `tools/rl/tr2_eval.py` (new, the criteria tool; reuses the SD-1 condition plan and harness settings, `evaluation.stats.wilson`; imports no trainer and no `evaluation.manifest`).
+- `evaluation/tr2_eval.py` (new, the criteria tool; reuses the SD-1 condition plan and harness settings, `evaluation.stats.wilson`; imports no trainer and no `evaluation.manifest`).
 - `tests/test_TR2I_lurk.py`, `tests/test_TR2I_eval.py` (new). **Four existing one-line assertions changed** (they enumerated the opponent kinds or the counter keys): `tests/test_M2_opponent_sampling.py` (2), `tests/test_M2_qa_independent.py`, `tests/test_M5_opponents.py`. The only log effect: a non-default mix logs one more key, `baseline-lurk`, value 0 (TR-1's mix draws are unchanged).
 - `docs/final/MACROS.md` (disclosure), `docs/final/orchestration/proposals/TR-2-intervention.md` (r2).
 - `docs/final/orchestration/reports/tr2i/`: the 1,296 TR-1 rows (`*.jsonl`), `control_summary.json`, `measure.sh`, `analyze_control.py`. (The scripts name scratch paths of this machine; they are provenance, not part of the tool.)
@@ -35,7 +35,7 @@ Status: done. No training, no H7, no held-out file, no weights written, no merge
 | --- | --- | --- | --- |
 | 1 | `baseline-lurk` in OPPONENT_KINDS; default config and baseline-4 hashes unchanged | Met | `test_TR2I_lurk.py`: differential test (equal to baseline-4 except SEARCH to WAIT, non-vacuous), 6 baseline-4 outcome hashes and the default and TR-1-mix draw signatures computed at 8e35b97, file-identical check of `versus_baseline.py`; disclosed existing-test edits above |
 | 2 | WAIT-only evaluation seat | Met | did not exist as a macro seat (only `pop.seats.WaitController`); `make_wait_only()`, test that it only issues WAIT |
-| 3 | Smallest evaluation script: discovery (rival-specific first sight, learner-initiated first contact, distance closing with tie and cross-room rules), decisive outcomes, combat non-regression | Met | `tools/rl/tr2_eval.py`; definitions in proposal 6.1; 46 TR-2-I tests |
+| 3 | Smallest evaluation script: discovery (rival-specific first sight, learner-initiated first contact, distance closing with tie and cross-room rules), decisive outcomes, combat non-regression | Met | `evaluation/tr2_eval.py`; definitions in proposal 6.1; 46 TR-2-I tests |
 | 4 | Disclose in MACROS.md | Met | new section at the end of `docs/final/MACROS.md` |
 | 5 | TR-1 baseline values, read-only, at most 10 minutes | Met with a caveat | below; sum of in-game wall time 558 s (9.3 min) for 1,296 games; the first 928 games took 317 s wall clock. The second run's wall clock is unusable (the machine suspended, elapsed 14,513 s), so the in-game sum is the figure. Load average 4 to 22: not a quiet machine |
 | 6 | Proposal r2 with final thresholds, protocol, timed slice, scratch vs init, command naming frozen commit, cap, storage | Met | proposal 5.1, 5.2, 6.1 to 6.6, 9, 12. The 5.2 command and freeze row name 89a8e6c |
@@ -74,7 +74,7 @@ FULL_SUITE_LINE_PLACEHOLDER
 - [minor] D2 and the hearts rules compare sighted or paired subsets, which select on outcomes; shown beside never-sighted and loss/draw counts.
 
 ## Known limitations
-No quiet-machine slice (QA F2 open). One training seed. Specialists are not in the sampled collateral block. The checkpoint was read from the external worktree `sm-run-03ead03`; its SHA was verified at load. `tools/rl/tr2_eval.py` has no replay-gate like TR-XR's; determinism rests on the tool's own repeat check in tests and on the two measurement runs agreeing. Gate 2 should decide whether that suffices.
+No quiet-machine slice (QA F2 open). One training seed. Specialists are not in the sampled collateral block. The checkpoint was read from the external worktree `sm-run-03ead03`; its SHA was verified at load. `evaluation/tr2_eval.py` has no replay-gate like TR-XR's; determinism rests on the tool's own repeat check in tests and on the two measurement runs agreeing. Gate 2 should decide whether that suffices.
 
 ## Unresolved findings
 None from earlier gates left open except QA F2 (quiet machine) and N1 (the #210 directive absent from the repo).

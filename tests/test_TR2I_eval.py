@@ -1,4 +1,4 @@
-"""TR-2-I: the TR-2 criteria script (`tools/rl/tr2_eval.py`). Written before the code.
+"""TR-2-I: the TR-2 criteria script (`evaluation/tr2_eval.py`). Written before the code.
 
 Synthetic fixtures only: hand-made rows, one random-init net, two short real games. No checkpoint
 is read here, nothing trains, no H7 and no held-out file is touched.
@@ -20,7 +20,7 @@ SIZES = (N_FEATURES, 16, 16, len(MACRO_SLOTS))
 
 @pytest.fixture(scope="module")
 def ev():
-    from tools.rl import tr2_eval
+    from evaluation import tr2_eval
     return tr2_eval
 
 
@@ -305,7 +305,7 @@ def test_refuses_held_out_paths_and_over_budget_without_approval(ev, tmp_path):
 
 
 def test_module_imports_neither_pygame_nor_the_held_out_manifest():
-    tree = ast.parse((ROOT / "tools" / "rl" / "tr2_eval.py").read_text())
+    tree = ast.parse((ROOT / "evaluation" / "tr2_eval.py").read_text())
     mods = set()
     for n in ast.walk(tree):
         if isinstance(n, ast.ImportFrom) and n.module:

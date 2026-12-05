@@ -1,7 +1,7 @@
 import json, sys
 from collections import Counter
 sys.path.insert(0, ".")
-from tools.rl import tr2_eval as ev
+from evaluation import tr2_eval as ev
 SCR = "/private/tmp/claude-501/-Users-saadsatter-Classes-AI-Pract-Building-Games-princeofpersia-reconstruction/cb3e2471-03af-4c1e-a5de-658b7376571d/scratchpad/tr1final"
 rows = ev._read_dir(SCR)
 print(len(rows))

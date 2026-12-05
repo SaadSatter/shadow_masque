@@ -12,7 +12,7 @@ date +%s > $SCR/f_start
 for spec in "greedy-b4" "greedy-wait" "greedy-lurk" "greedy-spec" "sampled-problem --reps 20" "sampled-collateral --reps 4" "sampled-lurk --reps 2"; do
   blk=$(echo $spec | cut -d' ' -f1)
   t0=$(date +%s)
-  uv run --frozen --all-extras python -m tools.rl.tr2_eval run --block $spec --weights $W --sha $S --out $OUT > $SCR/flog_$blk.txt 2>&1
+  uv run --frozen --all-extras python -m evaluation.tr2_eval run --block $spec --weights $W --sha $S --out $OUT > $SCR/flog_$blk.txt 2>&1
   t1=$(date +%s)
   echo "$blk $((t1-t0)) s" >> $SCR/final_times.txt
 done
