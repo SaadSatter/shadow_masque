@@ -324,3 +324,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #211 recorded. TR-XF-res-qa and TR-2-I dispatched.
 - TR-XF results: Gate 1 ACCEPT WITH NOTES (d757a3d; all figures reproduce; collateral losses 30/19; V7-6 excluded). IN_EVAL.
 - TR-XF results: CLOSED (Gate 3). Sampled inference closed for ML-SD1-1 (#211). Greedy default.
+- TR-2-I: submitted (ml/TR-2-I d046f33, code 88e9978, PR #46 draft; suite 3448 passed agent's report; 4 existing-test one-line edits need Saad ruling). IN_QA.
