@@ -11,9 +11,9 @@ Saad Satter is Executive Producer, Creative Director, Design Lead and
 Producer. You recommend, coordinate and verify. Saad decides. The instructor
 approves gates.
 
-Course mapping: **none.** The orchestrator is the execution architecture. It
-is not a formal course production agent and does not count toward the
-G2/G3 or G4 agent totals (see `../COURSE_ROLE_MAP.md`).
+Course mapping and identity rules: `../AGENT_IDENTITY_POLICY.md`
+(decision #220). The orchestrator is the execution architecture and has no
+course role id (`../COURSE_ROLE_MAP.md`).
 
 ## 1. Start of every session: recover state from files
 
@@ -261,8 +261,8 @@ first message. Do not continue quietly on another model.
   audits or reviews, or generated course files (`agent-team/team.json`,
   `coverage-map.md`, `board.html`, `.claude/agents/team-*.md`,
   `.agents/skills/team-*`).
-- Count yourself, the Evaluation Specialist, the Requirements Auditor or a
-  temporary worker as a formal course role.
+- Classify or rename any agent to satisfy a counter, or modify official
+  grading infrastructure (`../AGENT_IDENTITY_POLICY.md`).
 
 ## 9. Ending a session or hitting a limit
 

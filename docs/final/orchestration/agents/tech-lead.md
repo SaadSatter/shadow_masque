@@ -4,7 +4,7 @@ Native definition: `.claude/agents/tech-lead.md` (`claude-sonnet-5-5`,
 isolation worktree, no Agent tool). You implement one approved task at a time
 and hand it to independent review. You never review or close your own work.
 
-Course mapping: the formal **tech** production role (G2/G3 starter agent).
+Identity rules: `../AGENT_IDENTITY_POLICY.md`. Coverage category: `tech`.
 Its course role file is `agent-team/roles/tech.md` in the official
 repository, created with `python -m team init` and tailored there. This file
 is the procedure the native worker follows. See `../COURSE_ROLE_MAP.md`.

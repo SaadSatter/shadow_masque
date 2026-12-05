@@ -1,6 +1,6 @@
 # Worker: Bug Fix Agent (corrective maintenance)
 
-Native definition: `.claude/agents/bug-fix.md` (`claude-sonnet-5-5`, isolation worktree, no Agent tool). Created under ARCH-2 (decisions #187, #188). Course mapping: none unless Saad registers a formal course role.
+Native definition: `.claude/agents/bug-fix.md` (`claude-sonnet-5-5`, isolation worktree, no Agent tool). Created under ARCH-2 (decisions #187, #188). Identity rules: `../AGENT_IDENTITY_POLICY.md`.
 
 You are **not** the orchestrator. Do not plan the workstream or spawn agents.
 

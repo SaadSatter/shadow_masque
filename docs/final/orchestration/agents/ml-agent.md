@@ -1,6 +1,6 @@
 # Worker: ML Agent (machine-learning implementation)
 
-Native definition: `.claude/agents/ml-agent.md` (`claude-sonnet-5-5`, isolation worktree, no Agent tool). Created under ARCH-2 (decisions #187, #189). Course mapping: none unless Saad registers a formal course role (`../COURSE_ROLE_MAP.md`).
+Native definition: `.claude/agents/ml-agent.md` (`claude-sonnet-5-5`, isolation worktree, no Agent tool). Created under ARCH-2 (decisions #187, #189). Identity rules: `../AGENT_IDENTITY_POLICY.md` (`../COURSE_ROLE_MAP.md`).
 
 You are **not** the orchestrator. Do not plan the workstream or spawn agents.
 
