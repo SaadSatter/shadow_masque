@@ -1,0 +1,50 @@
+{
+ "seed": 0,
+ "total_seconds": 5100.0,
+ "episodes_per_iter": 16,
+ "workers": 2,
+ "max_iters": null,
+ "max_frames": null,
+ "out_dir": "tools/rl/logs/scroll-run-2",
+ "hidden": [
+  64,
+  64
+ ],
+ "gamma": 0.995,
+ "lam": 0.95,
+ "lr": 0.0005,
+ "clip": 0.2,
+ "epochs": 4,
+ "minibatch": 256,
+ "vf": 0.5,
+ "ent": 0.01,
+ "snapshot_every": 5,
+ "snapshot_pool": 6,
+ "snapshot_prob": 0.5,
+ "eval_episodes": 8,
+ "final_eval_seeds": 2,
+ "shaping": true,
+ "fail_on_policy_error": true,
+ "diagnostics": true,
+ "broad_eval_every": 25,
+ "broad_eval_seeds": 1,
+ "opponent_mix": [
+  [
+   "baseline",
+   25.0
+  ],
+  [
+   "baseline-disguise",
+   15.0
+  ],
+  [
+   "baseline-weapon",
+   10.0
+  ],
+  [
+   "snapshot",
+   50.0
+  ]
+ ],
+ "opponent_rule": "snapshot weight is not redistributed: while the pool is empty a draw of `snapshot` is played by baseline-4 (`baseline`), the sealed no-snapshot opponent; the other weights are never renormalised. Each update logs opponent_sampled (the draw), opponent_mix (what was played), opponent_substituted and snapshot_pool_size."
+}

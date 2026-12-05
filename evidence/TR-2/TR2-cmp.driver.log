@@ -1,0 +1,447 @@
+START 2026-12-05T06:19:59Z load:  1:19  up 20 days,  3:40, 3 users, load averages: 3.30 4.21 4.30
+== --block greedy-b4 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-03ead03/tools/rl/logs/scroll-run-2/weights.json --sha a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45 --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr1-repro 06:19:59
+Installed 17 packages in 67ms
+{
+ "block": "greedy-b4",
+ "games": 80,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-b4": 80
+  },
+  "total_games": 80,
+  "total_s": 36.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 73,
+   "draw": 6,
+   "loss": 1,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 8,
+   "opponent": 56,
+   "tie": 4,
+   "undefined": 0,
+   "sighted": 68,
+   "never_sighted": 12,
+   "n": 80,
+   "share": 0.11764705882352941,
+   "wilson": [
+    0.0608,
+    0.2153
+   ]
+  },
+  "sighted": 68,
+  "first_sight_median": 300.0,
+  "hearts_lost_mean_on_wins": 0.4520547945205479,
+  "share_ge2_on_wins": 0.0410958904109589,
+  "win_frames_mean": 968.8219178082192,
+  "wall_s": 6.8,
+  "games": 80
+ }
+}
+compared 80 vs 80 rows; differing 0
+== --block greedy-b4 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:20:07
+{
+ "block": "greedy-b4",
+ "games": 80,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-b4": 80
+  },
+  "total_games": 80,
+  "total_s": 36.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 79,
+   "draw": 0,
+   "loss": 1,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 43,
+   "opponent": 35,
+   "tie": 2,
+   "undefined": 0,
+   "sighted": 80,
+   "never_sighted": 0,
+   "n": 80,
+   "share": 0.5375,
+   "wilson": [
+    0.429,
+    0.6425
+   ]
+  },
+  "sighted": 80,
+  "first_sight_median": 126.0,
+  "hearts_lost_mean_on_wins": 0.4936708860759494,
+  "share_ge2_on_wins": 0.08860759493670886,
+  "win_frames_mean": 674.8987341772151,
+  "wall_s": 4.2,
+  "games": 80
+ }
+}
+== --block greedy-b4 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2-det 06:20:11
+{
+ "block": "greedy-b4",
+ "games": 80,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-b4": 80
+  },
+  "total_games": 80,
+  "total_s": 36.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 79,
+   "draw": 0,
+   "loss": 1,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 43,
+   "opponent": 35,
+   "tie": 2,
+   "undefined": 0,
+   "sighted": 80,
+   "never_sighted": 0,
+   "n": 80,
+   "share": 0.5375,
+   "wilson": [
+    0.429,
+    0.6425
+   ]
+  },
+  "sighted": 80,
+  "first_sight_median": 126.0,
+  "hearts_lost_mean_on_wins": 0.4936708860759494,
+  "share_ge2_on_wins": 0.08860759493670886,
+  "win_frames_mean": 674.8987341772151,
+  "wall_s": 4.2,
+  "games": 80
+ }
+}
+compared 80 vs 80 rows; differing 0
+C3_PASSED
+== --block sampled-collateral --reps 20 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-03ead03/tools/rl/logs/scroll-run-2/weights.json --sha a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45 --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr1 06:20:15
+{
+ "block": "sampled-collateral",
+ "games": 1440,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "sampled-collateral": 1440
+  },
+  "total_games": 1440,
+  "total_s": 648.0,
+  "over_budget": true
+ },
+ "summary": {
+  "outcomes": {
+   "win": 1381,
+   "draw": 24,
+   "loss": 35,
+   "aborted": 0,
+   "n": 1440
+  },
+  "initiation": {
+   "learner": 395,
+   "opponent": 909,
+   "tie": 46,
+   "undefined": 0,
+   "sighted": 1350,
+   "never_sighted": 90,
+   "n": 1440,
+   "share": 0.29259259259259257,
+   "wilson": [
+    0.2689,
+    0.3174
+   ]
+  },
+  "sighted": 1350,
+  "first_sight_median": 216.0,
+  "hearts_lost_mean_on_wins": 0.5155684286748733,
+  "share_ge2_on_wins": 0.07023895727733527,
+  "win_frames_mean": 856.5300506879073,
+  "wall_s": 105.7,
+  "games": 1440
+ }
+}
+== --block greedy-wait --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:21:20
+{
+ "block": "greedy-wait",
+ "games": 80,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-wait": 80
+  },
+  "total_games": 80,
+  "total_s": 36.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 61,
+   "draw": 19,
+   "loss": 0,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 63,
+   "opponent": 0,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 63,
+   "never_sighted": 17,
+   "n": 80,
+   "share": 1.0,
+   "wilson": [
+    0.9425,
+    1.0
+   ]
+  },
+  "sighted": 63,
+  "first_sight_median": 252,
+  "hearts_lost_mean_on_wins": 0.03278688524590164,
+  "share_ge2_on_wins": 0.0,
+  "win_frames_mean": 547.3934426229508,
+  "wall_s": 8.4,
+  "games": 80
+ }
+}
+== --block greedy-lurk --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:21:28
+{
+ "block": "greedy-lurk",
+ "games": 80,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-lurk": 80
+  },
+  "total_games": 80,
+  "total_s": 36.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 68,
+   "draw": 10,
+   "loss": 2,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 71,
+   "opponent": 0,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 71,
+   "never_sighted": 9,
+   "n": 80,
+   "share": 1.0,
+   "wilson": [
+    0.9487,
+    1.0
+   ]
+  },
+  "sighted": 71,
+  "first_sight_median": 294,
+  "hearts_lost_mean_on_wins": 0.6470588235294118,
+  "share_ge2_on_wins": 0.08823529411764706,
+  "win_frames_mean": 847.7058823529412,
+  "wall_s": 7.3,
+  "games": 80
+ }
+}
+== --block greedy-spec --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:21:36
+{
+ "block": "greedy-spec",
+ "games": 128,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "greedy-spec": 128
+  },
+  "total_games": 128,
+  "total_s": 57.6,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 128,
+   "draw": 0,
+   "loss": 0,
+   "aborted": 0,
+   "n": 128
+  },
+  "initiation": {
+   "learner": 68,
+   "opponent": 54,
+   "tie": 6,
+   "undefined": 0,
+   "sighted": 128,
+   "never_sighted": 0,
+   "n": 128,
+   "share": 0.53125,
+   "wilson": [
+    0.4452,
+    0.6155
+   ]
+  },
+  "sighted": 128,
+  "first_sight_median": 117.0,
+  "hearts_lost_mean_on_wins": 0.453125,
+  "share_ge2_on_wins": 0.078125,
+  "win_frames_mean": 605.703125,
+  "wall_s": 6.1,
+  "games": 128
+ }
+}
+== --block sampled-problem --reps 20 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:21:42
+{
+ "block": "sampled-problem",
+ "games": 480,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "sampled-problem": 480
+  },
+  "total_games": 480,
+  "total_s": 216.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 463,
+   "draw": 0,
+   "loss": 17,
+   "aborted": 0,
+   "n": 480
+  },
+  "initiation": {
+   "learner": 346,
+   "opponent": 131,
+   "tie": 2,
+   "undefined": 0,
+   "sighted": 479,
+   "never_sighted": 1,
+   "n": 480,
+   "share": 0.7223382045929019,
+   "wilson": [
+    0.6806,
+    0.7606
+   ]
+  },
+  "sighted": 479,
+  "first_sight_median": 138,
+  "hearts_lost_mean_on_wins": 1.1144708423326133,
+  "share_ge2_on_wins": 0.4060475161987041,
+  "win_frames_mean": 671.4427645788337,
+  "wall_s": 28.8,
+  "games": 480
+ }
+}
+== --block sampled-collateral --reps 20 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:22:11
+{
+ "block": "sampled-collateral",
+ "games": 1440,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "sampled-collateral": 1440
+  },
+  "total_games": 1440,
+  "total_s": 648.0,
+  "over_budget": true
+ },
+ "summary": {
+  "outcomes": {
+   "win": 1407,
+   "draw": 2,
+   "loss": 31,
+   "aborted": 0,
+   "n": 1440
+  },
+  "initiation": {
+   "learner": 648,
+   "opponent": 715,
+   "tie": 59,
+   "undefined": 0,
+   "sighted": 1422,
+   "never_sighted": 18,
+   "n": 1440,
+   "share": 0.45569620253164556,
+   "wilson": [
+    0.43,
+    0.4817
+   ]
+  },
+  "sighted": 1422,
+  "first_sight_median": 126.0,
+  "hearts_lost_mean_on_wins": 0.4982231698649609,
+  "share_ge2_on_wins": 0.06965174129353234,
+  "win_frames_mean": 604.3873489694386,
+  "wall_s": 130.2,
+  "games": 1440
+ }
+}
+== --block sampled-lurk --reps 2 --weights /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-run-88e9978/tools/rl/logs/scroll-run-3/weights.json --sha 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab --out /Users/saadsatter/Classes/AI_Pract_Building_Games/sm-xp-runs/TR2-cmp/tr2 06:24:22
+{
+ "block": "sampled-lurk",
+ "games": 160,
+ "projection": {
+  "per_game_s": 0.45,
+  "games": {
+   "sampled-lurk": 160
+  },
+  "total_games": 160,
+  "total_s": 72.0,
+  "over_budget": false
+ },
+ "summary": {
+  "outcomes": {
+   "win": 148,
+   "draw": 7,
+   "loss": 5,
+   "aborted": 0,
+   "n": 160
+  },
+  "initiation": {
+   "learner": 156,
+   "opponent": 3,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 159,
+   "never_sighted": 1,
+   "n": 160,
+   "share": 0.9811320754716981,
+   "wilson": [
+    0.946,
+    0.9936
+   ]
+  },
+  "sighted": 159,
+  "first_sight_median": 306,
+  "hearts_lost_mean_on_wins": 0.6554054054054054,
+  "share_ge2_on_wins": 0.08783783783783784,
+  "win_frames_mean": 895.1216216216217,
+  "wall_s": 24.0,
+  "games": 160
+ }
+}
+PLAY_DONE 2026-12-05T06:24:46Z
+RC=0 elapsed=288s

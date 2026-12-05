@@ -1,0 +1,2 @@
+# TR-2 evidence backup (#219)
+Byte copies of local-only evidence listed in reports/TR-2-V-ml-agent.md §4 @ 330bc43 (QA ba691a4 verified the hashes). SHA256SUMS lists every file; key hashes equal the inventory: TR2-cmp/report.json d37835b8…, snapshot manifest ee4eb32e…, TR-2 weights 254690a8…, TR-1 weights a6fac3c8…. The 3,018 compressed snapshots stay local by Saad's choice. Never merged into main; preservation only.

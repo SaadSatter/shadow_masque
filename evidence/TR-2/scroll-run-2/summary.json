@@ -1,0 +1,23 @@
+{
+ "commit": "03ead03f4a9d267d2037b72a09c7d9b6f2982d4a",
+ "seed": 0,
+ "updates": 324,
+ "episodes": 5184,
+ "steps": 342733,
+ "wall_seconds": 5133.9,
+ "stopped": "time_cap",
+ "policy_errors": 0,
+ "weights_sha256": "a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45",
+ "checkpoint_chosen_by_score": false,
+ "weights_file": "weights.json",
+ "weights_failed": false,
+ "final_check_vs_baseline_tuning_pure_python": {
+  "episodes": 128,
+  "wins": 120,
+  "draws": 8,
+  "losses": 0,
+  "win_rate": 0.9375,
+  "policy_errors": 0,
+  "failed": false
+ }
+}
