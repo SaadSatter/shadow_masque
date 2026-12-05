@@ -337,3 +337,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - INT-P: submitted (task/INT-P cea49cb). IN_QA. Gate 2 kept (H7 readiness, AI seat).
 - #215: deadlines G4 Dec 14 / G5 Dec 18; official main 939a445 (prof PR #6 merged, CI success; no local clone). PLAN-2026-12-05-G4.md. CI-T dispatched; G4 audit update requested.
 - INT-P: Gate 1 ACCEPT WITH NOTES (795147c). IN_EVAL.
+- INT-P: CLOSED at Gate 3 (decision paper). Combined integration + G4 package to Saad; CI-T pending.
