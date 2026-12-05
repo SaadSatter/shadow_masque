@@ -1,0 +1,21 @@
+checks 120 W/D/L total 7188 278 214
+25 300 12 612 56 100
+325 1000 28 1662 98 32
+1025 2000 40 2432 68 60
+2025 3000 40 2482 56 22
+2525 3000 20 1236 32 12
+checks with 0 draws 41 with 64/0/0 21
+max draws 10 [550]
+max losses 20 [25, 50, 75, 100, 125, 150, 600, 1575, 1600]
+broad greedy time-ups no-sight 210 after sight 68
+RIG_TRAP share sum 0
+mean s/update 1.689893969516236 max 11.200000000000003 updates >10s 1
+steps per update mean 689.9519549370444
+selfplay 1-25 (88, 5, 1, 4) 26-50 (130, 3, 1, 2) 3001-3018 (77, 47, 0, 47) all (14476, 5471, 55, 5416)
+selfplay 6-100 (463, 19, 10, 9) 101-500 (1894, 554, 15, 539) 501-1500 (4869, 1814, 18, 1796) 1501-3018 (7250, 3084, 12, 3072)
+1 1006 {'baseline': [4035, 3634, 47, 354], 'baseline-disguise': [2407, 2196, 28, 183], 'baseline-lurk': [3302, 2896, 156, 250], 'baseline-weapon': [1518, 1392, 22, 104], 'snapshot': [4834, 1700, 1484, 1650]}
+1007 2012 {'baseline': [4023, 3893, 17, 113], 'baseline-disguise': [2443, 2380, 12, 51], 'baseline-lurk': [3252, 3040, 101, 111], 'baseline-weapon': [1578, 1514, 11, 53], 'snapshot': [4800, 1469, 1821, 1510]}
+2013 3018 {'baseline': [4067, 3982, 18, 67], 'baseline-disguise': [2407, 2355, 19, 33], 'baseline-lurk': [3198, 2992, 107, 99], 'baseline-weapon': [1582, 1546, 9, 27], 'snapshot': [4842, 1273, 2166, 1403]}
+games 48288 distinct trace hashes 35579 max repeat 292
+late snapshot games 2525 distinct traces 2045
+late snapshot time-ups 1184 distinct 895 top [('a9ea2558d0b72d7fbcd5cb84c6d10ff4dbf097e0f04135a879c255edddb35f43', 54), ('25e34b4ea4e91d643743560e8044710b02a73c4c1fdf7502f013a02e7e978e7f', 54), ('18704d4fdb0addb91ebd5f3ab4cdf66c242895020b074095ee931e2bb982132d', 26)]

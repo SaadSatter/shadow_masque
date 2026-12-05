@@ -1,0 +1,8 @@
+greedy-wait TR1 n 80 rival 2 guard 14 both 1 guard-only 13 rival-only 1 neither 65 guard-before-rival 1 rival-before-guard 0 same-decision 0
+   draws 70 draw w/ guard seen 13 draw w/ rival seen 0
+greedy-wait TR2 n 80 rival 63 guard 62 both 51 guard-only 11 rival-only 12 neither 6 guard-before-rival 37 rival-before-guard 12 same-decision 2
+   draws 19 draw w/ guard seen 16 draw w/ rival seen 10
+greedy-b4 TR1 n 80 rival 68 guard 54 both 54 guard-only 0 rival-only 14 neither 12 guard-before-rival 48 rival-before-guard 6 same-decision 0
+   draws 6 draw w/ guard seen 0 draw w/ rival seen 0
+greedy-b4 TR2 n 80 rival 80 guard 70 both 70 guard-only 0 rival-only 10 neither 0 guard-before-rival 47 rival-before-guard 15 same-decision 8
+   draws 0 draw w/ guard seen 0 draw w/ rival seen 0

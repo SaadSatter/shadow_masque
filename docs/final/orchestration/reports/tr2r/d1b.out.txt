@@ -1,0 +1,12 @@
+n starts 40 mean change in seats sighted (0-2) 1.525 changes Counter({2: 28, 0: 7, 1: 5})
+cluster bootstrap 95pct of mean change 1.275 1.75
+rate TR1 0.025 (0.0, 0.062) TR2 0.7875 (0.675, 0.9)
+improved 33 of 36 wilson (0.782, 0.971) V7 7 of 8 (0.529, 0.978) train 26 of 28 (0.774, 0.98)
+TR2 wait first sight median 252 n 63 p25/p75 168 486
+TR2 start-level zero seats ['p02f', 'p03f', 'p04l', 'p05l', 'p06l', 'p11f']
+TR2 wait-win frames (unaided)  [46, 46, 46, 46, 50, 50, 86, 86]
+TR2 found-win median frames 479
+greedy b4 first sight median TR1 300.0 TR2 126.0
+sampled b4 first sight median TR1 240.0 TR2 126.0
+TR1 sighted 1442 W/D/L Counter({'win': 1374, 'loss': 38, 'draw': 30}) | never sighted 158 Counter({'win': 90, 'draw': 68})
+TR2 sighted 1582 W/D/L Counter({'win': 1545, 'loss': 35, 'draw': 2}) | never sighted 18 Counter({'win': 18})

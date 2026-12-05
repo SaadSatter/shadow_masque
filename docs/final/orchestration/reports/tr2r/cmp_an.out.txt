@@ -1,0 +1,81 @@
+counts 2448 2448
+TR1 wait sighted 2 / 80 (0.0069, 0.0866) wdl (10, 70, 0, 0, 80)
+   train 0 64
+   V7 2 16
+TR2 wait sighted 63 / 80 (0.6858, 0.8629) wdl (61, 19, 0, 0, 80)
+   train 52 64
+   V7 11 16
+D1 [headroom, improved, worsened] {'train': [28, 26, 0], 'V7': [8, 7, 0]}
+TR1 starts by seats sighted (0,1,2) [(0, 38), (1, 2)]
+TR1 wait wins 10 with sight 2 unaided 8
+TR2 starts by seats sighted (0,1,2) [(0, 6), (1, 5), (2, 29)]
+TR2 wait wins 61 with sight 53 unaided 8
+TR1 init {'learner': 427, 'opponent': 967, 'tie': 48, 'never': 158} n 1600 sighted 1442 cond share 0.2961 (0.2731, 0.3202) all-games share 0.2669 (0.2458, 0.2891) never 158 sighted frac 0.9012
+    sampled-problem {'learner': 32, 'never': 68, 'opponent': 58, 'tie': 2} 92
+    sampled-collateral {'learner': 395, 'opponent': 909, 'tie': 46, 'never': 90} 1350
+   greedy-b4 {'opponent': 56, 'learner': 8, 'never': 12, 'tie': 4} 68
+TR2 init {'learner': 764, 'opponent': 759, 'tie': 59, 'never': 18} n 1600 sighted 1582 cond share 0.4829 (0.4584, 0.5076) all-games share 0.4775 (0.4531, 0.502) never 18 sighted frac 0.9888
+    sampled-problem {'opponent': 44, 'learner': 116} 160
+    sampled-collateral {'learner': 648, 'opponent': 715, 'tie': 59, 'never': 18} 1422
+   greedy-b4 {'learner': 43, 'opponent': 35, 'tie': 2} 80
+n starts 40
+cluster bootstrap 95pct (starts as unit): cond share TR1 (0.2081, 0.3874) TR2 (0.3628, 0.5981) diff (0.0928, 0.2823) | all-games TR1 (0.1844, 0.3525) TR2 (0.3594, 0.5913) diff (0.1106, 0.3144) | sighted-frac diff (0.0238, 0.1675)
+point (0.2961165048543689, 0.266875, 0.90125) (0.4829329962073325, 0.4775, 0.98875)
+starts TR2 cond share >=0.385: 22 TR1: 17
+starts TR2 share greater than TR1: 25 less 5
+train TR1 {'learner': 366, 'opponent': 734, 'tie': 39, 'never': 141} 0.321 all 0.286
+train TR2 {'learner': 631, 'opponent': 578, 'tie': 53, 'never': 18} 0.5 all 0.493
+V7 TR1 {'opponent': 233, 'never': 17, 'learner': 61, 'tie': 9} 0.201 all 0.191
+V7 TR2 {'opponent': 181, 'learner': 133, 'tie': 6} 0.416 all 0.416
+--- problem starts sampled b4
+p04f TR1 (3, 37, 0, 0, 40) draw rate 0.925 (0.8014, 0.9742)
+p04f TR2 (40, 0, 0, 0, 40) draw rate 0.0 (-0.0, 0.0876)
+    dis TR1 (4, 36, 0, 0, 40) TR2 (40, 0, 0, 0, 40)
+    wpn TR1 (4, 36, 0, 0, 40) TR2 (40, 0, 0, 0, 40)
+p11l TR1 (15, 25, 0, 0, 40) draw rate 0.625 (0.4703, 0.7578)
+p11l TR2 (40, 0, 0, 0, 40) draw rate 0.0 (-0.0, 0.0876)
+    dis TR1 (11, 29, 0, 0, 40) TR2 (40, 0, 0, 0, 40)
+    wpn TR1 (15, 25, 0, 0, 40) TR2 (40, 0, 0, 0, 40)
+V7-1 TR1 (29, 9, 2, 0, 40) draw rate 0.225 (0.1232, 0.375)
+V7-1 TR2 (39, 0, 1, 0, 40) draw rate 0.0 (-0.0, 0.0876)
+    dis TR1 (29, 9, 2, 0, 40) TR2 (39, 0, 1, 0, 40)
+    wpn TR1 (28, 9, 3, 0, 40) TR2 (34, 0, 6, 0, 40)
+V7-5 TR1 (36, 3, 1, 0, 40) draw rate 0.075 (0.0258, 0.1986)
+V7-5 TR2 (37, 0, 3, 0, 40) draw rate 0.0 (-0.0, 0.0876)
+    dis TR1 (36, 3, 1, 0, 40) TR2 (37, 0, 3, 0, 40)
+    wpn TR1 (36, 3, 1, 0, 40) TR2 (37, 0, 3, 0, 40)
+--- greedy problem starts
+p04f TR1 [('A', 'draw', None), ('B', 'draw', None)]
+p04f TR2 [('A', 'win', 312), ('B', 'win', 312)]
+p11l TR1 [('A', 'draw', None), ('B', 'draw', None)]
+p11l TR2 [('A', 'win', 126), ('B', 'win', 126)]
+V7-1 TR1 [('A', 'win', 234), ('B', 'draw', None)]
+V7-1 TR2 [('A', 'win', 120), ('B', 'win', 210)]
+V7-5 TR1 [('A', 'draw', None), ('B', 'win', 42)]
+V7-5 TR2 [('A', 'win', 402), ('B', 'win', 60)]
+greedy b4 TR1 (73, 6, 1, 0, 80) TR2 (79, 0, 1, 0, 80)
+greedy spec TR1 (120, 8, 0, 0, 128) TR2 (128, 0, 0, 0, 128)
+TR1 greedy draws [('V7-1', 'B', False), ('V7-5', 'A', False), ('p04f', 'A', False), ('p04f', 'B', False), ('p11l', 'A', False), ('p11l', 'B', False)] losses [('V7-6', 'B', 'V7')]
+TR1 greedy spec nonwins [('p04f', 'A', 'dis', 'draw'), ('p04f', 'A', 'wpn', 'draw'), ('p04f', 'B', 'dis', 'draw'), ('p04f', 'B', 'wpn', 'draw'), ('p11l', 'A', 'dis', 'draw'), ('p11l', 'A', 'wpn', 'draw'), ('p11l', 'B', 'dis', 'draw'), ('p11l', 'B', 'wpn', 'draw')]
+TR2 greedy draws [] losses [('V7-4', 'A', 'V7')]
+TR2 greedy spec nonwins []
+TR1 sampled b4 total (1464, 98, 38, 0, 1600) draws never sighted 68
+TR2 sampled b4 total (1563, 2, 35, 0, 1600) draws never sighted 0
+TR1 greedy losses train 0 V7 1
+TR2 greedy losses train 0 V7 1
+success starts 35
+failing [('p02f', 2, 9, 40)]
+success starts not in collateral []
+collateral TR1 (1381, 24, 35, 0, 1440) TR2 (1407, 2, 31, 0, 1440)
+greedy paired n 72 hearts 0.4583 0.4444 share>=2 0.0417 0.0556 (0.0143, 0.1155) (0.0218, 0.1343) frames 977.8 672.9 ratio 0.688
+   cluster 95pct hearts diff -0.2895 0.2676
+   cluster 95pct share diff -0.0811 0.1081
+   cluster 95pct length ratio 0.4815 0.9459
+sampled paired n 1433 hearts 0.529 0.5373 share>=2 0.0789 0.0851 (0.066, 0.094) (0.0718, 0.1007) frames 881.4 600.4 ratio 0.681
+   cluster 95pct hearts diff -0.126 0.1477
+   cluster 95pct share diff -0.0322 0.0457
+   cluster 95pct length ratio 0.5611 0.82
+lurker TR2 greedy (68, 10, 2, 0, 80) sampled (148, 7, 5, 0, 160) TR1 greedy (2, 78, 0, 0, 80) sampled (53, 104, 3, 0, 160)
+repro diff 0
+det diff 0
+policy errors/fallbacks/aborts TR2 0 0 0 TR1 0 0
