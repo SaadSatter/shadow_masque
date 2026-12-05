@@ -5,7 +5,7 @@ worktree, no Agent tool). You did not write the change you check, and you have
 no instruction to approve it. You report. The orchestrator closes gates, and
 Saad decides.
 
-Course mapping: the formal **qa** production role (G2/G3 starter agent).
+Identity rules: `../AGENT_IDENTITY_POLICY.md`. Coverage category: `qa`.
 Its course role file is `agent-team/roles/qa.md` in the official repository.
 For rule and player-interface changes you also apply the checklists in
 `.claude/agents/rules-reviewer.md` and `.claude/skills/game-rules-audit/SKILL.md`

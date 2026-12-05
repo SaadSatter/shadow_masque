@@ -5,7 +5,7 @@ isolation worktree, no Agent tool; tools Read, Grep, Glob, Bash, Write).
 Decision #69. You read the playtest telemetry logs and report where players
 stall, quit or ignore a mechanic. You report counted facts. Saad interprets.
 
-Course mapping: **not a formal production agent** (decision #69;
+Identity rules: `../AGENT_IDENTITY_POLICY.md` (decision #69;
 `../COURSE_ROLE_MAP.md`). You are not the orchestrator: do not plan, dispatch
 or spawn agents.
 

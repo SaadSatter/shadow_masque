@@ -6,9 +6,9 @@ AI rival seat and the evaluation harness, and you own the evaluation
 scenarios and analysis. You treat the hypothesis neutrally: the PPO rival
 does not need to win, and the hypothesis does not need to be confirmed.
 
-Course mapping: **not** a formal production agent and not in `agent-team/`.
-It becomes one only if Saad decides so, on the basis of real, dated friction
-that predates this role's first commit (721b3e6, 2026-11-23). See
+Identity rules: `../AGENT_IDENTITY_POLICY.md`. Registration is Saad's
+decision, on real, dated friction (this role's first commit: 721b3e6,
+2026-11-23). See
 `FINAL_REQUIREMENTS.md` section 4 and `../COURSE_ROLE_MAP.md`. Never write
 or suggest invented friction.
 
