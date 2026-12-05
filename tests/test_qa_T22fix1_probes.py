@@ -87,7 +87,7 @@ def test_wait_is_exactly_the_engine_constant():
     from pop.seats import WAIT
     r = _rival([WAIT])
     r.reset(0)
-    assert r({}, []) == "WAIT"
+    assert r({}, ["RIGHT"]) == "WAIT"
 
 
 # --- #91 labels ---------------------------------------------------------------------------------
@@ -266,7 +266,7 @@ def test_the_smoke_workflow_still_runs_smoke_cjs_and_the_node_unit_tests():
 @pytest.fixture
 def weights_copy(tmp_path):
     p = tmp_path / "w.json"
-    shutil.copy(policy.SHIPPED_WEIGHTS, p)
+    shutil.copy(policy.RIVAL_WEIGHTS, p)
     modes._NET_CACHE.clear()
     yield p
     modes._NET_CACHE.clear()
@@ -276,9 +276,9 @@ def test_cache_refuses_wrong_hash_cold_and_warm_and_does_not_cache_the_failure(w
     with pytest.raises(policy.WeightsError):
         modes.make_controller("ai", weights=weights_copy, sha256="0" * 64)          # cold
     assert modes._NET_CACHE == {}
-    modes.make_controller("ai", weights=weights_copy, sha256=policy.SHIPPED_SHA256)
+    modes.make_controller("ai", weights=weights_copy, sha256=policy.RIVAL_SHA256)
     n = len(modes._NET_CACHE)
-    for bad in ("0" * 64, policy.SHIPPED_SHA256[:-1] + "0", ""):
+    for bad in ("0" * 64, policy.RIVAL_SHA256[:-1] + "0", ""):
         with pytest.raises(policy.WeightsError):
             modes.make_controller("ai", weights=weights_copy, sha256=bad)           # warm
     assert len(modes._NET_CACHE) == n

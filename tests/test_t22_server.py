@@ -138,7 +138,7 @@ def test_the_trace_names_the_ai_rival_for_replays():
 
 def test_the_server_checks_the_shipped_weights_before_it_starts(monkeypatch):
     from agents.rl import policy
-    monkeypatch.setattr(policy, "SHIPPED_SHA256", "1" * 64)
+    monkeypatch.setattr(policy, "RIVAL_SHA256", "1" * 64)
     with pytest.raises(policy.WeightsError):
         modes.verify_shipped()
     from server.__main__ import main

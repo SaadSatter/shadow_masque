@@ -122,7 +122,7 @@ def test_ai_room_logs_hold_only_seat_a_even_with_many_fallbacks(tmp_path):
     assert m.trace()["fallbacks"], "the probe must exercise fallbacks"
     files = sorted(p.name for p in tmp_path.iterdir())
     assert files == ["2026-11-25-EVAL-001-A.jsonl", "2026-11-25-EVAL-001-host.json"]
-    sha = policy.SHIPPED_SHA256.lower()
+    sha = policy.RIVAL_SHA256.lower()
     for p in tmp_path.iterdir():
         text = p.read_text().lower()
         for word in ("fallback", "source", "policy", "ppo", "macro", "weights", sha, "seat b", '"b"'):

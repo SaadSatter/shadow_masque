@@ -41,14 +41,14 @@ def test_pop_never_imports_the_mode_list():
 # --- the shipped weights, by hash ----------------------------------------------------------
 def test_ai_mode_loads_the_shipped_weights_by_hash():
     c = modes.make_controller("ai")
-    assert c.kind == "policy" and c.name == f"ppo-{policy.SHIPPED_SHA256[:8]}"
-    assert hashlib.sha256(Path(policy.SHIPPED_WEIGHTS).read_bytes()).hexdigest() == policy.SHIPPED_SHA256
+    assert c.kind == "policy" and c.name == f"ppo-{policy.RIVAL_SHA256[:8]}"
+    assert hashlib.sha256(Path(policy.RIVAL_WEIGHTS).read_bytes()).hexdigest() == policy.RIVAL_SHA256
 
 
 def test_ai_mode_refuses_a_wrong_hash_and_does_not_fall_back_to_the_baseline(monkeypatch):
     with pytest.raises(policy.WeightsError, match="hash"):
         modes.make_controller("ai", sha256="0" * 64)
-    monkeypatch.setattr(policy, "SHIPPED_SHA256", "f" * 64)
+    monkeypatch.setattr(policy, "RIVAL_SHA256", "f" * 64)
     with pytest.raises(policy.WeightsError, match="hash"):
         modes.make_controller("ai")
     with pytest.raises(policy.WeightsError, match="hash"):
@@ -171,7 +171,7 @@ def test_the_legacy_baseline_label_is_unchanged_without_honest():
 
 def test_the_bridge_refuses_a_wrong_hash(monkeypatch):
     from web.bridge import make_game
-    monkeypatch.setattr(policy, "SHIPPED_SHA256", "e" * 64)
+    monkeypatch.setattr(policy, "RIVAL_SHA256", "e" * 64)
     with pytest.raises(policy.WeightsError):
         make_game("human_vs_ai", "A", 0, "ai")
 
@@ -203,9 +203,9 @@ def test_the_bundle_holds_the_weights_with_the_right_hash_and_the_stdlib_policy(
     z = zipfile.ZipFile(out / "game.zip")
     names = set(z.namelist())
     assert {"agents/modes.py", "agents/rl/__init__.py", "agents/rl/encoder.py",
-            "agents/rl/policy.py", "agents/rl/weights/ppo-run-1.json"} <= names
-    assert hashlib.sha256(z.read("agents/rl/weights/ppo-run-1.json")).hexdigest() == policy.SHIPPED_SHA256
-    assert manifest["weights_sha256"] == policy.SHIPPED_SHA256
+            "agents/rl/policy.py", "agents/rl/weights/ppo-scroll-run-3.json"} <= names
+    assert hashlib.sha256(z.read("agents/rl/weights/ppo-scroll-run-3.json")).hexdigest() == policy.RIVAL_SHA256
+    assert manifest["weights_sha256"] == policy.RIVAL_SHA256
     assert not {"agents/model_player.py", "agents/providers.py"} & names
     for n in names:
         if n.startswith("agents/") and n.endswith(".py"):
@@ -225,7 +225,7 @@ def test_the_unpacked_bundle_plays_the_ai_mode_by_the_same_hash_check(dist, tmp_
             "assert o['inputs']['B'] > 0, o; assert ps[-1]['rival'] == 'AI Model (trained)'; "
             "bad = [m for m in ('pygame', 'numpy', 'anthropic') if m in sys.modules]; "
             "assert not bad, bad; "
-            "from agents.rl import policy; policy.SHIPPED_SHA256 = '0' * 64; "
+            "from agents.rl import policy; policy.RIVAL_SHA256 = '0' * 64; "
             "\ntry:\n    make_game('human_vs_ai', 'A', 3, 'ai')\n    raise SystemExit('no refusal')\n"
             "except policy.WeightsError:\n    print('ok')\n")
     r = subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path, capture_output=True,

@@ -55,7 +55,7 @@ def tampered(tmp_path, monkeypatch):
     """The shipped weights with one byte appended: same JSON, different SHA-256."""
     bad = tmp_path / "ppo-tampered.json"
     bad.write_bytes(Path(policy.SHIPPED_WEIGHTS).read_bytes() + b"\n")
-    monkeypatch.setattr(policy, "SHIPPED_WEIGHTS", bad)
+    monkeypatch.setattr(policy, "RIVAL_WEIGHTS", bad)
     return bad
 
 
@@ -109,7 +109,7 @@ def test_ai_everywhere_refuses_a_tampered_file(tampered):
 
 def test_ai_everywhere_refuses_a_missing_file(tmp_path, monkeypatch):
     from web.bridge import make_game
-    monkeypatch.setattr(policy, "SHIPPED_WEIGHTS", tmp_path / "nope.json")
+    monkeypatch.setattr(policy, "RIVAL_WEIGHTS", tmp_path / "nope.json")
     for fn in (lambda: modes.make_controller("ai"), modes.verify_shipped,
                lambda: make_game("human_vs_ai", "A", 1, "ai")):
         with pytest.raises(policy.WeightsError):
@@ -239,14 +239,14 @@ def test_pygame_ai_decision_is_synchronous_so_a_slow_policy_blocks_the_frame():
 def test_bundle_ships_weights_with_the_right_hash_and_one_mode_list(tmp_path):
     from tools.web import build
     man = build.build(tmp_path / "site")
-    assert man["weights_sha256"] == policy.SHIPPED_SHA256
+    assert man["weights_sha256"] == policy.RIVAL_SHA256
     assert man["modes"] == modes.manifest_modes()
     assert json.loads((tmp_path / "site/manifest.json").read_text())["modes"] == modes.manifest_modes()
     with zipfile.ZipFile(tmp_path / "site/game.zip") as z:
         names = z.namelist()
-        w = z.read("agents/rl/weights/ppo-run-1.json")
+        w = z.read("agents/rl/weights/ppo-scroll-run-3.json")
     assert {"agents/modes.py", "agents/rl/policy.py"} <= set(names)
-    assert hashlib.sha256(w).hexdigest() == policy.SHIPPED_SHA256
+    assert hashlib.sha256(w).hexdigest() == policy.RIVAL_SHA256
     assert not [n for n in names if n.startswith(("tools/rl", "evaluation", "server"))]
 
 
