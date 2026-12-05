@@ -9,3 +9,12 @@
 - Frozen criteria and evaluation configuration: `evaluation/tr2_eval.py` constants at 88e9978; proposal r2 §6 at ml/TR-2-I d046f33 (QA 5db3d28, Gate 2 ebb5c3b with C1–C5); verdict rule PASS/MARGINAL/FAIL per #212.
 - Command (exact): `uv run --frozen --extra play --extra train python -m tools.rl.train --out tools/rl/logs/scroll-run-3 --seed 0 --seconds 5100 --workers 2 --opponent-mix baseline=25,baseline-disguise=15,baseline-weapon=10,baseline-lurk=20,snapshot=30 --broad-eval-every 25 --broad-eval-seeds 1`
 - Driver: <scratchpad>/tr2_train.sh (caffeinate; course-limit kill at 5,390 s; no retry).
+
+## Run (2026-12-05)
+- Start 04:53:49Z, end 06:19:04Z, driver elapsed 5,115 s, exit 0, trainer wall 5,107.9 s, stopped `time_cap`. Course limit not reached; no retry; no interruption.
+- Updates / episodes / steps: **3,018 / 48,288 / 2,082,275** (TR-1: 324 / 5,184 / 342,733). Policy errors 0.
+- Completion (`tools.rl.completion`): successful true, floor_met true, learning signal first-20 0.146 vs last-20 0.987.
+- Final weights SHA-256 **254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab** (last weights; checkpoint_chosen_by_score false). Final 128-duel tuning check 128/0/0.
+- Replay (ML-SD1-6 condition): `--n 10` 10 of 10; `--only-snapshot --n 10` 10 of 10 replayed to logged hashes.
+- Artifact SHA-256: config da228b33…c2bd; games.jsonl 058e43f6…53ae; log.jsonl 47be3f94…51ab; provenance e89c82ee…d261; snapshots.jsonl 33fa7452…21ed; summary 03252b81…bd2d; weights 254690a8…6ebab; stdout 65a8e5bf…bab.
+- **STORAGE OVERRUN (N-2 breach, escalated to Saad):** run folder 1.3 GB against the 500 MB budget (snapshots/ 1.2 GB, 3,018 files; games.jsonl 34 MB; log.jsonl 40 MB). Cause: 3,018 updates instead of the projected 270–330 (about 1.7 s per update vs TR-1's 15.7 s). Storage was not monitored during the run (orchestrator omission). Nothing deleted, compressed or disabled. Disk free after: 565 GiB.
