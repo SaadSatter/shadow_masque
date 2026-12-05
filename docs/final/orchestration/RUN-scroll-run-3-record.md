@@ -24,3 +24,11 @@
 - 06:19:59Z–06:24:46Z, elapsed 288 s, RC 0, cap not hit, no coverage reduced. 4,896 rows (tr1 2,448; tr2 2,448).
 - C3: TR-1 greedy-b4 reproduction 80 vs 80, 0 differing; TR-2 greedy-b4 determinism 80 vs 80, 0 differing. Passed before any TR-2 result was read.
 - report.json SHA-256 d37835b8…0475. Tool verdicts: all six "pass" (provisional, pending ML report, QA and Gate 2).
+
+## Snapshot compression (#213 one-time storage exception)
+- Script <scratchpad>/compress.sh; log ../sm-xp-runs/scroll-run-3-compress.log; per-file manifest ../sm-xp-runs/scroll-run-3-snapshots-manifest.tsv (file, original SHA-256 and bytes, gzip SHA-256 and bytes), manifest SHA-256 ee4eb32e…be75.
+- `gzip -9 -n` per file; every one of 3,018 files decompressed and re-hashed equal to its original before any original was removed. Filenames kept (`<sha>.json.gz`), so snapshot ids and `snapshots.jsonl` provenance are unchanged.
+- Replay workflow on recovered snapshots: all files restored into a temporary copy of the run folder; `tools.rl.replay --n 10` 10 of 10 and `--only-snapshot --n 10` 10 of 10 replayed to logged hashes; temporary copy removed afterwards.
+- Size: snapshots 1,270,164 KB → 579,452 KB; run folder 1.3 GB → 638 MB (still above 500 MB under the one-time exception). Weights, log.jsonl and games.jsonl hashes unchanged after compression.
+- To use with the replay tool: decompress `snapshots/*.json.gz` (e.g. `gunzip -k`) first; the tool reads `.json`.
+- Why the estimate was wrong: it assumed TR-1's throughput (≈15.7 s/update, 270–330 updates); TR-2 ran ≈1.7 s/update with no stalls and saved one snapshot (≈0.42 MB) per update for 3,018 updates. Storage was not monitored during the run. General N-2 policy unchanged.
