@@ -1,10 +1,10 @@
-# Native agents and the course's formal production roles
+# Native agents and course coverage categories
 
 The native Claude Code agents in `.claude/agents/` are how work gets done in
 this repository. The course's production roles (`python -m team` in the
-official repository `columbia-university-ai-games/final-saadsatter`) are what
-is graded at G2/G3 and G4. The two overlap, but they are not the same thing.
-This file maps one to the other so nothing is double-counted.
+official repository `columbia-university-ai-games/final-saadsatter`) are coverage categories for G2/G3 and G4. The two overlap, but they are not
+the same thing. Identity rules are in `AGENT_IDENTITY_POLICY.md` (decision
+#220); this file only records which coverage category each agent serves.
 
 Written 2026-11-24. Course facts come from the official repository's
 `team/README.md`, `team/defaults/roles/{tech,qa}.md`, `AGENTS.md` and
@@ -13,7 +13,7 @@ repository), and from `inputs/FINAL_REQUIREMENTS.md` section 4.
 
 ## Mapping
 
-| Native agent | Course role id | Counts as a formal production agent? | Notes |
+| Native agent | Course role id (coverage category) | Registration status (Saad's to change) | Notes |
 | --- | --- | --- | --- |
 | Production Orchestrator (main session) | none | **No** | Execution architecture only. Saad remains Executive Producer and Creative Director and holds the producer duties the course assigns to him |
 | `tech-lead` | `tech` (Tech Lead) | **Yes**, a G2/G3 starter, once `agent-team/roles/tech.md` exists and is tailored | The course file is `agent-team/roles/tech.md`, rendered to `.claude/agents/team-tech.md`. The native file `.claude/agents/tech-lead.md` carries the procedure |
@@ -74,8 +74,10 @@ paths and dates only; whether any of it justifies a role is Saad's decision):
 - Evaluation/live: S04 (2026-10-26), S09, S03.
 - Release/provenance: c3aa550, bb89412, 0e5df5f (2026-10-26), S05–S07.
 
-## What never counts
+## What is not registered
 
-The orchestrator, temporary workers (`requirements-auditor`, any one-off
-worker), the Evaluation Specialist (unless Saad adds it), the in-game rival,
-and any handoff without Saad's own Student decision.
+As of this record: the orchestrator, temporary workers (`requirements-auditor`,
+any one-off worker), the in-game rival, and any handoff without Saad's own
+Student decision. This lists status, not a rule to hold a count; later
+registrations (decision #218) supersede the table above. See
+`AGENT_IDENTITY_POLICY.md`.
