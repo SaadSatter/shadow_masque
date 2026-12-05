@@ -1,0 +1,18 @@
+handoffs/2026-12-02-bug-fix-to-qa-T43.md: from 'bug-fix' is not a role or person
+handoffs/2026-12-02-qa-to-bug-fix-T43.md: to 'bug-fix' is not a role or person
+handoffs/2026-12-05-student-to-bug-fix.md: to 'bug-fix' is not a role or person
+handoffs/2026-12-05-student-to-ml-agent.md: to 'ml-agent' is not a role or person
+handoffs/2026-12-05-student-to-bug-fix.md: origin note for 'bug-fix', which is not an added role
+handoffs/2026-12-05-student-to-ml-agent.md: origin note for 'ml-agent', which is not an added role
+floor: 2 agents and 0 origin notes; G4 needs 3 and 1
+agents=2 origin_notes=0
+rc=1
+handoffs/2026-12-02-bug-fix-to-qa-T43.md: from 'bug-fix' is not a role or person
+handoffs/2026-12-02-qa-to-bug-fix-T43.md: to 'bug-fix' is not a role or person
+handoffs/2026-12-05-student-to-bug-fix.md: to 'bug-fix' is not a role or person
+handoffs/2026-12-05-student-to-ml-agent.md: to 'ml-agent' is not a role or person
+floor: 2 agents and 0 origin notes; G4 needs 3 and 1
+handoffs/2026-12-05-student-to-bug-fix.md: origin note for 'bug-fix', which is not an added role
+handoffs/2026-12-05-student-to-ml-agent.md: origin note for 'ml-agent', which is not an added role
+agents=2 origin_notes=0
+rc=1

@@ -1,0 +1,604 @@
+From 7c90fad0813c490b0086577f924bfb0d4bc7d507 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 14:48:52 -0500
+Subject: [PATCH 1/3] tests: failing tests for the production-agent registry
+ (TOOL-X)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ tests/test_team_agents.py | 285 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 285 insertions(+)
+ create mode 100644 tests/test_team_agents.py
+
+diff --git a/tests/test_team_agents.py b/tests/test_team_agents.py
+new file mode 100644
+index 0000000..8658bac
+--- /dev/null
++++ b/tests/test_team_agents.py
+@@ -0,0 +1,285 @@
++"""Production-agent registry (TOOL-X extension): agent-team/production-agents/<id>.md.
++
++Each test states a rule the extension must keep: the eight role ids stay the
++mandatory coverage categories, nothing counts twice, and a team with no
++registry behaves exactly as before.
++"""
++
++import json
++import unittest
++from datetime import date
++
++from team import render, validate
++from tests.test_team_render import TODAY
++from tests.test_team_validate import LINKS, fill_other, make_team
++
++STRICT = date(2026, 12, 17)
++
++REGISTRATION = """---
++kind: production-agent
++id: {id}
++name: "{name}"
++definition: {definition}
++status: {status}
++covers: [{covers}]
++---
++## Responsibilities
++{resp}
++"""
++
++ORIGIN = """---
++from: student
++to: {to}
++kind: origin
++column: G4
++date: 2026-12-05
++---
++## Why this agent
++{links}
++## Use
++x
++## Produce
++x
++## Accepted when
++x
++## Evidence
++x
++## Student decision
++x
++"""
++
++
++class RegistryCase(unittest.TestCase):
++    def setUp(self):
++        self.tmp, self.team, _ = make_team()
++        self.root = self.team.parent
++        self.addCleanup(self.tmp.cleanup)
++        fill_other(self.team)
++        (self.root / ".claude" / "agents").mkdir(parents=True)
++
++    def definition(self, name):
++        path = self.root / ".claude" / "agents" / f"{name}.md"
++        path.write_text("# agent\n", encoding="utf-8")
++        return f".claude/agents/{name}.md"
++
++    def register(self, rid="ml-agent", name="ML Agent", status="active", covers="bi",
++                 definition=None, resp="Trains and evaluates the PPO policy.", origin=True, filename=None):
++        definition = definition or self.definition(rid)
++        folder = self.team / "production-agents"
++        folder.mkdir(exist_ok=True)
++        (folder / (filename or f"{rid}.md")).write_text(
++            REGISTRATION.format(id=rid, name=name, definition=definition, status=status,
++                                covers=covers, resp=resp), encoding="utf-8")
++        if origin:
++            (self.team / "handoffs" / f"2026-12-05-student-to-{rid}.md").write_text(
++                ORIGIN.format(to=rid, links=LINKS), encoding="utf-8")
++
++    def run_v(self, today=TODAY):
++        return validate.validate(self.team, today)
++
++    def hits(self, rep, kind, fragment):
++        return [m for m in getattr(rep, kind) if fragment in m]
++
++
++class NoRegistryTests(RegistryCase):
++    def test_no_folder_changes_nothing(self):
++        rep = self.run_v()
++        self.assertEqual((rep.agents, rep.origin_notes), (2, 0))
++        self.assertEqual(rep.errors, [])
++
++    def test_render_without_registry_has_no_new_output(self):
++        render.render(self.root, TODAY)
++        data = json.loads((self.team / "team.json").read_text(encoding="utf-8"))
++        self.assertNotIn("production_agents", data)
++        text = (self.team / "coverage-map.md").read_text(encoding="utf-8")
++        rows = [ln for ln in text.splitlines() if ln.startswith("| ") and not ln.startswith("| Role")]
++        self.assertEqual(len(rows), 8)
++
++
++class CountingTests(RegistryCase):
++    def test_active_agent_counts_once_with_its_origin_note(self):
++        self.register()
++        rep = self.run_v()
++        self.assertEqual(rep.errors, [])
++        self.assertEqual((rep.agents, rep.origin_notes), (3, 1))
++        self.assertEqual([w for w in rep.warnings if w.startswith("floor:")], [])
++
++    def test_two_agents_count_separately(self):
++        self.register("ml-agent")
++        self.register("bug-fix", "Bug Fix Agent", covers="")
++        rep = self.run_v()
++        self.assertEqual((rep.agents, rep.origin_notes), (4, 2))
++        self.assertEqual(rep.errors, [])
++
++    def test_missing_origin_note_warns_then_errors_at_strict_date(self):
++        self.register(origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "warnings", "ml-agent has no origin note")), 1)
++        rep = self.run_v(STRICT)
++        self.assertEqual(len(self.hits(rep, "errors", "ml-agent has no origin note")), 1)
++
++    def test_origin_note_needs_two_links(self):
++        self.register()
++        note = self.team / "handoffs" / "2026-12-05-student-to-ml-agent.md"
++        note.write_text(ORIGIN.format(to="ml-agent", links="one link [a](https://a.example)"),
++                        encoding="utf-8")
++        self.assertEqual(len(self.hits(self.run_v(), "warnings", "needs at least two links")), 1)
++
++    def test_retired_agent_does_not_count_and_needs_no_origin_note(self):
++        self.register(status="retired", origin=False)
++        rep = self.run_v(STRICT)
++        self.assertEqual((rep.agents, rep.origin_notes), (2, 0))
++        self.assertEqual(self.hits(rep, "errors", "ml-agent"), [])
++
++    def test_retired_agent_keeps_old_handoffs_valid(self):
++        self.register(status="retired", origin=False)
++        (self.team / "handoffs" / "old.md").write_text(
++            "---\nfrom: ml-agent\nto: qa\ncolumn: G4\ndate: 2026-12-01\n---\nx\n", encoding="utf-8")
++        self.assertEqual(self.run_v().errors, [])
++
++
++class IdentityTests(RegistryCase):
++    def test_id_may_not_be_a_role_or_person_id(self):
++        for rid in ("bi", "tech", "student", "instructor"):
++            self.register(rid, definition=self.definition("x"), origin=False)
++            self.assertEqual(len(self.hits(self.run_v(), "errors", f"id '{rid}' is reserved")), 1, rid)
++            (self.team / "production-agents" / f"{rid}.md").unlink()
++
++    def test_id_must_match_file_name(self):
++        self.register(filename="other.md", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "id 'ml-agent' must match the file name")), 1)
++
++    def test_id_shape(self):
++        self.register("Bad_Id", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "id 'Bad_Id' must be lowercase")), 1)
++
++    def test_duplicate_definition_path_across_agents_is_an_error(self):
++        shared = self.definition("shared")
++        self.register("ml-agent", definition=shared)
++        self.register("bug-fix", definition=shared, covers="")
++        rep = self.run_v()
++        self.assertEqual(len(self.hits(rep, "errors", "same definition")), 1, rep.errors)
++
++    def test_duplicate_of_an_other_roles_agent_line_is_an_error(self):
++        path = self.definition("ml-agent")
++        other = self.team / "other-roles.md"
++        other.write_text(other.read_text(encoding="utf-8").replace("- bi: student", f"- bi: agent {path}"),
++                         encoding="utf-8")
++        self.register(definition=path)
++        rep = self.run_v()
++        self.assertEqual(len(self.hits(rep, "errors", "same definition")), 1, rep.errors)
++
++    def test_definition_must_exist_inside_the_repository(self):
++        self.register(definition=".claude/agents/missing.md", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "does not exist")), 1)
++        for bad in ("../outside.md", "/etc/hosts"):
++            self.register(definition=bad, origin=False)
++            self.assertEqual(len(self.hits(self.run_v(), "errors", "must be a relative path")), 1, bad)
++
++    def test_covers_must_name_the_eight_roles(self):
++        self.register(covers="bi, wizard", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "covers names 'wizard'")), 1)
++
++    def test_status_must_be_active_or_retired(self):
++        self.register(status="paused", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "status must be active or retired")), 1)
++
++    def test_missing_fields(self):
++        folder = self.team / "production-agents"
++        folder.mkdir()
++        (folder / "x.md").write_text("---\nid: x\n---\nbody\n", encoding="utf-8")
++        errors = self.run_v().errors
++        for field in ("kind", "name", "definition", "status"):
++            self.assertEqual(len([e for e in errors if f"{field} is missing" in e]), 1, (field, errors))
++
++
++class NotEveryMarkdownFileCountsTests(RegistryCase):
++    def test_readme_and_underscore_files_in_the_folder_are_ignored(self):
++        self.register()
++        folder = self.team / "production-agents"
++        (folder / "README.md").write_text("notes\n", encoding="utf-8")
++        (folder / "_draft.md").write_text("notes\n", encoding="utf-8")
++        rep = self.run_v()
++        self.assertEqual((rep.agents, rep.errors), (3, []))
++
++    def test_unregistered_markdown_never_counts(self):
++        self.definition("ghost")
++        (self.team / "notes.md").write_text("---\nkind: production-agent\nid: ghost\n---\n", encoding="utf-8")
++        sub = self.team / "production-agents" / "deep"
++        sub.mkdir(parents=True)
++        (sub / "ghost.md").write_text(REGISTRATION.format(
++            id="ghost", name="G", definition=".claude/agents/ghost.md", status="active", covers="", resp="x"),
++            encoding="utf-8")
++        self.assertEqual(self.run_v().agents, 2)
++
++    def test_a_file_without_frontmatter_is_an_error_not_a_silent_skip(self):
++        folder = self.team / "production-agents"
++        folder.mkdir()
++        (folder / "x.md").write_text("just text\n", encoding="utf-8")
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "production-agents/x.md:1:")), 1)
++
++
++class HandoffAndCoverageTests(RegistryCase):
++    def test_handoff_may_name_a_registered_agent(self):
++        self.register()
++        (self.team / "handoffs" / "a.md").write_text(
++            "---\nfrom: qa\nto: ml-agent\ncolumn: G4\ndate: 2026-12-05\n---\nx\n", encoding="utf-8")
++        self.assertEqual(self.run_v().errors, [])
++
++    def test_unregistered_id_in_a_handoff_is_still_an_error(self):
++        self.register()
++        (self.team / "handoffs" / "a.md").write_text(
++            "---\nfrom: qa\nto: bug-fix\ncolumn: G4\ndate: 2026-12-05\n---\nx\n", encoding="utf-8")
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "'bug-fix' is not a role or person")), 1)
++
++    def test_registered_agent_does_not_satisfy_a_role_coverage_line(self):
++        self.register(covers="bi")
++        other = self.team / "other-roles.md"
++        other.write_text(other.read_text(encoding="utf-8").replace("- bi: student\n", ""), encoding="utf-8")
++        self.assertEqual(len(self.hits(self.run_v(STRICT), "errors", "other-roles.md: bi is not added")), 1)
++
++    def test_role_files_may_still_not_use_a_custom_id(self):
++        self.register()
++        text = (self.team / "roles" / "tech.md").read_text(encoding="utf-8").replace("id: tech", "id: ml-agent")
++        (self.team / "roles" / "tech.md").write_text(text, encoding="utf-8")
++        self.assertEqual(len(self.hits(self.run_v(), "errors", "id 'ml-agent' is not a role id")), 1)
++
++    def test_floor_still_applies(self):
++        self.register(status="retired", origin=False)
++        self.assertEqual(len(self.hits(self.run_v(STRICT), "errors", "floor: 2 agents")), 1)
++
++
++class RenderTests(RegistryCase):
++    def test_coverage_map_and_team_json_show_registered_agents(self):
++        self.register()
++        self.register("bug-fix", "Bug Fix Agent", covers="", resp="Repairs one QA defect. Never merges.")
++        render.render(self.root, TODAY)
++        text = (self.team / "coverage-map.md").read_text(encoding="utf-8")
++        self.assertIn("| bi | student; production agent: ml-agent |", text)
++        self.assertIn("| production-agent: bug-fix | Bug Fix Agent | .claude/agents/bug-fix.md | "
++                      "Repairs one QA defect.", text)
++        self.assertIn("Agents: 4 of 3 by G4. Origin notes: 2 of 1 by G4.", text)
++        data = json.loads((self.team / "team.json").read_text(encoding="utf-8"))
++        self.assertEqual([a["id"] for a in data["production_agents"]], ["bug-fix", "ml-agent"])
++        self.assertEqual(data["production_agents"][1]["covers"], ["bi"])
++
++    def test_render_is_deterministic_and_writes_no_assistant_files_for_them(self):
++        self.register()
++        first = {p: p.read_bytes() for p in render.render(self.root, TODAY)}
++        second = {p: p.read_bytes() for p in render.render(self.root, TODAY)}
++        self.assertEqual(first, second)
++        names = sorted(p.name for p in (self.root / ".claude" / "agents").iterdir())
++        self.assertEqual(names, ["ml-agent.md", "team-qa.md", "team-tech.md"])
++
++    def test_render_refuses_on_a_registry_error(self):
++        self.register(covers="wizard", origin=False)
++        with self.assertRaises(render.RenderRefused):
++            render.render(self.root, TODAY)
++
++    def test_render_never_deletes_a_registered_definition(self):
++        self.register()
++        render.render(self.root, TODAY)
++        self.assertTrue((self.root / ".claude" / "agents" / "ml-agent.md").is_file())
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.5 (Apple Git-154)
+
+
+From dd54f0d3f314d197d269c9ffd56d65f6887c568f Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 14:49:48 -0500
+Subject: [PATCH 2/3] team: production-agent registry
+ (agent-team/production-agents/<id>.md)
+
+Adds ids beyond the eight roles without relaxing any check. Counts each
+active agent once; origin notes, handoff ids, coverage map and team.json
+understand them. No registry means byte-identical behaviour.
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ team/agents.py   | 133 +++++++++++++++++++++++++++++++++++++++++++++++
+ team/render.py   |  17 +++++-
+ team/validate.py |  17 ++++--
+ 3 files changed, 162 insertions(+), 5 deletions(-)
+ create mode 100644 team/agents.py
+
+diff --git a/team/agents.py b/team/agents.py
+new file mode 100644
+index 0000000..0615b61
+--- /dev/null
++++ b/team/agents.py
+@@ -0,0 +1,133 @@
++"""Production-agent registry: agents a team directs that match none of the eight role ids.
++
++The eight role ids stay the coverage categories. A production agent is one
++more *agent*, recorded in ``agent-team/production-agents/<id>.md`` with its own
++id, so that a specialised agent (a repair agent, an ML agent) is neither hidden
++nor filed under a role it does not fill. Nothing here relaxes a check: it only
++adds ids that validate and render may name.
++
++File format (front matter parsed by ``team.fm``)::
++
++    ---
++    kind: production-agent
++    id: bug-fix
++    name: "Bug Fix Agent"
++    definition: .claude/agents/bug-fix.md
++    status: active            # or retired
++    covers: []                # zero or more of the eight role ids
++    ---
++    ## Responsibilities
++    ...
++
++A file counts only when it sits directly in ``production-agents/``, is not
++``README.md`` or named ``_*.md``, and passes every check below.
++"""
++
++import posixpath
++import re
++from dataclasses import dataclass, field
++from pathlib import Path
++
++from team import fm
++from team.workspace import ROLE_IDS
++
++FOLDER = "production-agents"
++PEOPLE_IDS = ("student", "instructor")
++ID_SHAPE = re.compile(r"[a-z][a-z0-9-]*")
++STATUSES = ("active", "retired")
++REQUIRED = ("kind", "id", "name", "definition", "status")
++
++
++@dataclass
++class Registry:
++    agents: dict = field(default_factory=dict)  # id -> record, valid files only
++
++    @property
++    def active(self):
++        return {i for i, a in self.agents.items() if a["status"] == "active"}
++
++    @property
++    def retired(self):
++        return {i for i, a in self.agents.items() if a["status"] == "retired"}
++
++
++def _ignored(path):
++    return path.name == "README.md" or path.name.startswith("_")
++
++
++def _check(meta, rel, path, repo_root, taken, errors):
++    """Return a record for one registration file, or None after reporting errors."""
++    start = len(errors)
++    for key in REQUIRED:
++        if meta.get(key) is None:
++            errors.append(f"{rel}: {key} is missing")
++    if len(errors) > start:
++        return None
++    for key in REQUIRED:
++        if not isinstance(meta[key], str):
++            errors.append(f"{rel}: {key} must be a single value")
++    if len(errors) > start:
++        return None
++    rid = meta["id"]
++    if meta["kind"] != "production-agent":
++        errors.append(f"{rel}: kind must be production-agent")
++    if not ID_SHAPE.fullmatch(rid):
++        errors.append(f"{rel}: id '{rid}' must be lowercase letters, digits, and hyphens, starting with a letter")
++    elif rid in ROLE_IDS or rid in PEOPLE_IDS:
++        errors.append(f"{rel}: id '{rid}' is reserved for a role or person; choose another id")
++    elif rid != path.stem:
++        errors.append(f"{rel}: id '{rid}' must match the file name")
++    if meta["status"] not in STATUSES:
++        errors.append(f"{rel}: status must be active or retired")
++    covers = meta.get("covers", [])
++    if not isinstance(covers, list) or not all(isinstance(c, str) for c in covers):
++        errors.append(f"{rel}: covers must be a list of role ids")
++        covers = []
++    else:
++        for c in covers:
++            if c not in ROLE_IDS:
++                errors.append(f"{rel}: covers names '{c}', which is not a role id")
++    definition = meta["definition"]
++    norm = posixpath.normpath(definition)
++    if definition.startswith("/") or norm == ".." or norm.startswith("../") or norm == ".":
++        errors.append(f"{rel}: definition must be a relative path inside the repository")
++    else:
++        target = repo_root / norm
++        if not target.is_file():
++            errors.append(f"{rel}: definition names {definition}, which does not exist")
++        owner = taken.get(norm)
++        if owner:
++            errors.append(f"{rel}: names the same definition as {owner}; one agent file counts once")
++        else:
++            taken[norm] = rel
++    if len(errors) > start:
++        return None
++    return {"id": rid, "name": meta["name"], "definition": norm, "status": meta["status"],
++            "covers": list(covers), "rel": rel, "body": ""}
++
++
++def load(team, external, errors):
++    """Read the registry. `external` maps role id to the `agent <path>` of other-roles.md."""
++    team = Path(team)
++    folder = team / FOLDER
++    reg = Registry()
++    if not folder.is_dir():
++        return reg
++    taken = {posixpath.normpath(p): "other-roles.md" for p in external.values()}
++    for path in sorted(folder.glob("*.md")):
++        if _ignored(path):
++            continue
++        rel = f"{FOLDER}/{path.name}"
++        try:
++            meta, body = fm.parse(path.read_text(encoding="utf-8"), rel)
++        except (OSError, UnicodeDecodeError) as e:
++            errors.append(f"{rel}: cannot read file ({e.__class__.__name__})")
++            continue
++        except fm.FrontmatterError as e:
++            errors.append(str(e))
++            continue
++        record = _check(meta, rel, path, team.parent, taken, errors)
++        if record:
++            record["body"] = body
++            reg.agents[record["id"]] = record
++    return reg
+diff --git a/team/render.py b/team/render.py
+index 60b9e09..efee63c 100644
+--- a/team/render.py
++++ b/team/render.py
+@@ -151,8 +151,13 @@ def render(root, today):
+         others.append({"id": rid, "title": dmeta.get("title", rid),
+                        "covered_by": others_val.get(rid) or "unset"})
+     first = next(iter(roles.values()), {})
++    production = [{"id": a["id"], "name": a["name"], "definition": a["definition"], "status": a["status"],
++                   "covers": a["covers"], "responsibilities": _section(a["body"], "Responsibilities")}
++                  for _, a in sorted(rep.production.items())]
+     data = {"game": first.get("game", ""), "columns": cols, "roles": out_roles, "others": others,
+             "rendered_on": today.isoformat(), "status": stat, "warnings": rep.warnings, "notes": notes}
++    if production:  # absent without a registry, so existing team.json files stay byte-identical
++        data["production_agents"] = production
+     pending = []
+     written = [team / "team.json"]
+     pending.append((written[0], json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"))
+@@ -195,7 +200,17 @@ def render(root, today):
+                          (meta.get("permissions") or {}).get("writes", ""), "; ".join(outs),
+                          ", ".join(hands), stat[rid], validator.BOUNDARY])
+         else:
+-            rows.append([rid, others_val.get(rid) or "unset"] + ["n/a"] * 8)
++            covered = others_val.get(rid) or "unset"
++            also = [a["id"] for a in production if a["status"] == "active" and rid in a["covers"]]
++            if also:
++                covered += "; production agent: " + ", ".join(also)
++            rows.append([rid, covered] + ["n/a"] * 8)
++    for a in production:
++        talks = sorted({x for n in notes for x in (n["from"], n["to"])
++                        if a["id"] in (n["from"], n["to"]) and x != a["id"]})
++        rows.append([f"production-agent: {a['id']}", a["name"], a["definition"],
++                     _first_sentence(a["responsibilities"]), "n/a", "n/a", "n/a",
++                     ", ".join(talks) or "n/a", a["status"], "n/a"])
+     # Only team-<id> files for a fixed role id that is not in use are stale; any other
+     # team-*.md agent or team-* skill is the student's own and stays.
+     gone = [f"team-{r}" for r in ROLE_IDS if r not in roles or stat[r] == "not used"]
+diff --git a/team/validate.py b/team/validate.py
+index 37da944..2ddf30f 100644
+--- a/team/validate.py
++++ b/team/validate.py
+@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
+ from datetime import date
+ from pathlib import Path
+ 
+-from team import fm
++from team import agents as production, fm
+ from team.workspace import DEFAULTS, ROLE_IDS, STARTER_ROLES
+ 
+ BOUNDARY = ("You recommend; the student decides; the instructor approves gates. "
+@@ -21,6 +21,7 @@ class Report:
+     warnings: list = field(default_factory=list)
+     agents: int = 0
+     origin_notes: int = 0
++    production: dict = field(default_factory=dict)  # registered production agents, by id
+ 
+ 
+ def pairs(lane, key, side):
+@@ -193,8 +194,13 @@ def validate(team_path, today):
+             later.append(f"other-roles.md: {rid} is not added and has no line here; "
+                          f"add - {rid}: student, not needed, <reason>, or agent <path>")
+     # A role marked not_used is accounted for but does not count toward the floor.
+-    rep.agents = len(added_files - unused) + len(external)
+-    known = added_files | set(external)
++    # Production agents (team/agents.py) are extra agents with their own ids. They add to the
++    # count and to the ids a handoff may name; they never stand in for a role's coverage line.
++    reg = production.load(team, external, rep.errors)
++    rep.production = reg.agents
++    rep.agents = len(added_files - unused) + len(external) + len(reg.active)
++    known = added_files | set(external) | reg.active
++    ids = ids | set(reg.agents)
+ 
+     notes = {}
+     count_origin = 0
+@@ -216,6 +222,8 @@ def validate(team_path, today):
+         if meta.get("kind") != "origin":
+             continue
+         to = meta.get("to")
++        if isinstance(to, str) and to in reg.retired:
++            continue  # a retired agent keeps its history; it just stops counting
+         if not isinstance(to, str) or to not in known:
+             rep.warnings.append(f"{rel}: origin note for '{to}', which is not an added role")
+             continue
+@@ -225,7 +233,8 @@ def validate(team_path, today):
+     rep.origin_notes = len(notes)
+ 
+     for rid in sorted(known - set(STARTER_ROLES)):
+-        where = f"roles/{rid}.md" if rid in added_files else "other-roles.md"
++        where = (f"roles/{rid}.md" if rid in added_files
++                 else reg.agents[rid]["rel"] if rid in reg.active else "other-roles.md")
+         if rid not in notes:
+             later.append(f"{where}: {rid} has no origin note in handoffs/")
+     for rid, (_, rel, body) in sorted(notes.items()):
+-- 
+2.39.5 (Apple Git-154)
+
+
+From 2b6ccbd7a4791d11d7fc6a7bd2064c0f597e92b9 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 14:50:08 -0500
+Subject: [PATCH 3/3] team/README: document production-agents/
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ team/README.md | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
+
+diff --git a/team/README.md b/team/README.md
+index 3fd9013..d9c217d 100644
+--- a/team/README.md
++++ b/team/README.md
+@@ -69,6 +69,25 @@ Open the file `add` wrote and fill in **Why this agent**: link at least two inst
+ 
+ An agent you built outside the tool counts, in any assistant or format: point to it with `agent <path>`, relative to the repository root, and write its origin note in `handoffs/` too.
+ 
++### More agents than roles: `production-agents/`
++
++An agent that fits none of the eight roles (a repair agent, an ML agent) gets its own id in `agent-team/production-agents/<id>.md`. The eight roles stay the coverage categories, so every role still needs a role file or a line in `other-roles.md`; a registered agent never replaces that line.
++
++```
++---
++kind: production-agent
++id: bug-fix
++name: "Bug Fix Agent"
++definition: .claude/agents/bug-fix.md
++status: active
++covers: []
++---
++## Responsibilities
++What it does and what it never does.
++```
++
++`id` is lowercase letters, digits, and hyphens, is not a role or person id, and matches the file name. `definition` is a file in your repository that no other agent line names. `status` is `active` or `retired`. `covers` lists zero or more of the eight role ids. An active agent counts once toward the three, needs an origin note in `handoffs/` (`to: <id>`), and may be named in handoff `from` and `to`. A retired agent stops counting and keeps its history. `README.md` and `_*.md` files in the folder are ignored; any other file there must be valid. `render` adds a coverage-map row and `production_agents` in `team.json`, and writes no assistant files for it.
++
+ To retire an added role and keep its file, set `not_used:` in its frontmatter to the reason, for example `not_used: "the tech agent covers rules"`. The role then has no assistant files and stops counting toward the three agents.
+ 
+ ## A first chain
+-- 
+2.39.5 (Apple Git-154)
+
