@@ -348,3 +348,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - CI-T-c1: Gate 1 ACCEPT WITH NOTES (gate/CI-T-c1-qa d1eb4a8). Draft PR #48 (fix/CI-T-c1 → task/CI-T); hosted CI running; Gate 3 after CI result.
 - #219 recorded. Evidence backup: evidence/TR-2 f3dac16 pushed (7.4 MB; TR2-cmp rows, driver log, snapshot manifest, compress log, TR-1 run files, TR-2 weights; SHA256SUMS; hashes match inventory). Snapshots stay local.
 - Running: INT-I QA (full suite + count discrepancy), TR-2-V Gate 2, G4-PKG-r1 (auditor).
+- TR-2-V: CLOSED at Gate 3. G4-PKG-r1: received (6976c71); decisions to Saad. Running: INT-I QA. PR #48 CI running.
