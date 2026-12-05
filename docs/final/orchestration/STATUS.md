@@ -356,3 +356,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - RV-TL: received (469a457): no Tech Lead revision; brief-practice fix proposed to Saad. Running: TOOL-X-c1 QA, INT-I QA.
 - TOOL-X: chain TL 0aed5df → QA 6b3b56b REJECT → BF 340549a → QA 8c534ac ACCEPT WITH NOTES → auditor d7ee450. Gate 3 HELD for Saad (QX-8, ML covers, staff message).
 - TOOL-X: CLOSED at Gate 3 (038e51a); complete per #224. Staff message + patch to Saad for review. Running: INT-I Gate 2.
+- INT-I: Gate 2 ACCEPT WITH NOTES (gate/INT-I-eval c604be6; 8/8 parity, no leak). Gate 3 full suite running on c604be6 (worktree g3-INT-I). PINNED_T22 tests: retire/re-scope proposal to Saad (existing tests).
