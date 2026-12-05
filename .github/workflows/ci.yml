@@ -26,6 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0  # tests git-show sealed historical commits
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
