@@ -1,0 +1,129 @@
+From 6119b0a18253bf1625cdf4810dedd8fe3f156c08 Mon Sep 17 00:00:00 2001
+From: q <q@q>
+Date: Sat, 5 Dec 2026 15:51:57 -0500
+Subject: [PATCH] tests: QA c2
+
+---
+ tests/test_team_agents_c2_qa.py | 110 ++++++++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+ create mode 100644 tests/test_team_agents_c2_qa.py
+
+diff --git a/tests/test_team_agents_c2_qa.py b/tests/test_team_agents_c2_qa.py
+new file mode 100644
+index 0000000..b517bee
+--- /dev/null
++++ b/tests/test_team_agents_c2_qa.py
+@@ -0,0 +1,110 @@
++"""QA (Gate 1, c2 re-check) adversarial tests for QX-8: aliases of render-owned role files.
++
++Each test expects the registration to be rejected (an error naming the render-owned file) and
++render to refuse without deleting anything. A failing test is a finding. These tests are meant
++to be applied on top of TOOL-X.patch in a scratch clone of the official repository
++(`tests/test_team_agents.py` supplies RegistryCase there); they are not part of the dev suite.
++"""
++
++import os
++import unittest
++
++from team import render
++from tests.test_team_agents import RegistryCase
++from tests.test_team_render import TODAY
++
++MESSAGE = "same file as a generated team-* role file"
++
++
++class C2_QA_Aliases(RegistryCase):
++    def agents_dir(self):
++        return self.root / ".claude" / "agents"
++
++    def skills_dir(self):
++        return self.root / ".agents" / "skills"
++
++    def prepare(self):
++        render.render(self.root, TODAY)
++
++    def assert_refused(self, rid):
++        rep = self.run_v()
++        self.assertTrue(any(MESSAGE in e for e in rep.errors), rep.errors)
++        self.assertEqual(rep.agents, 2)
++        before = sorted(str(p) for p in self.root.rglob("*") if p.is_file() or p.is_symlink())
++        with self.assertRaises(render.RenderRefused):
++            render.render(self.root, TODAY)
++        after = sorted(str(p) for p in self.root.rglob("*") if p.is_file() or p.is_symlink())
++        self.assertEqual(before, after, "render changed the tree although validation failed")
++
++    def test_hard_link_to_generated_skill_file(self):
++        self.prepare()
++        os.link(self.skills_dir() / "team-qa" / "SKILL.md", self.root / "mine.md")
++        self.register("mine-agent", definition="mine.md")
++        self.assert_refused("mine-agent")
++
++    def test_file_symlink_to_generated_agent_file(self):
++        self.prepare()
++        (self.agents_dir() / "mine.md").symlink_to("team-tech.md")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        self.assert_refused("mine-agent")
++
++    def test_directory_symlink_to_generated_skill_directory(self):
++        self.prepare()
++        (self.root / "alias").symlink_to(self.skills_dir() / "team-tech")
++        self.register("mine-agent", definition="alias/SKILL.md")
++        self.assert_refused("mine-agent")
++
++    def test_chained_symlinks(self):
++        self.prepare()
++        (self.root / "hop1.md").symlink_to(self.agents_dir() / "team-qa.md")
++        (self.root / "hop2.md").symlink_to(self.root / "hop1.md")
++        self.register("mine-agent", definition="hop2.md")
++        self.assert_refused("mine-agent")
++
++    def test_dotdot_path_to_generated_skill_file(self):
++        self.prepare()
++        self.register("mine-agent", definition=".agents/skills/../skills/team-qa/SKILL.md")
++        rep = self.run_v()
++        self.assertTrue(rep.errors, rep.errors)
++        self.assertEqual(rep.agents, 2)
++
++    def test_two_aliases_of_one_generated_file_never_add_agents(self):
++        self.prepare()
++        os.link(self.agents_dir() / "team-qa.md", self.root / "a.md")
++        (self.root / "b.md").symlink_to(self.agents_dir() / "team-qa.md")
++        self.register("one-agent", definition="a.md")
++        self.register("two-agent", definition="b.md")
++        rep = self.run_v()
++        self.assertEqual(rep.agents, 2)
++        self.assertGreaterEqual(len([e for e in rep.errors if MESSAGE in e]), 2, rep.errors)
++
++    def test_alias_of_stale_generated_file_after_role_not_used(self):
++        # a stale generated file (role since retired) is still render-owned and render would delete it
++        self.prepare()
++        stale = self.agents_dir() / "team-ghost.md"
++        stale.write_text("# stale\n", encoding="utf-8")
++        os.link(stale, self.root / "mine.md")
++        self.register("mine-agent", definition="mine.md")
++        rep = self.run_v()
++        self.assertTrue(any(MESSAGE in e for e in rep.errors) or rep.agents == 2, rep.errors)
++
++    def test_no_false_positive_for_unrelated_hard_link(self):
++        self.prepare()
++        own = self.agents_dir() / "mine.md"
++        own.write_text("# agent\n", encoding="utf-8")
++        os.link(own, self.root / "mine-copy.md")
++        self.register("mine-agent", definition="mine-copy.md")
++        rep = self.run_v()
++        self.assertEqual(rep.errors, [])
++        self.assertEqual(rep.agents, 3)
++
++    def test_no_false_positive_before_first_render(self):
++        self.definition("mine")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        rep = self.run_v()
++        self.assertEqual(rep.errors, [])
++        self.assertEqual(rep.agents, 3)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.5 (Apple Git-154)
+
