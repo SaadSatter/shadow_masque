@@ -1,0 +1,2457 @@
+{
+ "regressions": [
+  {
+   "block": "greedy-b4",
+   "d_draw": 0,
+   "d_loss": 1,
+   "n": 1,
+   "opp": "b4",
+   "seat": "A",
+   "start": "V7-4",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 1
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 0
+   }
+  },
+  {
+   "block": "greedy-lurk",
+   "d_draw": -1,
+   "d_loss": 1,
+   "n": 1,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "V7-3",
+   "tr1": {
+    "draw": 1,
+    "loss": 0,
+    "win": 0
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 0
+   }
+  },
+  {
+   "block": "greedy-lurk",
+   "d_draw": 0,
+   "d_loss": 1,
+   "n": 1,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "V7-6",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 1
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 0
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 2,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "V7-3",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 2,
+    "win": 18
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 1,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "V7-6",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 1,
+    "loss": 1,
+    "win": 18
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 2,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "V7-7",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 2,
+    "win": 18
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": -1,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "V7-8",
+   "tr1": {
+    "draw": 1,
+    "loss": 0,
+    "win": 19
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 2,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "V7-8",
+   "tr1": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 3,
+    "win": 17
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": -1,
+   "d_loss": 2,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "p00f",
+   "tr1": {
+    "draw": 1,
+    "loss": 0,
+    "win": 19
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 2,
+    "win": 18
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 4,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "p02f",
+   "tr1": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 5,
+    "win": 15
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 3,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "p02f",
+   "tr1": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 4,
+    "win": 16
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 1,
+   "d_loss": 0,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "p03f",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 1,
+    "loss": 0,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "p03l",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": -2,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "p08l",
+   "tr1": {
+    "draw": 2,
+    "loss": 0,
+    "win": 18
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "p10l",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "p12l",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-collateral",
+   "d_draw": 0,
+   "d_loss": 2,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "p14f",
+   "tr1": {
+    "draw": 0,
+    "loss": 0,
+    "win": 20
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 2,
+    "win": 18
+   }
+  },
+  {
+   "block": "sampled-lurk",
+   "d_draw": -1,
+   "d_loss": 1,
+   "n": 2,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "V7-1",
+   "tr1": {
+    "draw": 2,
+    "loss": 0,
+    "win": 0
+   },
+   "tr2": {
+    "draw": 1,
+    "loss": 1,
+    "win": 0
+   }
+  },
+  {
+   "block": "sampled-lurk",
+   "d_draw": -2,
+   "d_loss": 1,
+   "n": 2,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "V7-3",
+   "tr1": {
+    "draw": 2,
+    "loss": 0,
+    "win": 0
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 1
+   }
+  },
+  {
+   "block": "sampled-lurk",
+   "d_draw": -1,
+   "d_loss": 1,
+   "n": 2,
+   "opp": "lurk",
+   "seat": "B",
+   "start": "p04f",
+   "tr1": {
+    "draw": 1,
+    "loss": 0,
+    "win": 1
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 1
+   }
+  },
+  {
+   "block": "sampled-lurk",
+   "d_draw": -2,
+   "d_loss": 1,
+   "n": 2,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "p08f",
+   "tr1": {
+    "draw": 2,
+    "loss": 0,
+    "win": 0
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 1
+   }
+  },
+  {
+   "block": "sampled-lurk",
+   "d_draw": -1,
+   "d_loss": 1,
+   "n": 2,
+   "opp": "lurk",
+   "seat": "A",
+   "start": "p12l",
+   "tr1": {
+    "draw": 1,
+    "loss": 0,
+    "win": 1
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 1
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -9,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "b4",
+   "seat": "B",
+   "start": "V7-1",
+   "tr1": {
+    "draw": 9,
+    "loss": 0,
+    "win": 11
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -9,
+   "d_loss": 1,
+   "n": 20,
+   "opp": "dis",
+   "seat": "B",
+   "start": "V7-1",
+   "tr1": {
+    "draw": 9,
+    "loss": 0,
+    "win": 11
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 1,
+    "win": 19
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -9,
+   "d_loss": 3,
+   "n": 20,
+   "opp": "wpn",
+   "seat": "B",
+   "start": "V7-1",
+   "tr1": {
+    "draw": 9,
+    "loss": 0,
+    "win": 11
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 3,
+    "win": 17
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -3,
+   "d_loss": 3,
+   "n": 20,
+   "opp": "b4",
+   "seat": "A",
+   "start": "V7-5",
+   "tr1": {
+    "draw": 3,
+    "loss": 0,
+    "win": 17
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 3,
+    "win": 17
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -3,
+   "d_loss": 3,
+   "n": 20,
+   "opp": "dis",
+   "seat": "A",
+   "start": "V7-5",
+   "tr1": {
+    "draw": 3,
+    "loss": 0,
+    "win": 17
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 3,
+    "win": 17
+   }
+  },
+  {
+   "block": "sampled-problem",
+   "d_draw": -3,
+   "d_loss": 3,
+   "n": 20,
+   "opp": "wpn",
+   "seat": "A",
+   "start": "V7-5",
+   "tr1": {
+    "draw": 3,
+    "loss": 0,
+    "win": 17
+   },
+   "tr2": {
+    "draw": 0,
+    "loss": 3,
+    "win": 17
+   }
+  }
+ ],
+ "tr1_blocks": {
+  "greedy-b4/b4": {
+   "aborted": 0,
+   "draw": 6,
+   "draw_never_sighted": 6,
+   "draw_sighted": 0,
+   "loss": 1,
+   "n": 80,
+   "win": 73
+  },
+  "greedy-lurk/lurk": {
+   "aborted": 0,
+   "draw": 78,
+   "draw_never_sighted": 78,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 80,
+   "win": 2
+  },
+  "greedy-spec/dis": {
+   "aborted": 0,
+   "draw": 4,
+   "draw_never_sighted": 4,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 64,
+   "win": 60
+  },
+  "greedy-spec/wpn": {
+   "aborted": 0,
+   "draw": 4,
+   "draw_never_sighted": 4,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 64,
+   "win": 60
+  },
+  "greedy-wait/wait": {
+   "aborted": 0,
+   "draw": 70,
+   "draw_never_sighted": 70,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 80,
+   "win": 10
+  },
+  "sampled-collateral/b4": {
+   "aborted": 0,
+   "draw": 24,
+   "draw_never_sighted": 3,
+   "draw_sighted": 21,
+   "loss": 35,
+   "n": 1440,
+   "win": 1381
+  },
+  "sampled-lurk/lurk": {
+   "aborted": 0,
+   "draw": 104,
+   "draw_never_sighted": 81,
+   "draw_sighted": 23,
+   "loss": 3,
+   "n": 160,
+   "win": 53
+  },
+  "sampled-problem/b4": {
+   "aborted": 0,
+   "draw": 74,
+   "draw_never_sighted": 65,
+   "draw_sighted": 9,
+   "loss": 3,
+   "n": 160,
+   "win": 83
+  },
+  "sampled-problem/dis": {
+   "aborted": 0,
+   "draw": 77,
+   "draw_never_sighted": 68,
+   "draw_sighted": 9,
+   "loss": 3,
+   "n": 160,
+   "win": 80
+  },
+  "sampled-problem/wpn": {
+   "aborted": 0,
+   "draw": 73,
+   "draw_never_sighted": 65,
+   "draw_sighted": 8,
+   "loss": 4,
+   "n": 160,
+   "win": 83
+  }
+ },
+ "tr1_greedy_draws": {
+  "greedy-b4": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-1/B/b4/G/10000",
+    "opp": "b4",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-1"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/A/b4/G/10000",
+    "opp": "b4",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/A/b4/G/10000",
+    "opp": "b4",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/B/b4/G/10000",
+    "opp": "b4",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/A/b4/G/10000",
+    "opp": "b4",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/B/b4/G/10000",
+    "opp": "b4",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11l"
+   }
+  ],
+  "greedy-lurk": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-1/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-1"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-2/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-2"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-2/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-2"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-4/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-4"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-4/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-4"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-6/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-6"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p00f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p00f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p00l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p00l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p01f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p01f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p01l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p01l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p02f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p02f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p02l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p02l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p03f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p03f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p03l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p03l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p05f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p05f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p05l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p05l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p06f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p06f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p06l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p06l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p07f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p07f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p07l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p07l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p08f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p08f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p08l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p08l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p09f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p09f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p09l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p09l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p10f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p10f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p10l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p10l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p12f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p12f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p12l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p12l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p13f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p13f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p13l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p13l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p14f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p14f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p14l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p14l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p15f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p15f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p15l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p15l"
+   }
+  ],
+  "greedy-spec": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/A/dis/G/10000",
+    "opp": "dis",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/A/wpn/G/10000",
+    "opp": "wpn",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/B/dis/G/10000",
+    "opp": "dis",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/B/wpn/G/10000",
+    "opp": "wpn",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/A/dis/G/10000",
+    "opp": "dis",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/A/wpn/G/10000",
+    "opp": "wpn",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/B/dis/G/10000",
+    "opp": "dis",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/B/wpn/G/10000",
+    "opp": "wpn",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11l"
+   }
+  ],
+  "greedy-wait": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-1/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-1"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-2/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-2"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-2/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-2"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-4/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-4"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-4/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-4"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-6/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-6"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p00f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p00f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p00l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p00l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p00l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p01f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p01f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p01l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p01l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p01l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p02l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p02l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p02l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p03l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p03l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p03l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p05f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p05f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p05f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p06f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p06f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p06f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p07f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p07f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p07l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p07l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p07l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p08f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p08f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p08l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p08l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p08l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p09f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p09f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p09l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p09l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p09l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p10f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p10f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p10l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p10l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p10l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p12f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p12f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p12l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p12l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p12l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p13f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p13f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p13l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p13l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p13l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p14f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p14f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p14l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p14l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p14l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p15f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p15f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p15l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p15l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p15l"
+   }
+  ]
+ },
+ "tr2_blocks": {
+  "greedy-b4/b4": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 1,
+   "n": 80,
+   "win": 79
+  },
+  "greedy-lurk/lurk": {
+   "aborted": 0,
+   "draw": 10,
+   "draw_never_sighted": 9,
+   "draw_sighted": 1,
+   "loss": 2,
+   "n": 80,
+   "win": 68
+  },
+  "greedy-spec/dis": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 64,
+   "win": 64
+  },
+  "greedy-spec/wpn": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 0,
+   "n": 64,
+   "win": 64
+  },
+  "greedy-wait/wait": {
+   "aborted": 0,
+   "draw": 19,
+   "draw_never_sighted": 9,
+   "draw_sighted": 10,
+   "loss": 0,
+   "n": 80,
+   "win": 61
+  },
+  "sampled-collateral/b4": {
+   "aborted": 0,
+   "draw": 2,
+   "draw_never_sighted": 0,
+   "draw_sighted": 2,
+   "loss": 31,
+   "n": 1440,
+   "win": 1407
+  },
+  "sampled-lurk/lurk": {
+   "aborted": 0,
+   "draw": 7,
+   "draw_never_sighted": 0,
+   "draw_sighted": 7,
+   "loss": 5,
+   "n": 160,
+   "win": 148
+  },
+  "sampled-problem/b4": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 4,
+   "n": 160,
+   "win": 156
+  },
+  "sampled-problem/dis": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 4,
+   "n": 160,
+   "win": 156
+  },
+  "sampled-problem/wpn": {
+   "aborted": 0,
+   "draw": 0,
+   "draw_never_sighted": 0,
+   "draw_sighted": 0,
+   "loss": 9,
+   "n": 160,
+   "win": 151
+  }
+ },
+ "tr2_greedy_draws": {
+  "greedy-b4": [],
+  "greedy-lurk": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-1/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-1"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": 1602,
+    "frames": 3600,
+    "gid": "V7/V7-7/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": true,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/A/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/B/lurk/G/10000",
+    "opp": "lurk",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11f"
+   }
+  ],
+  "greedy-spec": [],
+  "greedy-wait": [
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-1/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-1"
+   },
+   {
+    "first_sight": 426,
+    "frames": 3600,
+    "gid": "V7/V7-2/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": true,
+    "start": "V7-2"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-3/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-3"
+   },
+   {
+    "first_sight": 396,
+    "frames": 3600,
+    "gid": "V7/V7-4/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "V7-4"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-5/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "V7-5"
+   },
+   {
+    "first_sight": 24,
+    "frames": 3600,
+    "gid": "V7/V7-6/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "V7-6"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-7/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": 1602,
+    "frames": 3600,
+    "gid": "V7/V7-7/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "V7-7"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "V7/V7-8/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "V7-8"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p04l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p04l"
+   },
+   {
+    "first_sight": 306,
+    "frames": 3600,
+    "gid": "train/p08f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": true,
+    "start": "p08f"
+   },
+   {
+    "first_sight": 306,
+    "frames": 3600,
+    "gid": "train/p08f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "p08f"
+   },
+   {
+    "first_sight": 108,
+    "frames": 3600,
+    "gid": "train/p10l/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": true,
+    "start": "p10l"
+   },
+   {
+    "first_sight": 108,
+    "frames": 3600,
+    "gid": "train/p10l/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "p10l"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": null,
+    "frames": 3600,
+    "gid": "train/p11f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": false,
+    "start": "p11f"
+   },
+   {
+    "first_sight": 48,
+    "frames": 3600,
+    "gid": "train/p15f/A/wait/G/10000",
+    "opp": "wait",
+    "seat": "A",
+    "sighted": true,
+    "start": "p15f"
+   },
+   {
+    "first_sight": 48,
+    "frames": 3600,
+    "gid": "train/p15f/B/wait/G/10000",
+    "opp": "wait",
+    "seat": "B",
+    "sighted": true,
+    "start": "p15f"
+   }
+  ]
+ }
+}
