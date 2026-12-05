@@ -1,0 +1,135 @@
+From 94b4e68c76ab74466093b930a755e33dd45e4982 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (qa worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 15:13:09 -0500
+Subject: [PATCH] tests: QA adversarial tests for the c1 checks (TOOL-X c1
+ re-check)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ tests/test_team_agents_c1_qa.py | 114 ++++++++++++++++++++++++++++++++
+ 1 file changed, 114 insertions(+)
+ create mode 100644 tests/test_team_agents_c1_qa.py
+
+diff --git a/tests/test_team_agents_c1_qa.py b/tests/test_team_agents_c1_qa.py
+new file mode 100644
+index 0000000..958c198
+--- /dev/null
++++ b/tests/test_team_agents_c1_qa.py
+@@ -0,0 +1,114 @@
++"""QA (Gate 1, c1 re-check) adversarial tests for the TOOL-X production-agent registry.
++
++Each test expects the registration to be rejected (an error) or counted as no
++extra agent (agents stays at the two role agents). A failing test is a finding.
++"""
++
++import os
++import shutil
++import unicodedata
++import unittest
++
++from team import render
++from tests.test_team_agents import RegistryCase
++from tests.test_team_render import TODAY
++
++
++class C1_Adversarial(RegistryCase):
++    def refused(self, rep):
++        return bool(rep.errors) or rep.agents == 2
++
++    def rendered_roles(self):
++        render.render(self.root, TODAY)
++        self.assertTrue((self.root / ".claude" / "agents" / "team-qa.md").is_file())
++
++    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
++    def test_hard_link_to_generated_role_file(self):
++        self.rendered_roles()
++        os.link(self.root / ".claude" / "agents" / "team-qa.md", self.root / ".claude" / "agents" / "mine.md")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
++    def test_symlink_alias_to_generated_role_file(self):
++        self.rendered_roles()
++        (self.root / ".claude" / "agents" / "mine.md").symlink_to("team-qa.md")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
++    def test_symlinked_directory_alias_to_generated_role_file(self):
++        self.rendered_roles()
++        (self.root / "alias").symlink_to(self.root / ".claude" / "agents")
++        self.register("mine-agent", definition="alias/team-qa.md")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    def test_symlinked_directory_alias_to_team_record(self):
++        (self.root / "alias").symlink_to(self.team)
++        self.register("mine-agent", definition="alias/team.json")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    def test_dotdot_segments_into_generated_namespace(self):
++        self.rendered_roles()
++        self.register("mine-agent", definition=".claude/agents/../agents/team-qa.md")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    def test_dotdot_segments_inside_repo_same_file_counts_once(self):
++        self.definition("one")
++        self.register("a-one", definition=".claude/agents/one.md", origin=False)
++        self.register("b-one", definition="docs/../.claude/agents/./one.md", origin=False)
++        rep = self.run_v()
++        self.assertLessEqual(rep.agents, 3, f"errors={rep.errors}")
++
++    def test_dotdot_escape_via_inner_segment(self):
++        self.register("esc", definition=".claude/agents/../../outside.md", origin=False)
++        self.assertTrue(self.refused(self.run_v()))
++
++    def test_mixed_case_directory_into_generated_namespace(self):
++        self.rendered_roles()
++        self.register("mine-agent", definition=".CLAUDE/Agents/Team-QA.md")
++        rep = self.run_v()
++        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
++
++    def test_unicode_normalisation_variants_count_once(self):
++        nfc = unicodedata.normalize("NFC", "café")
++        nfd = unicodedata.normalize("NFD", "café")
++        (self.root / ".claude" / "agents" / f"{nfc}.md").write_text("# agent\n", encoding="utf-8")
++        self.register("a-cafe", definition=f".claude/agents/{nfc}.md", origin=False)
++        self.register("b-cafe", definition=f".claude/agents/{nfd}.md", origin=False)
++        rep = self.run_v()
++        self.assertTrue(rep.errors or rep.agents <= 3, f"agents={rep.agents} errors={rep.errors}")
++
++    def test_unicode_casefold_variant_is_never_a_second_agent(self):
++        (self.root / ".claude" / "agents" / "straße.md").write_text("# agent\n", encoding="utf-8")
++        self.register("a-s", definition=".claude/agents/straße.md", origin=False)
++        self.register("b-s", definition=".claude/agents/STRASSE.md", origin=False)
++        self.assertLessEqual(self.run_v().agents, 3)
++
++    def test_ids_colliding_with_roles_people_and_namespace(self):
++        for rid in ("qa", "tech", "student", "instructor", "team-anything", "team-"):
++            with self.subTest(rid=rid):
++                d = self.definition(f"d-{rid.strip('-')}")
++                self.register(rid, definition=d, origin=False)
++                rep = self.run_v()
++                self.assertTrue(self.refused(rep), f"{rid}: agents={rep.agents}")
++                shutil.rmtree(self.team / "production-agents")
++
++    def test_render_does_not_delete_registered_file_via_alias_path(self):
++        (self.root / ".claude" / "agents" / "team-bi.md").write_text("# mine\n", encoding="utf-8")
++        (self.root / "alias").symlink_to(self.root / ".claude" / "agents")
++        self.register("bi-helper", definition="alias/team-bi.md")
++        try:
++            render.render(self.root, TODAY)
++        except Exception:
++            pass
++        self.assertTrue((self.root / ".claude" / "agents" / "team-bi.md").exists())
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.5 (Apple Git-154)
+
