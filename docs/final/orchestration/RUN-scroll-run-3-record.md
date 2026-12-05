@@ -18,3 +18,9 @@
 - Replay (ML-SD1-6 condition): `--n 10` 10 of 10; `--only-snapshot --n 10` 10 of 10 replayed to logged hashes.
 - Artifact SHA-256: config da228b33…c2bd; games.jsonl 058e43f6…53ae; log.jsonl 47be3f94…51ab; provenance e89c82ee…d261; snapshots.jsonl 33fa7452…21ed; summary 03252b81…bd2d; weights 254690a8…6ebab; stdout 65a8e5bf…bab.
 - **STORAGE OVERRUN (N-2 breach, escalated to Saad):** run folder 1.3 GB against the 500 MB budget (snapshots/ 1.2 GB, 3,018 files; games.jsonl 34 MB; log.jsonl 40 MB). Cause: 3,018 updates instead of the projected 270–330 (about 1.7 s per update vs TR-1's 15.7 s). Storage was not monitored during the run (orchestrator omission). Nothing deleted, compressed or disabled. Disk free after: 565 GiB.
+
+## Matched comparison (authorised #212; 1,800 s cap)
+- Code 88e9978 worktree; output ../sm-xp-runs/TR2-cmp/{tr1,tr2,tr1-repro,tr2-det}; driver log ../sm-xp-runs/TR2-cmp.driver.log; drivers <scratchpad>/tr2_cmp.sh, tr2_cmp_cap.sh, rowcmp.py. TR-1 control rows 1,296 taken from d046f33 reports/tr2i/ (QA-verified), collateral completed to 20 reps.
+- 06:19:59Z–06:24:46Z, elapsed 288 s, RC 0, cap not hit, no coverage reduced. 4,896 rows (tr1 2,448; tr2 2,448).
+- C3: TR-1 greedy-b4 reproduction 80 vs 80, 0 differing; TR-2 greedy-b4 determinism 80 vs 80, 0 differing. Passed before any TR-2 result was read.
+- report.json SHA-256 d37835b8…0475. Tool verdicts: all six "pass" (provisional, pending ML report, QA and Gate 2).

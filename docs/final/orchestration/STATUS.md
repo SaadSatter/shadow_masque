@@ -327,3 +327,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2-I: submitted (ml/TR-2-I d046f33, code 88e9978, PR #46 draft; suite 3448 passed agent's report; 4 existing-test one-line edits need Saad ruling). IN_QA.
 - TR-2-I: Gate 1 ACCEPT WITH NOTES (5db3d28; suite 3448 passed, 33 skipped, 7 xfailed; 232 control games reproduce exactly). IN_EVAL.
 - TR-2-I: CLOSED at Gate 3; decision package to Saad.
+- TR-2: trained (3,018 updates, weights 254690a8…, completion successful; storage overrun 1.3 GB escalated). Comparison run 288 s, C3 passed, tool verdicts 6/6 pass (provisional). TR-2-R report dispatched.
