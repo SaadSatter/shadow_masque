@@ -47,9 +47,10 @@ Status: done. No training, no H7/H6/held-out file, no weights written, no thresh
 
 ## Tests run
 ```
-uv run --frozen --all-extras pytest -q -rfs   (see the commit note below; run once on the committed tree)
+uv run --frozen --all-extras pytest -q -rfs   (once, on the clean tree at 206b129, before this line was added)
+3448 passed, 33 skipped, 7 xfailed, 21 warnings in 875.44s (0:14:35)
 ```
-Result line: recorded in the final message / below if the run finished.
+The change is documents and analysis scripts only; no source or test file changed.
 
 ## Findings
 - [minor] The stored comparison rows hold only the rival sight; the guard-sight contrast is greedy-only (160 games per checkpoint re-played with an extra read-only probe, all hashes matched). The sampled arm has no guard data.
