@@ -333,3 +333,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - TR-2: CLOSED at Gate 3, verdict PASS (provisional claims scope per Gate 2). Awaiting Saad: next action, storage, PR #46.
 - #213 recorded. TR-2 snapshot compression running. TR-2-R-r1 (wording) and INT-P (integration proposal) dispatched.
 - #214: TR-2 storage CLOSED (lesson recorded). G4-AUDIT dispatched; INT-P priorities extended.
+- G4-AUDIT: received (779cc27); gaps to Saad. Official course main reportedly at 939a445 (auditor's report; STATUS 'frozen at 1e24720' superseded pending confirmation).
