@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/INSTR-1.md@3cdbc52
 source_branch: task/INSTR-1
-source_commit: f12781c
+source_commit: ec19fac
 reviewed_commit: n/a
 verdict: n/a
 scope: one authoritative agent identity policy; conflicting passages replaced by references (docs only)
@@ -21,7 +21,7 @@ student_decision_required: no
 Status: done
 
 ## Work completed
-Wrote `docs/final/orchestration/AGENT_IDENTITY_POLICY.md` (the #220 points quoted, plus how they apply). Replaced the conflicting passages below with references. No engine, test or official/grading file touched; TOOL-X untouched.
+Wrote `docs/final/orchestration/AGENT_IDENTITY_POLICY.md` (the #220 points quoted, plus how they apply). Replaced the conflicting passages below with references. Scope extension r1 (3d15cdf) applied in a second commit. No engine, test or official/grading file touched; TOOL-X untouched.
 
 ## Before/after (line numbers at base 3cdbc52)
 | File:line | Old text | New text | Reason |
@@ -34,11 +34,17 @@ Wrote `docs/final/orchestration/AGENT_IDENTITY_POLICY.md` (the #220 points quote
 | COURSE_ROLE_MAP.md:16 | column "Counts as a formal production agent?" | "Registration status (Saad's to change)"; "Course role id (coverage category)" | Counter framing |
 | COURSE_ROLE_MAP.md:77-81 | "## What never counts" ... Evaluation Specialist (unless Saad adds it) | "## What is not registered": dated status, not a rule; #218 supersedes | Rule held a count; stale after #218 |
 | CLAUDE.md:81-82 | "Course roles ... are mapped in COURSE_ROLE_MAP.md" | Coverage categories, not agent identities; policy link | Minimal reference |
+| agents/qa.md:8 | "the formal **qa** production role (G2/G3 starter agent)" | "Identity rules: policy. Coverage category: `qa`." | r1 |
+| agents/tech-lead.md:7 | "the formal **tech** production role (G2/G3 starter agent)" | "Identity rules: policy. Coverage category: `tech`." | r1 |
+| agents/evaluation-specialist.md:9-11 | "**not** a formal production agent ... becomes one only if Saad decides" | Policy reference; registration is Saad's decision on dated friction | r1 |
+| agents/telemetry-analyst.md:8 | "**not a formal production agent** (decision #69" | "Identity rules: policy (decision #69" | r1 |
+| agents/ml-agent.md:3 | "none unless Saad registers a formal course role" | policy reference | r1 |
+| agents/bug-fix.md:3 | same | policy reference | r1 |
+| README.md:18 | "relate to the formal course roles" | course coverage categories + policy link | r1 |
+| README.md:110 | "mapped to the course's formal production roles" | "mapped to course coverage categories" | r1 |
 
 ## Left unchanged (outside permitted paths or judged out of scope), for the orchestrator
-- `agents/{qa,tech-lead,evaluation-specialist,telemetry-analyst,ml-agent,bug-fix}.md` "Course mapping: the formal ... production role" / "not a formal production agent" lines (qa.md:8, tech-lead.md:7, evaluation-specialist.md:9, telemetry-analyst.md:8, ml-agent.md:3, bug-fix.md:3).
-- `orchestration/README.md:18,110` ("formal course roles", "formal production roles").
-- `.claude/agents/telemetry-analyst.md:13`; `.claude/agents/requirements-auditor.md:3` ("course production-agent rules", acceptable on reading).
+- `.claude/agents/telemetry-analyst.md:13` (native definition, awaits Saad); `.claude/agents/requirements-auditor.md:3` ("course production-agent rules", acceptable on reading).
 - COURSE_ROLE_MAP.md table cells still say Yes/No under the renamed column, and its G4 section ("At least three production agents ... python -m team add") describes the tool's counter. Left as dated records.
 - AGENTS.md and `.claude/agents/orchestrator.md` have no conflicting passage; unchanged.
 
@@ -57,8 +63,8 @@ uv run pytest -q tests/test_agent_registration.py tests/test_orchestration_confi
 Full suite not run (another worker is running it, per instruction).
 
 ## Requested next action
-Commit to review: f12781c on task/INSTR-1
+Commit to review: ec19fac on task/INSTR-1
 What changed: instruction text only; one policy file, references elsewhere.
-How to check it: `git diff 3cdbc52..f12781c`; compare the policy's quotes with decision #220 in DECISIONS-2026-11-28.md.
+How to check it: `git diff 3cdbc52..ec19fac`; compare the policy's quotes with decision #220 in DECISIONS-2026-11-28.md.
 What I am unsure about: whether the orchestration README and the six other agent files should also be edited under #220 (needs permission); whether leaving the table Yes/No cells is acceptable.
 Touches the knowledge boundary or AI seat: no
