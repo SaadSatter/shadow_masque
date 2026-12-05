@@ -363,3 +363,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - H7-PKG: Gate 1 accepted (32e7c8e). E1-AMD: Gate 2 accepted (cdac55a); Gate 3 held for Saad (-U0 isolation choice; frozen_commit exemption). Running: T22-REVIEW. PR #47 CI pending.
 - T22-REVIEW: received (065ba7d). Five tests (15 cases) guard game-rival == evaluated-rival; fail only from legacy SHIPPED_* fixture; skip reason stale. Options to Saad: re-scope 4 to RIVAL_* (one-line edits), retire/re-scope the WAIT root-cause test; or leave untouched and add new tests/test_t22_tr2_parity.py.
 - PR #47 MERGED into experiment/scroll (0c705c0) after CI green (3.11, 3.12, smoke) on head 3442743. Note: PR #51 (docs) and E1-AMD now base on c604be6; scroll moved.
+- #226: PT-1 (#52), PT-2 (#53), PT-3 (#54) dispatched @c053b39 (tech-lead ×3; PT-3 only full-suite runner). H7 freeze blocked until PT-1/PT-2 resolved or accepted. Findings file PLAYTEST-FINDINGS-2026-12-05.md.
