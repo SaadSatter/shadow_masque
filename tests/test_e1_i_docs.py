@@ -59,10 +59,24 @@ def _sealed_paths():
             if Path(p).name.startswith("H7") or p.endswith("PROTOCOL.md") or p.endswith("ledger.jsonl")]
 
 
+# E1-AMD (decision #225): the append-only ledger files the H7 run writes to, by exact path (the same
+# four as `evaluation.suite.LEDGER_FILES`), are not compared byte for byte; tests/test_e1_amd_ledger.py
+# checks that they only grow by appending. No directory, glob or other file is exempt, and
+# `evaluation/heldout/H7.frozen_commit` is NOT exempt.
+LEDGER_EXEMPT = (
+    "evaluation/heldout/ledger.jsonl",
+    "evaluation/heldout/refusals.jsonl",
+    "evaluation/heldout/h7_ledger.jsonl",
+    "evaluation/heldout/h7_ledger.refusals.jsonl",
+)
+
+
 def test_every_h7_artifact_and_the_old_protocol_are_byte_identical_to_the_seal():
     paths = _sealed_paths()
     assert any("H7.json" in p for p in paths) and any(p.endswith("PROTOCOL.md") for p in paths)
     for p in paths:
+        if p in LEDGER_EXEMPT:
+            continue
         assert _blob("HEAD", p) == _blob(SEAL, p), p
 
 
