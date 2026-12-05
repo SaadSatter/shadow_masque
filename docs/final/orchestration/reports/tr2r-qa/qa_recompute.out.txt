@@ -1,0 +1,56 @@
+rows 2448 2448
+greedy-b4 80 80 (73, 6, 1) (79, 0, 1)
+greedy-wait 80 80 (10, 70, 0) (61, 19, 0)
+greedy-spec 128 128 (120, 8, 0) (128, 0, 0)
+greedy-lurk 80 80 (2, 78, 0) (68, 10, 2)
+sampled-problem 480 480 (246, 224, 10) (463, 0, 17)
+sampled-collateral 1440 1440 (1381, 24, 35) (1407, 2, 31)
+sampled-lurk 160 160 (53, 104, 3) (148, 7, 5)
+D1 starts 40 unaided ['p02f', 'p03f', 'p05l', 'p06l'] testable 36 improved 33 worse 0 V7 improved 7 of 8 train improved 26
+sighted 2 63 of 80 80
+seat-sight dist Counter({0: 38, 1: 2}) Counter({2: 29, 0: 6, 1: 5})
+T2 wins w/ sight 53 unaided 8
+T1 wins w/ sight 2 unaided 8
+wilson abs (0.0069, 0.0866) (0.6858, 0.8629) improved-start wilson (0.7817, 0.9713)
+V7 sighted T1/T2 2 11
+TR1 n 1600 sighted 1442 {'learner': 427, None: 158, 'opponent': 967, 'tie': 48} cond 427 1442 0.2961 (0.2731, 0.3202) all 0.2669 (0.2458, 0.2891)
+  greedy b4 cond 8 68
+TR2 n 1600 sighted 1582 {'opponent': 759, 'learner': 764, 'tie': 59, None: 18} cond 764 1582 0.4829 (0.4584, 0.5076) all 0.4775 (0.4531, 0.502)
+  greedy b4 cond 43 80
+cluster cond diff (9.5, 27.9) T1 (21.0, 38.9) T2 (36.5, 60.1)
+cluster all diff (11.3, 31.0) T1 (18.7, 35.4) T2 (36.2, 59.2)
+sighted-frac diff clustered 2.4 16.6
+wait sighted seats per start diff clustered 1.27 1.75
+D3 p04f b4 [((3, 37, 0), 0.925), ((40, 0, 0), 0.0)]
+D3 p04f disguise [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 p04f weapon [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 p11l b4 [((15, 25, 0), 0.625), ((40, 0, 0), 0.0)]
+D3 p11l disguise [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 p11l weapon [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 V7-1 b4 [((29, 9, 2), 0.225), ((39, 0, 1), 0.0)]
+D3 V7-1 disguise [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 V7-1 weapon [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 V7-5 b4 [((36, 3, 1), 0.075), ((37, 0, 3), 0.0)]
+D3 V7-5 disguise [((0, 0, 0), None), ((0, 0, 0), None)]
+D3 V7-5 weapon [((0, 0, 0), None), ((0, 0, 0), None)]
+T1 greedy loss train 0 nontrain 1 Counter({'train': 64, 'V7': 16})
+T1 greedy b4 losses ['V7/V7-6/B/b4/G/10000']
+T1 greedy b4 draws ['train/p04f/A/b4/G/10000', 'train/p04f/B/b4/G/10000', 'train/p11l/A/b4/G/10000', 'train/p11l/B/b4/G/10000', 'V7/V7-1/B/b4/G/10000', 'V7/V7-5/A/b4/G/10000']
+T1 spec draws 8
+T2 greedy loss train 0 nontrain 1 Counter({'train': 64, 'V7': 16})
+T2 greedy b4 losses ['V7/V7-4/A/b4/G/10000']
+T2 greedy b4 draws []
+T2 spec draws 0
+prev successful 35 failing [('p02f', 2, 9, 40, 40)]
+largest rises [(0.025, 'p12l'), (0.05, 'V7-8'), (0.05, 'p14f'), (0.175, 'p02f')]
+D6 sampled n 1433 [0.529, 0.0789, 881.3922] [0.5373, 0.0851, 600.4117] dh 0.0084 dshare pts 0.63 len ratio 0.681
+  clustered dh -0.127 0.144 dshare -3.15 4.72
+D6 greedy n 72 [0.4583, 0.0417, 977.8194] [0.4444, 0.0556, 672.8611] dh -0.0139 dshare pts 1.39 len ratio 0.688
+  clustered dh -0.282 0.264 dshare -7.46 10.81
+never sighted sampled b4 158 18
+sampled b4 wdl (1464, 98, 38) (1563, 2, 35)
+sampled b4 draws never sighted 68 0
+det tr1 tr1-repro 80 80 0
+det tr2 tr2-det 80 80 0
+fallbacks+policy errors 0
+tool verdicts {'discovery_wait_only': 'pass', 'learner_initiated_share': 'pass', 'draws_problem_starts': 'pass', 'greedy_losses': 'pass', 'previously_successful_starts': 'pass', 'hearts_and_length': 'pass'}

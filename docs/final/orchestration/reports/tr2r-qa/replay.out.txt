@@ -1,0 +1,25 @@
+== --n 10
+usage: replay.py [-h] [--n N] [--update UPDATE] [--episode EPISODE]
+                 [--only-snapshot]
+                 run_dir
+replay.py: error: unrecognized arguments: --n 10
+== --only-snapshot --n 10
+usage: replay.py [-h] [--n N] [--update UPDATE] [--episode EPISODE]
+                 [--only-snapshot]
+                 run_dir
+replay.py: error: unrecognized arguments: --only-snapshot --n 10
+== --update 3000
+usage: replay.py [-h] [--n N] [--update UPDATE] [--episode EPISODE]
+                 [--only-snapshot]
+                 run_dir
+replay.py: error: unrecognized arguments: --update 3000
+== --update 2000 --only-snapshot
+usage: replay.py [-h] [--n N] [--update UPDATE] [--episode EPISODE]
+                 [--only-snapshot]
+                 run_dir
+replay.py: error: unrecognized arguments: --update 2000 --only-snapshot
+== --update 1500
+usage: replay.py [-h] [--n N] [--update UPDATE] [--episode EPISODE]
+                 [--only-snapshot]
+                 run_dir
+replay.py: error: unrecognized arguments: --update 1500
