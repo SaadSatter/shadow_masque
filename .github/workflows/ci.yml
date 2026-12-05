@@ -29,7 +29,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
-      - name: Install (lockfile; train: numpy, online: websockets, play: pygame for t38)
+      - name: Install (lockfile; train for numpy, online for websockets, play for pygame (t38))
         run: uv sync --frozen --extra train --extra online --extra play
       - name: Deterministic tests (no API keys, no original level files)
         run: uv run --frozen --extra train --extra online --extra play pytest -q
