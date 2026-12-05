@@ -338,3 +338,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #215: deadlines G4 Dec 14 / G5 Dec 18; official main 939a445 (prof PR #6 merged, CI success; no local clone). PLAN-2026-12-05-G4.md. CI-T dispatched; G4 audit update requested.
 - INT-P: Gate 1 ACCEPT WITH NOTES (795147c). IN_EVAL.
 - INT-P: CLOSED at Gate 3 (decision paper). Combined integration + G4 package to Saad; CI-T pending.
+- CI-T: partial (25fdf51, PR #47): timeout fixed, 6 M3 digest tests fail on Linux only. IN_QA (with defect investigation).
