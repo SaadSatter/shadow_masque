@@ -66,7 +66,11 @@ uv run --frozen --all-extras pytest -q tests/test_TR2I_lurk.py tests/test_TR2I_e
 ```
 Full suite: see the line recorded in the final message and below.
 
-FULL_SUITE_LINE_PLACEHOLDER
+```
+uv run --all-extras pytest -q      (clean committed tree, after the commit that references 88e9978)
+3448 passed, 33 skipped, 7 xfailed, 21 warnings in 895.64s (0:14:55)
+```
+An earlier full run at 89a8e6c failed 3 tests (`test_eval_registry`, `test_gate_w3_eval_T07_probes`, `test_qa_T08_probes`: `tools/rl` must not import `evaluation` or name held-out paths); fixed by moving the tool to `evaluation/tr2_eval.py` (88e9978).
 
 ## Findings
 - [minor] The criteria are demanding in one place: with only one V7 start (V7-1) above the 20% headroom cut, and its control rate (0.225) just above the cut with 9 of 40 draws all in one seat, the V7 requirement rests on a marginal start. Stated in 6.3.
