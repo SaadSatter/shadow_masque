@@ -1,7 +1,7 @@
-From 633f723692cb2eb78015605d1ddeffd377378ca3 Mon Sep 17 00:00:00 2001
+From 316efaa5c9d5b0d2e90c91f86b0305765c62b1b1 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:48:52 -0500
-Subject: [PATCH 1/4] tests: failing tests for the production-agent registry
+Subject: [PATCH 1/5] tests: failing tests for the production-agent registry
  (TOOL-X)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -305,10 +305,10 @@ index 0000000..8658bac
 2.39.5 (Apple Git-154)
 
 
-From 544756d6bbabae0cf4e62d6a2744fc82f2a09184 Mon Sep 17 00:00:00 2001
+From b54697edcb1f1160039220f24c0d6225c21b73a4 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:49:48 -0500
-Subject: [PATCH 2/4] team: production-agent registry
+Subject: [PATCH 2/5] team: production-agent registry
  (agent-team/production-agents/<id>.md)
 
 Adds ids beyond the eight roles without relaxing any check. Counts each
@@ -559,10 +559,10 @@ index 37da944..2ddf30f 100644
 2.39.5 (Apple Git-154)
 
 
-From 01b1a0756b853bfd018eb878b5d6f902a6023264 Mon Sep 17 00:00:00 2001
+From 9229964b4e12334a45409b5622fb5a75ff583764 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (tech-lead worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 14:50:08 -0500
-Subject: [PATCH 3/4] team/README: document production-agents/
+Subject: [PATCH 3/5] team/README: document production-agents/
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---
@@ -603,10 +603,10 @@ index 3fd9013..d9c217d 100644
 2.39.5 (Apple Git-154)
 
 
-From 47dbfeea631c8ee09484dd10e3a88aacd297b185 Mon Sep 17 00:00:00 2001
+From 47e9de03591f3b2d7192661448cfd2fab06ee85d Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (bug-fix worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 15:08:29 -0500
-Subject: [PATCH 4/4] team: reject render-owned team-* definitions, path
+Subject: [PATCH 4/5] team: reject render-owned team-* definitions, path
  identity, board and inventory (TOOL-X c1: QX-1 to QX-7)
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
@@ -849,6 +849,143 @@ index 0000000..53176d1
 +        html = (self.team / "board.html").read_text(encoding="utf-8")
 +        self.assertIn("data-production-agents", html)
 +        self.assertIn('"production_agents"', html)
++
++
++if __name__ == "__main__":
++    unittest.main()
+-- 
+2.39.5 (Apple Git-154)
+
+
+From 8bcf90997e2afae0c85e93cf7f40bb61b62a5a93 Mon Sep 17 00:00:00 2001
+From: "Claude Sonnet 5.5 (bug-fix worker)" <noreply@anthropic.com>
+Date: Sat, 5 Dec 2026 15:46:53 -0500
+Subject: [PATCH 5/5] team: reject definitions that are the same file as a
+ render-owned role file (TOOL-X c2: QX-8)
+
+Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+---
+ team/README.md               |  2 +-
+ team/agents.py               | 34 +++++++++++++++++++++++++
+ tests/test_team_agents_c2.py | 48 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 83 insertions(+), 1 deletion(-)
+ create mode 100644 tests/test_team_agents_c2.py
+
+diff --git a/team/README.md b/team/README.md
+index 9b73878..b664398 100644
+--- a/team/README.md
++++ b/team/README.md
+@@ -86,7 +86,7 @@ covers: []
+ What it does and what it never does.
+ ```
+ 
+-`id` is lowercase letters, digits, and hyphens, is not a role or person id, and matches the file name. `definition` is a file in your repository that no other agent line names. `status` is `active` or `retired`. `covers` lists zero or more of the eight role ids. An active agent counts once toward the three, needs an origin note in `handoffs/` (`to: <id>`), and may be named in handoff `from` and `to`. A retired agent stops counting and keeps its history. `README.md` and `_*.md` files in the folder are ignored; any other file there must be valid. `definition` may not be a `team-*` file under `.claude/agents/` or `.agents/skills/` (render owns and regenerates those), may not be inside `agent-team/`, and must resolve inside the repository; two paths that differ only in case, or reach the same file, count once. `render` adds a separate "Production agents" section to the coverage map (after the eight role rows), a block on the board, and `production_agents` in `team.json`, and writes no assistant files for it.
++`id` is lowercase letters, digits, and hyphens, is not a role or person id, and matches the file name. `definition` is a file in your repository that no other agent line names. `status` is `active` or `retired`. `covers` lists zero or more of the eight role ids. An active agent counts once toward the three, needs an origin note in `handoffs/` (`to: <id>`), and may be named in handoff `from` and `to`. A retired agent stops counting and keeps its history. `README.md` and `_*.md` files in the folder are ignored; any other file there must be valid. `definition` may not be a `team-*` file under `.claude/agents/` or `.agents/skills/` (render owns and regenerates those), nor a hard link or symlink to one, may not be inside `agent-team/`, and must resolve inside the repository; two paths that differ only in case, or reach the same file, count once. `render` adds a separate "Production agents" section to the coverage map (after the eight role rows), a block on the board, and `production_agents` in `team.json`, and writes no assistant files for it.
+ 
+ To retire an added role and keep its file, set `not_used:` in its frontmatter to the reason, for example `not_used: "the tech agent covers rules"`. The role then has no assistant files and stops counting toward the three agents.
+ 
+diff --git a/team/agents.py b/team/agents.py
+index 86ff18f..7c9f010 100644
+--- a/team/agents.py
++++ b/team/agents.py
+@@ -64,6 +64,37 @@ def _render_owned(norm):
+     return len(parts) >= 3 and parts[:2] == [".agents", "skills"] and parts[2].startswith("team-")
+ 
+ 
++def _render_owned_files(root):
++    """Every existing file under the team-* agents and skills that render writes."""
++    out = []
++    for sub in ((".claude", "agents"), (".agents", "skills")):
++        base = root.joinpath(*sub)
++        try:
++            entries = sorted(base.iterdir()) if base.is_dir() else []
++        except OSError:
++            continue
++        for e in entries:
++            if not e.name.casefold().startswith("team-"):
++                continue
++            try:
++                found = [e] if e.is_file() else [f for f in e.rglob("*") if f.is_file()] if e.is_dir() else []
++            except OSError:
++                continue
++            out.extend(found)
++    return out
++
++
++def _is_render_owned_file(real, root):
++    """True when `real` is the same file (inode, so hard links and symlinks count) as a generated role file."""
++    for f in _render_owned_files(root):
++        try:
++            if os.path.samefile(f, real):
++                return True
++        except OSError:
++            pass
++    return False
++
++
+ def _owner(taken, norm, real):
+     """Who already names this file: same path ignoring case, or the same file on disk."""
+     for (n, r), who in taken.items():
+@@ -129,6 +160,9 @@ def _check(meta, rel, path, repo_root, taken, errors):
+             errors.append(f"{rel}: definition names {definition}, which does not exist")
+         elif real == path.resolve():
+             errors.append(f"{rel}: definition is the registration file itself")
++        elif _is_render_owned_file(real, repo_root):
++            errors.append(f"{rel}: definition {definition} is the same file as a generated team-* role file "
++                          "that render owns (hard link or symlink); name your own agent file")
+         owner = _owner(taken, norm, real)
+         if owner:
+             errors.append(f"{rel}: names the same definition as {owner}; one agent file counts once")
+diff --git a/tests/test_team_agents_c2.py b/tests/test_team_agents_c2.py
+new file mode 100644
+index 0000000..7dc9c76
+--- /dev/null
++++ b/tests/test_team_agents_c2.py
+@@ -0,0 +1,48 @@
++"""TOOL-X c2 regression tests for QX-8: a definition that is the same file as a render-owned role file."""
++
++import os
++import unittest
++
++from team import render
++from tests.test_team_agents import RegistryCase
++from tests.test_team_render import TODAY
++
++MESSAGE = "same file as a generated team-* role file"
++
++
++class C2_RenderOwnedAlias(RegistryCase):
++    def agents_dir(self):
++        return self.root / ".claude" / "agents"
++
++    def test_hard_link_is_an_error_and_render_deletes_nothing(self):
++        render.render(self.root, TODAY)
++        owned = self.agents_dir() / "team-qa.md"
++        os.link(owned, self.agents_dir() / "mine.md")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        rep = self.run_v()
++        self.assertTrue(any(MESSAGE in e for e in rep.errors), rep.errors)
++        self.assertEqual(rep.agents, 2)
++        with self.assertRaises(render.RenderRefused):
++            render.render(self.root, TODAY)
++        self.assertTrue(owned.is_file())
++        self.assertTrue((self.agents_dir() / "mine.md").is_file())
++
++    def test_alias_of_a_generated_skill_file(self):
++        render.render(self.root, TODAY)
++        skill = self.root / ".agents" / "skills" / "team-qa" / "SKILL.md"
++        (self.root / "alias.md").symlink_to(skill)
++        self.register("mine-agent", definition="alias.md")
++        rep = self.run_v()
++        self.assertTrue(any(MESSAGE in e for e in rep.errors), rep.errors)
++
++    def test_own_agent_file_beside_generated_files_still_counts(self):
++        render.render(self.root, TODAY)
++        self.definition("mine")
++        self.register("mine-agent", definition=".claude/agents/mine.md")
++        rep = self.run_v()
++        self.assertEqual(rep.errors, [])
++        self.assertEqual(rep.agents, 3)
 +
 +
 +if __name__ == "__main__":

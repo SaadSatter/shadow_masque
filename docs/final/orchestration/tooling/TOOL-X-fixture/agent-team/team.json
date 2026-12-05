@@ -356,13 +356,11 @@
    "status": "active"
   },
   {
-   "covers": [
-    "bi"
-   ],
+   "covers": [],
    "definition": ".claude/agents/ml-agent.md",
    "id": "ml-agent",
    "name": "ML Agent",
-   "responsibilities": "PPO implementation, observation encoding, rewards, exploration, opponent sampling, training configuration, learning-curve analysis and the ML improvement backlog (source: `.claude/agents/ml-agent.md`). It writes ML code and tests on `ml/<task>` branches and reports to QA. It never starts a training run Saad has not named and makes no performance claim; it is not a business-intelligence analyst, and `covers: [bi]` records only the nearest course category.",
+   "responsibilities": "PPO implementation, observation encoding, rewards, exploration, opponent sampling, training configuration, learning-curve analysis and the ML improvement backlog (source: `.claude/agents/ml-agent.md`). It writes ML code and tests on `ml/<task>` branches and reports to QA. It never starts a training run Saad has not named and makes no performance claim; it is not a business-intelligence analyst and covers none of the eight role ids.",
    "status": "active"
   }
  ],

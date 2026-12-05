@@ -73,10 +73,10 @@ The fixture's origin notes carry only the links G4-PKG and G4-PKG-r1 verified; e
 
 ## 4. Backward compatibility
 
-- No `production-agents/` folder: `validate` and `render` output is byte-identical (test `NoRegistryTests`; `team.json` gains no key). All 113 original tests pass unchanged against the extended code.
+- No `production-agents/` folder: `validate` and `render` output is byte-identical (test `NoRegistryTests`; `team.json` gains no key). All 113 original tests pass unchanged against the extended code. With a registry, `team.json`, the board and the coverage map change (section 2); the eight-row table does not.
 - No existing check was weakened. The eight role ids remain mandatory coverage (test: a registered agent covering `bi` does not remove the missing-`bi`-line error). The floor is unchanged. Role files may not use a custom id (`id 'ml-agent' is not a role id`). The strict date is unchanged. The new checks only add errors (for example a missing definition file is an error, where the older `agent <path>` line only warns).
 - `python -m team add` is unchanged (still the eight roles). There is no `add-agent` command: files are written by hand; adding the command is a small follow-up.
-- `serve` is unchanged. Repair cycle 1 (QX-1) adds a labelled "Production agents" block to the board template, drawn from `production_agents`. A definition may not be a render-owned `team-*` file, inside `agent-team/`, outside the repository (symlinks resolved), or the same file as another agent by case or identity (QX-2 to QX-6); render never removes a registered definition.
+- `serve` is unchanged. Repair cycle 1 (QX-1) adds a labelled "Production agents" block to the board template, drawn from `production_agents`. A definition may not be a render-owned `team-*` file, a hard link or symlink to one (same inode; c2, QX-8), inside `agent-team/`, outside the repository (symlinks resolved), or the same file as another agent by case or identity (QX-2 to QX-6); render never removes a registered definition.
 - Residual risk: a team that already has a `production-agents/` folder of its own would now see its files validated. This is unlikely, and the folder name is a one-line constant in `team/agents.py`.
 
 ## 5. Why extension, not bypass
@@ -87,4 +87,8 @@ The audit's alternatives all leave the agent out of the tool: F12/F13 (companion
 
 - The pasted directive's section 5 test list was not available to me; tests derive from the decision row 221 text in `DECISIONS-2026-11-28.md`. If section 5 names a case not listed in the report, it is not covered.
 - No edit to the official CI workflow or `serve` (the board template gained the c1 block). No contact with course staff; Saad decides whether to send `TOOL-X-staff-message.md`.
+- Limits (disclosed in the staff message): revision tracking for production agents is manual (`revised` is for role files only); the permissions, outputs and approval-boundary columns are `n/a` for them; neither tool checks Student decisions, the chain or origin-evidence dates; a definition may name any in-repo file, so the count does not prove an agent exists (the original `agent <path>` line is weaker still: a missing file only warns).
+- README versus validator: `agent <path>` counts an outside agent, but handoffs may name only roles and people, so it cannot appear in a chain. The extension closes this for registered ids.
+- Tests (c2): the patch adds 38 (29 + 6 + 3 for QX-8); QA adds 25 + 12 in separate patches; 113 + 38 + 37 = 188.
+- The fixture's ML Agent has `covers: []` (c2): it is not a BI analyst, so the `bi` row reads "student".
 - The extension is the instructor's tool; whether it may be used for grading is theirs to decide.

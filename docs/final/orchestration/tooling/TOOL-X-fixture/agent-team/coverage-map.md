@@ -8,7 +8,7 @@
 | art | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | narrative | not needed, because Shadow Masque is a competitive stealth platformer without a substantial narrative or dialogue system. | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | qa | agent | .claude/agents/team-qa.md, .agents/skills/team-qa/SKILL.md | QA checks what the game does against what it should do, reproduces failures so someone else can see them, and verifies fixes. | Read, Grep, Glob, Bash | tests and handoff notes; never production game code | early failure cases; failure cases; reproducible failures; open blockers; defect summary; test plan; verification plan; triaged bug list with severities; triaged bugs; bug counts by severity; release check results; verified-fix record; QA notes for the AAR | producer, student, tech | revised | You recommend; the student decides; the instructor approves gates. You never approve a gate, merge a pull request, or change a deadline. |
-| bi | student; production agent: ml-agent | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
+| bi | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 | release | student | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |
 
 ## Production agents

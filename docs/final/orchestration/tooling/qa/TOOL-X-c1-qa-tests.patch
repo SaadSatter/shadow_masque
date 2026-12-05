@@ -1,4 +1,4 @@
-From 94b4e68c76ab74466093b930a755e33dd45e4982 Mon Sep 17 00:00:00 2001
+From cea9ad603e848af0a78233cdccd015c504b90532 Mon Sep 17 00:00:00 2001
 From: "Claude Sonnet 5.5 (qa worker)" <noreply@anthropic.com>
 Date: Sat, 5 Dec 2026 15:13:09 -0500
 Subject: [PATCH] tests: QA adversarial tests for the c1 checks (TOOL-X c1
@@ -6,16 +6,16 @@ Subject: [PATCH] tests: QA adversarial tests for the c1 checks (TOOL-X c1
 
 Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
 ---
- tests/test_team_agents_c1_qa.py | 114 ++++++++++++++++++++++++++++++++
- 1 file changed, 114 insertions(+)
+ tests/test_team_agents_c1_qa.py | 111 ++++++++++++++++++++++++++++++++
+ 1 file changed, 111 insertions(+)
  create mode 100644 tests/test_team_agents_c1_qa.py
 
 diff --git a/tests/test_team_agents_c1_qa.py b/tests/test_team_agents_c1_qa.py
 new file mode 100644
-index 0000000..958c198
+index 0000000..4ffe785
 --- /dev/null
 +++ b/tests/test_team_agents_c1_qa.py
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,111 @@
 +"""QA (Gate 1, c1 re-check) adversarial tests for the TOOL-X production-agent registry.
 +
 +Each test expects the registration to be rejected (an error) or counted as no
@@ -40,7 +40,6 @@ index 0000000..958c198
 +        render.render(self.root, TODAY)
 +        self.assertTrue((self.root / ".claude" / "agents" / "team-qa.md").is_file())
 +
-+    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
 +    def test_hard_link_to_generated_role_file(self):
 +        self.rendered_roles()
 +        os.link(self.root / ".claude" / "agents" / "team-qa.md", self.root / ".claude" / "agents" / "mine.md")
@@ -48,7 +47,6 @@ index 0000000..958c198
 +        rep = self.run_v()
 +        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
 +
-+    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
 +    def test_symlink_alias_to_generated_role_file(self):
 +        self.rendered_roles()
 +        (self.root / ".claude" / "agents" / "mine.md").symlink_to("team-qa.md")
@@ -56,7 +54,6 @@ index 0000000..958c198
 +        rep = self.run_v()
 +        self.assertTrue(self.refused(rep), f"agents={rep.agents} errors={rep.errors}")
 +
-+    @unittest.expectedFailure  # finding QX-8 (minor): alias of a generated role file counts as an agent
 +    def test_symlinked_directory_alias_to_generated_role_file(self):
 +        self.rendered_roles()
 +        (self.root / "alias").symlink_to(self.root / ".claude" / "agents")
