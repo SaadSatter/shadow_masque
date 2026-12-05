@@ -6,6 +6,7 @@ import hashlib
 import json
 
 import numpy as np
+from _m3_portable import canon
 
 from tools.rl import env, ppo, train
 
@@ -23,9 +24,11 @@ def _record_digest(tmp_path, monkeypatch, **cfg_over):
                              task["learner_seat"], task["rng_seed"], task["learner_first"],
                              task["greedy"] if "greedy" in task else False]).encode())
         h.update(np.ascontiguousarray(ep["features"]).tobytes())
-        h.update(json.dumps([ep["actions"], ep["logps"], ep["values"], ep["rewards"],
-                             ep["outcome"], ep["status"], ep["terminal"], ep["frames"],
-                             ep["snapshot_sha"], ep["fallbacks"]]).encode())
+        # Discrete fields bit-exact; logps and values rounded (BLAS ulp noise), CI-T-c1.
+        h.update(json.dumps([ep["actions"], ep["rewards"], ep["outcome"], ep["status"],
+                             ep["terminal"], ep["frames"], ep["snapshot_sha"],
+                             ep["fallbacks"]]).encode())
+        h.update(repr(canon({"logps": ep["logps"], "values": ep["values"]})).encode())
         seen.append((bool(task.get("greedy", False)), h.hexdigest(), task.get("_broad", False)))
         return ep
 
@@ -40,9 +43,10 @@ def _record_digest(tmp_path, monkeypatch, **cfg_over):
     return (d([h for g, h, _ in seen if not g]), d([h for g, h, _ in seen]))
 
 
-# Captured on aa2c0dd (before any M3 change) with the harness above.
-GOLDEN_TRAIN = "561569affc5c7c9cd1aa43041e495c24f767f46b80e06f48ba54c99048e33214"
-GOLDEN_ALL = "71a92e4d9a2c530eff006b494bc88a0b11188aec535f47e557f612fb6011b49b"
+# Recomputed on aa2c0dd (before any M3 change) with the harness above (CI-T-c1: logps/values rounded
+# to 6 decimals, everything else bit-exact, so the goldens hold on macOS and Linux).
+GOLDEN_TRAIN = "5c00fd2434fc77c126fea61a2e19ec02b36457095b4529c2c4e378a2743c81db"
+GOLDEN_ALL = "6471f6a3b19d0b2c7584255b4ded16f7c27885a6640c8d7bd45f5de77ad4d9c3"
 SIZES = (train.N_FEATURES, 8, 8, len(train.MACRO_SLOTS))
 
 
