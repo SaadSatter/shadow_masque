@@ -1,9 +1,11 @@
 # Native agents and course coverage categories
 
 The native Claude Code agents in `.claude/agents/` are how work gets done in
-this repository. The course's production roles (`python -m team` in the
-official repository `columbia-university-ai-games/final-saadsatter`) are coverage categories for G2/G3 and G4. The two overlap, but they are not
-the same thing. Identity rules are in `AGENT_IDENTITY_POLICY.md` (decision
+this repository. The course's eight development roles (`python -m team` in the
+official repository `columbia-university-ai-games/final-saadsatter`) are
+coverage categories for the G2/G3 role-coverage work. The professor's G4
+requirement for production agents is a separate requirement, judged on the
+professor's written text. The two overlap, but they are not the same thing. Identity rules are in `AGENT_IDENTITY_POLICY.md` (decision
 #220); this file only records which coverage category each agent serves.
 
 Written 2026-11-24. Course facts come from the official repository's
@@ -76,8 +78,9 @@ paths and dates only; whether any of it justifies a role is Saad's decision):
 
 ## What is not registered
 
-As of this record: the orchestrator, temporary workers (`requirements-auditor`,
-any one-off worker), the in-game rival, and any handoff without Saad's own
+As of 2026-12-05 (#220, #218): the orchestrator, temporary workers
+(`requirements-auditor`, any one-off worker), the Evaluation Specialist
+(registration is Saad's decision, #218), the in-game rival, and any handoff without Saad's own
 Student decision. This lists status, not a rule to hold a count; later
 registrations (decision #218) supersede the table above. See
 `AGENT_IDENTITY_POLICY.md`.

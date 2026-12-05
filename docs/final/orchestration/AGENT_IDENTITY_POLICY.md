@@ -28,8 +28,8 @@ other instruction file refers here and does not restate it.
    limitations rather than treating them as equivalent."
 6. "Never misclassify an agent merely to satisfy an automated counter."
    "Never modify official grading infrastructure without explicit approval."
-7. "Establish one authoritative policy and reference it elsewhere." Keep this
-   correction separate from the course-tool extension (#221, TOOL-X).
+7. "Establish one authoritative policy and reference it elsewhere." "Keep this
+   instruction correction separate from the proposed course-tool extension."
 
 ## How this applies
 
