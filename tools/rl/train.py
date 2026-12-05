@@ -76,7 +76,8 @@ class TrainConfig:
 # M2/M5: opponent kinds the trainer can build (the T43 `baseline-disguise` and T44 `baseline-weapon`
 # specialists were wired in M5, decision #202 item 6). Naming any other kind in `opponent_mix` raises.
 # The default rule (`opponent_mix == ()`) only ever uses the first two.
-OPPONENT_KINDS = ("baseline", "snapshot", "baseline-disguise", "baseline-weapon")
+# TR-2-I added `baseline-lurk` (agents/lurk_baseline.py); no sealed or TR-1 mix names it, so their draws are unchanged.
+OPPONENT_KINDS = ("baseline", "snapshot", "baseline-disguise", "baseline-weapon", "baseline-lurk")
 SEALED_KINDS = ("baseline", "snapshot")
 # M5 (decision #203, "do not silently redistribute unavailable opponent weights"). Stated once, written
 # to config.json and printed when it first applies; every update logs what it did.

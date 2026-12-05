@@ -129,7 +129,7 @@ def snapshot_opponent(net_dict: dict) -> dict:
     return {"kind": "snapshot", "net": net_dict}
 
 
-SPECIALIST_KINDS = ("baseline-disguise", "baseline-weapon")     # M5: T43 and T44 scripted specialists
+SPECIALIST_KINDS = ("baseline-disguise", "baseline-weapon", "baseline-lurk")   # M5: T43, T44; TR-2-I: lurker
 
 
 def specialist_opponent(kind: str) -> dict:
@@ -151,6 +151,9 @@ def make_opponent(opp: dict):
     if opp["kind"] == "baseline-weapon":
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
+    if opp["kind"] == "baseline-lurk":                  # TR-2-I: baseline-4 with SEARCH answered by WAIT
+        from agents.lurk_baseline import make_lurk_baseline
+        return make_lurk_baseline()
     net = Net(opp["net"]["sizes"], [(l["w"], l["b"]) for l in opp["net"]["layers"]])
     ctrl = MacroController(PolicyMacro(net), name="ppo-snapshot", kind="policy",
                            decision_every=EVERY, macro_every=1)

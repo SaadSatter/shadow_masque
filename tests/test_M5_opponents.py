@@ -14,7 +14,7 @@ from agents.macros import MacroController
 from agents.rl.encoder import MACRO_SLOTS, N_FEATURES
 from tools.rl import env, ppo, train
 
-KINDS = ("baseline", "snapshot", "baseline-disguise", "baseline-weapon")
+KINDS = ("baseline", "snapshot", "baseline-disguise", "baseline-weapon", "baseline-lurk")   # TR-2-I: +lurk
 PROPOSED = (("baseline", 25.0), ("baseline-disguise", 15.0), ("baseline-weapon", 10.0), ("snapshot", 50.0))
 
 
