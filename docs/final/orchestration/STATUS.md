@@ -344,3 +344,7 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - G4-PKG: CLOSED as decision paper (0a90df2). PR #46: experiment/scroll fast-forwarded to d046f33 (#217). CI-T-c1 (bug-fix, fix/CI-T-c1) dispatched @8e499d3. Running: INT-I, TR-2-V, CI-T-c1.
 - Submitted: INT-I (task/INT-I 84842a8; work b980773 + labelled existing-test commit awaiting Saad; modes.py empty-legal-list hunk needs Saad), TR-2-V (ml/TR-2-V 330bc43; 6/6 criteria pass on pooled estimates; no training recommended; 5 local-only evidence items flagged), CI-T-c1 (fix/CI-T-c1 927c02a; 24 passed macOS + linux 3.11/3.12). All IN_QA @e7cc72d (INT-I QA also resolves the test-count discrepancy; only full-suite runner).
 - #218 recorded. Queued after a writer slot frees: G4-PKG-r1 (auditor: represent Bug Fix distinctly without release mislabel, production-agent inventory, companion table validate check); R-C QA image-rule revision (needs .claude/agents edit; approved in #218).
+- TR-2-V: Gate 1 ACCEPT WITH NOTES (gate/TR-2-V-qa ba691a4). IN_EVAL @c114547.
+- CI-T-c1: Gate 1 ACCEPT WITH NOTES (gate/CI-T-c1-qa d1eb4a8). Draft PR #48 (fix/CI-T-c1 → task/CI-T); hosted CI running; Gate 3 after CI result.
+- #219 recorded. Evidence backup: evidence/TR-2 f3dac16 pushed (7.4 MB; TR2-cmp rows, driver log, snapshot manifest, compress log, TR-1 run files, TR-2 weights; SHA256SUMS; hashes match inventory). Snapshots stay local.
+- Running: INT-I QA (full suite + count discrepancy), TR-2-V Gate 2, G4-PKG-r1 (auditor).
