@@ -7,6 +7,15 @@ weights are committed as `agents/rl/weights/ppo-run-1.json` (constants
 (follows T19). Awaiting QA and the Evaluation Specialist re-check; no held-out (H6)
 result exists yet.
 
+> **Playable rival since INT-I (2026-12-05, decisions #213 to #216).** `agents/rl/policy.py` has a second
+> pair, `RIVAL_WEIGHTS` = `agents/rl/weights/ppo-scroll-run-3.json` and `RIVAL_SHA256` =
+> `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab` (428,208 bytes, a byte copy of TR-2
+> scroll-run-3 `weights.json`, last weights, single seed). `agents/modes.py` loads it for the `ai` mode, and
+> pygame `play.py`, the web build (`tools/web/build.py`; only this file is bundled) and the online server all
+> read it through that module and refuse any other hash. Greedy only; `RIG_TRAP` stays masked, so the rival
+> does not set traps. `SHIPPED_*` stays ppo-run-1 (legacy, history rows and tests; encoder-invalid on the
+> scrolling line). Not evaluated by H7; no human has played it. Rollback: `proposals/INT-I-rollback.md`.
+
 > **Not valid on the scrolling line (T28-fix1, decisions #155, #156).** The shipped
 > weights `ppo-run-1` were trained on the one-room view. On `experiment/scroll` the
 > tile block is a 3 x 10 scrolling window, `me_row`/`me_col` are window-relative,
