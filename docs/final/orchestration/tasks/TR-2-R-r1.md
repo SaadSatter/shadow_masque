@@ -1,0 +1,3 @@
+# TR-2-R-r1: wording fixes to the consolidated TR-2 report (ml-agent; documents only; #213)
+
+handoff_id: HO-TR-2-R-r1 · Branch `ml/TR-2-R` (fast-forward only) from 1bb3089 (contains QA e2019b7 and Gate 2 1bb3089). Apply: QA N1 (handoff header commits), N3 (soften §10 "nearly eliminated" and §12.1 "Cause in the replays" per QA wording); Gate 2 N2 fixed wording wherever PASS is quoted; #213 claim sentence verbatim: "the TR-2 training configuration produced a substantially improved candidate in this single-seed experiment"; disclose 3,018 vs 324 updates prominently; add a storage section citing `RUN-scroll-run-3-record.md` (main) for the compression result and why the estimate was wrong. No number or threshold changes. Commit, push; reply with SHA.
