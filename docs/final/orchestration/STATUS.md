@@ -340,3 +340,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - INT-P: CLOSED at Gate 3 (decision paper). Combined integration + G4 package to Saad; CI-T pending.
 - CI-T: partial (25fdf51, PR #47): timeout fixed, 6 M3 digest tests fail on Linux only. IN_QA (with defect investigation).
 - CI-T: Gate 1 ACCEPT WITH NOTES (658699f). 6 Linux-only digest tests = test defect; Bug Fix awaits Saad approval of existing-test edits.
+- #216 (2026-12-05): three workstreams. Internal target Dec 11; official G4 Dec 14 23:59. Running (briefs @47fe817): INT-I (tech-lead, task/INT-I from d046f33; only full-suite runner), TR-2-V (ml-agent, ml/TR-2-V from ad47780), G4-PKG (requirements-auditor, audit/G4-PKG). Queued: CI-T Bug Fix (waits on Saad's test-edit approval); test-count discrepancy QA (3441/34 vs 3448/33; after a writer slot frees). Waiting on Saad: CI-T test edits, INT-P decisions 1, 3, 5, 6, 7.
