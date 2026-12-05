@@ -339,3 +339,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - INT-P: Gate 1 ACCEPT WITH NOTES (795147c). IN_EVAL.
 - INT-P: CLOSED at Gate 3 (decision paper). Combined integration + G4 package to Saad; CI-T pending.
 - CI-T: partial (25fdf51, PR #47): timeout fixed, 6 M3 digest tests fail on Linux only. IN_QA (with defect investigation).
+- CI-T: Gate 1 ACCEPT WITH NOTES (658699f). 6 Linux-only digest tests = test defect; Bug Fix awaits Saad approval of existing-test edits.
