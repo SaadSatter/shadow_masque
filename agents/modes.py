@@ -1,6 +1,6 @@
 """The three ways to play, in one list (task T22, decisions #87 to #90).
 
-    ai        "AI Model (trained)"   the shipped PPO rival, loaded by SHA-256
+    ai        "AI Model (trained)"   the TR-2 PPO rival (policy.RIVAL_*), loaded by SHA-256, greedy
     baseline  "Baseline (scripted)"  agents/versus_baseline.make_baseline()
     human     "Human vs Human"       no controller: two people
 
@@ -75,17 +75,24 @@ def _policy():
     return policy
 
 
-def verify_shipped() -> str:
-    """Check the shipped weights by hash (no inference). Raises WeightsError. Returns the hash."""
+def verify_rival() -> str:
+    """Check the playable rival's weights (TR-2, `policy.RIVAL_*`) by hash, no inference.
+    Raises WeightsError. Returns the hash."""
     policy = _policy()
-    path = Path(policy.SHIPPED_WEIGHTS)
+    path = Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
-        raise policy.WeightsError(f"shipped weights are missing: {path}")
+        raise policy.WeightsError(f"rival weights are missing: {path}")
     got = policy.file_sha256(path)
-    if got != policy.SHIPPED_SHA256:
+    if got != policy.RIVAL_SHA256:
         raise policy.WeightsError(
-            f"weights hash mismatch: file {got}, expected {policy.SHIPPED_SHA256}")
+            f"weights hash mismatch: file {got}, expected {policy.RIVAL_SHA256}")
     return got
+
+
+def verify_shipped() -> str:
+    """Name kept for the server and the web build, which call it. Since INT-I it checks the
+    playable rival (`RIVAL_*`, TR-2), not the legacy `SHIPPED_*` pair (ppo-run-1)."""
+    return verify_rival()
 
 
 # The loaded network is immutable (a controller's state lives in PolicyMacro, not in Net), so
@@ -120,8 +127,8 @@ def _rl_rival(policy, path: Path, sha256: str):
 
 
 def make_controller(mode_id: str, weights=None, sha256: str | None = None):
-    """A fresh seat controller for an AI mode. The weights default to the shipped file and
-    the shipped hash; a wrong hash or a missing file raises `WeightsError` (no fallback)."""
+    """A fresh seat controller for an AI mode. The weights default to the playable rival (TR-2,
+    `RIVAL_*`) and its hash; a wrong hash or a missing file raises `WeightsError` (no fallback)."""
     m = get(mode_id)
     if not m.ai:
         raise ModeError(f"{m.label} has no controller: two people play")
@@ -135,10 +142,10 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
     policy = _policy()
-    path = Path(weights) if weights is not None else Path(policy.SHIPPED_WEIGHTS)
+    path = Path(weights) if weights is not None else Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
         raise policy.WeightsError(f"weights are missing: {path}")
-    return _rl_rival(policy, path, sha256 if sha256 is not None else policy.SHIPPED_SHA256)
+    return _rl_rival(policy, path, sha256 if sha256 is not None else policy.RIVAL_SHA256)
 
 
 def _rival_class():
@@ -177,6 +184,12 @@ def _rival_class():
             if not due:
                 return None
             legal = tuple(legal)
+            if not legal:
+                # `VersusRunner` asks only seats that have a legal input (pop/versus_runner.py, the
+                # `asking` list). A controller called with none (mid-attack, knocked down) would
+                # think it had acted and its macro state would drift from the evaluated runner's
+                # (INT-I, E3: the first divergence was at frame 276 of the first tuning start).
+                return None
             try:
                 action = self.controller.decide(observation, legal)
             except Exception:                       # a failing controller must not stop the seat

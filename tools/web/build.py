@@ -56,9 +56,9 @@ WEB_MODULES = ("__init__.py", "bridge.py")
 # The scripted rival the page plays against; stdlib only (tests/test_web_rival.py).
 AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py", "modes.py",
                  "disguise_baseline.py", "weapon_baseline.py")
-# T22: the trained rival, stdlib inference and the shipped weights. The page loads them through
-# agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the shipped one.
-RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-run-1.json")
+# T22, INT-I: the trained rival, stdlib inference and the TR-2 weights (policy.RIVAL_*; ppo-run-1 is not bundled). The page loads them through
+# agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the pinned one.
+RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-scroll-run-3.json")
 PAGE_FILES = ("main.js", "keys.js", "draw.js", "ui.js", "online.js")
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 

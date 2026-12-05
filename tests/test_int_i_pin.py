@@ -204,3 +204,17 @@ def test_no_client_message_carries_the_controller_weights_path_or_hash(neutral):
     for w in LEAK_WORDS:
         assert w not in blob, w
     m.close()
+
+
+def test_the_game_seat_does_not_call_the_controller_when_it_has_no_legal_input():
+    """The runner's `asking` rule: a seat with an empty legal list is not asked (E3 divergence)."""
+    class Boom:
+        def decide(self, obs, legal):
+            raise AssertionError("asked with no legal input")
+
+        def reset(self, seed):
+            pass
+
+    r = modes._rival_class()(Boom(), "baseline")
+    r.reset(0)
+    assert r({}, ()) is None and r.fallbacks == 0 and r.fallback_log == []

@@ -32,6 +32,14 @@ NEG = -1e9
 # The weights shipped with the game (PPO run 1, decision #51; docs/final/RL_POLICY.md).
 SHIPPED_WEIGHTS = Path(__file__).resolve().parent / "weights" / "ppo-run-1.json"
 SHIPPED_SHA256 = "80e4a1100fddbdbbb8a4504fc8f7a2aa1b6d8a28bb4b053519634d742b5aba4c"
+# LEGACY since INT-I: `SHIPPED_*` stays ppo-run-1 (history rows and the T07 to T22 tests use it). It is
+# encoder-invalid on the scrolling line and is not what a player faces.
+
+# The playable rival (INT-I, decisions #213 to #216): TR-2, scroll-run-3, last weights, greedy only.
+# Byte copy of the run's weights.json (428,208 bytes; run record RUN-scroll-run-3-record.md). Every front
+# end reaches it through `agents.modes` (pygame, the web build, the server) and refuses any other hash.
+RIVAL_WEIGHTS = Path(__file__).resolve().parent / "weights" / "ppo-scroll-run-3.json"
+RIVAL_SHA256 = "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
 
 
 # Weights trained on an older encoder. Same 251-feature shape, so they still load and run, but
