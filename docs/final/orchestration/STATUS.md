@@ -368,3 +368,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1/PT-2 QA accepted (5e7be78, c8dddc7). #228/#229 recorded. Running: PT-3 (impl), PT-1-fix, PT-2-fix (tech-lead ×3). Next for PT-2: QA → ML Agent impact → Gate 2 → Gate 3.
 - PT-3 impl 4804f20 (full suite 3487 passed/34 skipped/7 xfailed per TL). Deviations: no pop/ accessor (t44 byte pins); boundary-test edits in b030b8a are six different tests than #227 named — to Saad after QA. PT-3-qa dispatched.
 - PT-1-fix Gate 1 ACCEPT WITH NOTES (dd26a68; 157 passed/1 skipped/2 xfailed targeted). Minor N1 (flip from clamped edge never drawn), N2. Three presentation choices to Saad before Gate 2.
+- PT-2-ml done (9b8e6c7): contract unchanged; 19/408 games had TR-2 lunge at a flier (all hits→misses), W/D/L identical 391/10/7; disclosure proposed. PT-1 choices #231. Gate 2 dispatched for PT-1-fix and PT-2.

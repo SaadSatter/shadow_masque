@@ -1,0 +1,2 @@
+# PT-1-fix-eval: Gate 2 (evaluation-specialist; #228, #231)
+Branch `gate/PT-1-fix-eval` from `gate/PT-1-fix-qa` dd26a68. Consume `reports/PT-1-fix-qa.md` @ dd26a68. Verify the render-only fix grants no information: exit extrapolation and the unseen-column band derive only from the seat's own observation; disguised (R-V25) and out-of-sight rivals leak nothing via the draw list or wire (web/bridge payload); AI/encoder paths untouched. Targeted tests. Report `reports/PT-1-fix-eval.md`.
