@@ -30,3 +30,14 @@ H7 freeze blocked until PT-1 and PT-2 are resolved or accepted by Saad (#226).
 Evidence note: Saad refers to a screenshot; it was not attached to the message received by the orchestrator (2026-12-06). To be added when supplied.
 
 Status: PT-1 (#228/#231 render-only) did not satisfy student visual acceptance. Revision PT-1R (#240) in assessment.
+
+## 4. RC3 personal playtest, 2026-12-09 (Saad, verbatim; candidate cb15ff2)
+
+PT-1R: "The side-scrolling and full-screen visibility are acceptable for now." — student gameplay-accepted (#247). RC3 is the accepted side-scrolling reference build.
+
+**PT-4 — Sword throwing.** "Sometimes when I throw my sword, it simply drops directly in front of me instead of traveling forward."
+**PT-5 — Closed gate traversal.** "When the trained AI attempts to avoid traps, it sometimes appears to flip through a closed gate."
+**PT-6 — Spike traversal.** "The trained AI sometimes appears to stand or walk over spikes without suffering the expected consequences."
+**PT-7 — Knockdown combat balance.** "When a player is knocked down, TR-2 can stab them while they are unable to defend themselves. I consider this overpowered and detrimental to meaningful combat counterplay." Saad's proposed design: "Knocked-down characters cannot receive direct sword damage until they recover." "Disarming a knocked-down character remains possible, but with only a 25% success probability." "Limit disarming to one attempt per knockdown to prevent repeated attempts from circumventing the probability." "Normal combat rules resume upon recovery." "Apply these rules equally to humans, TR-2 and scripted opponents." "Preserve existing environmental hazard damage unless separately approved."
+
+Observations, not confirmed root causes (#247). Tasks: PT-4, PT-5, PT-6 (QA reproduction + Rules Reviewer), PT-7 (Rules Reviewer + Tech Lead + ML/Eval).

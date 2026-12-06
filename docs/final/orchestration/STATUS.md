@@ -389,3 +389,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1R submitted (f97ef3b; full suite 3758 passed/35 skipped/11 xfailed at 2fe19fb). Variant A not built; one extra test edit. PT-1R-qa dispatched.
 - #244: PT-1R gates continue (QA running); black-strip variant A = nonblocking backlog item PT-1R-A2; RC3 worktree after Gate 3.
 - PT-1R Gate 3 PASS; RC3 worktree ../sm-play-rc3 at cb15ff2; PR open unmerged (#245/#246). Backlog: PT-1R-A2 edge strip (nonblocking).
+- #247: PR #62 merged (PT-1R, gameplay-accepted). experiment/scroll 4568dbf. RC3 reference = cb15ff2.
