@@ -325,6 +325,8 @@ class WebGame:
         p = draw_list.seat_payload(obs, draw_list.COLOURS[seat], draw_list.COLOURS[other],
                                    self.display_tick, self.art, self._caches[seat],
                                    self._scrollers[seat])
+        # PT-3 (#227): the other seat's hearts, read from the episode, display only.
+        p = draw_list.with_opponent_hearts(p, draw_list.episode_hearts(self.episode, other))
         p["outcome"] = self._outcome(seat)
         return p
 

@@ -17,7 +17,7 @@ import pygame
 
 from pop import tiles as T
 
-from . import anim, assets, genart, layout
+from . import anim, assets, draw_list, genart, layout
 from .anim import COL_W, ROOM_H, ROOM_W, ROW_H, Pose
 
 HUD_H = 8
@@ -299,6 +299,17 @@ class Renderer:
             else:
                 pts = [(x, y0 + 1), (x + 5, y0 + 4), (x, y0 + 7)]
                 pygame.draw.polygon(s, RED, pts, 0 if full else 1)
+
+    def draw_opponent_hearts(self, s: pygame.Surface, hp: int, max_hp: int) -> None:
+        """PT-3 (#226): the other rival's hearts, bottom right in blue-grey, the same
+        shape as the player's; the hearts and nothing else about that rival."""
+        x0 = SCREEN_W - 2 - (max_hp * 9 - 2)
+        for k in range(max_hp):
+            col = draw_list.OPP_HEART if k < hp else draw_list.OPP_HEART_DK
+            for dy, row in enumerate(draw_list.HEART_SHAPE):
+                for dx, ch in enumerate(row):
+                    if ch == "#":
+                        s.set_at((x0 + k * 9 + dx, ROOM_H + 1 + dy), col)
 
     def flash(self, s: pygame.Surface) -> None:
         over = pygame.Surface((ROOM_W, ROOM_H), pygame.SRCALPHA)

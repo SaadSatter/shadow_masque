@@ -596,6 +596,50 @@ def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
     return out
 
 
+# PT-3 (#226, #227): the other rival's hearts, drawn bottom right in blue-grey so they are
+# never mistaken for the player's red hearts bottom left. Only hp and max_hp are drawn.
+OPP_HEART, OPP_HEART_DK = (80, 150, 220), (24, 40, 70)
+HEART_HEX, OPP_HEART_HEX, OPP_HEART_DK_HEX = hexc(HEART), hexc(OPP_HEART), hexc(OPP_HEART_DK)
+OPP_COLOURS = {OPP_HEART_HEX, OPP_HEART_DK_HEX}
+
+
+def opponent_heart_draws(hp: int, max_hp: int) -> list[dict]:
+    """The `hud` layer is not scrolled (FIXED_LAYERS), so these stay put."""
+    x0 = SCREEN_W - 2 - (max_hp * 9 - 2)
+    out = []
+    for k in range(max_hp):
+        col = OPP_HEART if k < hp else OPP_HEART_DK
+        for dy, row in enumerate(HEART_SHAPE):
+            start = None
+            for dx, ch in enumerate(row + "."):
+                if ch == "#" and start is None:
+                    start = dx
+                elif ch != "#" and start is not None:
+                    out.append(_rect("hud", x0 + k * 9 + start, ROOM_H + 1 + dy, dx - start, 1, col))
+                    start = None
+    return out
+
+
+def episode_hearts(episode, seat: str) -> dict:
+    """The hearts of `seat`, read-only, for a display layer. Reads the episode's own duel
+    the way the server and bridge already do; changes nothing, and is never given to a seat.
+    (A `pop/versus.py` accessor was approved in #227 but the frozen-file tests, T44, pin
+    that file byte for byte, so the display layer reads it from here instead.)"""
+    k = episode._duel.rivals[seat].kid
+    return {"hp": k.hp, "max_hp": k.max_hp}
+
+
+def with_opponent_hearts(payload: dict, hearts: dict) -> dict:
+    """PT-3: add the other seat's hearts to one seat's payload (display only). Nothing
+    else about the other rival goes in, and `seat_view` is untouched."""
+    hp, mx = int(hearts["hp"]), int(hearts["max_hp"])
+    h = payload["hud"]
+    return {**payload,
+            "draw": payload["draw"] + opponent_heart_draws(hp, mx),
+            "hud": {**h, "opponent_hp": hp, "opponent_max_hp": mx,
+                    "text": f"{h['text']} · rival hearts {hp}/{mx}"}}
+
+
 def hud(obs: dict) -> dict:
     """Text the page shows beside the panel: all from this seat's own rival."""
     me = obs["me"]

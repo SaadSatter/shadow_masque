@@ -104,6 +104,7 @@ def test_payload_is_derivable_from_the_human_seats_observation_only():
         # scroller, asked for the same tick, gives the same offset.
         expect = draw_list.seat_payload(obs, "indigo", "crimson", g.display_tick,
                                         g.art, cache=None, scroller=g._scrollers["A"])
+        expect = draw_list.with_opponent_hearts(expect, draw_list.episode_hearts(g.episode, "B"))   # PT-3 (#227)
         assert payload["seat_view"] == roundtrip(obs)
         assert payload["draw"] == roundtrip(expect["draw"])
         assert payload["hud"] == roundtrip(expect["hud"])
