@@ -16,8 +16,8 @@ Pending: tasks PT-1, PT-2, PT-3 (briefs in `tasks/`). Status rows below are upda
 
 | Id | Kind | Task | Status |
 | --- | --- | --- | --- |
-| PT-1 | finding | tasks/PT-1.md | investigating |
-| PT-2 | finding | tasks/PT-2.md | investigating |
-| PT-3 | feature | tasks/PT-3.md | building (boundary check first) |
+| PT-1 | finding → design (sight rule R-V43) | tasks/PT-1.md, PT-1-fix.md | root cause confirmed by QA (5e7be78); Saad chose O1+O4 render-only (#228); fix in progress |
+| PT-2 | finding → design (R-V22) | tasks/PT-2.md, PT-2-fix.md | root cause confirmed by QA (c8dddc7); Saad chose B from frame 7, running flips same, parry kept (#228, #229); fix in progress; ML impact + Gate 2 required |
+| PT-3 | feature | tasks/PT-3.md | boundary change approved (#227); building |
 
 H7 freeze blocked until PT-1 and PT-2 are resolved or accepted by Saad (#226).
