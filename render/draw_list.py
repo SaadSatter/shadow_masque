@@ -256,8 +256,8 @@ def actor(layer: str, sheet: str, strip: str, i: int, x: float, y: float, facing
                 ox=ax, oy=m["y"] - SPIN_PIVOT)
 
 
-def pose_draw(layer: str, sheet: str, who: str, pose: Pose, sprites: dict) -> list[dict]:
-    if not pose.visible:
+def pose_draw(layer: str, sheet: str, who: str, pose: Pose | None, sprites: dict) -> list[dict]:
+    if pose is None or not pose.visible:      # None: a flight cut off at the sight edge
         return []
     counts = {k: v["n"] for k, v in sprites[who].items()}
     strip, i = genart.frame_for(pose.frame, counts)
@@ -268,19 +268,20 @@ def pose_draw(layer: str, sheet: str, who: str, pose: Pose, sprites: dict) -> li
 
 
 def guard_draws(layer: str, view: dict, room: str, sprites: dict, cache: dict | None,
-                key: object) -> list[dict]:
+                key: object, sight: tuple[float, float] | None = None) -> list[dict]:
     """Anything observed as a guard (play.py draw_guard). `key` only names the
     pose memo; the draws depend on `view` alone."""
     counts = {k: v["n"] for k, v in sprites["guard"].items()}
     spr = versus_view.guard_sprite(view, counts)
     if spr is None:
-        return pose_draw(layer, "guard", "guard", versus_view.pose(view, room, cache, key), sprites)
+        return pose_draw(layer, "guard", "guard", versus_view.pose(view, room, cache, key, sight), sprites)
     return [actor(layer, "guard", spr.strip, spr.index, spr.x, spr.y, spr.facing,
                   sprites["guard"])]
 
 
 def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
-                cache: dict | None, key: object) -> list[dict]:
+                cache: dict | None, key: object,
+                sight: tuple[float, float] | None = None) -> list[dict]:
     """An undisguised rival in its seat colour (play.py draw_actor)."""
     sheet = SHEET_FOR[colour]
     counts = {k: v["n"] for k, v in sprites["rival"].items()}
@@ -288,7 +289,7 @@ def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
     if spr is not None:
         return [actor(layer, sheet, spr.strip, spr.index, spr.x, spr.y, spr.facing,
                       sprites["rival"])]
-    return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key), sprites)
+    return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key, sight), sprites)
 
 
 def sword_draws(swords: list[dict]) -> list[dict]:
@@ -572,6 +573,29 @@ def follow_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
     return clip_draws(out)
 
 
+# --- the columns a seat cannot see figures in (PT-1-fix, #228 O4) ----------------------
+UNSEEN_ALPHA = 0.45         # how dark; tiles stay readable, nothing is revealed or hidden
+
+
+def unseen_columns(obs: dict) -> list[int]:
+    """Window columns beyond figure sight (R-V43): the fifth column to the right of this
+    seat's rival, which the 10-wide window shows but no figure is seen in. From the seat's
+    own column and the window width only, so it reveals nothing in the column."""
+    c = obs["me"]["col"]
+    return [k for k in range(ROOM_W // COL_W) if abs(k - c) > versus_view.SIGHT_COLS]
+
+
+def unseen_draws(obs: dict) -> list[dict]:
+    """A translucent dark band over each unseen column. The colour is "#rrggbbaa" (the
+    last byte is the opacity, read by web/draw.js); the draw keeps the usual keys."""
+    out = []
+    for k in unseen_columns(obs):
+        d = _rect("details", k * COL_W, 0, COL_W, ROOM_H, (0, 0, 0))
+        d["color"] += "%02x" % round(255 * UNSEEN_ALPHA)
+        out.append(d)
+    return out
+
+
 # --- one seat's payload ---------------------------------------------------------
 def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
                cache: dict | None = None) -> list[dict]:
@@ -579,12 +603,14 @@ def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
     room = obs["room"]
     out = [_rect("back", 0, 0, SCREEN_W, SCREEN_H, (0, 0, 0))]
     out += room_draws(obs["tiles"], room_context(obs, tick), art)
+    out += unseen_draws(obs)
     out += sword_draws(obs["swords"])
+    sight = versus_view.sight_edges(obs)
     for j, fig in enumerate(obs["figures"]):
         if fig["kind"] == "rival":
-            out += rival_draws("figures", fig, room, other_colour, sprites, cache, ("fig", j))
+            out += rival_draws("figures", fig, room, other_colour, sprites, cache, ("fig", j), sight)
         else:
-            out += guard_draws("figures", fig, room, sprites, cache, ("fig", j))
+            out += guard_draws("figures", fig, room, sprites, cache, ("fig", j), sight)
     me = obs["me"]
     if me["disguised"]:
         out += guard_draws("me", me, room, sprites, cache, "me")      # in uniform (R-V18)
