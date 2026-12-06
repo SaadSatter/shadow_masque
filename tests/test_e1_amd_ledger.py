@@ -182,9 +182,10 @@ def lineage(tmp_path):
     (tmp_path / "f").write_text("1")
     g("commit", "-qam", "child")
     child = g("rev-parse", "HEAD")
-    g("checkout", "-q", "-b", "other", seal)
+    g("checkout", "-q", "--orphan", "unrelated")      # a commit with no path back to the seal
     (tmp_path / "f").write_text("2")
-    g("commit", "-qam", "sibling")
+    g("add", "f")
+    g("commit", "-qm", "unrelated")
     sibling = g("rev-parse", "HEAD")
     g("checkout", "-q", "main")
     return tmp_path, g, seal, child, sibling
@@ -230,5 +231,5 @@ def test_the_exemption_is_only_for_the_frozen_commit_file(lineage):
 
 def test_the_seal_comparison_applies_the_exemption_to_the_frozen_commit_only():
     src = (ROOT / "tests" / "test_e1_i_docs.py").read_text()
-    assert "if p in LEDGER_EXEMPT:" in src
-    assert "p == FROZEN and frozen_commit_exempt(ROOT, SEAL, \"HEAD\", p)" in src
+    assert "if p in LEDGER_EXEMPT or (p == FROZEN and" in src
+    assert "frozen_commit_exempt(ROOT, SEAL, \"HEAD\", p))" in src
