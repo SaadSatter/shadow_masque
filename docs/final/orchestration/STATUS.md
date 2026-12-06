@@ -377,3 +377,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-3-c1 QA ACCEPT WITH NOTES (87b4df5; 10 passed 2 xfailed targeted). Allowlisted edge traced: AI seat reaches only observe()/legal_actions(); recommends accepting allowlist. Awaiting Saad (allowlist vs relocate); then full suite + Gate 3.
 - #233 allowlist accepted. PT-3 full suite + Gate 3 queued after PT-2-c1 suite finishes; then PT-1 full suite.
 - PT-2 Gate 3 PASS after c1; PR to scroll awaiting Saad. Next full suite: PT-3.
+- PT-3 Gate 3 PASS; PR #57 merged to scroll. #235 recorded; E1-AMD-r2, T22-TR2, PT-2-DOC-qa running. Next: PT-1 full suite, #55 merge, consolidated suite.
