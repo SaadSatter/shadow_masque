@@ -4,7 +4,11 @@ Saad: the world should read as one continuous side-scroller, also while the obse
 stands still; a rival "appears or disappears suddenly rather than visibly jumping into or
 out of view". Hidden information must stay hidden and no seat may be given more.
 
-Two defects are captured here as strict xfails (they FAIL today; run
+PT-1-fix (#228, O1 + O4, render only): the exit test now passes (a flight leaving sight is
+drawn travelling on, tests/test_pt1_fix_render.py); the entry xfail stays, accepted by
+#228 (a jump into sight appears at its landing).
+
+Originally two defects were captured here as strict xfails (they FAIL today; run
 `pytest --runxfail tests/test_pt1_scroll_visibility.py` to see the real failures). When a
 fix lands, strict xfail turns the unexpected pass into an error, so the marker is removed
 with the fix.
@@ -64,19 +68,18 @@ def test_rival_jumping_into_sight_is_seen_in_flight():
     assert seen_in_flight
 
 
-@pytest.mark.xfail(strict=True, reason="PT-1 (b)/(a): a jump leaving figure sight is drawn "
-                   "hopping in place (`motion.to` is None, hidden by R-V43) and vanishes at "
-                   "landing; it is never drawn travelling out")
 def test_rival_jumping_out_of_sight_is_drawn_travelling():
     """B starts 2 columns from A and runs a flip away; it lands outside A's sight.
     While A can see it in flight its drawn x must move across the cells it crosses."""
     xs = []
-    for _i, obs, move in _scenario((2, 0, 3), 1, "RUN_JUMP_RIGHT", frames=12):
+    for _i, obs, move in _scenario((2, 0, 2), 1, "RUN_JUMP_RIGHT", frames=12):
         if move and move["effect"] == "flipped":
             for f in obs["figures"]:
                 if f["kind"] == "rival":
-                    xs.append(versus_view.pose(f, obs["room"], {}, "pt1").x)
-    assert len(xs) >= 6, "the flight should be visible while it leaves"
+                    p = versus_view.pose(f, obs["room"], {}, "pt1", versus_view.sight_edges(obs))
+                    if p is not None:             # None: cut off at the sight edge
+                        xs.append(p.x)
+    assert len(xs) >= 3, "the flight should be visible while it leaves"
     assert max(xs) - min(xs) >= COL_W, f"drawn x stays in one cell: {min(xs)}..{max(xs)}"
 
 

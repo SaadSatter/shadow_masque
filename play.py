@@ -205,7 +205,8 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
-    from render.draw_list import FollowCamera
+    from render.anim import COL_W
+    from render.draw_list import UNSEEN_ALPHA, FollowCamera, unseen_columns
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -249,13 +250,15 @@ def versus_main(args, rival=None) -> int:
     # (none under --placeholder: then the pose alone, as draw_actor does).
     sprite_meta = renderer.dungeon.meta if renderer.dungeon else None
 
-    def draw_guard(s, view, room="", cache=None, key=None):
+    def draw_guard(s, view, room="", cache=None, key=None, sight=None):
         """Anything observed as a guard: guard looks from guard_sprite; any other
         move (run, jump, climb, hang) with the rival's clips on the guard strips."""
         if renderer.dungeon:
             spr = versus_view.guard_sprite(view, guard_counts)
             if spr is None:
-                p = versus_view.pose(view, room, cache, key)
+                p = versus_view.pose(view, room, cache, key, sight)
+                if p is None:
+                    return                      # a flight cut off at the sight edge
                 renderer.dungeon.draw_kid(s, p, who="guard")
                 return
             renderer.dungeon.blit_actor(s, "guard", spr.strip, spr.index, spr.x, spr.y, spr.facing)
@@ -264,13 +267,15 @@ def versus_main(args, rival=None) -> int:
             x, y = stand_point(view["row"], view["col"])
             pygame.draw.rect(s, (90, 110, 70), (x - 4, y - 30, 9, 30))
 
-    def draw_actor(s, view, room, seat_colour, cache_key, cache):
+    def draw_actor(s, view, room, seat_colour, cache_key, cache, sight=None):
         spr = versus_view.sprite(view, counts) if renderer.dungeon else None
         if spr is not None:
             renderer.dungeon.blit_actor(s, "rival", spr.strip, spr.index, spr.x, spr.y,
                                         spr.facing, seat_colour)
             return
-        p = versus_view.pose(view, room, cache, cache_key)
+        p = versus_view.pose(view, room, cache, cache_key, sight)
+        if p is None:
+            return                              # a flight cut off at the sight edge
         if renderer.dungeon:
             renderer.dungeon.draw_kid(s, p, seat_colour)
         else:
@@ -343,12 +348,18 @@ def versus_main(args, rival=None) -> int:
             obs = ep.observe(seat)
             scene = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
             renderer.draw_room(scene, obs, tick)
+            for k in unseen_columns(obs):          # PT-1-fix (#228 O4): beyond figure sight
+                band = pygame.Surface((COL_W, draw.ROOM_H), pygame.SRCALPHA)
+                band.fill((0, 0, 0, round(255 * UNSEEN_ALPHA)))
+                scene.blit(band, (k * COL_W, 0))
             draw_swords(scene, obs["swords"])
+            sight = versus_view.sight_edges(obs)    # PT-1-fix (#228 O1): exit flights travel on
             for j, fig in enumerate(obs["figures"]):
                 if fig["kind"] == "rival":
-                    draw_actor(scene, fig, obs["room"], colours[other[seat]], ("fig", j), caches[seat])
+                    draw_actor(scene, fig, obs["room"], colours[other[seat]], ("fig", j),
+                               caches[seat], sight)
                 else:
-                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j))
+                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j), sight)
             if obs["me"]["disguised"]:
                 draw_guard(scene, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
             else:
