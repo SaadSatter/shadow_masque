@@ -11,7 +11,6 @@ def _real_air_attack_calls(path):
             and getattr(n.func, "id", getattr(n.func, "attr", None)) == "air_attack"]
 
 
-@pytest.mark.xfail(strict=True, reason="DK-6: play.py has only a comment naming air_attack, no call")
 def test_play_py_has_a_real_air_attack_call():
     assert _real_air_attack_calls("play.py"), "no executable air_attack(...) call in play.py"
 
