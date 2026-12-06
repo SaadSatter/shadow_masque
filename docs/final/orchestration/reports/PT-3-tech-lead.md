@@ -1,81 +1,83 @@
 ---
-handoff_id: HO-PT-3-tech-lead
+handoff_id: HO-PT-3-tech-lead-r2
 task_id: PT-3
 date: 2026-12-05
 from: tech-lead
-to: orchestrator
+to: qa
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: docs/final/orchestration/tasks/PT-3.md@c053b39
+consumed: docs/final/orchestration/tasks/PT-3.md@62006d2 (section "Resumed (#227)"); step 1 report at 72da85b
 source_branch: task/PT-3
-source_commit: 0c705c054d5f790e072f587c555279dc2a48417a
+source_commit: 2f0ff7c (the work; this report is committed after it)
 reviewed_commit: n/a
 verdict: n/a
-scope: Step 1 information-boundary check for the opponent health HUD; no code written
-next_action: Saad decides the boundary proposal below; then re-dispatch PT-3 implementation
-student_decision_required: yes
+scope: Opponent health HUD (display-only hud.opponent_hp, hud.opponent_max_hp), desktop, web, online
+next_action: QA, then Evaluation Specialist (knowledge boundary), then Gate 3
+student_decision_required: no
 ---
 
-# PT-3: tech-lead report
+# PT-3: tech-lead report (step 2, after #227)
 
-Status: blocked (Step 1 found the opponent's hearts are NOT available to the client; per the brief I stopped and wrote the proposal)
+Status: done
 
 ## Work completed
-Branched `task/PT-3` from `experiment/scroll` 0c705c0 (the brief's base). Traced every path that reaches a seat or client for the opponent's hp. Wrote no code and no tests. This report is the only change.
+Step 1 (72da85b) found the opponent's hearts were not in any client message; Saad approved the display-only proposal (#227). Step 2: each seat's payload now carries `hud.opponent_hp` and `hud.opponent_max_hp`, and three blue-grey hearts are drawn bottom right on the fixed `hud` layer (the player's red hearts stay bottom left). Nothing else about the other rival is sent. `seat_view`, the AI observation, the encoder, TR-2 weights, action space and combat are untouched.
 
-## Paths
-`docs/final/orchestration/reports/PT-3-tech-lead.md` (this file).
+## Deviation from the brief (named)
+#227 permitted a read-only hp accessor in `pop/versus.py`. I wrote it, then reverted it: `tests/test_t44_qa.py` and `tests/test_t44c1_qa.py` pin `pop/versus.py` byte for byte to the base, and editing those frozen-file tests was not permitted. Instead `render/draw_list.py:episode_hearts(episode, seat)` reads the episode's own duel read-only (the server and tests already read `episode._duel`). `pop/` is unchanged on this branch (`git diff 0c705c0..HEAD -- pop` is empty). If the orchestrator would rather have the `pop/` accessor, the two T44 tests must be amended with approval.
 
-## Step 1 evidence: the opponent's hearts are not in any seat or client message
-- `pop/versus.py` `observe()` (line 1211): `obs["me"]` carries own `hp`/`max_hp` (from `observation.build`, `KID_KEYS`). The other rival appears only inside `obs["figures"]`, and only when `sees_figure` holds (within 4 columns and 1 row, inside the window). Its figure dict has `kind, row, col, facing, posture, stance, armed, motion` and no `hp`. A disguised rival is built with the same fields as a guard (R-V18). No hp field for the other seat exists anywhere in the observation.
-- `render/draw_list.py` `hud()` (line 599) and `heart_draws()` (line 322) read only `obs["me"]`. `seat_payload` returns exactly `{"seat_view", "draw", "hud"}`.
-- `web/bridge.py` `_seat_payload` and `payload()` add only `outcome`, `mode`, `seat`, `rival` (label). `server/match.py` `STATE_FIELDS = ("rival", "seat_view", "draw", "hud", "outcome")` is the whole server-to-client state message.
-- Boundary tests pin these key sets, so any added field is a deliberate boundary change that fails them: `tests/test_online_boundary.py` (ALLOWED_STATE, line 19), `tests/test_t22_server.py:17`, `tests/test_eval_t18_rooms.py:207`, `tests/test_gate_t14_eval_boundary.py:13`, `tests/test_eval_t39_boundary.py:68`, `tests/test_web_bridge.py:110`.
-- A human can infer the opponent's health today only by watching a visible duel. When the rival is out of sight, the seat cannot know it.
+## Paths (git diff --name-only 0c705c0..HEAD, all permitted)
+`render/draw_list.py` (`OPP_HEART*`, `opponent_heart_draws`, `episode_hearts`, `with_opponent_hearts`), `render/draw.py` (`Renderer.draw_opponent_hearts`), `web/bridge.py` (`_seat_payload` attaches it; serves hosted and, through `WebGame`, the online server, so `server/match.py` needed no change: `STATE_FIELDS` already forwards `hud` and `draw`), `play.py` (versus panel), `tests/test_pt3_opponent_hud.py` (new, 11 tests, committed failing first in 060feb0), `docs/RULE_SOURCE_MAP.md` (R-V47, `design`, #227), `docs/final/GDD.md` (Section 6 HUD bullet), `docs/final/TRACKER.md` (PT-3 row), this report. `web/*.js` unchanged: the page draws the `draw` list and shows `hud.text`, which now ends with "rival hearts n/m".
 
-So implementing PT-3 needs new information to reach the client. The brief says stop here.
-
-## Proposal for Saad (information-boundary change; not implemented)
-Goal: fixed bottom-of-screen display of the opponent's three hearts, both seats, all modes, with no leak of location, disguise or other hidden facts.
-
-1. Exact field. One new display-only integer pair in the HUD half of the client message, not in `seat_view`: `hud["opponent_hp"]` and `hud["opponent_max_hp"]` (for example 2 and 3). Nothing else about the opponent: no cell, room, distance, visibility flag, disguise, stance, armed state.
-2. Who receives it. Each seat receives only the other seat's hearts, in its own payload. In `human_vs_ai` the human gets the AI's hearts; the AI's observation is not touched. In `local_two_players` both seat payloads carry it. In online human-vs-human the server puts each human's opponent hearts in that human's own state message only.
-3. Where it is computed. In the bridge layer from the authoritative `Duel` (`duel.rivals[other].kid.hp` and `max_hp`), after `episode.observe(seat)` has returned, attached by `web/bridge.py` `_seat_payload` into `hud`. `server/match.py` `STATE_FIELDS` already forwards `hud`, so no new top-level key. `pop/` and `pop/observation.py` are unchanged. If the bridge cannot read the duel hp without an accessor on `VersusEpisode` (in `pop/`), the brief needs that one path added; to be confirmed at implementation time.
-4. The AI encoder does not see it. The encoder (`agents/rl/**`) reads the seat observation passed to the controller (`ep.observe(seat)`), which is unchanged, so TR-2's observation space, action space, weights and combat are untouched. A test would assert `observe(duel, seat)` is identical with and without the change and that the new keys never appear in `seat_view`.
-5. Leak tests. The value is a function of hearts only: a test would assert that moving or disguising the opponent with equal hearts leaves the payload identical, and that key sets change only by those two `hud` keys. The six pinned boundary tests above (existing tests) would be updated deliberately to allow exactly those keys.
-6. Residual leak, named plainly. Hearts reveal that the opponent has been damaged even when the seat did not see it (a trap or guard hit out of view). That is the requested behaviour ("visible regardless of location"), but it is new hidden-information exposure under AGENTS.md ("no seat ever sees ... other rooms"; clients never receive other-seat data "even if the page would not draw it"). It does not reveal where, who, or disguise.
-7. Reset on restart and rematch. The value is read live from the new duel on every payload, so it resets with the match; tests would cover restart and rematch.
-8. Rendering (after approval). Three hearts with the existing 7x6 shape in a distinct colour (for example blue-grey instead of the player's red) and a small label, fixed on the `hud` layer at the bottom edge, in `render/draw_list.py`, `web/draw.js` if the client draws the HUD itself, and desktop `render/draw.py`/`play.py`. GDD HUD section and tracker row marked student-requested, playtest-driven.
-
-Why this is Saad's call: it adds a field to the client message and shows a seat a hidden fact (the other rival's health) from outside its window. Decision #226 records the request but quotes no approval of a new message field, so I did not assume it.
+Boundary-test edits (commit b030b8a, one labelled commit), each only to allow exactly the two keys or the draw they add:
+- `tests/test_eval_t39_boundary.py`, `tests/test_t39_camera.py`, `tests/test_web_bridge.py`: the expected draw list is built with `with_opponent_hearts` (these compare the page's draw list to a rebuilt one).
+- `tests/test_gate_w3_eval_T14fix1_probes.py`, `tests/test_qa_T22_probes.py`, `tests/test_qa_T25_probes.py`: they search the wire for the substring "ppo", which the approved key names `opponent_hp` and `opponent_max_hp` contain ("o-ppo-nent"). Only those two key names are blanked before the search; every other word check stands.
+- The six tests named in the #227 text that pin top-level key sets (`test_online_boundary`, `test_t22_server`, `test_eval_t18_rooms`, `test_gate_t14_eval_boundary`) needed no change because the new keys are inside `hud`. QA should confirm the key-set tests still bind `hud` sub-keys where they matter.
 
 ## Acceptance criteria to evidence
 | # | Criterion | Met? | Evidence |
 | --- | --- | --- | --- |
-| 1 | Step 1: determine whether opponent hearts reach the client | Answered: no | traces above |
-| 2 | If not, stop and write a proposal; do not implement | Yes | this report |
-| 3 | Implementation, tests, screenshots, GDD, tracker | Not done by design | blocked on Saad |
+| 1 | Three hearts, consistent with the player's, clearly distinct | Yes | same 7x6 shape, blue-grey vs red, right vs left; `test_hearts_are_fixed_at_the_bottom_and_distinct_from_the_players`; screenshot below |
+| 2 | Updates immediately on damage | Yes | `test_hud_carries_the_other_seats_hearts_and_updates_at_once` (next tick payload) |
+| 3 | Visible regardless of location, disguise, visibility | Yes | `test_value_depends_on_hearts_only_not_on_place_disguise_or_sight` |
+| 4 | Reveals no location, disguise or other hidden info | Yes | only two ints added; `seat_view` has no "opponent"; boundary tests green |
+| 5 | Fixed at the bottom | Yes | `hud` layer is in `FIXED_LAYERS`; y in the HUD strip; the follow camera does not move it |
+| 6 | Desktop, browser, online | Yes | `play.py` versus panel (`test_desktop_renderer_draws_the_opponent_hearts`, `test_play_py_versus_panel_draws_them`), bridge payload (hosted), server message (`test_server_message_gives_each_seat_only_the_other_seats_hearts`). Browser pixels and a live pygame session were not run by me |
+| 7 | Both seats; AI, baseline, human-vs-human | Yes | local two-player test, `human_vs_ai` and baseline tests, server test (seat A sees B's hearts and B sees A's) |
+| 8 | Reset on restart/rematch | Yes | `test_rematch_restores_full_hearts` |
+| 9 | TR-2 observation/encoder unchanged | Yes | `test_never_in_seat_view_and_ai_observation_is_unchanged`: the AI seat's observation is identical to a run with no HUD, the encoder output is identical, and `pop/` is untouched |
+| 10 | GDD and tracker, student-requested | Yes | GDD Section 6, TRACKER PT-3 row, R-V47 |
 
 ## Tests run
-None. No code changed, so no full suite run. Only reading and `git` commands were used.
+```
+uv run --extra play --extra train --extra online pytest -q
+3487 passed, 34 skipped, 7 xfailed, 10 warnings in 861.08s (0:14:21)
+```
+`uv run pytest -q` with no extras cannot collect `test_M2_opponent_sampling.py` (numpy missing), so the extras were added. An earlier full run, before I reverted the `pop/versus.py` accessor and fixed the boundary tests, had 11 failures; two were T44 frozen-file tests (fixed by the revert), the rest were the tests listed above, and two held-out ledger tests that fail only on a dirty tree (they passed once committed).
+
+## Screenshot (outside git)
+`/private/tmp/claude-501/s/244113509349/scratchpad/pt3/desktop_hud.png`, SHA-256 `9b10256f0c0b7c517612dd58411df8a4a493fe269e1ed8fefeeb771552c47a1d`. Description: desktop placeholder renderer at 3x, bottom HUD strip on a dark panel; the opponent's hearts at the bottom right are two blue-grey full hearts and one dark empty heart (hp 2 of 3); the player's hearts bottom left are the placeholder renderer's red triangles (the generated-art and web builds draw the same red 7x6 heart as `heart_draws`). It shows the desktop renderer only; no browser or live-play screenshot was taken, and no server was started.
 
 ## Findings
-No defects. Reproduced fact: opponent hp is absent from `observe()` output and from the client message.
+No defects found. Leaks I looked for: the opponent's value is read live from the authoritative duel, depends only on hearts, and is added after `observe()` returns.
 
 ## Known limitations
-Nothing was built.
+- Residual hidden-information exposure, as approved: a seat learns of damage it did not see (R-V47). It does not learn where or who.
+- When the opponent is dead or the duel is over, the hearts show 0 of 3 (empty); I did not specify anything else.
+- The desktop placeholder art differs in style from the red hearts (triangles), so "consistent" is exact only for the web and generated-art draws.
+- The web `.js` files were not run (no browser); the Python payload and draw list are tested.
 
 ## Unresolved findings
 None.
 
 ## Requested next action
-Orchestrator: take the proposal to Saad. If approved (field names, bridge-attached, deliberate update of the six pinned boundary tests), re-dispatch PT-3 with those paths permitted. I would then write failing tests first, then the HUD.
+QA: review `task/PT-3` at 2f0ff7c (this report is committed after it). Evaluation Specialist next for the knowledge boundary: check that no seat's observation, the encoder or `legal_actions` changed and that the added `hud` keys carry only hearts. Then Gate 3.
 
-Commit to review: n/a (report only)
-What changed: nothing in code
-How to check it: read `observe()` in `pop/versus.py` near line 1211 and `hud()` in `render/draw_list.py` near line 599
-What I am unsure about: whether the bridge can read the duel hp without a `pop/` accessor; whether hearts should still show once the opponent is dead or the match is over
-Touches the knowledge boundary or AI seat: yes (Gate 2 would apply if approved and built)
+Commit to review: 2f0ff7c on task/PT-3
+What changed: each page now shows the other rival's hearts (bottom right, blue-grey) from two new display-only `hud` keys; the AI and seat observations are unchanged
+How to check it: `uv run --extra play --extra train --extra online pytest -q tests/test_pt3_opponent_hud.py`; then the full suite; `git diff 0c705c0..HEAD -- pop agents` is empty
+What I am unsure about: the `pop/` accessor deviation above; whether hearts should show differently when the opponent is dead; whether the six pinned tests Saad named were meant to include the three "ppo" substring tests I amended
+Touches the knowledge boundary or AI seat: yes (Gate 2 applies)
 
 ## Student decision required
-Approve or amend the boundary change in "Proposal for Saad": add `hud.opponent_hp` and `hud.opponent_max_hp` (display-only, bridge-attached, not in `seat_view`, not seen by the AI encoder), accepting that a seat learns the other rival's health regardless of where it is, and allow editing the six pinned boundary tests.
+None.
