@@ -387,3 +387,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1R-W proposal (db4f878): display-only 11-col viewport; clamping asymmetry 916/5196 pairs one-way (vs 1038/4710 today); options O1-O5; split screen 2124 px at scale 3. To Saad.
 - PT-1R tech-lead hit the weekly usage limit before committing anything (task/PT-1R clean at b3f84ac); resumed 2026-12-06 after reset.
 - PT-1R submitted (f97ef3b; full suite 3758 passed/35 skipped/11 xfailed at 2fe19fb). Variant A not built; one extra test edit. PT-1R-qa dispatched.
+- #244: PT-1R gates continue (QA running); black-strip variant A = nonblocking backlog item PT-1R-A2; RC3 worktree after Gate 3.
