@@ -21,3 +21,12 @@ Pending: tasks PT-1, PT-2, PT-3 (briefs in `tasks/`). Status rows below are upda
 | PT-3 | feature | tasks/PT-3.md | boundary change approved (#227); building |
 
 H7 freeze blocked until PT-1 and PT-2 are resolved or accepted by Saad (#226).
+
+## 3. Second personal playtest, 2026-12-06 (Saad, verbatim; candidate b3f84ac) — PT-1 not visually accepted
+
+"I reject PT-1's current visual design following my second personal playtest."
+"Although the rival now moves more fluidly across the visibility boundary, the shaded region effectively reduces my playable field of vision. When standing near a wall, a substantial portion of the screen becomes unusable for observing opponents."
+"This is not the intended side-scrolling experience."
+Evidence note: Saad refers to a screenshot; it was not attached to the message received by the orchestrator (2026-12-06). To be added when supplied.
+
+Status: PT-1 (#228/#231 render-only) did not satisfy student visual acceptance. Revision PT-1R (#240) in assessment.
