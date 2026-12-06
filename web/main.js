@@ -153,7 +153,12 @@
     }
 
     function colour(hex) {
-      return parseInt(hex.slice(1), 16);
+      return parseInt(hex.slice(1, 7), 16);
+    }
+
+    // "#rrggbbaa" is a translucent fill (the dimmed unseen column, PT-1-fix); "#rrggbb" is solid.
+    function alpha(hex) {
+      return hex.length > 7 ? parseInt(hex.slice(7, 9), 16) / 255 : 1;
     }
 
     function draw(list, dx, depth0) {
@@ -173,7 +178,7 @@
           const r = take("rect", function () { return scene.add.rectangle(0, 0, 1, 1, 0).setOrigin(0, 0); });
           r.setPosition(dx + d.rect[0], d.rect[1]);
           r.setSize(d.rect[2], d.rect[3]);
-          r.setFillStyle(colour(d.color));
+          r.setFillStyle(colour(d.color), alpha(d.color));
           r.setDepth(depth);
         } else if (d.line !== undefined) {
           const l = take("line", function () { return scene.add.line(0, 0, 0, 0, 1, 1, 0).setOrigin(0, 0).setLineWidth(1); });

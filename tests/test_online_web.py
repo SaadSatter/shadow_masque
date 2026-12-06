@@ -107,7 +107,7 @@ def test_the_online_page_draws_with_draw_js():
     main.js as one self-contained file, so it was not refactored to share it)."""
     drawer = (WEB / "draw.js").read_text()
     assert "function makeDrawer" in drawer
-    for fragment in ("setDisplaySize(d.w, d.h)", "setFillStyle(colour(d.color))",
+    for fragment in ("setDisplaySize(d.w, d.h)", "setFillStyle(colour(d.color), alpha(d.color))",
                      "setStrokeStyle(1, colour(d.color))"):
         assert fragment in drawer and fragment in (WEB / "main.js").read_text()
 
