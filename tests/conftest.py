@@ -12,9 +12,8 @@ from __future__ import annotations
 
 import pytest
 
-PINNED_T22 = ("pinned T22 trace: in 720 frames the scrolling-line duels reach a knock-down where the "
-              "runner skips a seat with no legal input and the game path submits and is refused; "
-              "re-pin needs a new scenario (decisions #111, #156, #159)")
+PINNED_T22 = ("legacy SHIPPED_* (ppo-run-1) fixture on the runner side while the game side loads TR-2 "
+              "(RIVAL_*); superseded by tests/test_t22_tr2_parity.py (decisions #111, #156, #159, #235)")
 SHIPPED_PPO = ("shipped PPO (ppo-run-1) result pinned on the one-room arena; the policy is not valid "
                "on the scrolling line (decisions #111, #156, #159); no retraining without Saad")
 
