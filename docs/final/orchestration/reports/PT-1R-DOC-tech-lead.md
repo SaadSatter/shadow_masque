@@ -25,7 +25,7 @@ Added (1) 5-column human sight versus TR-2's 4 columns and 1 row (R-V43), and (2
 
 ## Paths
 `docs/final/RL_POLICY.md` (disclosure paragraph, line 65), `docs/final/GDD.md` (line 210), this report.
-Not changed: `docs/RULE_SOURCE_MAP.md` R-V48 still says "916 of 5,196 on-screen ordered pairs on the arena" (outside the brief's paths). Suggest the orchestrator align it.
+Extension (#246): `docs/RULE_SOURCE_MAP.md` R-V48 row text only, now says 916 of 5,196 (17.6%) are enumerated non-wall cell pairs with one-way visibility, not an observed gameplay frequency.
 
 ## Acceptance criteria → evidence
 | # | Criterion | Met? | Evidence |
@@ -46,7 +46,7 @@ Targeted only (full suite running elsewhere). `tests/test_rl_policy.py` could no
 No findings.
 
 ## Known limitations
-See RULE_SOURCE_MAP note above.
+None.
 
 ## Unresolved findings
 None.
@@ -55,7 +55,7 @@ None.
 Commit to review: HEAD of task/PT-1R-DOC
 What changed: two disclosure sentences in two docs.
 How to check it: `git diff ae8b1c0..HEAD`
-What I am unsure about: whether R-V48 wording should be aligned (orchestrator).
+What I am unsure about: nothing beyond wording.
 Touches the knowledge boundary or AI seat: no
 
 ## Student decision required
