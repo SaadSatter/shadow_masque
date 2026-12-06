@@ -380,3 +380,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-3 Gate 3 PASS; PR #57 merged to scroll. #235 recorded; E1-AMD-r2, T22-TR2, PT-2-DOC-qa running. Next: PT-1 full suite, #55 merge, consolidated suite.
 - #236: PR #58 merged; PR #51 trial-merged clean onto scroll, 145 passed/4 skipped doc-related tests, merged. T22-TR2 Gate 3 pass. E1-AMD-r2-c1 to QA. PT-1 full suite running.
 - PT-1 Gate 3 FAIL (1 full-suite failure: online page draw.js source pin). PT-1-c1 to Bug Fix.
+- #238: PRs #60 and #59 merged into experiment/scroll (heads verified = reviewed e60a286, 4237df5). PT-1-INT running.
