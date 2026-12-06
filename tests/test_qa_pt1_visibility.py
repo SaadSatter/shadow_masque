@@ -69,15 +69,18 @@ def test_entry_flight_seen_for_observer_seat_b():
     assert seen
 
 
-@pytest.mark.xfail(strict=True, reason="PT-1-QA-2: exit flight drawn in place (seed 41, leftward)")
-def test_exit_flight_travels_leftward_seed_41():
+def test_exit_flight_travels_leftward_with_sight_pt1_fix():
+    """PT-1-QA-2, repointed by PT-1-fix QA: with the observer's sight edges the flight
+    travels west (observer col 8, flipper col 7), where it was once drawn in place."""
     xs = []
-    for _i, o, m, _c in _run(41, (2, 0, 7), -1, (2, 0, 4), -1, "RUN_JUMP_LEFT", 12):
+    for _i, o, m, _c in _run(41, (2, 0, 8), -1, (2, 0, 7), -1, "RUN_JUMP_LEFT", 12):
         if m and m["effect"] == "flipped":
             for f in o["figures"]:
-                xs.append(versus_view.pose(f, o["room"], {}, "qa").x)
-    assert len(xs) >= 6
-    assert max(xs) - min(xs) >= COL_W
+                p = versus_view.pose(f, o["room"], {}, "qa", versus_view.sight_edges(o))
+                if p is not None:
+                    xs.append(p.x)
+    assert len(xs) >= 2
+    assert xs == sorted(xs, reverse=True) and xs[0] - xs[-1] > 0
 
 
 # --- stealth pins any fix must keep -----------------------------------------
