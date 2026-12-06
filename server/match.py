@@ -139,6 +139,8 @@ class Match:
             legal = ep.legal_actions(seat)
             me = ep.observe(seat)["me"]
             act = seat_input(set(k["held"]), k["shift"], armed=me["armed"], running=running_dir(me))
+            if self.game.kick_latch.suppresses(seat, act, k["held"]):
+                continue
             act = air_attack(act, legal)
             if act and act not in legal:
                 self._rec.refused(seat, act)

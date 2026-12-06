@@ -43,7 +43,7 @@ from pop import levels
 from pop.interface import PLAYER_ID, SITUATION_DEFAULT, Episode
 from pop.situations import SITUATIONS
 from render import anim
-from web.bridge import air_attack
+from web.bridge import KickLatch
 
 FPS = 12
 TUNING_SITUATIONS = {"S1", "S2", "S3"}
@@ -308,6 +308,7 @@ def versus_main(args, rival=None) -> int:
             pygame.draw.line(s, (220, 231, 236), (x - 7, y), (x + 6, y))
             pygame.draw.line(s, (69, 78, 106), (x - 8, y - 1), (x - 8, y + 1))
 
+    kick_latch = KickLatch()
     running = True
     while running:
         for e in pygame.event.get():
@@ -318,6 +319,7 @@ def versus_main(args, rival=None) -> int:
                     rec = restart_recorder(args, ep, rec)
                 else:
                     ep.reset(args.seed)
+                kick_latch.reset()
                 if rival is not None:
                     rival.reset(args.seed)             # one press restarts against an AI (#41)
         pressed = pygame.key.get_pressed()
@@ -330,7 +332,7 @@ def versus_main(args, rival=None) -> int:
             legal = ep.legal_actions(seat)
             mine = ep.observe(seat)["me"]
             act = versus_input(held, shift, armed=mine["armed"], running=running_dir(mine))
-            act = air_attack(act, legal)                  # attack in the air: dive kick (PT-DK)
+            act = kick_latch.apply(seat, act, legal, held)    # attack in the air: dive kick (PT-DK, #255)
             if act and act in legal:
                 ep.step(seat, act)
             else:
