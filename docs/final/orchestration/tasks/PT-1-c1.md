@@ -3,3 +3,6 @@ Branch `fix/PT-1-c1` from `gate/PT-1-fix-eval` 909645e. Defect: REVIEW_LOG PT-1 
 
 ## Resumed (#237)
 Saad approved option (a): change only the expected fragment at `tests/test_online_web.py:110` to `setFillStyle(colour(d.color), alpha(d.color))`. No other edit. Then run the full suite once on a clean committed tree and report the real line.
+
+## Scope extension r2 (orchestrator, under #228/#231/#237)
+`tests/test_online_web.py` requires the fragment in both `web/draw.js` and `web/main.js`; the hosted page's own drawer (`web/main.js:176`) still draws the unseen-column band without its 0.45 opacity, so #231's approved behaviour is incomplete there. Option 1 is authorised: in `web/main.js` add the same `alpha()` helper and the two-argument `setFillStyle(colour(d.color), alpha(d.color))` as `web/draw.js` (no other main.js change), plus the #237 one-line test edit. No other test edits. Add a node or source test that main.js parses #rrggbbaa like draw.js. Full suite once on a clean committed tree.
