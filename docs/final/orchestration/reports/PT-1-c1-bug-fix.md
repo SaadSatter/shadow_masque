@@ -27,3 +27,10 @@ The two existing tests conflict for any real implementation. Resolving it needs 
 
 ## Requested next action
 Orchestrator: choose (a) update the `test_online_web.py` fragment to the new call, (b) a comment-literal workaround, or (c) change QA's node test. Full suite not run (no change made).
+
+## Resumed (#237): option (a) is insufficient, expansion requested
+status: expansion-requested
+
+I applied the approved edit at `tests/test_online_web.py:110` (fragment -> `setFillStyle(colour(d.color), alpha(d.color))`) and ran `tests/test_online_web.py`: 1 failed, 14 passed. The assertion at line 112 is `fragment in drawer and fragment in (WEB / "main.js").read_text()`, so the new fragment must also be in `web/main.js`. `web/main.js:176` still has `r.setFillStyle(colour(d.color));` and `main.js` has no `alpha` helper (the hosted page keeps its own copy of the drawer).
+
+Options: (1) also edit `web/main.js` (add `alpha()` and the two-argument call, as in `web/draw.js`; this also gives the hosted page the 0.45 band), or (2) change the test to check the fragment only in `draw.js`. Both go beyond "no other edit", so I reverted the test edit (tree clean, nothing committed) and did not run the full suite. Recommendation: (1), then the full suite.
