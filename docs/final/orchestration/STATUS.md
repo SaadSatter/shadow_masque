@@ -383,3 +383,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #238: PRs #60 and #59 merged into experiment/scroll (heads verified = reviewed e60a286, 4237df5). PT-1-INT running.
 - PR #61 merged; experiment/scroll b3f84ac = second playable candidate (TR-2 sha 254690a8…, consolidated suite 3739/35/11). RC2-SMOKE dispatched (#239).
 - RC2-SMOKE (238f891): headless Chromium: hearts, 0.45 shading, jump-over all observed together; exit-jump drawn ~1 frame before vanishing (consequence of #231 cut-off; Saad to judge). Second playtest worktree ../sm-play-tr2-pt at b3f84ac; original ../sm-play-tr2 untouched.
+- PT-1R-ML done (ml/PT-1R-ML 33ee183): engine-side per-seat sight option required (render-only impossible); AI default R-V43 keeps TR-2 byte-identical; asymmetry 3-20 extra cells; H7 unaffected if default unchanged; disclosure needed. Awaiting PT-1R-A.
