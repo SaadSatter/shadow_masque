@@ -411,3 +411,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-DK-qa4 (91ce497) ACCEPT WITH NOTES: DK-5 met; DK-6 minor — comment satisfies substring test, no executable air_attack call in play.py (new strict xfail); full suite 3863 passed/34 skipped/13 xfailed. Gate 3 waits on Saad's DK-6 choice.
 - #258: PT-6 revised (all spike entries lethal to rivals; guards immune); PT-6R-RR dispatched; ML/Eval after. PT-9 issue + brief; tech-lead dispatched (rules sections synced later).
 - PT-6R-RR committed verbatim. Open for Saad: R-V-new-3 (guards spring spikes, closes a disguise tell), protected hits cause no push, retracted spikes give no safety. PT-6R-ML dispatched.
+- #259 recorded. PT-DK-fix5 (fa82dcf on fix/PT-DK-c5) → QA5 dispatched. PT-9 (b37ee26/89a85c3) → QA dispatched (hop-kick claim conflict to resolve). PT-6R-ML running (told guards spring = yes).
