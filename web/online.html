@@ -32,6 +32,25 @@
   #lobby-msg { color: #e08040; min-height: 1.4em; text-align: center; }
   #room { display: none; margin: 4px 0; }
   #room-code { font: bold 28px monospace; letter-spacing: 8px; color: #f0c040; }
+  /* PT-9 (#258): the instructions panel sits beside the game when there is room and wraps below it
+     when there is not. The game column never shrinks (flex 0 0 auto, width from the canvas), so the
+     canvas keeps its size at every window width. */
+  #layout { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
+  #stage { flex: 0 0 auto; width: min-content; min-width: 360px; }
+  #help { flex: 1 1 300px; min-width: 280px; max-width: 520px; font-size: 13px; line-height: 1.35;
+    background: #151720; padding: 8px 12px; box-sizing: border-box; }
+  #help h2 { font-size: 16px; margin: 4px 0 8px; color: #f0c040; }
+  #help h3 { font-size: 14px; margin: 12px 0 4px; color: #f0c040; }
+  #help h4 { font-size: 13px; margin: 8px 0 2px; }
+  #help p { margin: 4px 0; }
+  #help table { border-collapse: collapse; width: 100%; }
+  #help th, #help td { text-align: left; vertical-align: top; padding: 2px 6px 2px 0; }
+  #help thead th { color: #9a968c; font-weight: normal; border-bottom: 1px solid #3a4256; }
+  #help tr.help-group th { color: #a0b0ff; padding-top: 8px; }
+  #help td:not(:first-child) { white-space: nowrap; font-family: monospace; }
+  #help .help-note { color: #9a968c; font-size: 12px; }
+  #help .help-pending { border-left: 3px solid #e08040; padding-left: 8px; }
+  @media (min-width: 1420px) { #help { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; } }
 </style>
 <!-- Phaser is pinned in web/versions.json; tools/web/build.py fills it in. -->
 <script src="{{PHASER_URL}}"></script>
@@ -41,6 +60,8 @@
 </head>
 <body>
 <h1>Shadow Masque</h1>
+<div id="layout">
+<div id="stage">
 <div id="status" data-state="loading">loading</div>
 <div id="lobby">
   <div id="mode-pick" role="group" aria-label="Game mode"></div>
@@ -60,6 +81,10 @@
 <div id="outcome"></div>
 <div>build <span id="build">?</span></div>
 <p class="keys" id="keys"></p>
+</div>
+<aside id="help" aria-label="Gameplay instructions"></aside>
+</div>
+<script>document.getElementById("help").innerHTML = SMKeys.helpHtml();</script>
 <script src="online.js"></script>
 </body>
 </html>
