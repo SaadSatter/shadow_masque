@@ -56,7 +56,7 @@ async function main() {
   const unclamped = ra.filter((r) => r.edges.left && r.edges.right && r.meX !== null).map((r) => r.meX);
   check("online A: own rival drawn at constant screen x while unclamped", unclamped.length > 20 && Math.max(...unclamped) - Math.min(...unclamped) <= 2, `n=${unclamped.length} spread=${Math.max(...unclamped) - Math.min(...unclamped)}`);
   check("online B (standing) camera never moves in A's run", jb.maxAbs === 0, "max " + jb.maxAbs);
-  check("online: no draw outside 320x192, either seat", ja.oob === 0 && jb.oob === 0, `A ${ja.oob} B ${jb.oob}`);
+  check("online: no draw outside 352x192, either seat", ja.oob === 0 && jb.oob === 0, `A ${ja.oob} B ${jb.oob}`);
   const keysA = [...A.rec.keys].sort().join(","), keysB = [...B.rec.keys].sort().join(",");
   check("online: state message key set is the established one (type,seat,rival,seat_view,draw,hud,outcome,...) and equal for both seats", keysA === keysB, `A ${keysA} | B ${keysB}`);
   check("online: no camera/world/seed/origin field in any message", !/camera|world|origin|"seed"/i.test(JSON.stringify(A.rec.msgs.slice(-3)) + JSON.stringify(B.rec.msgs.slice(-3))), "");

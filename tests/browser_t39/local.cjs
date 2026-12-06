@@ -58,7 +58,7 @@ async function main() {
   const tail = a.dels.slice(-6);
   check("2p: camera delta 0 once the rival has stopped (last 6 frames, after release)", tail.every((d) => d === 0), tail.join(","));
   check("2p: seat B (standing) camera never moves", b.dels.every((d) => d === 0), "max " + b.maxAbs);
-  check("2p: no draw outside the 320x192 room picture, either panel", a.oob === 0 && b.oob === 0, `A ${a.oob} B ${b.oob}`);
+  check("2p: no draw outside the 352x192 room picture, either panel", a.oob === 0 && b.oob === 0, `A ${a.oob} B ${b.oob}`);
   // left-edge clamp: start; right edge: keep running
   const first = PA[0];
   console.log("A at start: left", first.left, "edges", JSON.stringify(first.edges), "meX", first.meX);

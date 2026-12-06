@@ -98,13 +98,15 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
         for x in range(0, ROOM_W, size):
             out.append(_img("back", "tiles", tile("1111"), x, y, tint=WALL_TINT))
 
+    cols = len(rows[0])                                     # 11 on the human screen (PT-1R)
+
     def solid(r, c):
-        return rows[r][min(max(c, 0), 9)] in SOLID
+        return rows[r][min(max(c, 0), cols - 1)] in SOLID
 
     floor: list[dict] = []
     covered: dict[tuple[int, int], set[int]] = {}           # column-0 floor pixels per (r, c)
     for r in range(3):
-        for tx in range(-1, 10):
+        for tx in range(-1, cols):
             a, b = solid(r, tx), solid(r, tx + 1)
             if not (a or b):
                 continue
@@ -122,7 +124,7 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
             col.update(surface_y(r) - art["cap_top"] + y for y in art["col0"][cap])
 
     def vis_bottom(r):
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] in SOLID and rows[r][c] != T.WALL:
                 ys = [y for y in covered.get((r, c), ())
                       if surface_y(r) <= y < min(ROOM_H, surface_y(r) + 30)]
@@ -133,7 +135,7 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
     head = [0] + [vis_bottom(r - 1) + 1 for r in (1, 2)]
 
     for r in range(3):                                      # solid wall blocks
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] != T.WALL:
                 continue
             x0, top, bottom = c * COL_W, head[r], surface_y(r) + 2
@@ -142,12 +144,12 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
                 out.append(_img("walls", "tiles", [*wang["1111"], size, hh], x0, y))
             if c > 0 and rows[r][c - 1] != T.WALL:
                 out.append(_line("walls", x0, top, x0, bottom, SHADOW))
-            if c < 9 and rows[r][c + 1] != T.WALL:
+            if c < cols - 1 and rows[r][c + 1] != T.WALL:
                 out.append(_line("walls", x0 + COL_W - 1, top, x0 + COL_W - 1, bottom, SHADOW))
 
     props = art["props"]
     for r in range(3):                                      # background props
-        for c in range(10):
+        for c in range(cols):
             t = rows[r][c]
             if t == T.PILLAR:
                 p = props["pillar"]
@@ -162,14 +164,14 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
                 out.extend(_exit(r, c, head[r], pct, props["door"]))
 
     for r in range(3):                                      # gates, behind the floor lip
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] == T.GATE:
                 out.extend(_gate(r, c, head[r], ctx["gates"].get((r, c), 0)))
 
     out.extend(floor)
 
     for r in range(3):                                      # floor details
-        for c in range(10):
+        for c in range(cols):
             out.extend(_detail(rows[r][c], r, c, vis_bottom(r), ctx))
     return out
 
@@ -256,8 +258,8 @@ def actor(layer: str, sheet: str, strip: str, i: int, x: float, y: float, facing
                 ox=ax, oy=m["y"] - SPIN_PIVOT)
 
 
-def pose_draw(layer: str, sheet: str, who: str, pose: Pose | None, sprites: dict) -> list[dict]:
-    if pose is None or not pose.visible:      # None: a flight cut off at the sight edge
+def pose_draw(layer: str, sheet: str, who: str, pose: Pose, sprites: dict) -> list[dict]:
+    if not pose.visible:
         return []
     counts = {k: v["n"] for k, v in sprites[who].items()}
     strip, i = genart.frame_for(pose.frame, counts)
@@ -268,20 +270,19 @@ def pose_draw(layer: str, sheet: str, who: str, pose: Pose | None, sprites: dict
 
 
 def guard_draws(layer: str, view: dict, room: str, sprites: dict, cache: dict | None,
-                key: object, sight: tuple[float, float] | None = None) -> list[dict]:
+                key: object) -> list[dict]:
     """Anything observed as a guard (play.py draw_guard). `key` only names the
     pose memo; the draws depend on `view` alone."""
     counts = {k: v["n"] for k, v in sprites["guard"].items()}
     spr = versus_view.guard_sprite(view, counts)
     if spr is None:
-        return pose_draw(layer, "guard", "guard", versus_view.pose(view, room, cache, key, sight), sprites)
+        return pose_draw(layer, "guard", "guard", versus_view.pose(view, room, cache, key), sprites)
     return [actor(layer, "guard", spr.strip, spr.index, spr.x, spr.y, spr.facing,
                   sprites["guard"])]
 
 
 def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
-                cache: dict | None, key: object,
-                sight: tuple[float, float] | None = None) -> list[dict]:
+                cache: dict | None, key: object) -> list[dict]:
     """An undisguised rival in its seat colour (play.py draw_actor)."""
     sheet = SHEET_FOR[colour]
     counts = {k: v["n"] for k, v in sprites["rival"].items()}
@@ -289,7 +290,7 @@ def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
     if spr is not None:
         return [actor(layer, sheet, spr.strip, spr.index, spr.x, spr.y, spr.facing,
                       sprites["rival"])]
-    return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key, sight), sprites)
+    return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key), sprites)
 
 
 def sword_draws(swords: list[dict]) -> list[dict]:
@@ -426,7 +427,7 @@ def shift_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
 # rival's drawn point. The strip the move uncovers at a screen edge holds no tile the
 # observation does not carry, so it stays the black background; whatever the move pushes past
 # the room picture is clipped away, so nothing outside the window is ever drawn.
-VIEW_CENTRE_COL, VIEW_ROWS = 4, 3        # pop/window.py: 4 columns left of the rival, 3 rows
+VIEW_CENTRE_COL, VIEW_ROWS = 5, 3        # pop/display_view.py: 5 columns each side of the rival, 3 rows
 REST_X, REST_Y = stand_point(1, VIEW_CENTRE_COL)       # a resting rival in an unclamped window
 
 
@@ -573,29 +574,6 @@ def follow_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
     return clip_draws(out)
 
 
-# --- the columns a seat cannot see figures in (PT-1-fix, #228 O4) ----------------------
-UNSEEN_ALPHA = 0.45         # how dark; tiles stay readable, nothing is revealed or hidden
-
-
-def unseen_columns(obs: dict) -> list[int]:
-    """Window columns beyond figure sight (R-V43): the fifth column to the right of this
-    seat's rival, which the 10-wide window shows but no figure is seen in. From the seat's
-    own column and the window width only, so it reveals nothing in the column."""
-    c = obs["me"]["col"]
-    return [k for k in range(ROOM_W // COL_W) if abs(k - c) > versus_view.SIGHT_COLS]
-
-
-def unseen_draws(obs: dict) -> list[dict]:
-    """A translucent dark band over each unseen column. The colour is "#rrggbbaa" (the
-    last byte is the opacity, read by web/draw.js); the draw keeps the usual keys."""
-    out = []
-    for k in unseen_columns(obs):
-        d = _rect("details", k * COL_W, 0, COL_W, ROOM_H, (0, 0, 0))
-        d["color"] += "%02x" % round(255 * UNSEEN_ALPHA)
-        out.append(d)
-    return out
-
-
 # --- one seat's payload ---------------------------------------------------------
 def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
                cache: dict | None = None) -> list[dict]:
@@ -603,14 +581,12 @@ def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
     room = obs["room"]
     out = [_rect("back", 0, 0, SCREEN_W, SCREEN_H, (0, 0, 0))]
     out += room_draws(obs["tiles"], room_context(obs, tick), art)
-    out += unseen_draws(obs)
     out += sword_draws(obs["swords"])
-    sight = versus_view.sight_edges(obs)
     for j, fig in enumerate(obs["figures"]):
         if fig["kind"] == "rival":
-            out += rival_draws("figures", fig, room, other_colour, sprites, cache, ("fig", j), sight)
+            out += rival_draws("figures", fig, room, other_colour, sprites, cache, ("fig", j))
         else:
-            out += guard_draws("figures", fig, room, sprites, cache, ("fig", j), sight)
+            out += guard_draws("figures", fig, room, sprites, cache, ("fig", j))
     me = obs["me"]
     if me["disguised"]:
         out += guard_draws("me", me, room, sprites, cache, "me")      # in uniform (R-V18)
@@ -679,14 +655,16 @@ def hud(obs: dict) -> dict:
 
 
 def seat_payload(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
-                 cache: dict | None = None, scroller=None) -> dict:
-    """{"seat_view", "draw", "hud"} for one seat: a function of `obs` (and the
-    display tick, art sizes and, for smooth scrolling, the scroller's memory of this
-    seat's earlier windows) only. T28: the picture is the window's own content, eased
-    by less than a cell as the window moves; nothing outside the window is drawn."""
-    draws = seat_draws(obs, colour, other_colour, tick, art, cache)
+                 cache: dict | None = None, scroller=None, display: dict | None = None) -> dict:
+    """{"seat_view", "draw", "hud"} for one seat. `seat_view` and `hud` are `obs`
+    (`observe(seat)`, 10 x 3, what the AI would see). PT-1R: the picture is drawn from
+    `display` (pop/display_view.py, 11 x 3, the whole camera viewport) when given, else
+    from `obs`. The draw list is a function of that one seat's own display observation, the
+    display tick, the art sizes and the camera, which holds no memory (T39)."""
+    src = obs if display is None else display
+    draws = seat_draws(src, colour, other_colour, tick, art, cache)
     if isinstance(scroller, FollowCamera):            # T39 (#173): follow the rival continuously
-        draws = follow_draws(draws, *scroller.shift(obs, art["sprites"], cache))
+        draws = follow_draws(draws, *scroller.shift(src, art["sprites"], cache))
     elif scroller is not None:                         # the T28 stepped ease, kept for its tests
-        draws = shift_draws(draws, *scroller.offset(obs["view"], tick))
+        draws = shift_draws(draws, *scroller.offset(src["view"], tick))
     return {"seat_view": obs, "draw": draws, "hud": hud(obs)}

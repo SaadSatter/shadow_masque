@@ -120,3 +120,13 @@ def _tile(t: str, r: int, c: int, x: int, top: int, bottom: int, ctx: dict) -> l
         fl = assets.FLAMES[(ctx["tick"] + c) % len(assets.FLAMES)]
         out.append(Piece("flame", P, fl, x + 16, top + 22, cell))
     return out
+
+
+# --- desktop scale (PT-1R, #242) ---------------------------------------------------------
+def fit_scale(panels: int, desktop_w: int, panel_w: int = 11 * COL_W, max_scale: int = 3,
+              gap: int = 4) -> int:
+    """The largest whole-number scale (at most `max_scale`, at least 1) at which `panels`
+    panels of `panel_w` pixels with `gap` pixels between them fit `desktop_w`. Two 352 px
+    panels need 708 px at scale 1, so a 1,920 px desktop fits scale 2 and 2,560 fits 3."""
+    width = panels * panel_w + (panels - 1) * gap
+    return max(1, min(max_scale, desktop_w // width))

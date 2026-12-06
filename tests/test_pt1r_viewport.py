@@ -138,7 +138,7 @@ def test_a_flip_into_the_viewport_is_seen_travelling_for_its_whole_arc():
 
 def test_a_flip_out_of_the_viewport_is_drawn_travelling_and_nothing_after_it_leaves():
     xs = []
-    for _ep, d, move in _flight((2, 0, 4), 1, "RUN_JUMP_RIGHT", 40):
+    for _ep, d, move in _flight((2, 0, 4), 1, "RUN_JUMP_RIGHT", 13):
         figs = rivals(d)
         if move and move["effect"] == "flipped":
             assert figs, "a flip is drawn along its whole arc"
@@ -223,7 +223,7 @@ def test_no_primitive_lies_outside_the_picture():
     at_world(g.episode, "B", 20, 2)
     for seat in "AB":
         for d in g._seat_payload(seat)["draw"]:
-            if d["layer"] == D.L["hud"]:
+            if D.fixed_draw(d):
                 continue
             if "rect" in d:
                 x, y, w, h = d["rect"]

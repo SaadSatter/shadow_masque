@@ -17,6 +17,7 @@ import re
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 from pop import versus as V
+from pop.display_view import display_observation   # PT-1R: the camera follows the human viewport
 from pop.versus import arena_episode
 from render import draw_list as D
 from render.anim import COL_W, ROOM_H, ROOM_W, ROW_H, stand_point
@@ -44,7 +45,7 @@ def trace(frames, key="RIGHT", seed=3, seat="A", setup=None):
     for _ in range(frames):
         hold(ep, seat, key(_) if callable(key) else key)
         ep.tick()
-        obs = ep.observe(seat)
+        obs = display_observation(ep._duel, seat)
         ax, ay = D.me_anchor(obs, ART["sprites"], cache)
         dx, dy = D.follow_shift(obs, (ax, ay))
         left, top = obs["view"]["left"], obs["view"]["top"]
@@ -74,7 +75,7 @@ def test_camera_moves_every_frame_the_rival_moves_with_no_easing_lag():
 
 def test_rival_stays_where_a_resting_rival_is_drawn_while_the_window_follows():
     t = trace(130)
-    sx, sy = stand_point(1, 4)
+    sx, sy = stand_point(1, 5)       # PT-1R: 5 columns left of the rival (11 columns)
     for f in t[40:100]:              # mid run, window neither at the world's edge nor changing rows
         assert abs((f["wx"] - f["cx"]) - sx) < 1e-9
         assert f["obs"]["edges"] == {"left": True, "right": True}
@@ -100,9 +101,9 @@ def test_edge_clamp_the_picture_never_slides_past_the_worlds_left_edge():
 def test_edge_clamp_right_edge_and_top_edge():
     # Walk to the world's right end of its row, then the camera is pinned (no shift).
     ep = arena_episode(3)
-    obs = ep.observe("A")
+    obs = display_observation(ep._duel, "A")
     clamped = dict(obs, edges={"left": True, "right": False})
-    sx, sy = stand_point(1, 4)
+    sx, sy = stand_point(1, 5)
     assert D.follow_shift(clamped, (sx + 20, sy))[0] == 0     # right edge: never reveals past it
     assert D.follow_shift(clamped, (sx - 20, sy))[0] == 20    # (it may still follow back left)
     both = dict(obs, edges={"left": False, "right": True})     # left edge pinned
@@ -187,7 +188,8 @@ def test_hosted_and_online_path_use_the_same_camera_as_the_bridge():
         p = json.loads(g.tick_json())
         obs = g.episode.observe("A")
         expect = D.seat_payload(obs, "indigo", "crimson", g.display_tick, g.art,
-                                cache=None, scroller=g._scrollers["A"])
+                                cache=None, scroller=g._scrollers["A"],
+                                display=display_observation(g.episode._duel, "A"))
         expect = D.with_opponent_hearts(expect, D.episode_hearts(g.episode, "B"))   # PT-3 (#227)
         assert p["draw"] == json.loads(json.dumps(expect["draw"]))
     # the online server's match runs this same WebGame: it adds no camera of its own

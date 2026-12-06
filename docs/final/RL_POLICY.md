@@ -62,6 +62,8 @@ Tests: `tests/test_rl_encoder.py`, `tests/test_rl_policy.py`,
 
 ## What the rival sees
 
+**Disclosure (PT-1R, #242).** The evidence below holds for the AI's observation (10 x 3 window, figures within 4 columns and 1 row). A human playing against it sees the whole 11 x 3 camera viewport, one column more than the policy, so human-versus-TR-2 games are an asymmetric matchup and are not pooled with mutual-sight or H7 results.
+
 The encoder (`Encoder`) turns **one seat's observation** into 251 floats. It
 keeps its own history (below). It reads only: room tiles, edges, `me`,
 `figures`, `swords`, `suspicion`, and the controller's own `status` (last macro

@@ -35,6 +35,7 @@ import random
 from pathlib import Path
 
 from pop import physics as P
+from pop.display_view import display_observation
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode, arena_episode
 from pop.seats import WAIT
 from render import draw_list
@@ -322,9 +323,13 @@ class WebGame:
     def _seat_payload(self, seat: str) -> dict:
         other = next(s for s in SEATS if s != seat)
         obs = self.episode.observe(seat)
+        # PT-1R (#242): the picture is the whole camera viewport (11 x 3), built beside
+        # observe() from the same duel the hearts below are read from; `seat_view` stays the
+        # AI-shaped observation. Display only; the other seat's data never enters it.
+        shown = display_observation(self.episode._duel, seat)
         p = draw_list.seat_payload(obs, draw_list.COLOURS[seat], draw_list.COLOURS[other],
                                    self.display_tick, self.art, self._caches[seat],
-                                   self._scrollers[seat])
+                                   self._scrollers[seat], display=shown)
         # PT-3 (#227): the other seat's hearts, read from the episode, display only.
         p = draw_list.with_opponent_hearts(p, draw_list.episode_hearts(self.episode, other))
         p["outcome"] = self._outcome(seat)

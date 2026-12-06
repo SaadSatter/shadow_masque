@@ -9,6 +9,7 @@ import pytest
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
+from pop.display_view import display_observation
 from pop.versus import arena_episode
 from render import versus_view
 from render.anim import COL_W
@@ -69,16 +70,28 @@ def test_entry_flight_seen_for_observer_seat_b():
     assert seen
 
 
-def test_exit_flight_travels_leftward_with_sight_pt1_fix():
-    """PT-1-QA-2, repointed by PT-1-fix QA: with the observer's sight edges the flight
-    travels west (observer col 8, flipper col 7), where it was once drawn in place."""
+def test_exit_flight_travels_leftward_in_the_human_view_pt1r():
+    """PT-1-QA-2, repointed by PT-1R (#242): in the human view (display observation) the flight
+    travels west along its arc (observer col 8, flipper col 7), where it was once drawn in
+    place."""
+    ep = arena_episode(41)
+    duel = ep._duel
+    for who, cell, face in (("A", (2, 0, 8), -1), ("B", (2, 0, 7), -1)):
+        k = duel.rivals[who].kid
+        k.room, k.row, k.col = cell
+        k.facing = face
     xs = []
-    for _i, o, m, _c in _run(41, (2, 0, 8), -1, (2, 0, 7), -1, "RUN_JUMP_LEFT", 12):
+    for _ in range(12):
+        if "RUN_JUMP_LEFT" in ep.legal_actions("B"):
+            ep.step("B", "RUN_JUMP_LEFT")
+        else:
+            ep.release("B")
+        ep.tick()
+        m = duel.motion("B")
         if m and m["effect"] == "flipped":
+            o = display_observation(duel, "A")
             for f in o["figures"]:
-                p = versus_view.pose(f, o["room"], {}, "qa", versus_view.sight_edges(o))
-                if p is not None:
-                    xs.append(p.x)
+                xs.append(versus_view.pose(f, o["room"], {}, "qa").x)
     assert len(xs) >= 2
     assert xs == sorted(xs, reverse=True) and xs[0] - xs[-1] > 0
 

@@ -69,16 +69,28 @@ def test_rival_jumping_into_sight_is_seen_in_flight():
 
 
 def test_rival_jumping_out_of_sight_is_drawn_travelling():
-    """B starts 2 columns from A and runs a flip away; it lands outside A's sight.
-    While A can see it in flight its drawn x must move across the cells it crosses."""
+    """B starts 2 columns from A and runs a flip away. PT-1R (#242): the human view (display
+    observation) draws it along its arc, so its drawn x moves across the cells it crosses."""
+    from pop.display_view import display_observation
     xs = []
-    for _i, obs, move in _scenario((2, 0, 2), 1, "RUN_JUMP_RIGHT", frames=12):
+    ep = arena_episode(3)
+    duel = ep._duel
+    for who, cell, face in (("A", OBSERVER, 1), ("B", (2, 0, 2), 1)):
+        k = duel.rivals[who].kid
+        k.room, k.row, k.col = cell
+        k.facing = face
+    for _ in range(12):
+        if "RUN_JUMP_RIGHT" in ep.legal_actions("B"):
+            ep.step("B", "RUN_JUMP_RIGHT")
+        else:
+            ep.release("B")
+        ep.tick()
+        move = duel.motion("B")
         if move and move["effect"] == "flipped":
+            obs = display_observation(duel, "A")
             for f in obs["figures"]:
                 if f["kind"] == "rival":
-                    p = versus_view.pose(f, obs["room"], {}, "pt1", versus_view.sight_edges(obs))
-                    if p is not None:             # None: cut off at the sight edge
-                        xs.append(p.x)
+                    xs.append(versus_view.pose(f, obs["room"], {}, "pt1").x)
     assert len(xs) >= 3, "the flight should be visible while it leaves"
     assert max(xs) - min(xs) >= COL_W, f"drawn x stays in one cell: {min(xs)}..{max(xs)}"
 

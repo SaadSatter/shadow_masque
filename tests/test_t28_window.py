@@ -256,7 +256,7 @@ def test_the_scroller_eases_a_window_shift_to_zero():
 def test_shifted_draws_never_move_the_background_or_hud_and_stay_one_cell_wide():
     from render.draw_list import L
     from render.draw_list import shift_draws
-    draws = [{"layer": L["back"], "rect": [0, 0, 320, 200], "color": "#000000"},
+    draws = [{"layer": L["back"], "rect": [0, 0, 352, 200], "color": "#000000"},
              {"layer": L["walls"], "rect": [10, 10, 5, 5], "color": "#111111"},
              {"layer": L["figures"], "img": "x", "x": 4, "y": 6, "w": 8, "h": 8},
              {"layer": L["swords"], "line": [1, 2, 3, 4], "color": "#ffffff"},

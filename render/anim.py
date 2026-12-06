@@ -9,7 +9,7 @@ the room label, the step's effect and frames, and the outcome.
 
 Frame numbers are the original's (`Source/SEQTABLE.S`, historicalsource
 commit 2b4ddb5). The DOS image for frame N is `KID/res(400+N).png`
-(docs/ASSETS.md). Coordinates are pixels in the 320x192 room picture.
+(docs/ASSETS.md). Coordinates are pixels in the 352x192 room picture.
 """
 
 from __future__ import annotations
@@ -23,7 +23,8 @@ ROW_H = 63                 # original row height in pixels
 TOP = 3                    # the floor edge of the room above shows in y 0..3
 FEET = 55                  # feet line below a row's top
 HANG_DROP = 33             # hanging: feet this far below the ledge's feet line
-ROOM_W, ROOM_H = 10 * COL_W, TOP + 3 * ROW_H
+DISPLAY_COLS = 11          # PT-1R (#242): the human screen, 5 columns either side of its rival
+ROOM_W, ROOM_H = DISPLAY_COLS * COL_W, TOP + 3 * ROW_H
 
 # Original frame numbers, with their SEQTABLE.S labels.
 STAND = 15                                         # stand, line 182

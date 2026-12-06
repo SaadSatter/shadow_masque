@@ -38,16 +38,16 @@ def _wire_without_own_flag(p):
 
 def test_play_py_keeps_both_features_and_the_import_union():
     src = (ROOT / "play.py").read_text()
-    for needle in ("from render import draw_list", "from render.anim import COL_W",
-                   "UNSEEN_ALPHA, FollowCamera, unseen_columns", "sight_edges(obs)",
-                   "episode_hearts(", "draw_opponent_hearts(", "for k in unseen_columns(obs)"):
+    for needle in ("from render import draw_list",
+                   "from render.draw_list import FollowCamera", "display_observation(",
+                   "episode_hearts(", "draw_opponent_hearts("):      # PT-1R: no band, no sight edges
         assert needle in src, needle
 
 
-def test_web_payload_has_bands_and_hearts_together():
+def test_web_payload_has_hearts_and_no_unseen_band():
     p = make().tick()
     assert p["hud"]["opponent_hp"] == 3 and p["hud"]["opponent_max_hp"] == 3
-    assert _band_count(p["draw"]) >= 1, "no 8-digit-colour unseen band in draw list"
+    assert _band_count(p["draw"]) == 0, "PT-1R removed the 8-digit-colour unseen band"
 
 
 def test_out_of_sight_rival_position_and_disguise_change_nothing_on_the_wire():
@@ -85,4 +85,4 @@ def test_server_wire_both_seats_same_features_no_hidden_keys():
         assert st["hud"]["opponent_hp"] == opp
         s = _wire_without_own_flag(st)
         assert "seed" not in s and "disguised" not in s and "owner" not in s
-        assert _band_count(st["draw"]) >= 1
+        assert _band_count(st["draw"]) == 0

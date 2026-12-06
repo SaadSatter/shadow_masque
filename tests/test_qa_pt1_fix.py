@@ -1,5 +1,7 @@
-"""QA for PT-1-fix (#228 O1, O4), independent of the Tech Lead's seeds and cells.
-Render-only: exit extrapolation, sight-edge clip, unseen-column band, web opacity parsing."""
+"""QA for PT-1-fix (#228 O1, O4), reduced by PT-1R (#240 to #242): the band, the sight cut-off
+and the exit extrapolation are gone. What is kept, repointed at the display observation
+(pop/display_view.py): a disguised flip draws as a plain one with guard keys only, the draw
+does not mutate the observation, and the web page still parses #rrggbbaa."""
 from __future__ import annotations
 
 import copy
@@ -13,6 +15,7 @@ import pytest
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
+from pop.display_view import display_observation
 from pop.versus import arena_episode
 from render import draw_list, versus_view
 from render.anim import COL_W
@@ -37,7 +40,7 @@ def _run(seed, observer, o_cell, o_face, m_cell, m_face, key, frames=14, disguis
         else:
             ep.release(mover)
         ep.tick()
-        out.append(ep.observe(observer))
+        out.append(display_observation(duel, observer))   # PT-1R: the human viewport
     return out
 
 
@@ -46,57 +49,9 @@ def _flip_poses(observations):
     for o in observations:
         for f in o["figures"]:
             m = f["motion"]
-            if m and m["effect"] == "flipped" and m["to"] is None:
-                res.append((versus_view.pose(f, o["room"], {}, "q", versus_view.sight_edges(o)), f, o))
+            if m and m["effect"] == "flipped":
+                res.append((versus_view.pose(f, o["room"], {}, "q"), f, o))
     return res
-
-
-@pytest.mark.parametrize("seed", [5, 17, 41])
-@pytest.mark.parametrize("observer", ["A", "B"])
-def test_exit_right_both_seats_monotone_and_clipped(seed, observer):
-    res = _flip_poses(_run(seed, observer, (2, 0, 1), 1, (2, 0, 2), 1, "RUN_JUMP_RIGHT"))
-    assert res, "an exit flight must be observed"
-    xs = [p.x for p, _f, _o in res if p is not None]
-    assert xs and xs == sorted(xs)
-    edge = (versus_view.sight_edges(res[0][2])[1] + 1) * COL_W
-    assert all(x < edge for x in xs)
-    cut = [p is None for p, _f, _o in res]
-    assert cut == sorted(cut)
-
-
-@pytest.mark.parametrize("seed", [5, 41])
-@pytest.mark.parametrize("observer", ["A", "B"])
-def test_exit_left_both_seats_monotone_and_clipped(seed, observer):
-    res = _flip_poses(_run(seed, observer, (2, 0, 8), -1, (2, 0, 7), -1, "RUN_JUMP_LEFT"))
-    assert res, "an exit flight must be observed"
-    xs = [p.x for p, _f, _o in res if p is not None]
-    assert xs == sorted(xs, reverse=True)
-    edge = versus_view.sight_edges(res[0][2])[0] * COL_W
-    assert all(x >= edge for x in xs)
-
-
-def test_exit_at_clamped_window_left_edge_draws_nothing_not_in_place():
-    """Original PT-1-QA-2 cells (seed 41): the observer's window is clamped, the flip
-    starts at window col 0, and its flight begins one cell past it, so with sight it is
-    never drawn (it is off the picture), instead of hopping in place at the edge."""
-    res = _flip_poses(_run(41, "A", (2, 0, 7), -1, (2, 0, 4), -1, "RUN_JUMP_LEFT", 12))
-    assert res and all(p is None for p, _f, _o in res)
-
-
-def test_old_call_without_sight_still_draws_the_old_picture():
-    """The PT-1-QA-2 original call shape: pose() with no sight is unchanged (in place)."""
-    xs = [versus_view.pose(f, o["room"], {}, "q").x for _p, f, o in
-          _flip_poses(_run(41, "A", (2, 0, 7), -1, (2, 0, 4), -1, "RUN_JUMP_LEFT", 12))]
-    assert xs and len(set(xs)) == 1
-
-
-def test_exit_drawing_is_a_pure_function_of_observed_fields_and_sight():
-    base = _flip_poses(_run(5, "A", (2, 0, 1), 1, (2, 0, 2), 1, "RUN_JUMP_RIGHT"))
-    assert base
-    _p0, f0, o0 = base[0]
-    a = versus_view.pose(f0, o0["room"], {}, "k", versus_view.sight_edges(o0))
-    b = versus_view.pose(copy.deepcopy(f0), "other-room", {}, "z", versus_view.sight_edges(o0))
-    assert a == b
 
 
 @pytest.mark.parametrize("observer", ["A", "B"])
@@ -117,36 +72,8 @@ def test_trace_byte_identical_and_draw_does_not_mutate():
     assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True)
     for o in a:
         snap = json.dumps(o, sort_keys=True)
-        draw_list.unseen_draws(o)
         _flip_poses([o])
         assert json.dumps(o, sort_keys=True) == snap
-
-
-@pytest.mark.parametrize("col", [0, 1, 4, 5, 8, 9])
-def test_unseen_band_is_pure_function_of_own_column(col):
-    outs = []
-    for cell in ((2, 0, 4), (2, 0, 9), (2, 0, 0)):
-        o = _run(3, "A", (2, 0, col), 1, cell, -1, "WAIT", 2)[-1]
-        outs.append(draw_list.unseen_draws(o))
-    assert outs[0] == outs[1] == outs[2]
-    o = _run(3, "A", (2, 0, col), 1, (2, 0, 4), -1, "WAIT", 2)[-1]
-    c = o["me"]["col"]
-    assert draw_list.unseen_columns(o) == [k for k in range(10) if abs(k - c) > 4]
-
-
-def test_unseen_band_never_covers_a_column_where_a_figure_may_be_seen():
-    for col in range(10):
-        o = _run(3, "A", (2, 0, col), 1, (2, 0, 5), -1, "WAIT", 2)[-1]
-        for f in o["figures"]:
-            assert f["col"] not in draw_list.unseen_columns(o)
-
-
-def test_band_draws_keep_the_rect_key_set_and_use_rrggbbaa():
-    o = _run(3, "A", (2, 0, 1), 1, (2, 0, 9), -1, "WAIT", 2)[-1]
-    ref = draw_list._rect("details", 0, 0, 1, 1, (0, 0, 0))
-    bands = draw_list.unseen_draws(o)
-    assert bands
-    assert all(set(d) == set(ref) and len(d["color"]) == 9 for d in bands)
 
 
 @pytest.mark.skipif(NODE is None, reason="node not installed")

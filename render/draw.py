@@ -21,7 +21,7 @@ from . import anim, assets, draw_list, genart, layout
 from .anim import COL_W, ROOM_H, ROOM_W, ROW_H, Pose
 
 HUD_H = 8
-SCREEN_W, SCREEN_H = ROOM_W, ROOM_H + HUD_H      # 320 x 200, as the original
+SCREEN_W, SCREEN_H = ROOM_W, ROOM_H + HUD_H      # 352 x 200 (11 columns, PT-1R); the original was 320 x 200
 
 # Placeholder palette
 BG = (0, 0, 0)

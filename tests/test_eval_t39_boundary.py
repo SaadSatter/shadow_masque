@@ -8,6 +8,7 @@ import os
 
 os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
+from pop.display_view import display_observation
 from render import draw_list as D
 from render.anim import ROOM_W
 from web import bridge
@@ -32,7 +33,8 @@ def test_payload_is_a_function_of_the_seats_own_observation_and_art_only():
             pay = p["seats"][seat]
             cache = g._caches[seat]
             rebuilt = D.seat_payload(pay["seat_view"], D.COLOURS[seat], D.COLOURS[OTHER[seat]],
-                                     g.display_tick, g.art, cache, D.FollowCamera())
+                                     g.display_tick, g.art, cache, D.FollowCamera(),
+                                     display=display_observation(g.episode._duel, seat))   # PT-1R (#242)
             rebuilt = D.with_opponent_hearts(rebuilt, D.episode_hearts(g.episode, OTHER[seat]))   # PT-3 (#227)
             assert rebuilt["draw"] == pay["draw"]
 
@@ -82,7 +84,7 @@ def test_every_drawn_image_is_a_translated_window_draw(capsys):
         p = g.tick()
         for seat in ("A", "B"):
             pay = p["seats"][seat]
-            obs = pay["seat_view"]
+            obs = display_observation(g.episode._duel, seat)     # PT-1R (#242): what is drawn
             raw = D.seat_draws(obs, D.COLOURS[seat], D.COLOURS[OTHER[seat]], g.display_tick, g.art, {})
             dx, dy = (round(v) for v in D.FollowCamera().shift(obs, g.art["sprites"], {}))
             boxes = [(r["layer"], r.get("img"), r["x"], r["y"], r["x"] + r["w"], r["y"] + r["h"])
