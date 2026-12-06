@@ -370,3 +370,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1-fix Gate 1 ACCEPT WITH NOTES (dd26a68; 157 passed/1 skipped/2 xfailed targeted). Minor N1 (flip from clamped edge never drawn), N2. Three presentation choices to Saad before Gate 2.
 - PT-2-ml done (9b8e6c7): contract unchanged; 19/408 games had TR-2 lunge at a flier (all hits→misses), W/D/L identical 391/10/7; disclosure proposed. PT-1 choices #231. Gate 2 dispatched for PT-1-fix and PT-2.
 - PT-1 Gate 3 PASS at 909645e; PR to scroll awaiting Saad's merge.
+- PT-3 Gate 1 ACCEPT WITH NOTES (a4d441e; 218 passed targeted; live server wire checked). Gate 2 dispatched.
