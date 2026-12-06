@@ -8,9 +8,16 @@ fallbacks are logged, never shown), #41 and #46 (rematch), #55 (control sets).
 
 There are three modes, listed once in `agents/modes.py`. Every front end reads that list.
 
+**Update 2026-12-05 (DOCS-TR2, #213 to #217, #225).** The current AI Model (trained) mode is TR-2
+(scroll-run-3, last weights, single seed), not ppo-run-1. ppo-run-1 is history below: it was the AI Model
+of the one-room builds (T22, T09) and is encoder-invalid on the scrolling line. The scripted baseline
+("Baseline (scripted)") remains the fallback rival (#217; steps in `orchestration/proposals/INT-I-rollback.md`):
+a wrong or missing TR-2 weights file stops the AI mode with an error and never switches to the baseline
+quietly. No H7 result exists for TR-2 and no human has played it, so nothing below is a strength claim.
+
 | Mode id | Name on the menu, HUD and end screen | Other seat |
 | --- | --- | --- |
-| `ai` | AI Model (trained) | the shipped PPO policy (`agents/rl/weights/ppo-run-1.json`, SHA-256 checked at load) |
+| `ai` | AI Model (trained) | the TR-2 PPO policy (`agents/rl/weights/ppo-scroll-run-3.json`, scroll-run-3, SHA-256 `254690a8...6ebab` checked at load, greedy, `RIG_TRAP` masked; INT-I, #213 to #216) |
 | `baseline` | Baseline (scripted) | `agents/versus_baseline.make_baseline()` |
 | `human` | Human vs Human | a second person |
 
@@ -68,11 +75,12 @@ first if the sword is drawn (#98). Details:
   `"source": "fallback"` when an answer is late (#49).
 - **WAIT.** A decision tick that answers WAIT submits `"WAIT"`, as the evaluation runner does,
   and the ticks between decisions submit nothing. The game and the runner then play the
-  shipped rival identically (T22-fix1, EVAL-T22-1). A failed or illegal answer is no input and a
+  playable rival identically (T22-fix1, EVAL-T22-1). A failed or illegal answer is no input and a
   labelled fallback.
 - **The name is a label, not a claim.** "AI Model (trained)" says what the rival is. The
   policy was trained against scripted rivals, and nothing here shows how it fares against
-  people (the T09 comparison was not supported). No win rate or strength figure appears in
+  people. History: the T09 comparison of ppo-run-1 was not supported; TR-2 has no held-out (H7)
+  result. No win rate or strength figure appears in
   the menu, the HUD or the end screen (EVAL-T22-5).
 - **Fallbacks.** The hosted page writes the AI seat's labelled fallbacks to the browser
   console only; pygame prints one line at exit; the server keeps them in its trace and log.
