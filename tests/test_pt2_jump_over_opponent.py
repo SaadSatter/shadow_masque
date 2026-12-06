@@ -13,7 +13,7 @@ without asking whether that body is in flight. `Duel._hit` then cancels the jump
 jumper back. The sweep (R-V11) and the kick block (R-V10) already read `_airborne`; the lunge
 (R-V06) does not.
 
-The "must not hit" tests below FAIL on the base commit and are the acceptance tests for a fix.
+The "must not hit" tests below failed on the base commit; PT-2-fix (#228, #229) made them pass.
 They use the engine's own airborne definition, the one that already opens the KICK window
 (`Duel.airborne_jump`: from move frame 7 of a 12-frame standing jump, `P.JUMP_DEPART` = 6), so
 they do not decide where the real safe window starts: that is a design call (report, options).
@@ -154,9 +154,8 @@ def _ai_jump_trial(mode: str, human: str, seed: int, gap: int, start_tick: int):
 @pytest.mark.parametrize("jumper", ["A", "B"])
 def test_control_a_lunge_that_lands_on_the_take_off_frames_still_hits(jumper):
     """Delay 0: the lunge goes active on jump frames 3-4, before the engine's take-off. The
-    fix must not make the whole jump safe (Saad: no unconditional jump invulnerability). Where
-    the safe window really starts (frame 3, 5, 7?) is a design decision for Saad; if it moves
-    earlier than frame 5, change this control with his decision, not before."""
+    fix must not make the whole jump safe (Saad: no unconditional jump invulnerability). The window
+    starts at move frame 7 (Saad #228)."""
     hp0, j, trace = jump_vs_lunge(jumper, 0)
     assert j.kid.hp == hp0 - 1, trace
 

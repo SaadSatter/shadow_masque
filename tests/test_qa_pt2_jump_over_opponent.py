@@ -1,12 +1,11 @@
 """QA tests for PT-2 (independent of tests/test_pt2_jump_over_opponent.py; decision #226).
 
 Reproductions that the Tech Lead's tests do not cover (running jump, armed jumper, other seeds,
-determinism) and controls for the "no unconditional invulnerability" requirement. Tests marked
-`xfail(strict=True, reason="QA-PT2-n")` assert the behaviour Saad asked for and fail on the base;
-a fix must make them pass (the strict xfail then forces whoever fixes it to remove the marker).
-No production code is touched. Airborne means the engine's own notion (`Rival._airborne`, set from
-move frame 7 of a 12-frame flip), the same one the sweep reads; where the safe window starts is
-Saad's decision and these tests do not pick it.
+determinism) and controls for the "no unconditional invulnerability" requirement. The former strict xfails
+(QA-PT2-1, -4, -5) were converted by PT-2-fix to plain tests once Saad chose the design (#228, #229:
+a rival's lunge misses from move frame 7). Airborne means the engine's own notion (`Rival._airborne`, set from
+move frame 7 of a 12-frame flip), the same one the sweep reads; the window now starts at
+move frame 7 (see tests/test_pt2_fix_window.py).
 """
 
 from __future__ import annotations
@@ -49,10 +48,11 @@ def _flight_vs_lunge(act, a, b, jumper, delay, jumper_stance, foe_stance="high",
 
 
 # --- QA-PT2-1: the defect is not limited to the standing flip -------------------------------
-@pytest.mark.xfail(strict=True, reason="QA-PT2-1: a running flip is hit and cancelled in flight too")
-@pytest.mark.parametrize("delay", range(3, 9))
+@pytest.mark.parametrize("delay", range(4, 9))
 def test_running_flip_is_not_cancelled_by_a_lunge_active_while_airborne(delay):
     lost, col, air = _flight_vs_lunge("RUN_JUMP_RIGHT", (2, 0, 2, +1), (2, 0, 4, -1), "A", delay, None)
+    # PT-2-fix (#229): the lunge misses from move frame 7 of the move; delay 3 goes active on frame 6
+    # (still a hit, covered in test_pt2_fix_window.py), so the judged delays start at 4.
     if air:                                   # only judge delays where the lunge really overlapped flight
         assert lost == 0 and col == 7, (delay, lost, col, air)
     else:
@@ -77,7 +77,6 @@ def test_armed_same_stance_jumper_blocks_a_lunge_even_in_flight(jumper):
         assert lost == 0 and col == lay["land"], (delay, lost, col)
 
 
-@pytest.mark.xfail(strict=True, reason="QA-PT2-4: an armed jumper holding a different stance is hit mid-flight")
 @pytest.mark.parametrize("jumper", ["A", "B"])
 def test_armed_jumper_in_a_different_stance_is_not_hit_while_airborne(jumper):
     lay = LAYOUT[jumper]
@@ -112,7 +111,6 @@ def _trial(mode, human, seed, gap, start_tick):
     return False
 
 
-@pytest.mark.xfail(strict=True, reason="QA-PT2-5: shipped opponents cancel airborne jumps (seeds 2-5)")
 @pytest.mark.parametrize("mode", ["baseline", "ai"])
 @pytest.mark.parametrize("human", ["A", "B"])
 def test_shipped_opponents_cannot_hit_an_airborne_jumper_other_seeds(mode, human):
