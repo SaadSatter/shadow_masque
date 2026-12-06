@@ -374,3 +374,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-3 Gate 2 ACCEPT (330feb3). Gate 3 held: needs Saad approval of b030b8a edits to six existing tests (not the six #227 named) and the no-accessor deviation.
 - PT-2 Gate 3 FAIL (6 full-suite failures). (A) measurement script location → corrective; (B) T44 frozen pins/evidence replay vs R-V22a → Saad decision.
 - PT-3-c1 (6b60d3a): guard + shape tests; found agents/modes.py:152 lazy import of web.bridge.SeatControllerRival (contradicts Gate 2 claim), allowlisted. QA dispatched to trace it.
+- PT-3-c1 QA ACCEPT WITH NOTES (87b4df5; 10 passed 2 xfailed targeted). Allowlisted edge traced: AI seat reaches only observe()/legal_actions(); recommends accepting allowlist. Awaiting Saad (allowlist vs relocate); then full suite + Gate 3.
