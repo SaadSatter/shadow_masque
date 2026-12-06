@@ -34,3 +34,13 @@ status: expansion-requested
 I applied the approved edit at `tests/test_online_web.py:110` (fragment -> `setFillStyle(colour(d.color), alpha(d.color))`) and ran `tests/test_online_web.py`: 1 failed, 14 passed. The assertion at line 112 is `fragment in drawer and fragment in (WEB / "main.js").read_text()`, so the new fragment must also be in `web/main.js`. `web/main.js:176` still has `r.setFillStyle(colour(d.color));` and `main.js` has no `alpha` helper (the hosted page keeps its own copy of the drawer).
 
 Options: (1) also edit `web/main.js` (add `alpha()` and the two-argument call, as in `web/draw.js`; this also gives the hosted page the 0.45 band), or (2) change the test to check the fragment only in `draw.js`. Both go beyond "no other edit", so I reverted the test edit (tree clean, nothing committed) and did not run the full suite. Recommendation: (1), then the full suite.
+
+## Scope extension r2: done
+status: done (to QA)
+
+- `web/main.js`: added `alpha()` (same as `web/draw.js`) and `setFillStyle(colour(d.color), alpha(d.color))`. One further change was needed for it to work: `colour()` read `hex.slice(1)`, which mis-parses `#rrggbbaa`, so it is now `hex.slice(1, 7)` (identical to draw.js).
+- `tests/test_online_web.py:110`: the #237 one-line fragment edit only.
+- New `tests/test_pt1_c1_main_alpha.py`: main.js `colour`/`alpha` are source-identical to draw.js, and a node run parses `#000000`, `#00000073`, `#ff8040ff` correctly.
+- Targeted (new test, test_online_web, test_qa_pt1_fix, test_gate_t14_qa_main_contract): 43 passed.
+- Full suite, once, clean committed tree (code commit below), `uv run --extra play --extra train --extra online pytest -q`:
+  `3527 passed, 34 skipped, 9 xfailed, 10 warnings in 710.77s (0:11:50)`
