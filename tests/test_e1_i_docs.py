@@ -3,6 +3,7 @@ blob ids are compared through git, names only)."""
 
 from __future__ import annotations
 
+import re
 import subprocess
 from pathlib import Path
 
@@ -59,10 +60,55 @@ def _sealed_paths():
             if Path(p).name.startswith("H7") or p.endswith("PROTOCOL.md") or p.endswith("ledger.jsonl")]
 
 
+# E1-AMD (decision #225): the append-only ledger files the H7 run writes to, by exact path (the same
+# four as `evaluation.suite.LEDGER_FILES`), are not compared byte for byte; tests/test_e1_amd_ledger.py
+# checks that they only grow by appending. No directory, glob or other file is exempt.
+LEDGER_EXEMPT = (
+    "evaluation/heldout/ledger.jsonl",
+    "evaluation/heldout/refusals.jsonl",
+    "evaluation/heldout/h7_ledger.jsonl",
+    "evaluation/heldout/h7_ledger.refusals.jsonl",
+)
+
+# E1-AMD-r2 (decision #235): the frozen-commit pointer moves forward with the run. It is exempt from
+# the byte comparison only while its content is one 40-hex lower-case SHA of a commit that descends
+# from the seal; anything else (malformed, a non-descendant, the seal itself) is compared as before.
+FROZEN = "evaluation/heldout/H7.frozen_commit"
+
+
+def frozen_commit_exempt(cwd, seal, ref, path):
+    if path != FROZEN and Path(path).name != "H7.frozen_commit":
+        return False
+    def run(*a, **k):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, **k)
+    raw = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=cwd, capture_output=True)
+    if raw.returncode != 0:
+        return False
+    # Bytes, not text: text mode folds CRLF to LF. Exactly 40 lower-case hex plus at most one LF.
+    if not re.fullmatch(rb"[0-9a-f]{40}\n?", raw.stdout):
+        return False
+    sha = raw.stdout.rstrip(b"\n").decode("ascii")
+    if run("cat-file", "-t", sha).stdout.strip() != "commit":
+        return False
+    full_seal = run("rev-parse", "--verify", f"{seal}^{{commit}}").stdout.strip()
+    return sha != full_seal and run("merge-base", "--is-ancestor", full_seal, sha).returncode == 0
+
+
+def no_deletions(cwd, old, new, path):
+    """Real-repository append-only check: `git diff --numstat` only, so no ledger line ever enters
+    this process. True when `path` has zero deleted lines between the two revisions (a binary
+    diff shows `-` and fails)."""
+    out = subprocess.run(["git", "diff", "--numstat", old, new, "--", path], cwd=cwd,
+                         capture_output=True, text=True, check=True).stdout
+    return all(line.split("\t")[1] == "0" for line in out.splitlines() if line.strip())
+
+
 def test_every_h7_artifact_and_the_old_protocol_are_byte_identical_to_the_seal():
     paths = _sealed_paths()
     assert any("H7.json" in p for p in paths) and any(p.endswith("PROTOCOL.md") for p in paths)
     for p in paths:
+        if p in LEDGER_EXEMPT or (p == FROZEN and frozen_commit_exempt(ROOT, SEAL, "HEAD", p)):
+            continue
         assert _blob("HEAD", p) == _blob(SEAL, p), p
 
 
