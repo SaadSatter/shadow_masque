@@ -1,2 +1,5 @@
 # PT-1R-DOC: two approved disclosure sentences (tech-lead; #245)
 Branch `task/PT-1R-DOC` from `gate/PT-1R-eval` ae8b1c0. Docs only (docs/final/RL_POLICY.md near line 65; mirror in docs/final/GDD.md visibility note if one exists). Add: (1) humans see figures up to 5 columns either side (11-column viewport) while TR-2 sees figures up to 4 columns, 1 row (R-V43); (2) between two humans, camera clamping at the world's left/right edges makes some sightings one-way: 916 of 5,196 ordered "A sees B" pairs over the 168 non-wall cells (17.6%) — state explicitly that this is an enumeration of cell pairs, not an observed gameplay frequency. Cite #240–#245 and reports/PT-1R-eval.md. No code or test change except doc tests if any break. Targeted doc tests. Report `reports/PT-1R-DOC-tech-lead.md`.
+
+## Extension (#246)
+On the same branch, change only the R-V48 row text in `docs/RULE_SOURCE_MAP.md` so it says 916 of 5,196 (17.6%) are enumerated non-wall cell pairs with one-way visibility, not an observed gameplay frequency. Commit; update the report.
