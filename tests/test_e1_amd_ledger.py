@@ -15,7 +15,8 @@ from pathlib import Path
 import pytest
 
 from evaluation import suite
-from tests.test_e1_i_docs import LEDGER_EXEMPT, SEAL, _sealed_paths, git
+from tests.test_e1_i_docs import (FROZEN, LEDGER_EXEMPT, SEAL, _sealed_paths, frozen_commit_exempt, git,
+                                  no_deletions)
 from tests.test_e1_i_t2 import first_claim
 from tests.test_t41_fix2_run_h7 import fake_runner, kwargs
 from tools.eval import run_h7 as R
@@ -68,7 +69,7 @@ def test_sealed_h7_data_and_protocol_are_still_compared():
     assert any("H7.json" in p for p in compared)
     assert any(p.endswith("H7.manifest.json") for p in compared)
     assert any(p.endswith("PROTOCOL.md") for p in compared)
-    assert "evaluation/heldout/H7.frozen_commit" in compared               # not exempted here
+    assert FROZEN in compared                  # still in the comparison; exempt only under the rule below
 
 
 # ---- ledgers may only grow by appending ------------------------------------------------------------
@@ -76,7 +77,7 @@ def test_sealed_ledgers_only_grow_by_appending_in_the_real_repository():
     for p in LEDGER_EXEMPT:
         if git("cat-file", "-e", f"{SEAL}:{p}").returncode != 0:
             continue                                                       # not part of the seal
-        assert only_appended(ROOT, SEAL, "HEAD", p), p
+        assert no_deletions(ROOT, SEAL, "HEAD", p), p      # numstat only: no ledger line enters this process
 
 
 @pytest.fixture
@@ -141,3 +142,93 @@ def test_a_refused_second_claim_leaves_the_ledger_a_pure_append(tmp_path):
         R.run_h7(**kwargs(tmp_path, policy_key="a" * 64, out_dir=tmp_path / "r2"),
                  trial_runner=fake_runner({}))
     assert ledger.read_text().startswith(before)
+
+
+# ---- E1-AMD-r2 (#235): numstat-only real-repository check -------------------------------------------
+def test_no_deletions_passes_for_unchanged_and_appended_and_fails_for_any_deleted_line(repo):
+    tmp, g = repo
+    assert no_deletions(tmp, "seal", "HEAD", "l.jsonl")
+    _commit(g, tmp, '{"a": 1}\n{"a": 2}\n{"a": 3}\n')
+    assert no_deletions(tmp, "seal", "HEAD", "l.jsonl")
+    _commit(g, tmp, '{"a": 1}\n{"a": 9}\n{"a": 3}\n')
+    assert not no_deletions(tmp, "seal", "HEAD", "l.jsonl")
+
+
+def test_the_real_repository_check_never_asks_git_for_ledger_content(monkeypatch):
+    import tests.test_e1_i_docs as D
+    seen = []
+    real = D.subprocess.run
+
+    def spy(cmd, *a, **k):
+        seen.append(list(cmd))
+        return real(cmd, *a, **k)
+    monkeypatch.setattr(D.subprocess, "run", spy)
+    no_deletions(ROOT, SEAL, "HEAD", "evaluation/heldout/ledger.jsonl")
+    assert seen and all("--numstat" in c for c in seen)
+    assert not any(x in c for c in seen for x in ("-U0", "-p", "--patch", "show", "cat-file"))
+
+
+# ---- E1-AMD-r2 (#235): H7.frozen_commit exemption --------------------------------------------------
+@pytest.fixture
+def lineage(tmp_path):
+    def g(*a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=tmp_path,
+                              check=True, capture_output=True, text=True).stdout.strip()
+    g("init", "-q", "-b", "main")
+    (tmp_path / "f").write_text("0")
+    g("add", "f")
+    g("commit", "-qm", "seal")
+    seal = g("rev-parse", "HEAD")
+    (tmp_path / "f").write_text("1")
+    g("commit", "-qam", "child")
+    child = g("rev-parse", "HEAD")
+    g("checkout", "-q", "-b", "other", seal)
+    (tmp_path / "f").write_text("2")
+    g("commit", "-qam", "sibling")
+    sibling = g("rev-parse", "HEAD")
+    g("checkout", "-q", "main")
+    return tmp_path, g, seal, child, sibling
+
+
+def _frozen(g, tmp, text):
+    (tmp / "H7.frozen_commit").write_text(text)
+    g("add", "H7.frozen_commit")
+    g("commit", "-qm", "frozen")
+
+
+def test_a_descendant_sha_is_exempt(lineage):
+    tmp, g, seal, child, _ = lineage
+    _frozen(g, tmp, child + "\n")
+    assert frozen_commit_exempt(tmp, seal, "HEAD", "H7.frozen_commit")
+
+
+@pytest.mark.parametrize("make", [
+    lambda s, c, o: o,                       # a commit that does not descend from the seal
+    lambda s, c, o: s,                       # the seal itself is not a descendant
+    lambda s, c, o: c[:39],                  # too short
+    lambda s, c, o: c + "0",                 # too long
+    lambda s, c, o: c[:-1] + "g",            # not hex
+    lambda s, c, o: c.upper(),               # not lower-case hex
+    lambda s, c, o: "0" * 40,                # well-formed but not a commit
+    lambda s, c, o: "",                      # empty
+    lambda s, c, o: c + "\n" + c,            # more than one line
+    lambda s, c, o: "main",                  # a ref name
+])
+def test_malformed_or_non_descendant_frozen_commit_is_not_exempt(lineage, make):
+    tmp, g, seal, child, sibling = lineage
+    _frozen(g, tmp, make(seal, child, sibling))
+    assert not frozen_commit_exempt(tmp, seal, "HEAD", "H7.frozen_commit")
+
+
+def test_the_exemption_is_only_for_the_frozen_commit_file(lineage):
+    tmp, g, seal, child, _ = lineage
+    (tmp / "H7.json").write_text(child)
+    g("add", "H7.json")
+    g("commit", "-qm", "x")
+    assert not frozen_commit_exempt(tmp, seal, "HEAD", "H7.json")
+
+
+def test_the_seal_comparison_applies_the_exemption_to_the_frozen_commit_only():
+    src = (ROOT / "tests" / "test_e1_i_docs.py").read_text()
+    assert "if p in LEDGER_EXEMPT:" in src
+    assert "p == FROZEN and frozen_commit_exempt(ROOT, SEAL, \"HEAD\", p)" in src
