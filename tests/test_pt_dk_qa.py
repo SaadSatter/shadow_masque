@@ -258,27 +258,21 @@ def test_desktop_window_dive_kick_with_wasd_f():
 
 
 # --- findings -----------------------------------------------------------------------
-@pytest.mark.xfail(strict=True, reason="DK-1: attack with Up held is THROW, so KICK is unreachable "
-                   "while the jump key is still down (web/bridge.py seat_input, play.py versus_input)")
 @pytest.mark.parametrize("keys", [{"d", "w", "f"}, {"right", "up", "."}])
 def test_dk1_attack_while_jump_keys_still_held_should_kick(keys):
     t = play_web({0: keys - {"f", "."}, 7: keys})
     assert kicked(t)
 
 
-@pytest.mark.xfail(strict=True, reason="DK-1: same through the online keys message")
 def test_dk1_online_attack_while_jump_keys_held_should_kick():
     assert "dive_kick" in _online({0: {"d", "w"}, 7: {"d", "w", "f"}})
 
 
-@pytest.mark.xfail(strict=True, reason="DK-1: same through play.py's desktop loop")
 def test_dk1_desktop_attack_while_jump_keys_held_should_kick():
     ep = drive_play({0: {"d", "w"}, 8: {"d", "w", "f"}}, lambda: episode(2, 4))
     assert _kick_in_log(ep)
 
 
-@pytest.mark.xfail(strict=True, reason="DK-1b: armed, Up held + attack in the air queues THROW "
-                   "(legal for a standing armed rival even mid-flip), not KICK")
 def test_dk1b_armed_attack_with_up_held_in_the_air_should_kick_not_queue_a_throw():
     ep = episode(2, 6)
     g = WebGame(mode="human_vs_ai", seed=0, human_seat="A", episode=ep)
