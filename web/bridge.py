@@ -81,6 +81,18 @@ def running_dir(me: dict) -> str | None:
     return None
 
 
+ATTACKS = ("LUNGE", "THROW", "SWEEP")
+
+
+def air_attack(act: str | None, legal) -> str | None:
+    """PT-DK (#253): the one place an attack key becomes a dive kick. In the air, when
+    KICK is legal, LUNGE/THROW/SWEEP (F alone, or with Up/Down still held from the jump)
+    all mean KICK. Ground input is unchanged. Used by web/bridge.py, play.py, server/match.py."""
+    if act in ATTACKS and "KICK" in legal:
+        return "KICK"
+    return act
+
+
 def seat_input(held: set[str], shift: bool, armed: bool = False,
                running: str | None = None) -> str | None:
     """play.py versus_input: the action a held key set asks for this frame."""
@@ -301,8 +313,7 @@ class WebGame:
                 me = ep.observe(seat)["me"]
                 act = seat_input(set(k["held"]), k["shift"], armed=me["armed"],
                                  running=running_dir(me))
-                if act == "LUNGE" and "KICK" in legal:
-                    act = "KICK"                     # attack in the air: dive kick
+                act = air_attack(act, legal)         # attack in the air: dive kick
                 if act and act in legal:
                     ep.step(seat, act)
                 else:

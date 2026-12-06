@@ -27,7 +27,7 @@ from typing import Callable
 
 from agents.modes import RIVAL_IDS
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode
-from web.bridge import (ALL_KEY_NAMES, WebGame, make_game, running_dir, seat_input,
+from web.bridge import (ALL_KEY_NAMES, air_attack, WebGame, make_game, running_dir, seat_input,
                         to_seat_keys)
 
 from .rival import DEFAULT_BUDGET_S, TimeLimitedRival
@@ -139,8 +139,7 @@ class Match:
             legal = ep.legal_actions(seat)
             me = ep.observe(seat)["me"]
             act = seat_input(set(k["held"]), k["shift"], armed=me["armed"], running=running_dir(me))
-            if act == "LUNGE" and "KICK" in legal:
-                act = "KICK"
+            act = air_attack(act, legal)
             if act and act not in legal:
                 self._rec.refused(seat, act)
 

@@ -43,6 +43,7 @@ from pop import levels
 from pop.interface import PLAYER_ID, SITUATION_DEFAULT, Episode
 from pop.situations import SITUATIONS
 from render import anim
+from web.bridge import air_attack
 
 FPS = 12
 TUNING_SITUATIONS = {"S1", "S2", "S3"}
@@ -329,8 +330,7 @@ def versus_main(args, rival=None) -> int:
             legal = ep.legal_actions(seat)
             mine = ep.observe(seat)["me"]
             act = versus_input(held, shift, armed=mine["armed"], running=running_dir(mine))
-            if act == "LUNGE" and "KICK" in legal:
-                act = "KICK"                                  # attack in the air: dive kick
+            act = air_attack(act, legal)                  # attack in the air: dive kick (PT-DK)
             if act and act in legal:
                 ep.step(seat, act)
             else:
