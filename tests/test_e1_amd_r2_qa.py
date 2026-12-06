@@ -94,7 +94,7 @@ def test_no_deletions_output_carries_no_ledger_text(led, monkeypatch):
 
 
 @pytest.mark.parametrize("fmt", ["{c12}\n", " {c}\n", "{c} # note\n",
-    pytest.param("{c}\r\n", marks=pytest.mark.xfail(strict=True, reason="QA-1: text=True folds CRLF to LF"))])
+    "{c}\r\n"])
 def test_frozen_exemption_refuses_abbreviated_padded_or_crlf(led, fmt):
     tmp, p, seal = led
     p.write_text("x\n")

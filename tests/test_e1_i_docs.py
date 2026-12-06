@@ -81,12 +81,13 @@ def frozen_commit_exempt(cwd, seal, ref, path):
         return False
     def run(*a, **k):
         return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, **k)
-    shown = run("show", f"{ref}:{path}")
-    if shown.returncode != 0:
+    raw = subprocess.run(["git", "show", f"{ref}:{path}"], cwd=cwd, capture_output=True)
+    if raw.returncode != 0:
         return False
-    sha = shown.stdout.rstrip("\n")
-    if not re.fullmatch(r"[0-9a-f]{40}", sha):
+    # Bytes, not text: text mode folds CRLF to LF. Exactly 40 lower-case hex plus at most one LF.
+    if not re.fullmatch(rb"[0-9a-f]{40}\n?", raw.stdout):
         return False
+    sha = raw.stdout.rstrip(b"\n").decode("ascii")
     if run("cat-file", "-t", sha).stdout.strip() != "commit":
         return False
     full_seal = run("rev-parse", "--verify", f"{seal}^{{commit}}").stdout.strip()
