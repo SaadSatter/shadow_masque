@@ -11,6 +11,8 @@
 
 Dated 2026-11-26 (task T10b). It covers Saad's decisions #31 to #118 and **supersedes the 2026-11-24 entry below wherever they differ**; that entry is kept as history. Sources: [`orchestration/DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md) (#1 to #25), [`orchestration/DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (#26 to #102, which also holds 2026-11-25 and 2026-11-26 entries), [`orchestration/DECISIONS-2026-11-26.md`](orchestration/DECISIONS-2026-11-26.md) (#103 to #118). `main` (PR #11, a93d36a) holds the rival, weights, macro layer, versus runner, evaluation suite, online server, web build and telemetry. The three-mode menu, kneel-takes-uniform and online polish (T22, T24, T25) are on `orch/reviewed` dfe2d90 (PR #12, open). Task state: [`TRACKER.md`](TRACKER.md), [`orchestration/STATUS.md`](orchestration/STATUS.md).
 
+**Update 2026-12-05 (DOCS-TR2, decisions #213 to #217, #225): the current in-game agent is TR-2.** Everywhere below that describes the shipped or current rival as `ppo-run-1` (SHA-256 `80e4a110...ba4c`) describes the one-room builds and is history; the weights file `ppo-run-1.json` stays in the tree for history rows and legacy tests only and is encoder-invalid on the scrolling line. The AI Model (trained) mode now loads `agents/rl/weights/ppo-scroll-run-3.json` (TR-2, scroll-run-3, last weights, single seed), SHA-256 `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab`, greedy, `RIG_TRAP` masked, refused on any other hash. Same network shape and macro vocabulary. The scripted baseline is the fallback rival (#217; `orchestration/proposals/INT-I-rollback.md`). No H7 held-out result exists for TR-2; the T09 result below is ppo-run-1's. No rule or balance text changed.
+
 **2026-11-24 statements now superseded:** "no PPO weights exist" (they do: `agents/rl/weights/ppo-run-1.json`, SHA-256 `80e4a110...ba4c`); "the rival, macro layer, versus runner and web build are on `orch/preview` (in review)" and "the evaluation suite is on `orch/wip-T08`" (all closed at Gate 3 and on `main`); "online human vs human deferred" and "no game server for G2/G3" (reversed by #35 to #38; the server is built); "no PPO weights ... nothing verified by a playtest" (still no external playtest, but the held-out comparison T09 was run once, below).
 
 | Area | Change | Source |
@@ -64,7 +66,9 @@ Labels:
 
 ## Part A — In-game agent: the AI rival
 
-### A0. Current in-game agent, as of 2026-11-26: the PPO rival
+### A0. In-game agent as of 2026-11-26: the PPO rival (ppo-run-1; history, current rival is TR-2)
+
+*2026-12-05 (DOCS-TR2, #213 to #217): the Weights, Training, Evaluation and Known limits rows below describe ppo-run-1, the rival of the one-room builds. The current AI Model (trained) mode is TR-2 (`ppo-scroll-run-3.json`, SHA-256 `254690a8...6ebab`, greedy, `RIG_TRAP` masked), with the scripted baseline as the fallback rival (#217). Details: `RL_POLICY.md`. No H7 result exists.*
 
 This subsection supersedes A1 to A9 below (the G1 LLM rival, kept for the record) wherever they differ. Machine-readable form: [`agent-config.json`](../../agent-config.json) (on `main`, dated 2026-11-24; its `status_note` is stale and says no weights exist; refreshing it is outside T10b's write paths and is reported to the orchestrator).
 
@@ -79,7 +83,7 @@ Label key for this subsection (2026-11-26): **main** = on `main` (PR #11); **rev
 | Cadence | The runner asks every 6 frames; the policy picks a macro when the last one is no longer running, or every 4 decisions, otherwise the running macro continues. The 4-decision value is waiting on Saad | #24; `RL_POLICY.md` | main |
 | Target rule | A macro's target is the nearest figure that is not downed (a fixed rule on observed positions); the policy learns when to strike, follow, flee or blend, not whom | `RL_POLICY.md` | main. Targeting still waiting on Saad |
 | Knowledge boundary | The encoder turns one seat's observation into 251 features: room tiles (150), edges (2), the seat's own state (18), suspicion (2), swords on the floor (4), the 3 nearest figures (60), its own macro history (15). It reads only the observation and its own controller status, never `minutes_left`, `outcome()`, ids, the task text or the seed, and keeps no duel clock. A disguised rival and a guard with the same observed fields give the same features. The mask (`macro_mask`) is a necessary condition only | `RL_POLICY.md` "What the rival sees" | main |
-| Weights | A plain JSON file, format `sm-ppo-mlp-1`, loaded only with its recorded SHA-256 (`load_net(path, sha256)` refuses a missing or wrong hash). Shipped: `agents/rl/weights/ppo-run-1.json`, SHA-256 `80e4a110...ba4c` | `RL_POLICY.md` | main |
+| Weights | A plain JSON file, format `sm-ppo-mlp-1`, loaded only with its recorded SHA-256 (`load_net(path, sha256)` refuses a missing or wrong hash). History, ppo-run-1: `agents/rl/weights/ppo-run-1.json`, SHA-256 `80e4a110...ba4c`. Current: TR-2, `agents/rl/weights/ppo-scroll-run-3.json`, SHA-256 `254690a8...6ebab` | `RL_POLICY.md` | main |
 | Limits | 3,600 frames per duel; decisions every 6 frames; controller timeout 5 s | #5, #24; `agent-config.json` | main |
 | Fallback | An inference error returns `WAIT` and is counted; a runner failure is the runner's labelled `WAIT` fallback (`"source": "fallback"`), counted per seat; a run over its fallback limit is "aborted" and reported. Online, a live AI seat's fallback is logged and counted but never aborts the duel (#49), with a 0.04 s answer budget (#45) | #24, #45, #49 | main |
 | Spending | Paid calls capped under $1 total, smoke test only. The PPO rival makes no provider call, so tokens and cost are N/A for it | #8 | unchanged; the PPO rival and its training make no paid call |

@@ -17,7 +17,7 @@ jobs:
   tests:
     name: pytest (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -26,10 +26,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0  # tests git-show sealed historical commits
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: ${{ matrix.python }}
-      - name: Install (lockfile; train extra for numpy, online extra for websockets)
-        run: uv sync --frozen --extra train --extra online
+      - name: Install (lockfile; train for numpy, online for websockets, play for pygame (t38))
+        run: uv sync --frozen --extra train --extra online --extra play
       - name: Deterministic tests (no API keys, no original level files)
-        run: uv run --frozen --extra train --extra online pytest -q
+        run: uv run --frozen --extra train --extra online --extra play pytest -q

@@ -188,6 +188,7 @@ def test_hosted_and_online_path_use_the_same_camera_as_the_bridge():
         obs = g.episode.observe("A")
         expect = D.seat_payload(obs, "indigo", "crimson", g.display_tick, g.art,
                                 cache=None, scroller=g._scrollers["A"])
+        expect = D.with_opponent_hearts(expect, D.episode_hearts(g.episode, "B"))   # PT-3 (#227)
         assert p["draw"] == json.loads(json.dumps(expect["draw"]))
     # the online server's match runs this same WebGame: it adds no camera of its own
     src = (ROOT / "server" / "match.py").read_text()

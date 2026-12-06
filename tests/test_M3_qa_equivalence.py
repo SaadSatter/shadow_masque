@@ -4,7 +4,9 @@ No learning: `ppo.update` is replaced by a recorder that hashes its whole input 
 parameters, per-update seed, live params). Hashes cover every task (all keys except the new
 `diagnostics` flag), every episode field that existed before M3, and the trainer's RNG draws
 (opponent and snapshot choice are visible in each task's opponent dict).
-GOLDEN values were produced by running this very file on aa2c0dd (no M3 code)."""
+GOLDEN values were produced by running this very file on aa2c0dd (no M3 code). CI-T-c1: network
+floats (logps, values, adv, ret, params, log-row floats) are rounded to 6 decimals via
+`_m3_portable`; every discrete field stays bit-exact, so the goldens hold across platforms."""
 from __future__ import annotations
 
 import hashlib
@@ -13,6 +15,7 @@ import pickle
 
 import numpy as np
 import pytest
+from _m3_portable import canon, round_floats
 
 from tools.rl import env, ppo, train
 
@@ -26,13 +29,8 @@ def _h(obj) -> str:
 
 
 def _norm(x):
-    if isinstance(x, np.ndarray):
-        return ("nd", x.dtype.str, x.shape, x.tobytes())
-    if isinstance(x, dict):
-        return tuple((k, _norm(v)) for k, v in sorted(x.items(), key=lambda kv: str(kv[0])))
-    if isinstance(x, (list, tuple)):
-        return tuple(_norm(v) for v in x)
-    return x
+    # Discrete fields bit-exact, network floats rounded (see _m3_portable); CI-T-c1.
+    return canon(x)
 
 
 def run_harness(tmp, monkeypatch, **over):
@@ -46,7 +44,7 @@ def run_harness(tmp, monkeypatch, **over):
         return ep
 
     def fake_update(params, batch, lr, clip, epochs, mb, vf, ent, seed):
-        upd.append(_h(_norm([batch, lr, clip, epochs, mb, vf, ent, seed, params])))
+        upd.append(_h(_norm([batch, lr, clip, epochs, mb, vf, ent, seed, {"params": params}])))
         return {}
 
     monkeypatch.setattr(train, "_run", rec)
@@ -56,13 +54,13 @@ def run_harness(tmp, monkeypatch, **over):
     cfg.update(over)
     summary = train.train(train.TrainConfig(**cfg))
     rows = [json.loads(l) for l in (tmp / "log.jsonl").read_text().splitlines()]
-    old_rows = [{k: v for k, v in r.items() if k not in ("elapsed_s", "diag")} for r in rows]
+    old_rows = [round_floats({k: v for k, v in r.items() if k not in ("elapsed_s", "diag")}) for r in rows]
     return {"train": _h([t for g, *t in seen if not g]), "greedy": _h([t for g, *t in seen if g]),
             "updates": _h(upd), "rows": _h(old_rows), "n_greedy": sum(g for g, *_ in seen),
             "summary_keys": sorted(summary)}
 
 
-GOLDEN = {"train": "cdfe4339f0a4df6aabe8babc2928c8a459a33cb3cdac6152733ecd954bea62fa", "greedy": "7b1660ace3e3073e8bda9058fa32f60d2f8ceefeef40fafda09ae7e9eefac9f5", "updates": "dea23b90cee03ef40e14f51b4a619bee494eda32941303bf1324429d1816b099", "rows": "3414462daa6094aec592d40004cee20e86dca934ca43edef1b0c6a1257cfe849"}
+GOLDEN = {"train": "8686a987cef166f441802c32c2dc673c4187825dda0a7560e14062e0cf39eb64", "greedy": "2bc2b8e28fecc33a40bed8a49dc1cc4af894368370b34ce2638eb651ab1a84d6", "updates": "09b0eac564fe9efc32c7dc1f3a7df1cb8d37554f703763c7ee235ed1eb567ae1", "rows": "57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7"}
 
 
 def _cmp(res, keys=("train", "greedy", "updates", "rows")):

@@ -47,8 +47,8 @@ main.js   12 ticks per second              ->   WebGame.tick_json()
 
 | URL | Mode | Notes |
 | --- | --- | --- |
-| `index.html`, `?play=ai`, `?play=baseline`, `?play=human` | The three modes (T22, #87, #88): buttons from the mode list in `manifest.json` (`modes`, written by the build from `agents/modes.py`). `?play=ai` is **AI Model (trained)**: the shipped PPO policy, loaded from `agents/rl/weights/ppo-run-1.json` inside `game.zip` through the same SHA-256 check as everywhere else (`manifest.json` `weights_sha256`). `?play=baseline` is **Baseline (scripted)**. The bare page opens on the mode chooser and starts nothing until a mode is picked (T22-fix1, #92). `?play=human` is the local two-player page below. A link to `online.html` is for two people on separate machines | 
-| `?mode=ai` | Human vs AI, human on seat A (`&seat=B` for B) | The AI seat is the **scripted baseline** (`agents/versus_baseline.py`, `?rival=baseline`, the default), labelled "Baseline (scripted)" (the page passes honest names, #88). `&rival=idle` (stands still) and `&rival=random` (random legal inputs) stay as labelled placeholders. The trained rival (T07) plugs into the same adapter |
+| `index.html`, `?play=ai`, `?play=baseline`, `?play=human` | The three modes (T22, #87, #88): buttons from the mode list in `manifest.json` (`modes`, written by the build from `agents/modes.py`). `?play=ai` is **AI Model (trained)**: the TR-2 PPO policy (scroll-run-3, greedy, `RIG_TRAP` masked; ppo-run-1 is history and is not bundled), loaded from `agents/rl/weights/ppo-scroll-run-3.json` (SHA-256 `254690a8...6ebab`) inside `game.zip` through the same SHA-256 check as everywhere else (`manifest.json` `weights_sha256`). `?play=baseline` is **Baseline (scripted)**. The bare page opens on the mode chooser and starts nothing until a mode is picked (T22-fix1, #92). `?play=human` is the local two-player page below. A link to `online.html` is for two people on separate machines | 
+| `?mode=ai` | Human vs AI, human on seat A (`&seat=B` for B) | The AI seat is the **scripted baseline** (`agents/versus_baseline.py`, `?rival=baseline`, the default), labelled "Baseline (scripted)" (the page passes honest names, #88). `&rival=idle` (stands still) and `&rival=random` (random legal inputs) stay as labelled placeholders. The trained rival (TR-2 since INT-I; originally T07 ppo-run-1, history) plugs into the same adapter |
 | `&label=neutral` | Neutral rival label | The page says only "Rival" for every kind of rival. Use it for blind playtest sessions. It changes no play |
 | `?mode=local` | Local two-player test | Both seats on one keyboard, two panels, like `play.py ARENA --versus`. **Both players see both panels**; the page says so. A test mode, not the online game |
 | `&seed=N` | Seed | Default 0 |
@@ -63,7 +63,7 @@ right Shift (VERSUS_SPEC 2.3, OQ-7; trap key T38, decision #170).
 
 Labels on the page, the HUD line and the end screen are the honest names, "AI Model
 (trained)" and "Baseline (scripted)" (#88); `&label=neutral` still shows only "Rival". A
-wrong or missing weights file stops the page's AI mode with an error, not a silent baseline.
+wrong or missing weights file stops the page's AI mode with an error, not a silent baseline. The scripted baseline stays the fallback rival (`?play=baseline`, #217) and is chosen by a person, never swapped in by the page. No H7 result exists for TR-2.
 The bundle grows by the weights file (about 430 KB, before compression).
 
 ## Build and run locally
@@ -142,7 +142,7 @@ hosted page on this document is for human vs AI and local play only.
 ## Playtest notes (read before a session)
 
 * **`game.zip` is public.** Anyone can download it: the engine, the scripted
-  baseline and, later, the trained rival's weights. Do not put anything in it
+  baseline and the trained rival's weights (TR-2, `ppo-scroll-run-3.json`). Do not put anything in it
   that a participant must not read.
 * **The query string is editable.** A participant can change `rival`, `seed`,
   `seat` or `label` in the address bar. Give them the URL without a bar, or

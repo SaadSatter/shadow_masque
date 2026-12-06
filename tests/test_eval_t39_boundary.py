@@ -33,6 +33,7 @@ def test_payload_is_a_function_of_the_seats_own_observation_and_art_only():
             cache = g._caches[seat]
             rebuilt = D.seat_payload(pay["seat_view"], D.COLOURS[seat], D.COLOURS[OTHER[seat]],
                                      g.display_tick, g.art, cache, D.FollowCamera())
+            rebuilt = D.with_opponent_hearts(rebuilt, D.episode_hearts(g.episode, OTHER[seat]))   # PT-3 (#227)
             assert rebuilt["draw"] == pay["draw"]
 
 
