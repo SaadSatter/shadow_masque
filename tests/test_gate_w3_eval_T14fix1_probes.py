@@ -12,7 +12,8 @@ def test_the_neutral_payload_names_no_rival_kind_and_hides_fallbacks():
         g = make_game("human_vs_ai", "A", 3, rival, True)
         for _ in range(30):
             p = g.tick()
-        text = json.dumps(p).lower()
+        # PT-3 (#227): the two approved hud keys contain the letters "ppo"; blank only those names
+        text = json.dumps(p).lower().replace("opponent_max_hp", "x").replace("opponent_hp", "x")
         assert p["rival"] == "Rival"
         for word in ("baseline", "scripted", "fallback", "placeholder", "idle", "random", "ppo", "policy"):
             assert word not in text, (rival, word)

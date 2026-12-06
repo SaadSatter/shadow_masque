@@ -155,7 +155,8 @@ def test_ai_room_messages_carry_only_the_owners_payload():
             await r.ticks(10)
             msgs = [hello] + await drain(wa)
             assert set(hello) == {"type", "seat", "token", "rival", "code"}
-            wire = json.dumps(msgs[1:]).lower()
+            # PT-3 (#227): the two approved hud keys contain "ppo"; blank only those names
+            wire = json.dumps(msgs[1:]).lower().replace("opponent_max_hp", "x").replace("opponent_hp", "x")
             for w in ("seed", "token", hello["token"].lower(), '"code"', "ppo", "fallback", "weights"):
                 assert w not in wire, w
             assert {m["type"] for m in msgs[1:]} <= {"state", "status"}

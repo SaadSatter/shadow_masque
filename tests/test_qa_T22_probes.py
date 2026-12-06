@@ -469,7 +469,8 @@ def test_ai_room_wire_traffic_has_no_hidden_field_and_junk_client_messages_are_i
                 assert not (set(walk(m)) & FORBIDDEN), m
                 if m["type"] == "state":
                     assert m["rival"] == AI_LABEL and m["seat"] == "A"
-            wire = json.dumps(msgs).lower()
+            # PT-3 (#227): the two approved hud keys contain "ppo"; blank only those names
+            wire = json.dumps(msgs).lower().replace("opponent_max_hp", "x").replace("opponent_hp", "x")
             for word in ("ppo", "sha256", "weights", "fallback", '"seed"'):
                 leaked = word in wire                    # (a bool: never print the whole wire)
                 assert not leaked, word

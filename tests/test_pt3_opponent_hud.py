@@ -58,6 +58,7 @@ def test_never_in_seat_view_and_ai_observation_is_unchanged():
     assert roundtrip(obs) == p["seat_view"]
     legal = tuple(g.episode.legal_actions("A"))
     ep2 = arena_episode(3)                       # same seed, no HUD ever built
+    ep2.tick()
     assert ep2.observe("A") == obs
     assert Encoder().encode(obs, legal) == Encoder().encode(ep2.observe("A"), legal)
     # The AI seat is shown the same observation whether or not the human's page exists.
@@ -75,7 +76,7 @@ def test_value_depends_on_hearts_only_not_on_place_disguise_or_sight():
         assert h1[k] == h2[k]
     # the draw-list rectangles of the opponent hearts are identical too
     def opp(draws):
-        return [x for x in draws if x["layer"] == draw_list.L["hud"] and x["color"] in draw_list.OPP_COLOURS]
+        return [x for x in draws if x["layer"] == draw_list.L["hud"] and x.get("color") in draw_list.OPP_COLOURS]
     a = make(ep=arena_episode(5)).tick()["draw"]
     b = make(ep=ep2).tick()["draw"]
     assert opp(a) and opp(a) == opp(b)
@@ -85,9 +86,9 @@ def test_hearts_are_fixed_at_the_bottom_and_distinct_from_the_players():
     g = make()
     g.episode._duel.rivals["B"].kid.hp = 2
     draws = g.tick()["draw"]
-    own = [x for x in draws if x["layer"] == draw_list.L["hud"] and x["color"] == draw_list.HEART_HEX]
-    opp = [x for x in draws if x["color"] == draw_list.OPP_HEART_HEX]
-    opp_dark = [x for x in draws if x["color"] == draw_list.OPP_HEART_DK_HEX]
+    own = [x for x in draws if x["layer"] == draw_list.L["hud"] and x.get("color") == draw_list.HEART_HEX]
+    opp = [x for x in draws if x.get("color") == draw_list.OPP_HEART_HEX]
+    opp_dark = [x for x in draws if x.get("color") == draw_list.OPP_HEART_DK_HEX]
     assert own and opp and opp_dark                   # 2 full + 1 empty heart
     assert all(x["layer"] == draw_list.L["hud"] for x in opp + opp_dark)
     assert all(x["rect"][1] >= draw_list.ROOM_H for x in opp + opp_dark)     # in the HUD strip
