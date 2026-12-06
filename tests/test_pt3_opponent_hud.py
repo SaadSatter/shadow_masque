@@ -30,12 +30,12 @@ def roundtrip(x):
     return json.loads(json.dumps(x))
 
 
-def test_episode_has_a_read_only_hearts_accessor_for_display_layers():
+def test_display_layer_reads_hearts_without_changing_anything():
     ep = arena_episode(1)
-    assert ep.hearts("B") == {"hp": ep._duel.rivals["B"].kid.hp,
+    assert draw_list.episode_hearts(ep, "B") == {"hp": ep._duel.rivals["B"].kid.hp,
                               "max_hp": ep._duel.rivals["B"].kid.max_hp}
     before = json.dumps(ep.observe("A"), sort_keys=True)
-    ep.hearts("A")
+    draw_list.episode_hearts(ep, "A")
     assert json.dumps(ep.observe("A"), sort_keys=True) == before
 
 
@@ -95,7 +95,7 @@ def test_hearts_are_fixed_at_the_bottom_and_distinct_from_the_players():
     assert min(x["rect"][0] for x in opp + opp_dark) > draw_list.SCREEN_W // 2   # right side
     assert max(x["rect"][0] + x["rect"][2] for x in opp + opp_dark) <= draw_list.SCREEN_W
     assert draw_list.OPP_HEART_HEX != draw_list.HEART_HEX
-    assert "opponent" in g.tick()["hud"]["text"]
+    assert "rival hearts" in g.tick()["hud"]["text"]
     # follow-camera shifting never moves them: FIXED_LAYERS holds the hud layer
     assert "hud" in draw_list.FIXED_LAYERS
 
@@ -160,4 +160,4 @@ def test_desktop_renderer_draws_the_opponent_hearts():
 def test_play_py_versus_panel_draws_them():
     from pathlib import Path
     src = (Path(__file__).resolve().parents[1] / "play.py").read_text()
-    assert "draw_opponent_hearts" in src and "ep.hearts(" in src
+    assert "draw_opponent_hearts" in src and "episode_hearts(" in src

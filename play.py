@@ -205,6 +205,7 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
+    from render import draw_list
     from render.draw_list import FollowCamera
 
     ep = arena_episode(args.seed)
@@ -366,7 +367,7 @@ def versus_main(args, rival=None) -> int:
             renderer.draw_hud(panel, obs)
             # PT-3 (#226, #227): the other rival's hearts, display only.
             other_seat = "B" if seat == "A" else "A"
-            h = ep.hearts(other_seat)
+            h = draw_list.episode_hearts(ep, other_seat)
             renderer.draw_opponent_hearts(panel, h["hp"], h["max_hp"])
             x = i * (panel_w + gap)
             window.blit(pygame.transform.scale(panel, (panel_w, panel_h)), (x, 0))

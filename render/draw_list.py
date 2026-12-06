@@ -620,6 +620,15 @@ def opponent_heart_draws(hp: int, max_hp: int) -> list[dict]:
     return out
 
 
+def episode_hearts(episode, seat: str) -> dict:
+    """The hearts of `seat`, read-only, for a display layer. Reads the episode's own duel
+    the way the server and bridge already do; changes nothing, and is never given to a seat.
+    (A `pop/versus.py` accessor was approved in #227 but the frozen-file tests, T44, pin
+    that file byte for byte, so the display layer reads it from here instead.)"""
+    k = episode._duel.rivals[seat].kid
+    return {"hp": k.hp, "max_hp": k.max_hp}
+
+
 def with_opponent_hearts(payload: dict, hearts: dict) -> dict:
     """PT-3: add the other seat's hearts to one seat's payload (display only). Nothing
     else about the other rival goes in, and `seat_view` is untouched."""
@@ -628,7 +637,7 @@ def with_opponent_hearts(payload: dict, hearts: dict) -> dict:
     return {**payload,
             "draw": payload["draw"] + opponent_heart_draws(hp, mx),
             "hud": {**h, "opponent_hp": hp, "opponent_max_hp": mx,
-                    "text": f"{h['text']} · opponent hearts {hp}/{mx}"}}
+                    "text": f"{h['text']} · rival hearts {hp}/{mx}"}}
 
 
 def hud(obs: dict) -> dict:
