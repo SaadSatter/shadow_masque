@@ -62,7 +62,7 @@ Tests: `tests/test_rl_encoder.py`, `tests/test_rl_policy.py`,
 
 ## What the rival sees
 
-**Disclosure (PT-1R, #242).** The evidence below holds for the AI's observation (10 x 3 window, figures within 4 columns and 1 row). A human playing against it sees the whole 11 x 3 camera viewport, one column more than the policy, so human-versus-TR-2 games are an asymmetric matchup and are not pooled with mutual-sight or H7 results.
+**Disclosure (PT-1R, #242).** The evidence below holds for the AI's observation (10 x 3 window, figures within 4 columns and 1 row). A human playing against it sees the whole 11 x 3 camera viewport and figures up to 5 columns either side, while TR-2 sees figures only up to 4 columns and 1 row (R-V43), one column less, so human-versus-TR-2 games are an asymmetric matchup and are not pooled with mutual-sight or H7 results. Between two humans, camera clamping at the world's left and right edges makes some sightings one-way: 916 of 5,196 ordered "A sees B" pairs over the 168 non-wall cells (17.6%). That is an enumeration of cell pairs, not an observed gameplay frequency. Sources: decisions #240 to #245; `orchestration/reports/PT-1R-eval.md`.
 
 The encoder (`Encoder`) turns **one seat's observation** into 251 floats. It
 keeps its own history (below). It reads only: room tiles, edges, `me`,
