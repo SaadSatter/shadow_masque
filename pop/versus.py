@@ -1082,6 +1082,18 @@ class Duel:
     def _facing(body) -> int:
         return body.kid.facing if isinstance(body, Rival) else body.facing
 
+    # First move frame (1-based) of a flip on which a rival's lunge passes under it (#228, #229).
+    FLIP_CLEAR_FROM = 7
+
+    def _flier_clears_lunge(self, att, other) -> bool:
+        """A rival's lunge misses the other rival while that rival's flip is in flight from
+        move frame 7 (standing and running flips alike; a running flip counts its run-up).
+        Take-off frames, the run-up, an unresolved lunge that outlasts the flight, and every
+        guard stab are unchanged: no unconditional invulnerability (R-V22, design)."""
+        return (isinstance(att, Rival) and isinstance(other, Rival)
+                and self.airborne_jump(other.seat)
+                and self._move_frame[other.seat] >= self.FLIP_CLEAR_FROM)
+
     def _contacts(self) -> None:
         """Every attack's effect this frame, decided on the frame's end state for
         every attacker first, then applied (no seat-order advantage). Rivals and
@@ -1108,6 +1120,8 @@ class Duel:
                     effects.append(("hit", att, other))              # R-V12
                 elif other.armed and facing_me and other.stance == a["height"]:
                     effects.append(("block", att, other))            # R-V05
+                elif self._flier_clears_lunge(att, other):
+                    pass                                             # R-V22 (Saad #228, #229)
                 else:
                     effects.append(("hit", att, other))              # R-V06
             elif a["kind"] == "kick" and a["phase"] == "active":
