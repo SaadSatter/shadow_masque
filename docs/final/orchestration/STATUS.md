@@ -382,3 +382,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1 Gate 3 FAIL (1 full-suite failure: online page draw.js source pin). PT-1-c1 to Bug Fix.
 - #238: PRs #60 and #59 merged into experiment/scroll (heads verified = reviewed e60a286, 4237df5). PT-1-INT running.
 - PR #61 merged; experiment/scroll b3f84ac = second playable candidate (TR-2 sha 254690a8…, consolidated suite 3739/35/11). RC2-SMOKE dispatched (#239).
+- RC2-SMOKE (238f891): headless Chromium: hearts, 0.45 shading, jump-over all observed together; exit-jump drawn ~1 frame before vanishing (consequence of #231 cut-off; Saad to judge). Second playtest worktree ../sm-play-tr2-pt at b3f84ac; original ../sm-play-tr2 untouched.
