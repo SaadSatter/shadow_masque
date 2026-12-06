@@ -23,6 +23,8 @@ FILES = ("tuning", "tuning_ledge", "validation_b")
 STUCK = [("tuning", "F5", "F5-c", "A", "standin"), ("tuning_ledge", "F5L", "F5La", "A", "standin"),
          ("tuning_ledge", "F5L", "F5La", "A", "b4"), ("validation_b", "V7", "V7-5", "A", "b4"),
          ("validation_b", "V7", "V7-7", "B", "b4")]
+# pop/versus.py re-pinned to the post-fix file: R-V22a (airborne-lunge rule, decision #228), commit f1b3c13.
+VERSUS_REPIN = "f1b3c13"
 UNTOUCHED = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
              "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
              "pop/interface.py", "pop/versus_runner.py")
@@ -125,7 +127,7 @@ def test_module_has_no_hidden_imports():
 
 @pytest.mark.parametrize("path", UNTOUCHED)
 def test_untouched_files_equal_the_base_commit(path):
-    old = subprocess.run(("git", "show", f"{BASE}:{path}"), cwd=ROOT, capture_output=True)
+    old = subprocess.run(("git", "show", f"{VERSUS_REPIN if path == 'pop/versus.py' else BASE}:{path}"), cwd=ROOT, capture_output=True)
     if old.returncode:
         pytest.skip("base commit not in this clone")
     assert (ROOT / path).read_bytes() == old.stdout

@@ -18,6 +18,8 @@ from tests.test_t44_support import episode, run, start
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "07a141e"
+# pop/versus.py re-pinned to the post-fix file: R-V22a (airborne-lunge rule, decision #228), commit f1b3c13.
+VERSUS_REPIN = "f1b3c13"
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")
@@ -30,7 +32,7 @@ def _git(*a) -> bytes | None:
 
 @pytest.mark.parametrize("path", FROZEN)
 def test_frozen_files_equal_the_base_commit_byte_for_byte(path):
-    old = _git("show", f"{BASE}:{path}")
+    old = _git("show", f"{VERSUS_REPIN if path == 'pop/versus.py' else BASE}:{path}")
     if old is None:
         pytest.skip("base commit not in this clone")
     assert (ROOT / path).read_bytes() == old
