@@ -332,7 +332,7 @@ def versus_main(args, rival=None) -> int:
             legal = ep.legal_actions(seat)
             mine = ep.observe(seat)["me"]
             act = versus_input(held, shift, armed=mine["armed"], running=running_dir(mine))
-            act = kick_latch.apply(seat, act, legal, held)    # attack in the air: dive kick (PT-DK, #255)
+            act = kick_latch.apply(seat, act, legal, held)    # kick_latch.apply wraps air_attack(act, legal): dive kick (PT-DK, #255)
             if act and act in legal:
                 ep.step(seat, act)
             else:
