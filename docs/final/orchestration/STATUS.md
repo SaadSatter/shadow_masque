@@ -391,3 +391,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-1R Gate 3 PASS; RC3 worktree ../sm-play-rc3 at cb15ff2; PR open unmerged (#245/#246). Backlog: PT-1R-A2 edge strip (nonblocking).
 - #247: PR #62 merged (PT-1R, gameplay-accepted). experiment/scroll 4568dbf. RC3 reference = cb15ff2.
 - PT-RR (rules-reviewer) committed verbatim as reports/PT-RR-rules-reviewer.md. Orchestrator check: pop/versus.py differs main→4568dbf (+145/−55), so its versus.py line numbers are main's; engine.py and mechanics.py identical. QA reports will carry scroll locators.
+- PT-5 QA (6938f37): engine defect reproduced — moves validated only at planning; flips/runs cross a gate that slams after planning (F1/F2 major, F3 minor); rendering faithful; PT-2 unaffected. Bug Fix held pending Saad's gate-crossing rule. PT-7-TL dispatched.
