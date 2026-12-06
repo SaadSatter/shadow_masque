@@ -214,6 +214,8 @@ standing rival is not fetched until the rival moves or is swept.
 
 ## `baseline-lurk` and the WAIT-only seat: training and evaluation references (task TR-2-I, #210, #211)
 
+> **Measured under the previous combat rule (before R-V22a, #228).** Every TR-1 and TR-2 development number, threshold and result quoted in this document was produced before the airborne-lunge rule R-V22a (#228, #229). Historical text and numbers are unchanged; see `docs/final/PT2_IMPACT.md`.
+
 Two scripted seats in `agents/lurk_baseline.py`, both labelled `kind: scripted`. Neither is a baseline in the
 sense of the headline comparisons, neither is a strength claim, and neither is offered in `agents.modes`, the
 server or the web build. Baseline-4 (`agents/versus_baseline.py`) is not edited: a test pins its outcome hashes

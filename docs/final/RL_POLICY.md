@@ -1,5 +1,7 @@
 # PPO rival: encoder, trainer, inference (task T07)
 
+> **Measured under the previous combat rule (before R-V22a, #228).** Every TR-1 and TR-2 development number, threshold and result quoted in this document was produced before the airborne-lunge rule R-V22a (#228, #229). Historical text and numbers are unchanged; see `docs/final/PT2_IMPACT.md`.
+
 Status: **built, tested, and the full run finished (run 1, decision #51)**; its
 weights are committed as `agents/rl/weights/ppo-run-1.json` (constants
 `SHIPPED_WEIGHTS`, `SHIPPED_SHA256` in `agents/rl/policy.py`) with the evidence in

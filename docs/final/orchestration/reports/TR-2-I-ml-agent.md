@@ -15,6 +15,8 @@ verdict: n/a
 
 # TR-2-I: ml-agent report
 
+> **Measured under the previous combat rule (before R-V22a, #228).** Every number, threshold and result in this document was produced before the airborne-lunge rule R-V22a (#228, #229). Historical text and numbers are unchanged; see `docs/final/PT2_IMPACT.md`.
+
 Status: done. No training, no H7, no held-out file, no weights written, no merge. The TR-1 checkpoint was only read (SHA-256 `a6fac3c8596ffc8031bcb8a313953685cbcd9d5bba3fe4b438e8f2ee4b89eb45` checked at load by the tool).
 
 ## Work completed
