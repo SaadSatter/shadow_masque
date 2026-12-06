@@ -408,3 +408,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #256 PT-DK cycle 3 authorised; PT-DK-fix4 dispatched. PT-7-eval (b658edf) ACCEPT WITH NOTES: 720 games reproduce; effect broad (20/40 greedy starts non-win at 3 hearts); 3 vs 2 hearts not separable by win rate; counter-disarm fix not modelled; Guard.snapshot vars(self) trap; stuck-guard rule unspecified; baseline references and determinism replay to recompute. Consolidated proposal next.
 - Consolidated proposal committed: PROPOSAL-PT-4-7.md (awaiting Saad).
 - PT-DK-fix4 (c2fa34a): DK-5 fixed; DK-6 satisfied by a comment, not a call (flagged to QA4); Bug Fix full suite 3862 passed/34 skipped/12 xfailed. QA4 dispatched.
+- PT-DK-qa4 (91ce497) ACCEPT WITH NOTES: DK-5 met; DK-6 minor — comment satisfies substring test, no executable air_attack call in play.py (new strict xfail); full suite 3863 passed/34 skipped/13 xfailed. Gate 3 waits on Saad's DK-6 choice.
