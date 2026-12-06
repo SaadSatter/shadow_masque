@@ -1,0 +1,2 @@
+# T22-TR2-qa: Gate 1 (qa; #235)
+Branch `gate/T22-TR2-qa` from `task/T22-TR2` cdcc2eb. Consume `reports/T22-TR2-tech-lead.md` @ cdcc2eb. Verify the new file covers every check of the five old T22 tests (map each old assertion to a new one; the TL merged them into two parametrised tests — is anything lost?); 12 seeds; helper skips empty-legal seats like VersusRunner; conftest change is skip-reason text only; old five untouched. Mutation-check non-vacuity (e.g. break WAIT forwarding). Targeted tests. Report `reports/T22-TR2-qa.md`.
