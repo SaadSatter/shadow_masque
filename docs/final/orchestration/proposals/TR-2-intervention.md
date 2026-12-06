@@ -1,5 +1,7 @@
 # TR-2-P: recommended intervention for training iteration 2 (ML Agent proposal; r2)
 
+> **Measured under the previous combat rule (before R-V22a, #228).** Every number, threshold and result in this document was produced before the airborne-lunge rule R-V22a (#228, #229). Historical text and numbers are unchanged; see `docs/final/PT2_IMPACT.md`.
+
 r2 (2026-12-04, task TR-2-I): the lurker, the WAIT-only seat and the criteria tool are implemented on `ml/TR-2-I` (frozen implementation commit 88e9978, section 5.2). Section 6 is rewritten with every threshold numerically final from the TR-1 control measured by the tool (Gate 2 N1 to N3, QA F1 to F3, decision #211): acceptance measures discovery of the rival, decisive outcomes and combat non-regression, not SEARCH frequency. Also changed: 5.1 (code done), 5.2 (command, freeze, runtime), 9 item 5 (F1 corrected), 12. Sections 1 to 4 and 7 to 11 are otherwise as r1. Still nothing is authorised: no training, no H7, no shipped change.
 
 r1 (2026-12-04): revised from 9dfa68c to apply Gate 2 conditions E1 to E7 (`reports/TR-2-P-eval.md@137868c`) and QA notes N1 to N4 (`reports/TR-2-P-qa.md@1a99099`). Changed: 1 and 5 (N3 wording), 5.2 (cost, self-play-only control option), 6.1 to 6.5 (rewritten), 7 (risk 1, new risk), 8, 9, and new sections 10 (rollback), 11 (how to read a result), 12 (14-item readiness table). Sections 2 to 4 are unchanged. All thresholds remain post-hoc proposals for Saad.
