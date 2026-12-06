@@ -25,4 +25,5 @@ No other test edited; no engine change.
 
 ## Full suite
 Command: `uv run --extra play --extra train --extra online pytest -q` (run once).
-RESULT_LINE
+Result on the uncommitted tree: `3 failed, 3579 passed, 35 skipped, 7 xfailed, 10 warnings in 883.29s (0:14:43)`.
+The 3 failures (tests/test_eval_suite.py::test_a_real_heldout_run_is_claimed_once_per_frozen_policy and two in tests/test_qa_T08_probes.py ledger tests) exit 2 with "a real held-out run needs a clean tree (decision #64)": an artifact of my uncommitted edits, not of the repair. After committing, the same tests plus the six originally failing ones and their files (test_eval_suite, test_qa_T08_probes, test_eval_registry, test_gate_w3_eval_T07_probes, test_t44_qa, test_t44c1_qa, test_t44_evidence) gave `107 passed, 1 skipped, 1 xfailed, 1 warning in 41.12s`. The full suite was not re-run on the clean tree; Gate 3 should run it once more.
