@@ -7,7 +7,7 @@
 (function () {
   const TICKS_PER_SECOND = 12;
   const MAX_CATCH_UP = 3;
-  const PANEL_W = 320;
+  const PANEL_W = 352;
   const PANEL_H = 200;
   const GAP = 4;
   const ZOOM = 3;

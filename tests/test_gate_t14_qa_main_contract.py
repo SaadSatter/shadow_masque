@@ -116,8 +116,8 @@ function run(label, search, payloads) {
     if (r.calls.ticks < 20) fail(`${label}: clock ran ${r.calls.ticks} ticks in 40 updates`);
     if (!r.els.hud.textContent.includes("hearts")) fail(`${label}: hud text ${r.els.hud.textContent}`);
     const w = r.cfg.width, h = r.cfg.height;
-    if (label === "ai" && (w !== 320 || h !== 200)) fail(`${label}: canvas ${w}x${h}`);
-    if (label === "local" && w !== 644) fail(`${label}: canvas width ${w}`);
+    if (label === "ai" && (w !== 352 || h !== 200)) fail(`${label}: canvas ${w}x${h}`);
+    if (label === "local" && w !== 708) fail(`${label}: canvas width ${w}`);
     if (label === "local" && !r.els.label.textContent.includes("Local test mode")) fail("local label missing");
     const last = r.calls.last;
     if (label === "ai" && r.els.rival.textContent !== last.rival) fail("rival label is not the payload's");

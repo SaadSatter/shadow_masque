@@ -206,8 +206,8 @@ def versus_main(args, rival=None) -> int:
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
     from render import draw_list
-    from render.anim import COL_W
-    from render.draw_list import UNSEEN_ALPHA, FollowCamera, unseen_columns
+    from render.draw_list import FollowCamera
+    from pop.display_view import display_observation
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -217,11 +217,17 @@ def versus_main(args, rival=None) -> int:
     rec = (new_recorder(args, ep, shown_seats, getattr(args, "mode", None) or "human")
            if args.playtest else None)
     pygame.init()
-    scale = max(1, args.scale)
+    n_panels = len(shown_seats)
+    if args.scale is None:
+        # PT-1R (#242): two 352 px panels are 2,124 px wide at scale 3, wider than many
+        # desktops: pick the largest whole scale that fits. --scale overrides.
+        from render.layout import fit_scale
+        scale = fit_scale(n_panels, pygame.display.Info().current_w)
+    else:
+        scale = max(1, args.scale)
     gap = 4 * scale
     panel_w, panel_h = draw.SCREEN_W * scale, draw.SCREEN_H * scale
     info_h = 22 * scale // 3
-    n_panels = len(shown_seats)
     window = pygame.display.set_mode((n_panels * panel_w + (n_panels - 1) * gap, panel_h + info_h))
     pygame.display.set_caption("Shadow Masque: " + (
         f"you vs {rival.mode_label}" if rival is not None else "local versus test"))
@@ -251,15 +257,13 @@ def versus_main(args, rival=None) -> int:
     # (none under --placeholder: then the pose alone, as draw_actor does).
     sprite_meta = renderer.dungeon.meta if renderer.dungeon else None
 
-    def draw_guard(s, view, room="", cache=None, key=None, sight=None):
+    def draw_guard(s, view, room="", cache=None, key=None):
         """Anything observed as a guard: guard looks from guard_sprite; any other
         move (run, jump, climb, hang) with the rival's clips on the guard strips."""
         if renderer.dungeon:
             spr = versus_view.guard_sprite(view, guard_counts)
             if spr is None:
-                p = versus_view.pose(view, room, cache, key, sight)
-                if p is None:
-                    return                      # a flight cut off at the sight edge
+                p = versus_view.pose(view, room, cache, key)
                 renderer.dungeon.draw_kid(s, p, who="guard")
                 return
             renderer.dungeon.blit_actor(s, "guard", spr.strip, spr.index, spr.x, spr.y, spr.facing)
@@ -268,15 +272,13 @@ def versus_main(args, rival=None) -> int:
             x, y = stand_point(view["row"], view["col"])
             pygame.draw.rect(s, (90, 110, 70), (x - 4, y - 30, 9, 30))
 
-    def draw_actor(s, view, room, seat_colour, cache_key, cache, sight=None):
+    def draw_actor(s, view, room, seat_colour, cache_key, cache):
         spr = versus_view.sprite(view, counts) if renderer.dungeon else None
         if spr is not None:
             renderer.dungeon.blit_actor(s, "rival", spr.strip, spr.index, spr.x, spr.y,
                                         spr.facing, seat_colour)
             return
-        p = versus_view.pose(view, room, cache, cache_key, sight)
-        if p is None:
-            return                              # a flight cut off at the sight edge
+        p = versus_view.pose(view, room, cache, cache_key)
         if renderer.dungeon:
             renderer.dungeon.draw_kid(s, p, seat_colour)
         else:
@@ -346,21 +348,18 @@ def versus_main(args, rival=None) -> int:
 
         window.fill((0, 0, 0))
         for i, seat in enumerate(shown_seats):
-            obs = ep.observe(seat)
+            # PT-1R (#242): the human screen is the whole camera viewport (11 x 3), built
+            # beside observe() (display only). Input, legal actions and the AI read observe().
+            obs = display_observation(ep._duel, seat)
             scene = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
             renderer.draw_room(scene, obs, tick)
-            for k in unseen_columns(obs):          # PT-1-fix (#228 O4): beyond figure sight
-                band = pygame.Surface((COL_W, draw.ROOM_H), pygame.SRCALPHA)
-                band.fill((0, 0, 0, round(255 * UNSEEN_ALPHA)))
-                scene.blit(band, (k * COL_W, 0))
             draw_swords(scene, obs["swords"])
-            sight = versus_view.sight_edges(obs)    # PT-1-fix (#228 O1): exit flights travel on
             for j, fig in enumerate(obs["figures"]):
                 if fig["kind"] == "rival":
                     draw_actor(scene, fig, obs["room"], colours[other[seat]], ("fig", j),
-                               caches[seat], sight)
+                               caches[seat])
                 else:
-                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j), sight)
+                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j))
             if obs["me"]["disguised"]:
                 draw_guard(scene, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
             else:
@@ -428,7 +427,7 @@ def mode_main(ap, args) -> int:
     if args.menu:
         from render import draw, menu
         pygame.init()
-        scale = max(1, args.scale)
+        scale = max(1, args.scale or 3)
         window = pygame.display.set_mode((draw.SCREEN_W * scale, draw.SCREEN_H * scale))
         pygame.display.set_caption("Shadow Masque")
         scripted = [k for k in args.menu_keys.split(",") if k] if args.menu_keys else None
@@ -621,7 +620,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--menu-keys", default="", help=argparse.SUPPRESS)   # scripted menu keys for checks
     ap.add_argument("--art", choices=("original", "generated", "placeholder"),
                     help="art to draw (default: original if bundled, else generated)")
-    ap.add_argument("--scale", type=int, default=3)
+    ap.add_argument("--scale", type=int, default=None,
+                    help="whole-number zoom (default: 3, or the largest that fits the desktop "
+                         "for the split-screen versus game)")
     ap.add_argument("--speed", type=float, default=1.0, help="animation speed multiplier")
     ap.add_argument("--watch", choices=("baseline", "model-history", "model-obs-only"))
     ap.add_argument("--live", action="store_true", help="allow paid model calls in --watch")
@@ -707,7 +708,7 @@ def main(argv: list[str] | None = None) -> int:
         title = f"play {args.situation}"
 
     pygame.init()
-    scale = max(1, args.scale)
+    scale = max(1, args.scale or 3)
     info_h = 22 * scale // 3 * 2
     window = pygame.display.set_mode((draw.SCREEN_W * scale, draw.SCREEN_H * scale + info_h))
     pygame.display.set_caption(f"Prince of Persia L1 reconstruction: {title}")

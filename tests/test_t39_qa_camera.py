@@ -12,6 +12,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 import pytest
 
+from pop.display_view import display_observation   # PT-1R: draws come from the human viewport
 from render import draw_list as D
 from render.anim import COL_W, ROOM_H, ROOM_W, ROW_H
 from web import bridge
@@ -50,7 +51,7 @@ def run(game, script, seat="A"):
         for _ in range(n):
             p = game.tick()
             pay = p["seats"][seat] if "seats" in p else p
-            obs = pay["seat_view"]
+            obs = display_observation(game.episode._duel, seat)   # PT-1R (#242)
             other = "B" if seat == "A" else "A"
             raw = D.seat_draws(obs, D.COLOURS[seat], D.COLOURS[other], game.display_tick, game.art,
                                {})          # unshifted, unclipped window draws
@@ -159,7 +160,7 @@ def test_no_figure_sword_or_trap_beyond_the_observation():
         pay = rec["pay"]
         n_fig = sum(1 for d in pay["draw"] if d["layer"] == LAYER_FIG)
         n_sw = sum(1 for d in pay["draw"] if d["layer"] == LAYER_SWORD)
-        obs = pay["seat_view"]
+        obs = rec["obs"]                 # PT-1R: the display observation the draws come from
         if not obs["figures"]:
             assert n_fig == 0
         if not obs["swords"]:

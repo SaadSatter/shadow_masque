@@ -93,37 +93,11 @@ def sprite(view: dict, counts: dict[str, int]) -> Sprite | None:
     return None
 
 
-SIGHT_COLS = 4          # R-V43 / #155: figure sight, columns either way of the observer's own
-FLIP_SPAN = {P.RUN_JUMP_FLIGHT: P.RUN_JUMP_SPAN + 1, P.JUMP: P.JUMP_SPAN}   # cells a flip crosses
-
-
-def sight_edges(obs: dict) -> tuple[float, float]:
-    """The first and last window columns where this seat may see a figure (R-V43), from
-    its own column in its own observation: drawing only, it adds no information."""
-    c = obs["me"]["col"]
-    return (c - SIGHT_COLS, c + SIGHT_COLS)
-
-
-def _exit_target(view: dict, m: dict, sight: tuple[float, float] | None) -> int | None:
-    """PT-1-fix (#228, O1): a flip that leaves figure sight has no `motion.to` (R-V43 hides
-    it). Draw it carrying on the way it faces for the cells such a flip crosses (its
-    frames name which jump it is), so it visibly leaves instead of hopping in place.
-    None when not applicable (no sight edges given, or the span is unknown)."""
-    if sight is None or m["effect"] != "flipped" or m["to"] is not None:
-        return None
-    span = FLIP_SPAN.get(m["frames"])
-    if span is None:
-        return None
-    return view["col"] + span * (1 if view["facing"] == "right" else -1)
-
-
-def pose(view: dict, room: str, cache: dict | None = None, key: object = None,
-         sight: tuple[float, float] | None = None) -> Pose | None:
+def pose(view: dict, room: str, cache: dict | None = None, key: object = None) -> Pose:
     """This frame's pose for `view` (obs["me"] or one of obs["figures"]).
-    cache/key: optional memo so a move's clip is built once. sight: the observer's
-    figure-sight edges (`sight_edges`); with it, a flip leaving sight is drawn travelling
-    on and is cut off at the far side of the last sight column, as the picture's own edge
-    cuts it (None then: draw nothing). Only an extrapolated flip is ever cut."""
+    cache/key: optional memo so a move's clip is built once. PT-1R: a move that ends off
+    screen has its `to` in the display observation, so it is drawn along its whole arc and
+    the picture's own edge clips it (no extrapolation, no sight cut-off)."""
     m = view.get("motion")
     if not m or m["frames"] <= 0 or m["effect"] in COMBAT_STRIPS or m["effect"] == "sheathed":
         return idle_pose(_kid(view))
@@ -133,14 +107,11 @@ def pose(view: dict, room: str, cache: dict | None = None, key: object = None,
         after["row"], after["col"] = m["to"]
     elif m["effect"] == "moved":                       # leaving the room: run off the edge
         after["col"] = view["col"] + (1 if view["facing"] == "right" else -1)
-    far = _exit_target(view, m, sight)
-    if far is not None:
-        after["col"] = far
     after["posture"] = m["to_posture"] if m["to_posture"] != "won" else "standing"
     after["facing"] = m["to_facing"]
     action = action_for(m, view["posture"], view["facing"])
     sig = (key, view["row"], view["col"], view["facing"], view["posture"],
-           m["effect"], m["frames"], tuple(m["to"] or ()), m["to_facing"], far)
+           m["effect"], m["frames"], tuple(m["to"] or ()), m["to_facing"])
     poses = cache.get(sig) if cache is not None else None
     if poses is None:
         # A running jump's flight leaves the floor at once (pop/engine.py: depart 0),
@@ -158,11 +129,6 @@ def pose(view: dict, room: str, cache: dict | None = None, key: object = None,
             cache.clear() if len(cache) > 64 else None
             cache[sig] = poses
     p = poses[max(0, min(len(poses), m["frame"]) - 1)]
-    if far is not None:             # never drawn past the last column the seat may see
-        if far > view["col"] and p.x >= (sight[1] + 1) * COL_W:
-            return None
-        if far < view["col"] and p.x < sight[0] * COL_W:
-            return None
     return p
 
 

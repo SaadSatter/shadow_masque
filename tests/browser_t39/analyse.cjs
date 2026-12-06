@@ -1,6 +1,6 @@
 // QA T39 helpers: reduce a payload to what the camera checks need. Not collected by pytest.
 "use strict";
-const COL_W = 32, ROOM_W = 320, ROOM_H = 192;
+const COL_W = 32, ROOM_W = 352, ROOM_H = 192;
 const LAYER = { back: 0, walls: 1, props: 2, gates: 3, floor: 4, details: 5, swords: 6, figures: 7, me: 8, meters: 9, hud: 10 };
 const norm = (v, m) => ((v % m) + m) % m;
 function mode(a) { const c = new Map(); let best = null, n = 0; for (const v of a) { const k = (c.get(v) || 0) + 1; c.set(v, k); if (k > n) { n = k; best = v; } } return best; }

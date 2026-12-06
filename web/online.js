@@ -7,7 +7,7 @@
 "use strict";
 
 (function () {
-  const PANEL_W = 320;
+  const PANEL_W = 352;
   const PANEL_H = 200;
   const ZOOM = 3;
   const RETRY_MS = 1000;

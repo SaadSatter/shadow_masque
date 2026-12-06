@@ -20,6 +20,12 @@ implemented, with its failing test written first.
 > flight) on that branch. The row ids and the rule-map rows
 > (`docs/RULE_SOURCE_MAP.md`, R-V37 to R-V44) are the live record. The text
 > below stays true for `main`.
+>
+> **Human screen (PT-1R, #240 to #242).** The 10 x 3 window and the 4-column,
+> 1-row figure rule describe `observe(seat)`: what the AI seat and the wire's
+> `seat_view` carry. A human's screen is drawn from `display_observation`
+> (`pop/display_view.py`, display only): 11 x 3 cells, 5 columns either side,
+> every figure on screen. It differs from what the AI observes (R-V48).
 
 ## 1. Decisions in force
 
