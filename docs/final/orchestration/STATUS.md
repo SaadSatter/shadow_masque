@@ -392,3 +392,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #247: PR #62 merged (PT-1R, gameplay-accepted). experiment/scroll 4568dbf. RC3 reference = cb15ff2.
 - PT-RR (rules-reviewer) committed verbatim as reports/PT-RR-rules-reviewer.md. Orchestrator check: pop/versus.py differs main→4568dbf (+145/−55), so its versus.py line numbers are main's; engine.py and mechanics.py identical. QA reports will carry scroll locators.
 - PT-5 QA (6938f37): engine defect reproduced — moves validated only at planning; flips/runs cross a gate that slams after planning (F1/F2 major, F3 minor); rendering faithful; PT-2 unaffected. Bug Fix held pending Saad's gate-crossing rule. PT-7-TL dispatched.
+- PT-4 QA (5e40037) ACCEPT WITH NOTES: no engine defect; sword stops at room edge (R-V08) which looks wrong on the continuous viewport (F1); flight visible only ~2 ticks (F2). TR-2 never throws. Saad: keep / cross linked rooms / render-only.
