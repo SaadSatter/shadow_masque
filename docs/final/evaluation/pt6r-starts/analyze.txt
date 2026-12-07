@@ -1,0 +1,78 @@
+==========================================================================================
+tr2_p11lA.json 60 games
+  W/D/L {'loss': 42, 'win': 18}
+  by opp {'b4': {'loss': 15, 'win': 5}, 'dis': {'loss': 12, 'win': 8}, 'wpn': {'loss': 15, 'win': 5}}
+  spike deaths (result, role, route, cell): {('loss', 'subj', 'push', (5, 2, 3)): 42, ('win', 'opp', 'push', (5, 2, 3)): 6}
+  fatal events (result, victim, cause, victim cell, push dir):
+     30 ('loss', 'subj', 'guard stab', (5, 2, 2), 1)
+     12 ('loss', 'subj', 'rival hit', (5, 2, 2), 1)
+     4 ('win', 'opp', 'rival hit', (5, 2, 2), 1)
+     2 ('win', 'opp', 'guard stab', (5, 2, 2), 1)
+  loss frames: mean 143 min 126 max 273
+  win frames: mean 649
+  subject room sequence in losses: {(1, 2, 6, 5): 42}
+  subject room sequence in wins: {(1, 2, 6, 5): 8, (1, 2, 6, 5, 3, 2, 3, 5, 6, 5): 4, (1, 2, 6, 5, 6): 2, (1, 2, 6, 5, 3, 2, 3, 5, 6, 5, 3, 2, 6, 4, 6, 4, 6): 1, (1, 2, 6, 5, 3, 2, 3, 5, 6, 5, 3, 2, 6, 2, 3, 2, 6, 2, 3, 5, 6, 5): 1}
+==========================================================================================
+tr2_p11lB.json 60 games
+  W/D/L {'loss': 44, 'win': 16}
+  by opp {'b4': {'loss': 17, 'win': 3}, 'dis': {'loss': 10, 'win': 10}, 'wpn': {'loss': 17, 'win': 3}}
+  spike deaths (result, role, route, cell): {('loss', 'subj', 'push', (5, 2, 3)): 44, ('win', 'opp', 'push', (5, 2, 3)): 2}
+  fatal events (result, victim, cause, victim cell, push dir):
+     34 ('loss', 'subj', 'guard stab', (5, 2, 2), 1)
+     10 ('loss', 'subj', 'rival hit', (5, 2, 2), 1)
+     2 ('win', 'opp', 'guard stab', (5, 2, 2), 1)
+  loss frames: mean 139 min 126 max 273
+  win frames: mean 638
+  subject room sequence in losses: {(1, 2, 6, 5): 44}
+  subject room sequence in wins: {(1, 2, 6, 5): 12, (1, 2, 6, 2, 6, 5, 3, 5, 6, 5, 3, 5): 2, (1, 2, 6, 5, 6, 5): 1, (1, 2, 6, 2, 6, 5, 3, 2, 3, 5, 6, 5, 6): 1}
+==========================================================================================
+tr2_v75B.json 60 games
+  W/D/L {'loss': 48, 'win': 12}
+  by opp {'b4': {'loss': 16, 'win': 4}, 'dis': {'loss': 16, 'win': 4}, 'wpn': {'loss': 16, 'win': 4}}
+  spike deaths (result, role, route, cell): {('loss', 'subj', 'push', (5, 2, 3)): 48, ('win', 'opp', 'push', (5, 2, 3)): 3}
+  fatal events (result, victim, cause, victim cell, push dir):
+     48 ('loss', 'subj', 'rival hit', (5, 2, 2), 1)
+     3 ('win', 'opp', 'rival hit', (5, 2, 2), 1)
+  loss frames: mean 105 min 105 max 105
+  win frames: mean 558
+  subject room sequence in losses: {(6, 5): 48}
+  subject room sequence in wins: {(6, 5): 9, (6, 5, 6, 5, 3, 5): 2, (6, 5, 6, 5): 1}
+==========================================================================================
+tr1_p11lA.json 60 games
+  W/D/L {'win': 45, 'loss': 2, 'draw': 13}
+  by opp {'b4': {'win': 19, 'loss': 1}, 'dis': {'win': 7, 'draw': 13}, 'wpn': {'win': 19, 'loss': 1}}
+  spike deaths (result, role, route, cell): {('loss', 'subj', 'jump_land', (5, 2, 3)): 2, ('win', 'opp', 'push', (5, 2, 3)): 1}
+  fatal events (result, victim, cause, victim cell, push dir):
+     1 ('win', 'opp', 'rival hit', (5, 2, 2), 1)
+  loss frames: mean 1947 min 1947 max 1947
+  win frames: mean 1330
+  subject room sequence in losses: {(1, 2, 1, 2, 6, 5, 6, 5): 2}
+  subject room sequence in wins: {(1, 2, 1, 2, 6, 5): 13, (1, 2, 6): 8, (1, 2, 6, 5): 4, (1, 2, 1, 2, 6, 2, 6, 5): 2, (1, 2, 1, 2, 6, 2, 1, 2, 6): 2}
+==========================================================================================
+tr1_p11lB.json 60 games
+  W/D/L {'win': 38, 'loss': 8, 'draw': 14}
+  by opp {'b4': {'win': 16, 'loss': 2, 'draw': 2}, 'dis': {'draw': 10, 'win': 6, 'loss': 4}, 'wpn': {'win': 16, 'loss': 2, 'draw': 2}}
+  spike deaths (result, role, route, cell): {('win', 'opp', 'push', (4, 2, 6)): 2, ('loss', 'subj', 'push', (5, 2, 3)): 5, ('win', 'opp', 'push', (5, 2, 3)): 2, ('loss', 'subj', 'push', (4, 2, 6)): 1}
+  fatal events (result, victim, cause, victim cell, push dir):
+     3 ('loss', 'subj', 'rival hit', (5, 2, 2), 1)
+     2 ('win', 'opp', 'recoil(own blocked attack)', (4, 2, 7), -1)
+     2 ('loss', 'subj', 'guard stab', (5, 2, 2), 1)
+     1 ('win', 'opp', 'rival hit', (5, 2, 2), 1)
+     1 ('win', 'opp', 'rival hit', (5, 2, 4), -1)
+     1 ('loss', 'subj', 'guard stab', (4, 2, 7), -1)
+  loss frames: mean 641 min 278 max 1665
+  win frames: mean 1074
+  subject room sequence in losses: {(1, 2, 1, 2, 6, 5): 3, (1, 2, 1, 4, 6, 4, 6, 5): 2, (1, 2, 1, 2, 6, 2, 6, 5): 2, (1, 2, 1, 4, 6, 4): 1}
+  subject room sequence in wins: {(1, 2, 1, 2, 6, 5): 13, (1, 2, 6, 5): 5, (1, 2, 6): 4, (1, 2, 1, 2, 1, 2, 1, 2, 1, 2, 3, 2, 3): 2, (1, 2, 6, 2, 6, 5): 2}
+==========================================================================================
+tr1_v75B.json 60 games
+  W/D/L {'win': 48, 'loss': 12}
+  by opp {'b4': {'win': 16, 'loss': 4}, 'dis': {'win': 16, 'loss': 4}, 'wpn': {'win': 16, 'loss': 4}}
+  spike deaths (result, role, route, cell): {('win', 'opp', 'push', (5, 2, 3)): 18, ('loss', 'subj', 'push', (5, 2, 3)): 9, ('loss', 'subj', 'jump_land', (5, 2, 3)): 3}
+  fatal events (result, victim, cause, victim cell, push dir):
+     18 ('win', 'opp', 'rival hit', (5, 2, 2), 1)
+     9 ('loss', 'subj', 'rival hit', (5, 2, 2), 1)
+  loss frames: mean 260 min 141 max 619
+  win frames: mean 274
+  subject room sequence in losses: {(6, 5): 12}
+  subject room sequence in wins: {(6, 5): 33, (6, 5, 6): 9, (6,): 3, (6, 5, 6, 5): 3}

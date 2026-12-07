@@ -1,0 +1,41 @@
+tr2_p11lA.json who = subj games 42
+   30 ('guard col at landing', (1,))
+   30 ('guard', 'fall(drop)', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   12 ('guard col at landing', (6,))
+   11 ('rival', 'walk', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   1 ('rival', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 4 median 4 max 118
+tr2_p11lB.json who = subj games 44
+   34 ('guard col at landing', (1,))
+   34 ('guard', 'fall(drop)', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   10 ('guard col at landing', (6,))
+   9 ('rival', 'walk', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   1 ('rival', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 4 median 4 max 118
+tr2_v75B.json who = subj games 48
+   48 ('guard col at landing', ())
+   48 ('rival', 'fall(drop)', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 31 median 31 max 31
+tr1_p11lA.json who = subj games 0
+tr1_p11lB.json who = subj games 6
+   3 ('guard col at landing', (6,))
+   3 ('rival', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   2 ('guard col at landing', (1,))
+   2 ('guard', 'fall(drop)', 'pushdir +1', 'victim unarmed', 'victim cell (5, 2, 2)')
+   1 ('guard col at landing', (8,))
+   1 ('guard', 'fall(drop)', 'pushdir -1', 'victim unarmed', 'victim cell (4, 2, 7)')
+   dwell frames at the victim cell before the hit: min 6 median 18 max 118
+tr1_v75B.json who = subj games 9
+   9 ('guard col at landing', ())
+   9 ('rival', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 18 median 18 max 18
+clr_tr2.json who = opp games 68
+   68 ('guard col at landing', (1,))
+   68 ('guard', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 2 median 2 max 2
+tr2_v75a.json who = subj games 6
+   3 ('guard col at landing', (8,))
+   3 ('guard', 'fall(drop)', 'pushdir -1', 'victim armed', 'victim cell (4, 2, 7)')
+   3 ('guard col at landing', (3,))
+   3 ('rival', 'walk', 'pushdir +1', 'victim armed', 'victim cell (5, 2, 2)')
+   dwell frames at the victim cell before the hit: min 9 median 18 max 18

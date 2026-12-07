@@ -1,0 +1,273 @@
+== tr2_p11lA.json
+  p11l/A     vs b4   W 5 D 0 L15 | subj spike-death 15 opp spike-death  2 | distinct outcomes  6 | mean frames 219
+  p11l/A     vs dis  W 8 D 0 L12 | subj spike-death 12 opp spike-death  2 | distinct outcomes 10 | mean frames 443
+  p11l/A     vs wpn  W 5 D 0 L15 | subj spike-death 15 opp spike-death  2 | distinct outcomes  6 | mean frames 222
+  totals: {'p11l/A': {'loss': 42, 'win': 18}}
+== tr2_p11lB.json
+  p11l/B     vs b4   W 3 D 0 L17 | subj spike-death 17 opp spike-death  1 | distinct outcomes  4 | mean frames 254
+  p11l/B     vs dis  W10 D 0 L10 | subj spike-death 10 opp spike-death  0 | distinct outcomes  7 | mean frames 309
+  p11l/B     vs wpn  W 3 D 0 L17 | subj spike-death 17 opp spike-death  1 | distinct outcomes  4 | mean frames 254
+  totals: {'p11l/B': {'loss': 44, 'win': 16}}
+== tr2_v75B.json
+  V7-5/B     vs b4   W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 197
+  V7-5/B     vs dis  W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 197
+  V7-5/B     vs wpn  W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 192
+  totals: {'V7-5/B': {'loss': 48, 'win': 12}}
+== tr1_p11lA.json
+  p11l/A     vs b4   W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 15 | mean frames 1264
+  p11l/A     vs dis  W 7 D13 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  8 | mean frames 2999
+  p11l/A     vs wpn  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 15 | mean frames 1264
+  totals: {'p11l/A': {'win': 45, 'loss': 2, 'draw': 13}}
+== tr1_p11lB.json
+  p11l/B     vs b4   W16 D 2 L 2 | subj spike-death  1 opp spike-death  1 | distinct outcomes 17 | mean frames 1183
+  p11l/B     vs dis  W 6 D10 L 4 | subj spike-death  4 opp spike-death  2 | distinct outcomes 11 | mean frames 2450
+  p11l/B     vs wpn  W16 D 2 L 2 | subj spike-death  1 opp spike-death  1 | distinct outcomes 17 | mean frames 1183
+  totals: {'p11l/B': {'win': 38, 'loss': 8, 'draw': 14}}
+== tr1_v75B.json
+  V7-5/B     vs b4   W16 D 0 L 4 | subj spike-death  4 opp spike-death  6 | distinct outcomes 13 | mean frames 272
+  V7-5/B     vs dis  W16 D 0 L 4 | subj spike-death  4 opp spike-death  6 | distinct outcomes 13 | mean frames 272
+  V7-5/B     vs wpn  W16 D 0 L 4 | subj spike-death  4 opp spike-death  6 | distinct outcomes 13 | mean frames 272
+  totals: {'V7-5/B': {'win': 48, 'loss': 12}}
+== b4_main.json
+  V7-5/B     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs wpn  W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 585
+  p11l/A     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/A     vs dis  W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 663
+  p11l/A     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs dis  W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 663
+  p11l/B     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/B': {'draw': 40, 'loss': 20}, 'p11l/A': {'loss': 60}, 'p11l/B': {'loss': 60}}
+== dis_main.json
+  V7-5/B     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11l/A     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/B': {'draw': 20}, 'p11l/A': {'loss': 20}, 'p11l/B': {'loss': 20}}
+== wpn_main.json
+  V7-5/B     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11l/A     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/B': {'draw': 20}, 'p11l/A': {'loss': 20}, 'p11l/B': {'loss': 20}}
+== tr2_swap.json
+  V7-5/A     vs b4   W16 D 0 L 4 | subj spike-death  1 opp spike-death  0 | distinct outcomes 18 | mean frames 630
+  V7-5/A     vs dis  W16 D 0 L 4 | subj spike-death  1 opp spike-death  0 | distinct outcomes 18 | mean frames 630
+  V7-5/A     vs wpn  W17 D 0 L 3 | subj spike-death  0 opp spike-death  1 | distinct outcomes 18 | mean frames 694
+  p11f/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 254
+  p11f/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 254
+  p11f/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 254
+  p11f/B     vs b4   W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes  4 | mean frames 243
+  p11f/B     vs dis  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes  4 | mean frames 243
+  p11f/B     vs wpn  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes  4 | mean frames 318
+  totals: {'V7-5/A': {'win': 49, 'loss': 11}, 'p11f/A': {'win': 60}, 'p11f/B': {'win': 57, 'loss': 3}}
+== b4_swap.json
+  V7-5/A     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/A     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/A     vs wpn  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11f/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/A': {'draw': 60}, 'p11f/A': {'win': 60}, 'p11f/B': {'win': 60}}
+== tr2_mir.json
+  p11lm/A    vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/A    vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/A    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  totals: {'p11lm/A': {'win': 60}, 'p11lm/B': {'win': 60}}
+== b4_mir.json
+  p11lm/A    vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/A    vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/A    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  p11lm/B    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 36
+  totals: {'p11lm/A': {'win': 60}, 'p11lm/B': {'win': 60}}
+== tr2_v75a.json
+  V7-5a/A    vs b4   W17 D 0 L 3 | subj spike-death  2 opp spike-death  0 | distinct outcomes 18 | mean frames 997
+  V7-5a/A    vs dis  W17 D 0 L 3 | subj spike-death  2 opp spike-death  0 | distinct outcomes 18 | mean frames 996
+  V7-5a/A    vs wpn  W16 D 1 L 3 | subj spike-death  2 opp spike-death  0 | distinct outcomes 18 | mean frames 1252
+  V7-5a/B    vs b4   W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 133
+  V7-5a/B    vs dis  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 133
+  V7-5a/B    vs wpn  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 133
+  V7-5am/A   vs b4   W17 D 2 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes 11 | mean frames 1763
+  V7-5am/A   vs dis  W17 D 2 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes 11 | mean frames 1701
+  V7-5am/A   vs wpn  W17 D 2 L 1 | subj spike-death  0 opp spike-death  1 | distinct outcomes 11 | mean frames 1698
+  V7-5am/B   vs b4   W 3 D 0 L17 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 265
+  V7-5am/B   vs dis  W 3 D 0 L17 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 265
+  V7-5am/B   vs wpn  W 6 D 0 L14 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 407
+  totals: {'V7-5a/A': {'loss': 9, 'win': 50, 'draw': 1}, 'V7-5a/B': {'win': 57, 'loss': 3}, 'V7-5am/A': {'win': 51, 'loss': 3, 'draw': 6}, 'V7-5am/B': {'loss': 48, 'win': 12}}
+== b4_v75a.json
+  V7-5a/A    vs b4   W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 159
+  V7-5a/A    vs dis  W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 159
+  V7-5a/A    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 110
+  V7-5a/B    vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 159
+  V7-5a/B    vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 159
+  V7-5a/B    vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 159
+  V7-5am/A   vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  V7-5am/A   vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  V7-5am/A   vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  V7-5am/B   vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  V7-5am/B   vs dis  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  V7-5am/B   vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 101
+  totals: {'V7-5a/A': {'loss': 40, 'win': 20}, 'V7-5a/B': {'win': 60}, 'V7-5am/A': {'win': 60}, 'V7-5am/B': {'loss': 60}}
+== clr_tr2.json
+  V7-5/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 14 | mean frames 606
+  V7-5/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 14 | mean frames 643
+  V7-5/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 14 | mean frames 606
+  p11l/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 16 | distinct outcomes  4 | mean frames 231
+  p11l/A     vs dis  W19 D 1 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 10 | mean frames 1510
+  p11l/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 16 | distinct outcomes  4 | mean frames 234
+  p11l/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 18 | distinct outcomes  3 | mean frames 162
+  p11l/B     vs dis  W17 D 1 L 2 | subj spike-death  0 opp spike-death  0 | distinct outcomes 10 | mean frames 1273
+  p11l/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 18 | distinct outcomes  3 | mean frames 162
+  totals: {'V7-5/B': {'win': 60}, 'p11l/A': {'win': 59, 'draw': 1}, 'p11l/B': {'win': 57, 'loss': 2, 'draw': 1}}
+== clr_tr1.json
+  V7-5/B     vs b4   W19 D 1 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 640
+  V7-5/B     vs dis  W19 D 1 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 640
+  V7-5/B     vs wpn  W19 D 1 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 640
+  p11l/A     vs b4   W19 D 1 L 0 | subj spike-death  0 opp spike-death  3 | distinct outcomes 17 | mean frames 1480
+  p11l/A     vs dis  W14 D 6 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 15 | mean frames 2521
+  p11l/A     vs wpn  W19 D 1 L 0 | subj spike-death  0 opp spike-death  3 | distinct outcomes 17 | mean frames 1480
+  p11l/B     vs b4   W18 D 2 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes 16 | mean frames 1453
+  p11l/B     vs dis  W13 D 7 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes 14 | mean frames 2373
+  p11l/B     vs wpn  W18 D 2 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes 16 | mean frames 1457
+  totals: {'V7-5/B': {'win': 57, 'draw': 3}, 'p11l/A': {'win': 52, 'draw': 8}, 'p11l/B': {'win': 49, 'draw': 11}}
+== clr_b4.json
+  V7-5/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 195
+  V7-5/B     vs dis  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 195
+  V7-5/B     vs wpn  W 0 D 0 L20 | subj spike-death 20 opp spike-death  0 | distinct outcomes  1 | mean frames 111
+  p11l/A     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/A     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11l/A     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11l/B     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/B': {'loss': 60}, 'p11l/A': {'loss': 40, 'draw': 20}, 'p11l/B': {'loss': 40, 'draw': 20}}
+== clr_tr2_ctl.json
+  V7-1/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 576
+  V7-1/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 576
+  V7-1/A     vs wpn  W17 D 0 L 3 | subj spike-death  0 opp spike-death  0 | distinct outcomes  8 | mean frames 466
+  V7-5/A     vs b4   W18 D 0 L 2 | subj spike-death  1 opp spike-death  0 | distinct outcomes 17 | mean frames 671
+  V7-5/A     vs dis  W18 D 0 L 2 | subj spike-death  1 opp spike-death  0 | distinct outcomes 17 | mean frames 671
+  V7-5/A     vs wpn  W19 D 0 L 1 | subj spike-death  0 opp spike-death  1 | distinct outcomes 17 | mean frames 696
+  p04f/A     vs b4   W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 14 | mean frames 760
+  p04f/A     vs dis  W19 D 1 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes 18 | mean frames 1314
+  p04f/A     vs wpn  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 14 | mean frames 760
+  p11f/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 213
+  p11f/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 213
+  p11f/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 723
+  p11f/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  3 | mean frames 312
+  p11f/B     vs dis  W19 D 1 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  3 | mean frames 385
+  p11f/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  2 | mean frames 700
+  totals: {'V7-1/A': {'win': 57, 'loss': 3}, 'V7-5/A': {'win': 55, 'loss': 5}, 'p04f/A': {'win': 57, 'loss': 2, 'draw': 1}, 'p11f/A': {'win': 60}, 'p11f/B': {'win': 59, 'draw': 1}}
+== h_tr2.json
+  V7-5/A     vs b4   W17 D 0 L 3 | subj spike-death  0 opp spike-death  0 | distinct outcomes 18 | mean frames 633
+  V7-5/A     vs dis  W17 D 0 L 3 | subj spike-death  0 opp spike-death  0 | distinct outcomes 18 | mean frames 633
+  V7-5/A     vs wpn  W17 D 0 L 3 | subj spike-death  0 opp spike-death  0 | distinct outcomes 18 | mean frames 661
+  V7-5/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 458
+  V7-5/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 458
+  V7-5/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 452
+  p11f/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  2 | mean frames 343
+  p11f/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  2 | mean frames 343
+  p11f/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  2 | mean frames 343
+  p11f/B     vs b4   W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 266
+  p11f/B     vs dis  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 266
+  p11f/B     vs wpn  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 266
+  p11l/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 543
+  p11l/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 490
+  p11l/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  5 | mean frames 543
+  p11l/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 372
+  p11l/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 437
+  p11l/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  3 | mean frames 372
+  totals: {'V7-5/A': {'win': 51, 'loss': 9}, 'V7-5/B': {'win': 60}, 'p11f/A': {'win': 60}, 'p11f/B': {'win': 57, 'loss': 3}, 'p11l/A': {'win': 60}, 'p11l/B': {'win': 60}}
+== h_tr1.json
+  V7-5/A     vs b4   W16 D 4 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 2059
+  V7-5/A     vs dis  W16 D 4 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 2059
+  V7-5/A     vs wpn  W16 D 4 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 17 | mean frames 2137
+  V7-5/B     vs b4   W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 14 | mean frames 351
+  V7-5/B     vs dis  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 14 | mean frames 351
+  V7-5/B     vs wpn  W19 D 0 L 1 | subj spike-death  1 opp spike-death  0 | distinct outcomes 14 | mean frames 351
+  p11f/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  7 | mean frames 481
+  p11f/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  7 | mean frames 481
+  p11f/A     vs wpn  W19 D 0 L 1 | subj spike-death  0 opp spike-death  1 | distinct outcomes  7 | mean frames 511
+  p11f/B     vs b4   W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 506
+  p11f/B     vs dis  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 506
+  p11f/B     vs wpn  W19 D 0 L 1 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 506
+  p11l/A     vs b4   W 7 D13 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes  8 | mean frames 3124
+  p11l/A     vs dis  W 3 D17 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 3303
+  p11l/A     vs wpn  W 7 D13 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes  8 | mean frames 3124
+  p11l/B     vs b4   W 8 D12 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  8 | mean frames 2920
+  p11l/B     vs dis  W 8 D12 L 0 | subj spike-death  0 opp spike-death  1 | distinct outcomes  8 | mean frames 2799
+  p11l/B     vs wpn  W 8 D12 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  9 | mean frames 2816
+  totals: {'V7-5/A': {'win': 48, 'draw': 12}, 'V7-5/B': {'win': 57, 'loss': 3}, 'p11f/A': {'win': 59, 'loss': 1}, 'p11f/B': {'win': 57, 'loss': 3}, 'p11l/A': {'draw': 43, 'win': 17}, 'p11l/B': {'draw': 36, 'win': 24}}
+== h_b4.json
+  V7-5/A     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/A     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/A     vs wpn  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs b4   W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs dis  W 0 D20 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 285
+  p11f/A     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11f/A     vs dis  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11f/A     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11f/B     vs b4   W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11f/B     vs dis  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11f/B     vs wpn  W 0 D 0 L20 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  p11l/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 183
+  totals: {'V7-5/A': {'draw': 60}, 'V7-5/B': {'draw': 40, 'loss': 20}, 'p11f/A': {'loss': 60}, 'p11f/B': {'loss': 60}, 'p11l/A': {'win': 60}, 'p11l/B': {'win': 60}}
+== f_b4_none_step.json
+  V7-5/A     vs b4   W 0 D 2 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs b4   W 0 D 2 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11f/A     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/B     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/A     vs b4   W 0 D 0 L 2 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L 2 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/A': {'draw': 2}, 'V7-5/B': {'draw': 2}, 'p11f/A': {'win': 2}, 'p11f/B': {'win': 2}, 'p11l/A': {'loss': 2}, 'p11l/B': {'loss': 2}}
+== f_b4_r1g_nostep.json
+  V7-5/A     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes  1 | mean frames 99
+  V7-5/B     vs b4   W 0 D 0 L 2 | subj spike-death  2 opp spike-death  0 | distinct outcomes  1 | mean frames 99
+  p11f/A     vs b4   W 0 D 0 L 2 | subj spike-death  2 opp spike-death  0 | distinct outcomes  1 | mean frames 33
+  p11f/B     vs b4   W 0 D 0 L 2 | subj spike-death  2 opp spike-death  0 | distinct outcomes  1 | mean frames 33
+  p11l/A     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes  1 | mean frames 33
+  p11l/B     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  2 | distinct outcomes  1 | mean frames 33
+  totals: {'V7-5/A': {'win': 2}, 'V7-5/B': {'loss': 2}, 'p11f/A': {'loss': 2}, 'p11f/B': {'loss': 2}, 'p11l/A': {'win': 2}, 'p11l/B': {'win': 2}}
+== f_b4_r1g_step.json
+  V7-5/A     vs b4   W 0 D 2 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  V7-5/B     vs b4   W 0 D 2 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 3600
+  p11f/A     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11f/B     vs b4   W 2 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/A     vs b4   W 0 D 0 L 2 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  p11l/B     vs b4   W 0 D 0 L 2 | subj spike-death  0 opp spike-death  0 | distinct outcomes  1 | mean frames 210
+  totals: {'V7-5/A': {'draw': 2}, 'V7-5/B': {'draw': 2}, 'p11f/A': {'win': 2}, 'p11f/B': {'win': 2}, 'p11l/A': {'loss': 2}, 'p11l/B': {'loss': 2}}
+== f_tr2_r1g_nostep.json
+  V7-5/B     vs b4   W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 197
+  V7-5/B     vs dis  W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 197
+  V7-5/B     vs wpn  W 4 D 0 L16 | subj spike-death 16 opp spike-death  1 | distinct outcomes  5 | mean frames 192
+  p11l/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  p11l/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  p11l/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  p11l/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  p11l/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  p11l/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death 20 | distinct outcomes  1 | mean frames 33
+  totals: {'V7-5/B': {'loss': 48, 'win': 12}, 'p11l/A': {'win': 60}, 'p11l/B': {'win': 60}}
+== f_tr2_none_step.json
+  V7-5/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  7 | distinct outcomes  5 | mean frames 408
+  V7-5/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  7 | distinct outcomes  5 | mean frames 408
+  V7-5/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  7 | distinct outcomes  5 | mean frames 403
+  p11l/A     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 250
+  p11l/A     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes 10 | mean frames 1208
+  p11l/A     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  6 | mean frames 253
+  p11l/B     vs b4   W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 287
+  p11l/B     vs dis  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  7 | mean frames 916
+  p11l/B     vs wpn  W20 D 0 L 0 | subj spike-death  0 opp spike-death  0 | distinct outcomes  4 | mean frames 287
+  totals: {'V7-5/B': {'win': 60}, 'p11l/A': {'win': 60}, 'p11l/B': {'win': 60}}
