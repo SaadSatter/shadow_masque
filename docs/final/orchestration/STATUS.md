@@ -414,3 +414,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #259 recorded. PT-DK-fix5 (fa82dcf on fix/PT-DK-c5) → QA5 dispatched. PT-9 (b37ee26/89a85c3) → QA dispatched (hop-kick claim conflict to resolve). PT-6R-ML running (told guards spring = yes).
 - #260 recorded (PT-8 = PT-DK). PT-9-qa (b25f0f2) REJECT: table overflow (major); hop conflict resolved — hops never kick (QA engine tests). PT-9-fix dispatched incl. narrow-screen scaling. QA5 and ML told of #260 criteria.
 - PT-9-fix (bb84ab4): CSS-only table wrap + canvas max-width scaling; QA2 dispatched.
+- PT-6R-ML (2fa2ab4): routes stay connected (static graph); TR-2 greedy b4 79W1L→70W10L; baselines still step onto spikes (F2, must be updated); guard spring changes no outcome. PT-6R-eval dispatched.
