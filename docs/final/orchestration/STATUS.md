@@ -437,3 +437,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — INT-89-qa3 (gate/INT-89-qa3 @ edd7ca3) ACCEPT WITH NOTES; quiet full suite 3925 passed. Gate 3 passed. PR opened fix/INT-89-c1 → experiment/scroll; awaiting Saad's merge.
 
 - 2026-12-07 — PT-47-INV done (task/PT-47-INV-r2 @ fe0a1d9, reports/PT-47-INV-tech-lead.md); read in full by orchestrator. Order: Step0 → PT-5 ∥ PT-4 → PT-6+6b → PT-7 p1 → PT-7 p2 (guards) → PT-9 sync → re-measure. ~39 author-h, ~4 days. 9 test fns contradict rules; 41 do not (#264.6). Awaiting Saad on D1 (shared planner), D3 (last-column throw), D4 (41 tests incl. 17 competence thresholds), D2 (guards in RC4).
+
+- 2026-12-07 — #266/#267 recorded. Implementation approved, guards last. Dispatching PT-5-impl (bug-fix) and PT-4-impl (tech-lead) in parallel from e9eb09c. TR-2-affecting planner portion of PT-6b needs explanation to Saad before implementing (#267).
