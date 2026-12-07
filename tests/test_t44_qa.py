@@ -19,7 +19,8 @@ from tests.test_t44_support import episode, run, start
 ROOT = Path(__file__).resolve().parent.parent
 BASE = "07a141e"
 # pop/versus.py re-pinned to the post-fix file: R-V22a (airborne-lunge rule, decision #228), commit f1b3c13.
-VERSUS_REPIN = "f1b3c13"
+# Re-pinned again for PT-4 (thrown sword crosses rooms, #249, #266 D3): commit 2bcd1a4 (was f1b3c13).
+VERSUS_REPIN = "2bcd1a4"
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")
