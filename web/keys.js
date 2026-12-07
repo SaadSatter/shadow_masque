@@ -142,7 +142,141 @@
              showCreateJoin: human, showCode: human };
   }
 
+  // PT-9 (#258): the instructions panel. Data only; every key is looked up from SCHEMES, and
+  // tests/test_pt9_help_panel.py checks SCHEMES against web/bridge.py (KEY_MAP, RIG_KEYS) and
+  // play.VERSUS_KEYS, and every control row against web/bridge.py seat_input (`held` are
+  // logical keys, `action` is what seat_input returns for them).
+  const SCHEMES = Object.freeze({
+    A: Object.freeze({ left: "a", right: "d", up: "w", down: "s", attack: "f", draw: "g",
+      take: "t", shift: "lshift", rig: "e" }),
+    B: Object.freeze({ left: "left", right: "right", up: "up", down: "down", attack: ".",
+      draw: "/", take: "'", shift: "rshift", rig: ";" }),
+  });
+  const KEY_LABELS = Object.freeze({
+    a: "A", d: "D", w: "W", s: "S", f: "F", g: "G", t: "T", e: "E", lshift: "Left Shift",
+    left: "←", right: "→", up: "↑", down: "↓", ".": ".", "/": "/", "'": "'",
+    ";": ";", rshift: "Right Shift",
+  });
+  const PENDING = "Current behaviour, to be updated once PT-6 and PT-7 are approved.";
+
+  // mirror: the row also works with left and right swapped (action names swap LEFT/RIGHT).
+  const CONTROLS = Object.freeze([
+    { group: "Movement", name: "Run", held: ["left"], action: "LEFT", mirror: true },
+    { group: "Movement", name: "Careful step", held: ["left"], shift: true, action: "STEP_LEFT",
+      mirror: true, note: "Precise movement; never walks off a ledge." },
+    { group: "Movement", name: "Hop (straight up)", held: ["up"], action: "UP",
+      note: "Also climbs a ledge when one is above." },
+    { group: "Movement", name: "Flip (standing jump)", held: ["left", "up"], action: "JUMP_LEFT",
+      mirror: true },
+    { group: "Movement", name: "Running flip", held: ["left", "up"], shift: true,
+      action: "RUN_JUMP_LEFT", mirror: true,
+      note: "Hold the careful-step key with a direction and up, or press up while running that way." },
+    { group: "Movement", name: "Kneel / crouch", held: ["down"], action: "DOWN",
+      note: "Unarmed only; with a drawn sword this key changes stance." },
+    { group: "Combat", name: "Lunge", held: ["attack"], action: "LUNGE",
+      note: "Needs a drawn sword." },
+    { group: "Combat", name: "Block: raise stance (sword drawn)", held: ["up"], armed: true,
+      action: "STANCE_UP", note: "A lunge is blocked when your stance matches the attacker's." },
+    { group: "Combat", name: "Block: lower stance (sword drawn)", held: ["down"], armed: true,
+      action: "STANCE_DOWN" },
+    { group: "Combat", name: "Throw sword", held: ["attack", "up"], action: "THROW",
+      note: "You are unarmed afterwards." },
+    { group: "Combat", name: "Sweep", held: ["attack", "down"], action: "SWEEP" },
+    { group: "Combat", name: "Dive kick", held: ["attack"], action: "LUNGE", diveKick: true },
+    { group: "Sword", name: "Draw sword", held: ["draw"], action: "DRAW" },
+    { group: "Sword", name: "Sheathe sword", held: ["draw"], armed: true, action: "SHEATHE" },
+    { group: "Sword", name: "Pick up a dropped sword", held: ["down"], action: "DOWN",
+      note: "Kneel on the sword's cell." },
+    { group: "Disguise and traps", name: "Take a uniform", held: ["take"], action: "TAKE",
+      note: "Beside or over a downed guard. Kneeling over it works too." },
+    { group: "Disguise and traps", name: "Rig a trap", held: ["rig"], action: "RIG",
+      note: "Rigs the floor ahead of you." },
+  ]);
+
+  // Rules, as the engine plays them today (pop/versus.py, pop/engine.py, pop/guards.py;
+  // docs/RULE_SOURCE_MAP.md rows R-V01 to R-V21, R-C13). `pending` marks the sections PT-6
+  // (spikes) and PT-7 (guards, disguise) may change.
+  const RULES = Object.freeze([
+    { id: "hearts", title: "Hearts", pending: false,
+      text: "Each rival has 3 hearts. A sword hit, a thrown sword, a guard's stab, a sprung trap " +
+        "or a damaging fall costs 1. A hit pushes the defender back a cell and gives 12 frames " +
+        "of protection. At 0 hearts you lose. The duel lasts 5 minutes; if time runs out it is a draw." },
+    { id: "knockdowns", title: "Knockdowns", pending: false,
+      text: "A sweep or a dive kick knocks the rival down for 10 frames without costing a heart. " +
+        "A knocked-down rival cannot act, and a lunge on one always hits. A sweep misses a rival " +
+        "in a low stance or in the air. A dive kick is blocked by a high stance, and a hit " +
+        "disarms." },
+    { id: "spikes", title: "Spikes", pending: true,
+      text: "Running onto a spike cell kills, and so does landing on one from a jump or a fall. " +
+        "A careful step onto spikes is safe. Spikes spring when a rival is within a cell " +
+        "and retract 15 frames after the rival leaves." },
+    { id: "guards", title: "Guards", pending: true,
+      text: "Guards patrol a fixed route and attack any undisguised rival in front of them within " +
+        "4 cells. One clean hit, or a trap, downs a guard for the rest of the duel." },
+    { id: "disguise", title: "Disguise", pending: true,
+      text: "Kneel beside or over a downed guard (or press the take key) for 12 frames to wear its " +
+        "uniform. Guards then ignore you, and the other rival sees you as a guard. Running, " +
+        "jumping and climbing near a guard raise its suspicion, and walking lowers it. The " +
+        "disguise breaks when you draw, attack, change stance, lose a heart, or a guard's " +
+        "suspicion fills. Each downed guard gives one uniform." },
+  ]);
+
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function keyLabel(name) {
+    return Object.prototype.hasOwnProperty.call(KEY_LABELS, name) ? KEY_LABELS[name] : name;
+  }
+  function comboText(row, seat, swap) {
+    const flip = { left: "right", right: "left" };
+    const s = SCHEMES[seat];
+    const parts = row.held.map(function (k) { return keyLabel(s[swap ? (flip[k] || k) : k]); });
+    if (row.shift) { parts.unshift(keyLabel(s.shift)); }
+    return parts.join(" + ");
+  }
+  function rowKeys(row, seat) {
+    return row.mirror ? comboText(row, seat, false) + " / " + comboText(row, seat, true)
+      : comboText(row, seat, false);
+  }
+  function diveKickText(seat) {
+    return "During a flip, press " + keyLabel(SCHEMES[seat].attack) + " to dive kick.";
+  }
+
+  // The panel's HTML (static text from the data above; nothing from the game or the network).
+  function helpHtml() {
+    const out = ["<h2>How to play</h2>",
+      "<p>The game keys work with either hand: the WASD set or the arrow set. In the local " +
+      "two-player page, seat A uses WASD and seat B the arrows.</p>"];
+    let group = null;
+    out.push('<table class="help-keys"><thead><tr><th>Action</th><th>WASD set</th>' +
+      "<th>Arrow set</th></tr></thead><tbody>");
+    CONTROLS.forEach(function (row) {
+      if (row.group !== group) {
+        group = row.group;
+        out.push('<tr class="help-group"><th colspan="3">' + esc(group) + "</th></tr>");
+      }
+      const note = row.diveKick
+        ? diveKickText("A") + " " + diveKickText("B") + " Vertical hops do not support dive kicks."
+        : (row.note || "");
+      out.push("<tr><td>" + esc(row.name) + (note ? '<div class="help-note">' + esc(note) + "</div>" : "") +
+        "</td><td>" + esc(rowKeys(row, "A")) + "</td><td>" + esc(rowKeys(row, "B")) + "</td></tr>");
+    });
+    out.push("</tbody></table>");
+    out.push("<p>Rematch: R or Enter when the duel ends.</p>");
+    out.push("<h3>Rules</h3>");
+    RULES.forEach(function (r) {
+      out.push('<section class="help-rule' + (r.pending ? " help-pending" : "") + '" id="help-' + r.id +
+        '"><h4>' + esc(r.title) + "</h4><p>" + esc(r.text) + "</p>" +
+        (r.pending ? '<p class="help-note">' + PENDING + "</p>" : "") + "</section>");
+    });
+    return out.join("\n");
+  }
+
+  const HELP = Object.freeze({ schemes: SCHEMES, labels: KEY_LABELS, controls: CONTROLS, rules: RULES });
+
   return Object.freeze({
+    HELP: HELP,
+    helpHtml: helpHtml,
     lobbyView: lobbyView,
     keyHints: keyHints,
     currentPlay: currentPlay,
