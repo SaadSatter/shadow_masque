@@ -455,3 +455,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-6b-TR2-impact (ml/PT-6b-TR2-impact @ 990af17): planner affects only TR-2's macro expansion, not selection or mask. Options A–D; ML recommends C (new spike-aware subclasses + new baseline names; no pinned file; TR-2 unchanged). Awaiting Saad.
 
 - 2026-12-07 — #268 recorded (Option C). PT-4 Gate 2 (gate/PT-4-impl-eval @ 7fa95d5) ACCEPT WITH NOTES; Gate 3 passed; PR #72. PT-6-impl (engine + Option C bots) dispatched to tech-lead from 254aab7.
+
+- 2026-12-07 — #269 recorded. PR #70 merged 239f2cf; PR #71 merged a94303f (reviewed SHAs e9eb09c, 254aab7). PR #72 conflicts (VERSUS_REPIN only) → INT-PT4-merge (tech-lead) then QA. Gate-closure and tower-tile follow-ups to be separate tasks. PT-6-impl running from 254aab7.
