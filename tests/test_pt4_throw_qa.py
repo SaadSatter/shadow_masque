@@ -81,7 +81,8 @@ def test_a_throw_stops_before_a_closed_gate_in_the_next_room():
 def test_a_throw_hits_a_rival_in_the_next_room():
     ep = duel(a=(2, 0, 7, +1), b=(3, 0, 1, +1))
     t = flight(ep)
-    assert ep._duel.rivals["B"].kid.hp == 2 and t[2][1] == []
+    assert t[2][1] == [(3, 0, 0)]                             # reaches B's cell on the next tick
+    assert ep._duel.rivals["B"].kid.hp == 2 and t[3][1] == []
 
 
 def test_a_throw_across_a_room_edge_is_deterministic():

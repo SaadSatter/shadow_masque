@@ -195,12 +195,12 @@ def test_thrown_sword_stops_at_a_wall_not_the_room_edge():
 
 # R-V09 -------------------------------------------------------------------
 def test_unarmed_cannot_lunge_throw_or_block_but_picks_a_sword_up():
-    ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
+    ep = duel(a=(3, 0, 6, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + V.THROW_RECOVERY + 4)
     legal = ep.legal_actions("A")
     assert "LUNGE" not in legal and "THROW" not in legal and "SWEEP" in legal
-    rival(ep, "A").kid.col = 9                              # stand on the sword
+    rival(ep, "A").kid.col = 8                              # stand on the sword (PT-4 #266 D4: thrown at room 3's wall, rests at col 8)
     ep.step("A", "DOWN")
     run(ep, V.PICKUP_FRAMES + 1)
     assert me(ep, "A")["armed"] is True and ep.observe("A")["swords"] == []
