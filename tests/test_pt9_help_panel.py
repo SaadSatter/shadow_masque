@@ -91,9 +91,17 @@ def test_dive_kick_wording_and_air_conversion():
     assert "During a flip, press . to dive kick." in html
     assert "Vertical hops do not support dive kicks" in html
     assert "in the air, F kicks" not in html
-    # the attack key becomes KICK only in the air: web/bridge.py WebGame.tick
+    # INT-89-fix (#253, #257, #264 item 6): the attack key becomes KICK only in the air, through
+    # web.bridge.air_attack (replaces the old `act == "LUNGE" and "KICK" in legal` source line).
+    for atk in ("LUNGE", "THROW", "SWEEP"):
+        assert bridge.air_attack(atk, ["KICK", "LUNGE"]) == "KICK"
+        assert bridge.air_attack(atk, ["LUNGE"]) == atk  # on the ground: unchanged
+    assert bridge.air_attack("RUN_LEFT", ["KICK"]) == "RUN_LEFT"
+    assert bridge.air_attack(None, ["KICK"]) is None
+    # and WebGame.tick applies it (through the kick latch) rather than leaving attacks as-is
     src = (WEB / "bridge.py").read_text()
-    assert 'act == "LUNGE" and "KICK" in legal' in src
+    assert "self.kick_latch.apply(seat, act, legal" in src
+    assert "out = air_attack(act, legal)" in src
 
 
 def test_html_shows_both_schemes_with_real_key_labels():

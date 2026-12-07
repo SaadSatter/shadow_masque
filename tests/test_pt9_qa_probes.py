@@ -69,13 +69,6 @@ def test_panel_dive_kick_sentences_are_in_the_data():
     assert "Vertical hops do not support dive kicks." in html
 
 
-@pytest.mark.xfail(strict=True, reason="PT9-QA-1: the panel says 'press F' during a flip but not to release "
-                   "Up first; attack with Up held resolves to THROW (PT-DK-qa DK-1)")
-def test_panel_tells_the_player_to_release_the_jump_keys():
-    html = _help_html().lower()
-    assert "release" in html or "let go" in html
-
-
 def test_both_pages_wire_the_panel_outside_the_game_canvas():
     for name in ("index.html", "online.html"):
         s = (ROOT / "web" / name).read_text()
