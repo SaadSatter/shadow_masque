@@ -426,3 +426,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #264 recorded. TR-2 spike info: encoder has a per-cell 'hazard' channel for '^' (spike tiles), but not spikes_sprung — TR-2 sees where spikes are, but was trained when stepping/standing/pushes onto them were harmless; it failed to learn avoidance rather than lacking location data. PT-47-INV dispatched.
 - INT-89-qa (1ba1d55) ACCEPT WITH NOTES: combined PT-8+PT-9 OK on 12 Chrome runs; F1 stale assertion in test_pt9_help_panel (fails on scroll 9b551c8) → INT-89-fix (bug-fix, #264 item 6); F3 timing test failed under load (unconfirmed); full suite and #263 re-check pending low load.
 - INT-89-fix (e9eb09c on fix/INT-89-c1): stale assertion replaced (#264 item 6), stricter. QA2 review + low-load suite dispatched.
+- PT-47-INV tech-lead stopped by the platform (no safety verdict) before committing anything; worktree clean at 9b551c8. Retry on Saad's next message.
