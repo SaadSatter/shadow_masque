@@ -431,3 +431,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 03:38 — INT-89-qa2 (gate/INT-89-qa2 @ 88b4df7, consumed INT-89-fix @ e9eb09c): assertion review ACCEPT WITH NOTES (source-string checks brittle; behavioural checks carry weight); tests/test_pt9_help_panel.py 11 passed. PARTIAL: full suite, #263 re-check and test_server_match.py:381 not run — load stayed 213–262 for 2 h (jellyfish job). Gate 3 on INT-89 held until those run on a quiet machine. PT-47-INV retry still awaiting Saad's next message.
 
 - 2026-12-07 13:40 — #265 (Saad): resume. Cleanup: killed 4 orphaned orchestrator wait loops (scratch file gone). jellyfish run_sweep.py (PID 16108, 10 workers) still running at load ~200 — not touched. Dispatching INT-89-qa3 and PT-47-INV restart in parallel. Source-text assertions accepted as tech debt.
+
+- 2026-12-07 15:59 — Saad: jellyfish not needed; killed run_sweep.py (PID 16108) and its 10 workers + resource tracker. Load now ~13.
