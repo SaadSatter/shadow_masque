@@ -22,8 +22,12 @@
      when there is not. The game column never shrinks (flex 0 0 auto, width from the canvas), so the
      canvas keeps its size at every window width. */
   #layout { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-start; }
-  #stage { flex: 0 0 auto; width: min-content; min-width: 360px; }
-  #help { flex: 1 1 300px; min-width: 280px; max-width: 520px; font-size: 13px; line-height: 1.35;
+  #stage { flex: 0 0 auto; width: min-content; min-width: min(360px, 100%); max-width: 100%; }
+  /* PT-9 (#260): full 1056x600 wherever the window fits it; on narrower windows the canvas scales
+     down (aspect kept) instead of overflowing. Sized from the viewport, never from the panel. */
+  #stage canvas { max-width: calc(100vw - 32px) !important; height: auto !important; }
+  #help th, #help td { overflow-wrap: anywhere; }
+  #help { flex: 1 1 300px; min-width: min(280px, 100%); max-width: 520px; font-size: 13px; line-height: 1.35;
     background: #151720; padding: 8px 12px; box-sizing: border-box; }
   #help h2 { font-size: 16px; margin: 4px 0 8px; color: #f0c040; }
   #help h3 { font-size: 14px; margin: 12px 0 4px; color: #f0c040; }
@@ -33,7 +37,7 @@
   #help th, #help td { text-align: left; vertical-align: top; padding: 2px 6px 2px 0; }
   #help thead th { color: #9a968c; font-weight: normal; border-bottom: 1px solid #3a4256; }
   #help tr.help-group th { color: #a0b0ff; padding-top: 8px; }
-  #help td:not(:first-child) { white-space: nowrap; font-family: monospace; }
+  #help td:not(:first-child) { font-family: monospace; overflow-wrap: anywhere; }
   #help .help-note { color: #9a968c; font-size: 12px; }
   #help .help-pending { border-left: 3px solid #e08040; padding-left: 8px; }
   @media (min-width: 1420px) { #help { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; } }
