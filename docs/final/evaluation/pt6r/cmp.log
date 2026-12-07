@@ -1,0 +1,13 @@
+none tr2 greedy-b4 identical rows: False 80 80
+   ({'win': 79, 'loss': 1}, 677, 6, {('opp', 'walk'): 2, ('opp', 'jump_land'): 4})
+r1g tr2 greedy-b4 identical rows: False 80 80
+   ({'win': 70, 'loss': 10}, 259, 49, {('opp', 'push'): 12, ('learner', 'step'): 7, ('opp', 'step'): 24, ('opp', 'walk'): 2, ('opp', 'jump_land'): 2, ('learner', 'push'): 2})
+none tr1 greedy-b4 identical rows: False 80 80
+   ({'win': 73, 'draw': 6, 'loss': 1}, 1164, 4, {('opp', 'jump_land'): 4})
+r1g tr1 greedy-b4 identical rows: False 80 80
+   ({'win': 75, 'loss': 3, 'draw': 2}, 352, 54, {('opp', 'push'): 18, ('opp', 'step'): 32, ('learner', 'step'): 2, ('opp', 'jump_land'): 2})
+r1g tr2 greedy-lurk identical rows: False 80 80
+   ({'win': 59, 'loss': 17, 'draw': 4}, 749, 28, {('learner', 'step'): 15, ('opp', 'step'): 6, ('opp', 'push'): 6, ('learner', 'push'): 1})
+base identical: True 320 320
+b4 ({'win': 72, 'loss': 72, 'draw': 16}, 447, 116, {('opp', 'push'): 24, ('ctl', 'push'): 24, ('opp', 'step'): 30, ('ctl', 'step'): 30, ('ctl', 'jump_land'): 4, ('opp', 'jump_land'): 4})
+wait ({'win': 94, 'loss': 48, 'draw': 18}, 531, 106, {('opp', 'push'): 24, ('opp', 'step'): 64, ('ctl', 'push'): 14, ('opp', 'jump_land'): 4})

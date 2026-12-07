@@ -1,0 +1,4 @@
+both_open {'n_pairs': 24, 'one_way_or_disconnected': []}
+gate2_closed {'n_pairs': 24, 'one_way_or_disconnected': []}
+gate6_closed {'n_pairs': 24, 'one_way_or_disconnected': []}
+both_closed {'n_pairs': 24, 'one_way_or_disconnected': []}

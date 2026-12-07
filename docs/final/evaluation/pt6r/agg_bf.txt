@@ -1,0 +1,46 @@
+tr2 greedy-b4
+   r1g, baseline unchanged : 70W/0D/10L n=80 frames=259 learnerSpikeDeaths=9 oppSpikeDeaths=40 step(opp)=24 step(learner)=7
+   r1g, baseline step-aware: 74W/2D/4L n=80 frames=646 learnerSpikeDeaths=3 oppSpikeDeaths=16 step(opp)=0 step(learner)=0
+tr2 greedy-spec
+   r1g, baseline unchanged : 116W/2D/10L n=128 frames=174 learnerSpikeDeaths=12 oppSpikeDeaths=80 step(opp)=48 step(learner)=12
+   r1g, baseline step-aware: 120W/4D/4L n=128 frames=545 learnerSpikeDeaths=4 oppSpikeDeaths=30 step(opp)=0 step(learner)=0
+tr2 greedy-lurk
+   r1g, baseline unchanged : 59W/4D/17L n=80 frames=749 learnerSpikeDeaths=16 oppSpikeDeaths=12 step(opp)=6 step(learner)=15
+   r1g, baseline step-aware: 64W/14D/2L n=80 frames=1298 learnerSpikeDeaths=1 oppSpikeDeaths=6 step(opp)=0 step(learner)=0
+tr2 sampled-problem
+   r1g, baseline unchanged : 385W/0D/95L n=480 frames=235 learnerSpikeDeaths=82 oppSpikeDeaths=243 step(opp)=240 step(learner)=24
+   r1g, baseline step-aware: 304W/0D/176L n=480 frames=548 learnerSpikeDeaths=154 oppSpikeDeaths=14 step(opp)=0 step(learner)=0
+tr2 sampled-collateral
+   r1g, baseline unchanged : 1265W/2D/173L n=1440 frames=231 learnerSpikeDeaths=157 oppSpikeDeaths=709 step(opp)=405 step(learner)=136
+   r1g, baseline step-aware: 1355W/21D/64L n=1440 frames=576 learnerSpikeDeaths=35 oppSpikeDeaths=303 step(opp)=0 step(learner)=0
+  tr2 none (old engine, step-aware baseline): 458W/0D/22L n=480 frames=662 learnerSpikeDeaths=0 oppSpikeDeaths=26 step(opp)=0 step(learner)=0
+tr1 greedy-b4
+   r1g, baseline unchanged : 75W/2D/3L n=80 frames=352 learnerSpikeDeaths=2 oppSpikeDeaths=52 step(opp)=32 step(learner)=2
+   r1g, baseline step-aware: 63W/14D/3L n=80 frames=1191 learnerSpikeDeaths=2 oppSpikeDeaths=23 step(opp)=0 step(learner)=0
+tr1 greedy-spec
+   r1g, baseline unchanged : 124W/0D/4L n=128 frames=227 learnerSpikeDeaths=4 oppSpikeDeaths=96 step(opp)=60 step(learner)=4
+   r1g, baseline step-aware: 104W/20D/4L n=128 frames=1097 learnerSpikeDeaths=4 oppSpikeDeaths=42 step(opp)=0 step(learner)=0
+tr1 greedy-lurk
+   r1g, baseline unchanged : 6W/72D/2L n=80 frames=3265 learnerSpikeDeaths=2 oppSpikeDeaths=4 step(opp)=4 step(learner)=2
+   r1g, baseline step-aware: 2W/78D/0L n=80 frames=3520 learnerSpikeDeaths=0 oppSpikeDeaths=0 step(opp)=0 step(learner)=0
+tr1 sampled-problem
+   r1g, baseline unchanged : 429W/27D/24L n=480 frames=800 learnerSpikeDeaths=20 oppSpikeDeaths=283 step(opp)=249 step(learner)=14
+   r1g, baseline step-aware: 335W/103D/42L n=480 frames=1781 learnerSpikeDeaths=28 oppSpikeDeaths=38 step(opp)=0 step(learner)=0
+tr1 sampled-collateral
+   r1g, baseline unchanged : 1329W/15D/96L n=1440 frames=276 learnerSpikeDeaths=88 oppSpikeDeaths=872 step(opp)=517 step(learner)=77
+   r1g, baseline step-aware: 1321W/49D/70L n=1440 frames=759 learnerSpikeDeaths=40 oppSpikeDeaths=374 step(opp)=0 step(learner)=0
+base b4
+   unchanged  : 72W/16D/72L n=160 frames=447 learnerSpikeDeaths=58 oppSpikeDeaths=58 step(opp)=30 step(learner)=30
+   step-aware : 66W/28D/66L n=160 frames=849 learnerSpikeDeaths=32 oppSpikeDeaths=32 step(opp)=0 step(learner)=0
+base dis
+   unchanged  : 72W/16D/72L n=160 frames=447 learnerSpikeDeaths=58 oppSpikeDeaths=58 step(opp)=30 step(learner)=30
+   step-aware : 70W/24D/66L n=160 frames=806 learnerSpikeDeaths=36 oppSpikeDeaths=40 step(opp)=0 step(learner)=0
+base wpn
+   unchanged  : 70W/18D/72L n=160 frames=454 learnerSpikeDeaths=60 oppSpikeDeaths=56 step(opp)=30 step(learner)=32
+   step-aware : 70W/24D/66L n=160 frames=739 learnerSpikeDeaths=28 oppSpikeDeaths=34 step(opp)=0 step(learner)=0
+base lurk
+   unchanged  : 108W/38D/14L n=160 frames=1011 learnerSpikeDeaths=6 oppSpikeDeaths=96 step(opp)=60 step(learner)=4
+   step-aware : 96W/50D/14L n=160 frames=1703 learnerSpikeDeaths=0 oppSpikeDeaths=44 step(opp)=0 step(learner)=0
+base wait
+   unchanged  : 94W/18D/48L n=160 frames=531 learnerSpikeDeaths=14 oppSpikeDeaths=92 step(opp)=64 step(learner)=0
+   step-aware : 34W/46D/80L n=160 frames=1269 learnerSpikeDeaths=18 oppSpikeDeaths=32 step(opp)=0 step(learner)=0

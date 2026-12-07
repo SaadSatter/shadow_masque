@@ -1,0 +1,2 @@
+none ticks 3000 sprung spike-frames by room {4: 0, 5: 0} guard-frames standing on a spike cell {4: 328, 5: 328} guard cols visited {4: [1, 2, 3, 4, 5, 6, 7, 8], 5: [1, 2, 3, 4, 5, 6, 7, 8]} terminal None
+r1g ticks 3000 sprung spike-frames by room {4: 1558, 5: 1558} guard-frames standing on a spike cell {4: 328, 5: 328} guard cols visited {4: [1, 2, 3, 4, 5, 6, 7, 8], 5: [1, 2, 3, 4, 5, 6, 7, 8]} terminal None
