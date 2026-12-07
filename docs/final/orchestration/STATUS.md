@@ -420,3 +420,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - #262: PR #68 merged. PT-9 integrates after its Gate 3 suite.
 - Shells: stopped 3 abandoned wait loops (waiting on empty files from earlier sessions). Left: PT-9 Gate 3 pytest (active), Saad's servers on 8000/8765 and RC3 server on 8452. PT-6R-STARTS dispatched.
 - PROPOSAL-PT-4-7.md v2 committed (awaiting Saad).
+- PT-9 Gate 3 suite at 3dc27d1: 1 failed, 3810 passed, 34 skipped, 12 xfailed. Failure: test_rl_train smoke wall-clock assertion (<60 s; took 220 s). Fails identically at 4568dbf under the same load (load average ~150 from ML scratch runs); PT-9 touches no agents/tools/pop. Merge held until that test passes at 3dc27d1 at normal load.
