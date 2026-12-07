@@ -1052,8 +1052,9 @@ class Duel:
     def release_sword(self, thrower: Rival, height: str) -> None:       # R-V08
         d = thrower.kid.facing
         start = self.geom.offset(thrower.kid.cell, 0, d)
-        if not (isinstance(start, tuple) and start[0] == thrower.kid.room
-                and not Game.blocks(thrower, start)):
+        # PT-4 (#249, #266 D3): the cell ahead may be in the next room; only the void,
+        # a wall or a closed gate there drops the sword at the thrower's feet.
+        if not (isinstance(start, tuple) and not Game.blocks(thrower, start)):
             if (rest := self._settle(thrower.kid.cell)) is not None:
                 self.swords.append(rest)
             return
@@ -1091,7 +1092,8 @@ class Duel:
             stopped = False
             for _ in range(THROW_SPEED):
                 nxt = self.geom.offset(sword["cell"], 0, sword["dir"])
-                if (not isinstance(nxt, tuple) or nxt[0] != sword["cell"][0]
+                # PT-4 (#249): no room-edge stop; the flight ends at the void, a wall or a gate.
+                if (not isinstance(nxt, tuple)
                         or self.geom.tile(nxt) == T.WALL or self.mech.gate_bars(nxt)):
                     if (rest := self._settle(sword["cell"])) is not None:
                         self.swords.append(rest)

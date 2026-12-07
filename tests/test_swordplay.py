@@ -183,23 +183,24 @@ def test_thrown_sword_is_deflected_by_the_throwers_stance():
     assert len(ep.observe("A")["swords"]) == 1
 
 
-def test_thrown_sword_stops_at_the_room_edge():
+def test_thrown_sword_stops_at_a_wall_not_the_room_edge():
+    # PT-4 (#249). Was test_thrown_sword_stops_at_the_room_edge: a throw from col 7
+    # landed at col 9. It now crosses into room 3 and stops before that room's wall.
     ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
-    run(ep, V.THROW_RELEASE + 4)
-    swords = ep.observe("A")["swords"]
-    swords = room_swords(ep, "A")                           # T28 (#159): room frame
-    assert len(swords) == 1 and swords[0]["col"] == 9 and not swords[0]["flying"]
+    run(ep, V.THROW_RELEASE + 12)
+    assert ep._duel.flying == [] and len(ep._duel.swords) == 1
+    assert ep._duel.swords[0][0] == 3 and ep._duel.swords[0][2] <= 8
 
 
 # R-V09 -------------------------------------------------------------------
 def test_unarmed_cannot_lunge_throw_or_block_but_picks_a_sword_up():
-    ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
+    ep = duel(a=(3, 0, 6, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + V.THROW_RECOVERY + 4)
     legal = ep.legal_actions("A")
     assert "LUNGE" not in legal and "THROW" not in legal and "SWEEP" in legal
-    rival(ep, "A").kid.col = 9                              # stand on the sword
+    rival(ep, "A").kid.col = 8                              # stand on the sword (PT-4 #266 D4: thrown at room 3's wall, rests at col 8)
     ep.step("A", "DOWN")
     run(ep, V.PICKUP_FRAMES + 1)
     assert me(ep, "A")["armed"] is True and ep.observe("A")["swords"] == []
