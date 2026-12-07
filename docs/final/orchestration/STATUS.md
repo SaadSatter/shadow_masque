@@ -441,3 +441,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — #266/#267 recorded. Implementation approved, guards last. Dispatching PT-5-impl (bug-fix) and PT-4-impl (tech-lead) in parallel from e9eb09c. TR-2-affecting planner portion of PT-6b needs explanation to Saad before implementing (#267).
 
 - 2026-12-07 — PT-5-impl (fix/PT-5-impl @ ae9aa15) reported: full suite 3937 passed, 35 skipped. Gaps: hang climb, hit push not cut. Dispatching PT-5-impl-qa. Note: VERSUS_REPIN needs re-pin again after PT-4.
+
+- 2026-12-07 — PT-4-impl (task/PT-4-impl @ 862c95a) reported. Its full-suite line is identical to PT-5's (3937 passed, 755.98s) — treated as unverified; QA to re-run. Dispatching PT-4-impl-qa.
