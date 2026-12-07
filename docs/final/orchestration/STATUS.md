@@ -427,3 +427,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - INT-89-qa (1ba1d55) ACCEPT WITH NOTES: combined PT-8+PT-9 OK on 12 Chrome runs; F1 stale assertion in test_pt9_help_panel (fails on scroll 9b551c8) → INT-89-fix (bug-fix, #264 item 6); F3 timing test failed under load (unconfirmed); full suite and #263 re-check pending low load.
 - INT-89-fix (e9eb09c on fix/INT-89-c1): stale assertion replaced (#264 item 6), stricter. QA2 review + low-load suite dispatched.
 - PT-47-INV tech-lead stopped by the platform (no safety verdict) before committing anything; worktree clean at 9b551c8. Retry on Saad's next message.
+
+- 2026-12-07 03:38 — INT-89-qa2 (gate/INT-89-qa2 @ 88b4df7, consumed INT-89-fix @ e9eb09c): assertion review ACCEPT WITH NOTES (source-string checks brittle; behavioural checks carry weight); tests/test_pt9_help_panel.py 11 passed. PARTIAL: full suite, #263 re-check and test_server_match.py:381 not run — load stayed 213–262 for 2 h (jellyfish job). Gate 3 on INT-89 held until those run on a quiet machine. PT-47-INV retry still awaiting Saad's next message.
