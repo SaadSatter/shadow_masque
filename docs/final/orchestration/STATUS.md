@@ -416,3 +416,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-9-fix (bb84ab4): CSS-only table wrap + canvas max-width scaling; QA2 dispatched.
 - PT-6R-ML (2fa2ab4): routes stay connected (static graph); TR-2 greedy b4 79W1L→70W10L; baselines still step onto spikes (F2, must be updated); guard spring changes no outcome. PT-6R-eval dispatched.
 - PT-9-qa2 (3dc27d1) ACCEPT WITH NOTES: 20 Chrome runs clean; single-player full size where it fits, scaled below; F1 two-player canvas scales to non-integer 2.667x at 1920 (Saad design call); F2 panel wraps below at 1280; F3 stale comment. Gate 3 pending Saad's F1 choice.
+- PT-DK Gate 3 PASS; PR opened (unmerged). #261 recorded. PT-6R-eval (faa4840) ACCEPT WITH NOTES: baselines must stop treating careful step as safe (Saad approval); model_player.py prompt false under #258; new behavioural tell (figure on spike cell = guard). PT-9 Gate 3 suite running.
