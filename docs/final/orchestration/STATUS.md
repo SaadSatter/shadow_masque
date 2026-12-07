@@ -435,3 +435,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 15:59 — Saad: jellyfish not needed; killed run_sweep.py (PID 16108) and its 10 workers + resource tracker. Load now ~13.
 
 - 2026-12-07 — INT-89-qa3 (gate/INT-89-qa3 @ edd7ca3) ACCEPT WITH NOTES; quiet full suite 3925 passed. Gate 3 passed. PR opened fix/INT-89-c1 → experiment/scroll; awaiting Saad's merge.
+
+- 2026-12-07 — PT-47-INV done (task/PT-47-INV-r2 @ fe0a1d9, reports/PT-47-INV-tech-lead.md); read in full by orchestrator. Order: Step0 → PT-5 ∥ PT-4 → PT-6+6b → PT-7 p1 → PT-7 p2 (guards) → PT-9 sync → re-measure. ~39 author-h, ~4 days. 9 test fns contradict rules; 41 do not (#264.6). Awaiting Saad on D1 (shared planner), D3 (last-column throw), D4 (41 tests incl. 17 competence thresholds), D2 (guards in RC4).
