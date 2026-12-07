@@ -60,7 +60,12 @@ def run_harness(tmp, monkeypatch, **over):
             "summary_keys": sorted(summary)}
 
 
-GOLDEN = {"train": "8686a987cef166f441802c32c2dc673c4187825dda0a7560e14062e0cf39eb64", "greedy": "2bc2b8e28fecc33a40bed8a49dc1cc4af894368370b34ce2638eb651ab1a84d6", "updates": "09b0eac564fe9efc32c7dc1f3a7df1cb8d37554f703763c7ee235ed1eb567ae1", "rows": "57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7"}
+# PT-5-impl (R-V-PT5, decision #266 D4): "train" and "updates" regenerated at 9f13b87 because the
+# seeded 300-frame training episodes cross a gate that bars mid-move; no rule is asserted here.
+# "greedy" and "rows" are unchanged. Historical values, at aa2c0dd:
+#   "train":   8686a987cef166f441802c32c2dc673c4187825dda0a7560e14062e0cf39eb64
+#   "updates": 09b0eac564fe9efc32c7dc1f3a7df1cb8d37554f703763c7ee235ed1eb567ae1
+GOLDEN = {"train": "f40a1a96ed96b626ef6f0b5e8c3457c74289ccfb1a2b5f0c316ad53bfc80b94d", "greedy": "2bc2b8e28fecc33a40bed8a49dc1cc4af894368370b34ce2638eb651ab1a84d6", "updates": "e10cc9bf1d8b28c88efc933569722e1d1d67b0f9b999c9c659af6177c7b7f560", "rows": "57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7"}
 
 
 def _cmp(res, keys=("train", "greedy", "updates", "rows")):
