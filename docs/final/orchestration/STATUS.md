@@ -449,3 +449,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-5 Gate 2 (gate/PT-5-impl-eval @ 254aab7) ACCEPT WITH NOTES; Gate 3 passed; PR opened into experiment/scroll (after #70). Evidence V7-1/B, V7-7/B re-measured on final commit per #264.7.
 
 - 2026-12-07 — PT-4-impl-qa (gate/PT-4-impl-qa @ 6c69c6a) ACCEPT WITH NOTES; QA's own full suite 3955 passed, 34 skipped (implementer's line not relied on). Note: sword can rest on tower tile 't' (design call). Dispatching PT-4-impl-eval.
+
+- 2026-12-07 — PT-4 Gate 2 dispatched. PT-6b-TR2-impact (ML, read-only) dispatched to produce the #267 explanation before the shared planner portion.
