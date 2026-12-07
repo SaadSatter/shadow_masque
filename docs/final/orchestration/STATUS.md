@@ -439,3 +439,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-47-INV done (task/PT-47-INV-r2 @ fe0a1d9, reports/PT-47-INV-tech-lead.md); read in full by orchestrator. Order: Step0 → PT-5 ∥ PT-4 → PT-6+6b → PT-7 p1 → PT-7 p2 (guards) → PT-9 sync → re-measure. ~39 author-h, ~4 days. 9 test fns contradict rules; 41 do not (#264.6). Awaiting Saad on D1 (shared planner), D3 (last-column throw), D4 (41 tests incl. 17 competence thresholds), D2 (guards in RC4).
 
 - 2026-12-07 — #266/#267 recorded. Implementation approved, guards last. Dispatching PT-5-impl (bug-fix) and PT-4-impl (tech-lead) in parallel from e9eb09c. TR-2-affecting planner portion of PT-6b needs explanation to Saad before implementing (#267).
+
+- 2026-12-07 — PT-5-impl (fix/PT-5-impl @ ae9aa15) reported: full suite 3937 passed, 35 skipped. Gaps: hang climb, hit push not cut. Dispatching PT-5-impl-qa. Note: VERSUS_REPIN needs re-pin again after PT-4.
