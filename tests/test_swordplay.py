@@ -183,13 +183,14 @@ def test_thrown_sword_is_deflected_by_the_throwers_stance():
     assert len(ep.observe("A")["swords"]) == 1
 
 
-def test_thrown_sword_stops_at_the_room_edge():
+def test_thrown_sword_stops_at_a_wall_not_the_room_edge():
+    # PT-4 (#249). Was test_thrown_sword_stops_at_the_room_edge: a throw from col 7
+    # landed at col 9. It now crosses into room 3 and stops before that room's wall.
     ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
-    run(ep, V.THROW_RELEASE + 4)
-    swords = ep.observe("A")["swords"]
-    swords = room_swords(ep, "A")                           # T28 (#159): room frame
-    assert len(swords) == 1 and swords[0]["col"] == 9 and not swords[0]["flying"]
+    run(ep, V.THROW_RELEASE + 12)
+    assert ep._duel.flying == [] and len(ep._duel.swords) == 1
+    assert ep._duel.swords[0][0] == 3 and ep._duel.swords[0][2] <= 8
 
 
 # R-V09 -------------------------------------------------------------------
