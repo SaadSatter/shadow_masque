@@ -419,3 +419,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PT-DK Gate 3 PASS; PR opened (unmerged). #261 recorded. PT-6R-eval (faa4840) ACCEPT WITH NOTES: baselines must stop treating careful step as safe (Saad approval); model_player.py prompt false under #258; new behavioural tell (figure on spike cell = guard). PT-9 Gate 3 suite running.
 - #262: PR #68 merged. PT-9 integrates after its Gate 3 suite.
 - Shells: stopped 3 abandoned wait loops (waiting on empty files from earlier sessions). Left: PT-9 Gate 3 pytest (active), Saad's servers on 8000/8765 and RC3 server on 8452. PT-6R-STARTS dispatched.
+- PROPOSAL-PT-4-7.md v2 committed (awaiting Saad).
