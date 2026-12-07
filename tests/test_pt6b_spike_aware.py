@@ -87,7 +87,7 @@ def test_everything_else_is_predicted_as_before():
 
 def test_the_revised_planner_never_plans_a_careful_step_onto_spikes():
     hist, aware = _classes()
-    ob = obs_at(2, 2, 4)                       # window row 1: spike at col 5, floor at col 6
+    ob = obs_at(2, 2, 1)                       # window row 1: spike at col 5, floor at col 6
     start = _me(ob)
     spike = (start.row, start.col + 1)
     assert ob["tiles"][spike[0]][spike[1]] == "^"
@@ -194,22 +194,64 @@ def test_the_new_bots_are_registered_under_their_own_versioned_names(name):
     assert type(hist.executor) is not type(ex) and hist.name != name
 
 
-def _duel_with_a_spike_route(name):
-    """The seat starts one cell before the spikes in the Gatehouse and must get to room 3's side:
-    the historical planner crosses the spike cell by a careful step, which now kills."""
+# Starts, with no guard posts, where the rival waiting across a spike cell draws the scripted seat over it.
+SPIKE_ROUTES = [((2, 2, 0, 1), (2, 2, 3, -1)), ((2, 2, 1, 1), (2, 2, 3, -1)),
+                ((4, 2, 4, 1), (4, 2, 7, -1)), ((2, 2, 0, 1), (2, 2, 9, -1))]
+
+
+def _seat_a_terminal(name, a, b):
     from pop.seats import WaitController
     from pop.versus_runner import VersusLimits, VersusRunner
-    ctrl = modes.make_controller(name)
+    holder = {}
 
     def factory():
-        return VersusEpisode(arena.situation("A"), {"A": (2, 2, 1, +1), "B": (3, 2, 7, -1)}, 0,
-                             guard_posts={})
-    res = VersusRunner(factory, {"A": ctrl, "B": WaitController()},
-                       limits=VersusLimits(max_frames=900), threaded=False).run(0)
-    return res["outcome"]["reason"]
+        holder["ep"] = VersusEpisode(arena.situation("A"), {"A": a, "B": b}, 0, guard_posts={})
+        return holder["ep"]
+    VersusRunner(factory, {"A": modes.make_controller(name), "B": WaitController()},
+                 limits=VersusLimits(max_frames=1200), threaded=False).run(0)
+    return holder["ep"]._duel.rivals["A"].terminal
 
 
-def test_the_new_bot_does_not_walk_onto_spikes_in_a_duel():
-    outcomes = {n: _duel_with_a_spike_route(n) for n in SPIKE_AWARE}
-    for n, reason in outcomes.items():
-        assert reason in ("draw:time_up", "won:A") or not reason.startswith("won:B"), (n, reason)
+@pytest.mark.parametrize("a,b", SPIKE_ROUTES)
+@pytest.mark.parametrize("new,old", sorted(SPIKE_AWARE.items()))
+def test_the_new_bots_do_not_walk_onto_spikes_where_the_historical_ones_do(new, old, a, b):
+    assert _seat_a_terminal(new, a, b) != "died:spikes"
+
+
+def test_the_historical_bots_still_step_onto_spikes_and_die_in_the_duel():
+    """Kept as history, not as a goal: it is why PT-6b exists (PT-47-INV reported 240 of 480 games)."""
+    dead = {old: sum(_seat_a_terminal(old, a, b) == "died:spikes" for a, b in SPIKE_ROUTES)
+            for old in SPIKE_AWARE.values()}
+    assert all(n >= 1 for n in dead.values()), dead
+
+
+@pytest.mark.parametrize("new,old", sorted(SPIKE_AWARE.items()))
+def test_without_spikes_in_play_the_new_bots_play_exactly_like_the_historical_ones(new, old):
+    """The change is limited to the obsolete spike assumption (#268): in the spike-free Undercroft
+    the input traces are identical."""
+    from pop.seats import WaitController
+    from pop.versus_runner import VersusLimits, VersusRunner
+
+    def trace(name):
+        res = VersusRunner(lambda: VersusEpisode(arena.situation("A"),
+                                                 {"A": (6, 2, 0, +1), "B": (6, 2, 9, -1)}, 0, guard_posts={}),
+                           {"A": modes.make_controller(name), "B": WaitController()},
+                           limits=VersusLimits(max_frames=600), threaded=False).run(0)
+        return [(r["frame"], r["input"]) for r in res["traces"]["A"] if "input" in r]
+    t = trace(old)
+    assert len(t) >= 10 and t == trace(new)
+
+
+# ---- the language-model player's instructions (string tests, no network) ---------------------------
+
+def test_the_versus_prompt_no_longer_calls_a_careful_step_spike_safe():
+    from agents.model_player import ModelPlayer, build_system_prompt
+    old, new = build_system_prompt(), build_system_prompt("versus")
+    assert "never triggers death by spikes" in old                 # the midterm text, still pinned
+    assert "never triggers death by spikes" not in new
+    assert "Stepping onto spikes kills" in new and "by any route" in new
+    assert old != new and old.replace(old[old.index("- STEP_LEFT"):], "") == new.replace(new[new.index("- STEP_LEFT"):], "")
+    assert ModelPlayer(object(), rules="versus").system == new
+    assert ModelPlayer(object()).system == old
+    with pytest.raises(ValueError):
+        build_system_prompt("other")

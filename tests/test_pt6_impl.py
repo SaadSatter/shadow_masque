@@ -145,14 +145,19 @@ def test_a_guard_springs_the_spikes_beside_it_and_walks_over_them_unharmed():
 # ---- spawn legality ---------------------------------------------------------------------------
 
 def test_no_start_may_place_a_rival_on_a_spike_cell():
+    """rules_ok rejects a spike start itself (a hand-built Start skips parse_start's own check);
+    scenario files are also refused at parse time."""
+    import dataclasses
     from evaluation import e1_variants as V, spec
-    ok = {"id": "x", "rivals": {"A": [1, 2, 2, 1], "B": [3, 2, 7, -1]}}
-    assert V.rules_ok(spec.parse_start(ok))
-    for cell in ([2, 2, 2], [4, 2, 6], [5, 2, 3]):
-        bad = {"id": "x", "rivals": {"A": [1, 2, 2, 1], "B": [cell[0], cell[1], cell[2], -1]}}
-        assert not V.rules_ok(spec.parse_start(bad)), cell
-        bad = {"id": "x", "rivals": {"A": [*cell, 1], "B": [3, 2, 7, -1]}}
-        assert not V.rules_ok(spec.parse_start(bad)), cell
+    ok = spec.parse_start({"id": "x", "rivals": {"A": [1, 2, 2, 1], "B": [3, 2, 7, -1]}})
+    assert V.rules_ok(ok)
+    for cell in ((2, 2, 2), (4, 2, 6), (5, 2, 3)):
+        for seat in "AB":
+            rivals = dict(ok.rivals)
+            rivals[seat] = (*cell, 1)
+            assert not V.rules_ok(dataclasses.replace(ok, rivals=rivals)), (seat, cell)
+        with pytest.raises(spec.SpecError):
+            spec.parse_start({"id": "x", "rivals": {"A": [1, 2, 2, 1], "B": [*cell, -1]}})
 
 
 def test_every_committed_scenario_start_is_off_the_spikes():

@@ -795,6 +795,7 @@ class Duel:
         near: set[Cell] = set()
         for r in alive:
             near |= r._near_cells()
+        near |= self._guard_near_cells()                   # R-V-PT6c: guards spring spikes
         first = pressing[0] if pressing else None
         self.events = self.mech.tick(first, near, frozenset(pressing[1:]))
         for _, fell, landed in self.events:               # R-V16: a trap downs a guard
@@ -824,7 +825,33 @@ class Duel:
         self._fly_swords()
         self._contacts()
         self._spring_rigs(cells0)
+        self._spike_check()
         self._check_end()
+
+    def _guard_near_cells(self) -> set[Cell]:
+        """R-V-PT6c (#259): a standing guard springs the spikes within one block of it, as a
+        rival does. A downed or knocked-down guard lies still and springs nothing."""
+        near: set[Cell] = set()
+        for g in self.guards.values():
+            if g.downed or g.knocked_down:
+                continue
+            for dc in (-1, 0, 1):
+                c = self.geom.offset(g.cell, 0, dc)
+                if isinstance(c, tuple):
+                    near.add(c)
+        return near
+
+    def _spike_check(self) -> None:
+        """R-V-PT6a (#258, #259): a grounded rival on a spike cell dies, whatever route put it
+        there (run, step, climb, landing, push, recoil) and whether the spikes are sprung or
+        not. One occupancy test per frame, after every mover, pusher and fall has acted, so no
+        route needs its own hook. A rival mid-flip keeps its take-off cell until it lands, so
+        airborne passage never triggers it. Guards are never tested (R-V-PT6b)."""
+        for r in self.rivals.values():
+            if (r.kid.posture == "standing" and not r._airborne
+                    and self.geom.tile(r.kid.cell) == T.SPIKES):
+                self.cancel(r.seat)
+                r._die("died:spikes")
 
     def _advance(self, seat: str) -> None:
         r = self.rivals[seat]
@@ -1112,7 +1139,7 @@ class Duel:
         self.cancel(r.seat)
         r._hurt(1, reason)
         r.invulnerable = INVULNERABLE_FRAMES
-        if r.alive:
+        if r.alive and not r.knocked_down:                 # R-V-PT6a (#259): a downed body is not pushed
             self._push(r, d)
 
     def _body_at(self, cell, exclude) -> object | None:
