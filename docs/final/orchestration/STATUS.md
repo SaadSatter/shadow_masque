@@ -433,3 +433,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 13:40 — #265 (Saad): resume. Cleanup: killed 4 orphaned orchestrator wait loops (scratch file gone). jellyfish run_sweep.py (PID 16108, 10 workers) still running at load ~200 — not touched. Dispatching INT-89-qa3 and PT-47-INV restart in parallel. Source-text assertions accepted as tech debt.
 
 - 2026-12-07 15:59 — Saad: jellyfish not needed; killed run_sweep.py (PID 16108) and its 10 workers + resource tracker. Load now ~13.
+
+- 2026-12-07 — INT-89-qa3 (gate/INT-89-qa3 @ edd7ca3) ACCEPT WITH NOTES; quiet full suite 3925 passed. Gate 3 passed. PR opened fix/INT-89-c1 → experiment/scroll; awaiting Saad's merge.
