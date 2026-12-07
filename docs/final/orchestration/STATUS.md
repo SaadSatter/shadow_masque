@@ -451,3 +451,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-4-impl-qa (gate/PT-4-impl-qa @ 6c69c6a) ACCEPT WITH NOTES; QA's own full suite 3955 passed, 34 skipped (implementer's line not relied on). Note: sword can rest on tower tile 't' (design call). Dispatching PT-4-impl-eval.
 
 - 2026-12-07 — PT-4 Gate 2 dispatched. PT-6b-TR2-impact (ML, read-only) dispatched to produce the #267 explanation before the shared planner portion.
+
+- 2026-12-07 — PT-6b-TR2-impact (ml/PT-6b-TR2-impact @ 990af17): planner affects only TR-2's macro expansion, not selection or mask. Options A–D; ML recommends C (new spike-aware subclasses + new baseline names; no pinned file; TR-2 unchanged). Awaiting Saad.
