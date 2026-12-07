@@ -112,9 +112,9 @@
   const EITHER_A = " The ←↑↓→ keys, . / ' and right Shift work too (the WASD set is shown above). The ; key rigs a trap too.";
   const EITHER_B = " WASD, F, G, T and left Shift work too (the arrow set is shown above). The E key rigs a trap too.";
   const HINT_A = "A/D run (Shift: careful step), W up / jump, S down, F attack " +
-    "(with W: throw, with S: sweep; in the air: dive kick), G draw or sheathe, T take a uniform, E rig a trap (the floor ahead).";
+    "(with W: throw, with S: sweep). During a flip, press F to dive kick. G draw or sheathe, T take a uniform, E rig a trap (the floor ahead).";
   const HINT_B = "Arrow keys move (right Shift: careful step; up: jump), . attack " +
-    "(with up: throw, with down: sweep; in the air: dive kick), / draw or sheathe, ' take a uniform, ; rig a trap (the floor ahead).";
+    "(with up: throw, with down: sweep). During a flip, press . to dive kick. / draw or sheathe, ' take a uniform, ; rig a trap (the floor ahead).";
 
   // Decision #98: with a drawn sword the stance key (down) does not kneel, so the hint says
   // to sheathe first (G or /), or press T to take the uniform.

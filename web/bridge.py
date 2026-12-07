@@ -81,6 +81,43 @@ def running_dir(me: dict) -> str | None:
     return None
 
 
+ATTACKS = ("LUNGE", "THROW", "SWEEP")
+
+
+def air_attack(act: str | None, legal) -> str | None:
+    """PT-DK (#253): the one place an attack key becomes a dive kick. In the air, when
+    KICK is legal, LUNGE/THROW/SWEEP (F alone, or with Up/Down still held from the jump)
+    all mean KICK. Ground input is unchanged. Used by web/bridge.py, play.py, server/match.py."""
+    if act in ATTACKS and "KICK" in legal:
+        return "KICK"
+    return act
+
+
+class KickLatch:
+    """#255: after a dive kick, an attack key still held from the kick asks for nothing
+    until it is released, so no follow-up lunge, sword throw or sweep is queued."""
+
+    def __init__(self) -> None:
+        self.kicked: set = set()
+
+    def suppresses(self, seat, act: str | None, held) -> bool:
+        return act in ATTACKS and "attack" in held and seat in self.kicked
+
+    def apply(self, seat, act: str | None, legal, held) -> str | None:
+        """air_attack plus the latch. Fresh presses and ground controls are unchanged."""
+        if "attack" not in held:
+            self.kicked.discard(seat)
+        elif seat in self.kicked and act in ATTACKS:
+            return None
+        out = air_attack(act, legal)
+        if out == "KICK" and act in ATTACKS and "attack" in held:
+            self.kicked.add(seat)
+        return out
+
+    def reset(self) -> None:
+        self.kicked.clear()
+
+
 def seat_input(held: set[str], shift: bool, armed: bool = False,
                running: str | None = None) -> str | None:
     """play.py versus_input: the action a held key set asks for this frame."""
@@ -256,6 +293,7 @@ class WebGame:
         self.episode = episode if episode is not None else arena_episode(seed)
         self.humans = SEATS if mode == "local_two_players" else (human_seat,)
         self.released: list[str] = []
+        self.kick_latch = KickLatch()
         self._keys: dict[str, bool] = {}
         self._caches = {seat: {} for seat in SEATS}
         self._scrollers = {seat: FollowCamera() for seat in SEATS}     # T39 (#173): display only
@@ -286,6 +324,7 @@ class WebGame:
         if hasattr(self.rival, "reset"):
             self.rival.reset(self.seed)
         self._caches = {seat: {} for seat in SEATS}
+        self.kick_latch.reset()
         for sc in self._scrollers.values():
             sc.reset()
         self.display_tick = 0
@@ -301,8 +340,7 @@ class WebGame:
                 me = ep.observe(seat)["me"]
                 act = seat_input(set(k["held"]), k["shift"], armed=me["armed"],
                                  running=running_dir(me))
-                if act == "LUNGE" and "KICK" in legal:
-                    act = "KICK"                     # attack in the air: dive kick
+                act = self.kick_latch.apply(seat, act, legal, k["held"])   # attack in the air: dive kick
                 if act and act in legal:
                     ep.step(seat, act)
                 else:
