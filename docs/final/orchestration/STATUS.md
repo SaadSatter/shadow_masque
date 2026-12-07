@@ -422,3 +422,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - PROPOSAL-PT-4-7.md v2 committed (awaiting Saad).
 - PT-9 Gate 3 suite at 3dc27d1: 1 failed, 3810 passed, 34 skipped, 12 xfailed. Failure: test_rl_train smoke wall-clock assertion (<60 s; took 220 s). Fails identically at 4568dbf under the same load (load average ~150 from ML scratch runs); PT-9 touches no agents/tools/pop. Merge held until that test passes at 3dc27d1 at normal load.
 - PT-6R-STARTS (80d831a): all 134 losses = pushed from (5,2,2) onto spike (5,2,3) in Pit Hall; p11l both inherent timing + learned (no spike awareness); V7-5/B mainly learned; stand-clear probe wins 59/57/60 of 60. Saad questions: guard hit push onto spikes at full hearts; how to handle TR-2 exposure.
+- #263: PT-9 merged; experiment/scroll 9b551c8. INT-89-qa dispatched.
