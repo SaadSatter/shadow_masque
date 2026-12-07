@@ -142,11 +142,52 @@ class Rival(Game):
         self.disguised = False             # R-V17 to R-V21
         self.still = 0                     # frames standing still (R-V19 lingering)
         self._trap_fall = False            # falling with a rigged floor (R-V28)
+        self._cut: Cell | None = None      # R-V-PT5: last open cell before a barred gate
+        self._cut_origin: Cell | None = None
+
+    def _gate_cut(self, target: Cell) -> Cell | None:
+        """R-V-PT5: the last open cell before the first gate that bars on the path from
+        where the move began to `target` (the target included), or None if no gate bars.
+        A standing climb crosses no cells: its target is the only cell tested."""
+        k = self.kid
+        origin = self._cut_origin
+        if origin is None or target == origin or not isinstance(target, tuple):
+            return None
+        if target[1] != origin[1]:                     # climb: the ledge cell only
+            return origin if self.mech.gate_bars(target) else None
+        last = origin
+        for i in range(1, 6):
+            cell = self.geom.offset(origin, 0, k.facing * i)
+            if not isinstance(cell, tuple):
+                return None
+            if self.mech.gate_bars(cell):
+                return last
+            if cell == target:
+                return None
+            last = cell
+        return None
 
     def _tick(self) -> None:
         """This rival's part of the frame the duel has already advanced."""
         self.frames = self.duel.frames
         self._react(self.duel.events)
+        # R-V-PT5: a gate that bars on any frame of a move cuts it, even if it rises again.
+        if self._cut is None and self.plan is not None and self.kid.posture == "standing":
+            cut = self._gate_cut(self.plan["to"])
+            if cut is not None:
+                self._cut = cut
+                self.plan["to"] = cut
+
+    def _enter(self, cell: Cell, how: str) -> None:
+        """R-V-PT5: arrive at `cell`, or at the last open cell before a gate that barred
+        the path on any frame of the move (checked once more here), with no damage."""
+        cut = self._cut if self._cut is not None else self._gate_cut(cell)
+        self._cut = None
+        if cut is not None:
+            if cut == self.kid.cell:
+                return                                 # the move is spent where it began
+            cell = cut
+        super()._enter(cell, how)
 
     def blocks(self, where: Cell | str) -> bool:
         """Walls and gates, as before; inside this rival's view window, also the other
@@ -211,6 +252,9 @@ class Rival(Game):
         flight after the run-up, and the flight's motion counts from take-off."""
         super()._plan(*args, **kwargs)
         self.plan_from = self.duel._move_frame[self.seat]
+        # R-V-PT5: a new plan starts a new gate-cut record (not for a hang climb).
+        self._cut = None
+        self._cut_origin = None if self.kid.posture == "hanging" else self.kid.cell
 
     @property
     def alive(self) -> bool:
