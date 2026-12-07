@@ -443,3 +443,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-5-impl (fix/PT-5-impl @ ae9aa15) reported: full suite 3937 passed, 35 skipped. Gaps: hang climb, hit push not cut. Dispatching PT-5-impl-qa. Note: VERSUS_REPIN needs re-pin again after PT-4.
 
 - 2026-12-07 — PT-4-impl (task/PT-4-impl @ 862c95a) reported. Its full-suite line is identical to PT-5's (3937 passed, 755.98s) — treated as unverified; QA to re-run. Dispatching PT-4-impl-qa.
+
+- 2026-12-07 — PT-5-impl-qa (gate/PT-5-impl-qa @ 35452ee) ACCEPT WITH NOTES; full suite 3936 passed (+12 new). N1 (body inside a slamming gate can pass) = design question for Saad. Dispatching PT-5-impl-eval (Gate 2).
