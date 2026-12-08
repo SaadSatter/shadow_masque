@@ -50,7 +50,7 @@ def test_the_name_is_registered_resolved_and_recorded():
     assert NAME not in C.SPIKE_AWARE and NAME not in C.SPECIALISTS
 
 
-@pytest.mark.parametrize("name", ["baseline-weapon-spk3", "baseline-4-spk2", "baseline-disguise-spk2"])
+@pytest.mark.parametrize("name", ["baseline-weapon-spk4","baseline-4-spk2", "baseline-disguise-spk2"])
 def test_other_spk2_names_do_not_exist(name):
     with pytest.raises(ValueError):
         C.make_scripted(name)

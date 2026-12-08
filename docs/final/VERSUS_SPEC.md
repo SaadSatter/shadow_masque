@@ -259,3 +259,14 @@ Duel time limit (OQ-3, closed by Saad 2026-11-23: "Make the duel time limit
 the default for `Duel`, `VersusEpisode`, `arena_episode` and
 `play.py --versus`). The limit ends in `draw:time_up`; a seat's
 `minutes_left` counts down from the duel's own limit.
+
+## Historical recordings and PT-7 part 1 (note, #276)
+
+PT-7 part 1 changes how the engine consumes its seeded RNG: a kick or sweep on a drawn rival now makes one
+`randrange(4)` roll (and, on a roll of 0, one `choice((1, 2))` for the drop distance), and a protected
+(knocked-down) body takes no effect. Same seed plus same actions therefore no longer gives the same trace as
+before PT-7, from the first such contact on. Traces, replays and recordings made before PT-7 (engine
+references older than the PT-7 p1 re-pin, `e94b5d0` in `tests/test_t44c1_qa.py`) do not replay on the current
+engine and must not be read as if they did. They are preserved as they were, together with the engine
+references they were made on; nothing is regenerated. Evidence that depends on one names the engine commit it
+was made on. Determinism itself is unchanged: on one engine, same seed plus same actions is an identical trace.
