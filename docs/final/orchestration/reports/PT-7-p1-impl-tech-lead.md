@@ -81,3 +81,57 @@ QA on `task/PT-7-p1-impl` @ ddd289c (read this report at its own commit), then t
 
 ## Student decision required
 Whether the V7-2 seat B sweep chain of `baseline-weapon-spk2` is acceptable for a development opponent, or whether spk2 should also hold back from sweeping a body that has just risen. Not answered here.
+
+---
+
+# r2 (decisions #275, #276): `baseline-weapon-spk3`
+
+consumed: docs/final/orchestration/tasks/PT-7-p1-spk2r.md@377e61e (incl. "Amendment (#276)")
+source_branch: task/PT-7-p1-impl (worked on local branch `local/PT-7-p1-r2`, base 3c6ebcd)
+
+## What changed
+- spk2 is NOT modified. I first implemented the hold-back in `agents/protected_aware.py` (before #276 arrived), then restored it: `git diff 3c6ebcd -- agents/protected_aware.py` is empty, and a test pins its bytes to 3c6ebcd. The intermediate commits stay in history (no rewrite); the revert commit is explicit.
+- New bot `baseline-weapon-spk3` (`agents/hold_aware.py`, version `spk3`, registered in `agents/modes.py` and `evaluation/controllers.py` as `HOLD_AWARE`; `describe()` records `version=spk3`, `bot_module=agents.hold_aware`). It is spk2 plus one rule: after a figure seen knocked down is seen standing again at the same cell, no LUNGE or SWEEP at it for `HOLD_FRAMES = 6`. The rise falls between two decisions, so the executor counts decisions: a strike is allowed once `(k-1) * 6 >= 6`, so at least 6 frames have passed (6 to 11 in practice, k = 2).
+- Why 6: not from results. A sweep takes 6 frames (`SWEEP_FRAMES`), the bot decides every 6 frames, and the engine gives a risen body no invulnerability (R-V06's 12 frames follow a hit, not a knockdown). One decision interval is the smallest non-zero hold; a test asserts `0 < HOLD <= INVULNERABLE_FRAMES` and `HOLD == SWEEP_FRAMES`. I did not try other values, so "smallest that removes the chain" is argued, not swept; the only measurement is that 6 does.
+- The spk2 test that asserted `baseline-weapon-spk3` does not exist now names `baseline-weapon-spk4` (existing test of this task, one-token edit).
+- Test order: the failing tests (hold-back, V7-2 B) were committed first against spk2 and watched failing; after #276 they were moved to `tests/test_pt7_p1_spk3_bot.py` against the new bot. The spk3 file was written after the spk3 code, not before it, so spk3's own failing-first is by the earlier spk2 commit only.
+
+## Side by side, spk2 vs spk3 (`uv run python -m tools.pt7_spk_survey`)
+All 39 development starts (tuning, tuning_ledge, validation_b) x seats A and B x opponents stand-in and baseline-4 = 156 runs per bot, full 3,600-frame limit, seed 0. Never held-out or H7. Per-run TSV is regenerable with the tool; not committed.
+
+| Measure | spk2 | spk3 |
+| --- | --- | --- |
+| Max sweeps in one run (bound 150, not lowered) | 194 (V7-2 B b4) | 138 (V7-7 B stand-in) |
+| Runs over 150 | 3 (194 V7-2 B b4; 185 V7-7 B stand-in; 182 V7-8 A stand-in) | 0 |
+| Time-limit draws | 35 | 34 |
+| Wins (either seat) | 121 | 122 |
+| Lunges issued | 204 | 210 |
+| Knockdowns made | 352 | 131 |
+| Hearts landed on the opponent | 295 | 293 |
+| Hearts taken | 114 | 118 |
+| Runs with no sweep and no lunge | 55 | 55 |
+| Runs with 20 or more knockdowns | 1 | 0 |
+
+136 of 156 runs are identical in sweeps, lunges, knockdowns, hearts and result. The 20 that differ are listed by the tool; in the chain cases (V7-2 B b4: 194 sweeps, 194 knockdowns, draw -> 10 sweeps, 10 knockdowns, win for the bot) the chain is gone and the duel ends. In several other runs the hold shifts timing and the winner flips (for example tuning D1-c seat A b4 and V7-1 seat A b4: A wins under spk2, B under spk3; B2-b and V7-7 A b4 flip the other way). Engagement overall is unchanged: hearts landed 295 -> 293, lunges 204 -> 210. Fastest repeat knockdown: 18 frames under spk2 in most runs, 18 to 42 under spk3 (a knockdown lasts 10).
+Honest caveats: 55 runs of both bots never strike at all (stand-in start far away, or unreachable), and the 34 time-limit draws of spk3 are mostly those plus the three non-knockdown sweep-at-stand-in runs (V7-7 B and V7-8 A stand-in at 138 and 137 sweeps, F5La at 73, no knockdowns, no hits): spk3 is under the bound there but still sweeps for most of the run. Those are not a chain of knockdowns; they were already so under spk2 (185, 182, 97) and spk3 only trims them. Not fixed (out of scope of the correction, and 138 is close to 150).
+
+## Disguised rival with a drawn sword (#276)
+Reachable. A disarmed rival can TAKE a downed guard's uniform (TAKE sheathes only a sword it holds), walk onto its dropped sword and pick it up with DOWN: `_pickup` sets `sword = "drawn"` and does not clear `disguised` (`BREAKS_DISGUISE` has no pickup). A kick or sweep on that rival then makes the PT-7 disarm roll like any drawn rival; the rival drops the sword and stays disguised. The brief said to test "no disarm roll occurs" if reachable. The engine does roll, so I did not change it (no new disguise mechanics): `tests/test_pt7_p1_disguised_drawn.py` has a reachability test, a characterisation of today's roll, and the "no roll" test as a strict xfail for Saad's decision. Noted in `docs/RULE_SOURCE_MAP.md` row `R-V-PT7d`. Related existing gap, not fixed: R-V21 lists drawing as breaking the disguise, but a pickup-draw does not.
+
+## Historical replay note
+Added to the end of `docs/final/VERSUS_SPEC.md` and `R-V-PT7d`: PT-7 changes RNG consumption, so pre-PT-7 traces and recordings do not replay on the current engine; preserved with their engine references; nothing regenerated.
+
+## Tests (clean committed tree, shared `.venv` python because this worktree's `uv` env lacks numpy)
+```
+.venv/bin/python -m pytest -q -p no:cacheprovider -rf
+4129 passed, 65 skipped, 42 xfailed, 10 warnings in 421.76s (0:07:01)
+```
+Separated: passed 4129; skipped 65; xfailed 42; excluded 0; failed 0. Against 3c6ebcd (4115 / 65 / 41): +14 passed, +1 xfail (the strict no-roll xfail). The two `test_qa_T08_probes` ledger failures seen in an earlier exploratory run were not in this one; that earlier run was on a mid-state with uncommitted-tree ledger checks and is not the reported result. The two pending spk2 counterparts and the V7-2 spk2 xfail from 3c6ebcd are unchanged.
+
+## Scope
+`git diff --name-only 3c6ebcd..HEAD`: `agents/hold_aware.py`, `agents/modes.py`, `evaluation/controllers.py`, `docs/RULE_SOURCE_MAP.md`, `docs/final/VERSUS_SPEC.md`, `tests/test_pt7_p1_spk3_bot.py`, `tests/test_pt7_p1_spk2_bot.py` (token edit), `tests/test_pt7_p1_disguised_drawn.py`, `tools/pt7_spk_survey.py`, this report. Locked files, spk1, spk2 and `weapon_baseline.py` are byte-identical to 3c6ebcd.
+
+## Unsure
+- 6 frames is argued from timing and verified to work, not swept; spk3 trims but does not remove the 138-sweep stand-in runs.
+- The spk2 counterpart pending tests still name spk2; whether they should now follow spk3 is the orchestrator's call.
+- Gate 2: yes (AI-seat gameplay dynamics for a scripted opponent; baseline version added).
