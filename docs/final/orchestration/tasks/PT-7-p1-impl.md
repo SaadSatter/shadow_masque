@@ -1,0 +1,8 @@
+# PT-7-p1-impl — PT-7 part 1 (Tech Lead)
+Decisions #248, #250, #251, #254, #259, #264.1/.4/.6, #266 D1b/D4, #268, #270–#274.
+Plan: reports/PT-7-p1-prep-tech-lead.md on task/PT-7-p1-prep @ b4f1a10 (the brief in §1 is the spec, amended by #273).
+Base: origin/experiment/scroll @ be6afaf (PT-4+5+6 merged). Branch task/PT-7-p1-impl. Never squash/rebase.
+Scope: (a) downed body (rival or guard) takes no damage, push or re-knockdown; lunge spent; thrown sword harmless. (b) one `rng.randrange(4)==0` per applied kick/sweep knockdown on a drawn rival, order cancel → roll → drop_sword → knockdown; guaranteed dive-kick disarm removed. (d) disarm requires the disarmer not knocked down (#273 "Block it while down"). (e) window documented as 9 contact frames, counter unchanged. Simultaneous kick+lunge: today's order (#273). New bot `baseline-weapon-spk2` (sword bot only, #273): spk1 plus no strike on a protected downed body, overriding in new files only; locked files and spk1 unchanged; registered via make_scripted with identity in artifacts.
+Guards part 2 excluded.
+Tests: failing first. Change only the 2 direct contradictions; D4-kind (VERSUS_REPIN re-pin with history; M3 goldens; outcome hashes, old values kept); historical-bot competence failures → old-rules history skips with reasons and at-commit runner, bars unchanged (#270/#271); add pending counterparts for spk2 where applicable. Report passed/skipped/xfailed/excluded/failed separately. RULE_SOURCE_MAP rows (placeholder ids). Full suite once on clean committed tree.
+No retraining, no TR-2 pipeline change, no H7. Commit reports/PT-7-p1-impl-tech-lead.md with consumed line; push.
