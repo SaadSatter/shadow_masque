@@ -535,3 +535,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — SPK4 (task/SPK4 @ 0b959f9): spk4 removes all guard loops (>30 attacks: 12 → 0; D1 draws → wins). Adds stance change before lunge (guards copy stance). New failure: spk2 test lists spk4 as non-existent → orchestrator ruled direct contradiction of #282 under #264.6; TL to change token to spk5 and rerun. Caveat: spk4 also lunges a disguised rival it saw knocked down (keys on figure kind). Gate 2 required (baseline change).
 
 - 2026-12-08 — PR #76 merged a7f34ff77ed649a7889879c8b15b67356ffb643e (reviewed head 5d55eec; adds pickup QA tests and reports; CI green). Both #76 (5d55eec) and #77 (57498b5) heads now in experiment/scroll; VERSUS_REPIN e38c39c verified.
+
+- 2026-12-08 — SPK4 token fix (task/SPK4 @ 5a278d5): 1 failed (known r2), 4216/69/50. Dispatching PT-7-p2-qa2 (cycle 1).
