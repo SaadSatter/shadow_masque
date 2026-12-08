@@ -15,6 +15,7 @@ from tests.test_pt7_p2_qa import _guard_attack_loop
 
 ROOT = Path(__file__).resolve().parent.parent
 PRIOR = "09ba56589c118b54ce3bbddc2becdf338337d0fb"
+SPK4_HEAD = "5a278d5"  # head of the SPK4 task (INT-P2-fix)
 LEGAL = ("WAIT", "LUNGE", "SWEEP", "STANCE_UP", "STANCE_DOWN")
 
 
@@ -85,13 +86,14 @@ def test_spk4_is_deterministic_same_start_twice_and_ends(seat, sid):
     assert a == b and a[1] != "draw:time_up"
 
 
+# Endpoint pinned to the SPK4 task head (not HEAD): HEAD-relative diffs break once other work merges in.
 def test_the_only_existing_test_changed_since_09ba565_is_the_spk5_token():
-    names = subprocess.run(["git", "diff", "--name-only", PRIOR, "HEAD", "--", "tests"], cwd=ROOT,
+    names = subprocess.run(["git", "diff", "--name-only", PRIOR, SPK4_HEAD, "--", "tests"], cwd=ROOT,
                            capture_output=True, text=True).stdout.split()
     if not names:
         pytest.skip("prior commit not available or no test diff")
     assert set(names) <= {"tests/test_spk4_bot.py", "tests/test_pt7_p1_spk2_bot.py", "tests/test_pt7_p2_qa2.py"}, names
-    diff = subprocess.run(["git", "diff", "-U0", PRIOR, "HEAD", "--", "tests/test_pt7_p1_spk2_bot.py"], cwd=ROOT,
+    diff = subprocess.run(["git", "diff", "-U0", PRIOR, SPK4_HEAD, "--", "tests/test_pt7_p1_spk2_bot.py"], cwd=ROOT,
                           capture_output=True, text=True).stdout
     removed = [l for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")]
     added = [l for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")]

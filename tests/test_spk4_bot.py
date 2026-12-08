@@ -17,6 +17,7 @@ from tests.test_pt7_p2_qa import _guard_attack_loop
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "baseline-weapon-spk4"
 BASE = "09ba56589c118b54ce3bbddc2becdf338337d0fb"
+SPK4_WORK = "3412234"  # SPK4 work commit; diff pinned here, not HEAD (INT-P2-fix)
 
 
 @pytest.mark.parametrize("sid,seat", [("D1-a", "A"), ("D1-c", "A"), ("D1-a-B", "B"), ("D1-c-B", "B")])
@@ -68,7 +69,7 @@ def test_nothing_older_imports_the_new_bot_and_rl_and_pop_are_untouched():
     for p in (ROOT / "agents" / "rl").glob("*.py"):
         assert "lunge_aware" not in p.read_text(), p
     try:
-        out = subprocess.run(["git", "diff", "--name-only", BASE, "HEAD", "--", "agents/rl", "tools/rl", "pop"],
+        out = subprocess.run(["git", "diff", "--name-only", BASE, SPK4_WORK, "--", "agents/rl", "tools/rl", "pop"],
                              cwd=ROOT, capture_output=True, text=True, check=True).stdout
     except (subprocess.CalledProcessError, FileNotFoundError):
         pytest.skip("base commit not available")
