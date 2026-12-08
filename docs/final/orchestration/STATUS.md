@@ -541,3 +541,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-p2-qa2 (gate/PT-7-p2-qa2 @ c86474b) ACCEPT WITH NOTES: QA-PT7p2-1 closed for spk4 (0 runs >30 guard attacks); 1 known failure; N1 stance change, N2 spk4 lunges risen disguised rival. Dispatching PT-7-p2-eval and INT-P2 in parallel.
 
 - 2026-12-08 — INT-P2 (int/P2-on-scroll @ 4e4c229): 2 failed (HEAD-relative diff tests from SPK4/QA2), 4252/71/49; conflicts mechanical; VERSUS_REPIN → 5b7b54b. Orchestrator ruling: same pattern as INT-76 (#281) — pin task commit, not HEAD. INT-P2-fix dispatched.
+
+- 2026-12-08 — PT-7-p2-eval (gate/PT-7-p2-eval @ f4402db) ACCEPT WITH NOTES (provisional): TR-2 greedy 0.402 → 0.438; uniform takes 879 → 336; N1 TR-2 sweeps a guard 20+ times in 9/800 sampled episodes (was 2), mostly time-up draws — consequence of #282 rule; spk4 no loops; N2 never occurred. Observed key paths a strict subset of base (to confirm it reflects fewer uniform takes, not a removed key). Gate 2 passed; awaiting INT-P2-fix QA, then PR. N1 to Saad.
