@@ -517,3 +517,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #281. #76/#77 CI fails: 2 stale tests in tests/test_pt7_p1_qa2.py (contradicted by #277; HEAD-relative diff). Not merged. INT-76-fix (bug-fix) dispatched. LURK-SPK1 and TR3-RUNSPEC (ML) dispatched. Housekeeping: diff b6219b7..origin/main outside docs/final/orchestration is empty (verified).
 
 - 2026-12-08 — TR3-RUNSPEC (ml/TR3-RUNSPEC @ c08d8d9): D6 command/config, D8 dates, C1–C8 criteria; weapon 10% kept (TR-2 beat old weapon bot 97.8% in training; weakness arose from rule/bot change). G4 date conflict in repo (12-11 internal vs 12-14 official). Presented to Saad.
+
+- 2026-12-08 — LURK-SPK1 (ml/LURK-SPK1 @ e609f2d): 4158/65/42/0. Dispatching QA (game-level spike evidence required).
