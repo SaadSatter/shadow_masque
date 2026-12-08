@@ -45,8 +45,12 @@ def _record_digest(tmp_path, monkeypatch, **cfg_over):
 
 # Recomputed on aa2c0dd (before any M3 change) with the harness above (CI-T-c1: logps/values rounded
 # to 6 decimals, everything else bit-exact, so the goldens hold on macOS and Linux).
-GOLDEN_TRAIN = "5c00fd2434fc77c126fea61a2e19ec02b36457095b4529c2c4e378a2743c81db"
-GOLDEN_ALL = "6471f6a3b19d0b2c7584255b4ded16f7c27885a6640c8d7bd45f5de77ad4d9c3"
+# PT-6-impl (decision #266 D4): regenerated at the PT-6 commit (spike deaths in the seeded training
+# episodes); no rule is asserted. Historical values, at aa2c0dd:
+#   GOLDEN_TRAIN = 5c00fd2434fc77c126fea61a2e19ec02b36457095b4529c2c4e378a2743c81db
+#   GOLDEN_ALL   = 6471f6a3b19d0b2c7584255b4ded16f7c27885a6640c8d7bd45f5de77ad4d9c3
+GOLDEN_TRAIN = "8262b9f005c53a729a3852045d0293f892e35b40fcb534bc3856aaf357c4ec0b"
+GOLDEN_ALL = "a43762feff545f8e70fb6d0c3a7b73e397dfa79a968dd7cea228045d9f96835b"
 SIZES = (train.N_FEATURES, 8, 8, len(train.MACRO_SLOTS))
 
 

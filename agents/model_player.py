@@ -56,9 +56,31 @@ Reply with ONLY a JSON object, no other text:
 {{"action": "<one of the legal actions>", "reason": "<at most 15 words>"}}"""
 
 
-def build_system_prompt() -> str:
-    legend = "\n".join(f"  {sym}  {text}" for sym, text in LEGEND.items())
-    return SYSTEM_PROMPT.format(legend=legend)
+# PT-6b (#258, #262): in a duel any grounded rival on a spike cell dies (R-V-PT6a), so the single-player
+# lines "a careful step never triggers death by spikes" and "landing on spikes from a jump or a fall
+# kills" are wrong there. The midterm prompt above is pinned by hash in the frozen suite
+# (tests/test_frozen_suite.py), and is still true of the midterm's single-player rules, so it stays
+# byte-identical and is the default. `rules="versus"` swaps exactly these two statements.
+_MIDTERM_STEP = ("- STEP_LEFT / STEP_RIGHT: careful step one block. Never walks off an edge, "
+                 "never triggers death by spikes.")
+_VERSUS_STEP = ("- STEP_LEFT / STEP_RIGHT: careful step one block. Never walks off an edge. "
+                "Stepping onto spikes kills, like a run.")
+_MIDTERM_LANDING = "Landing on spikes from a jump or a fall kills. Falls:"
+_VERSUS_LANDING = ("In a duel, standing on a spike cell kills you at once, sprung or not, by any route: a run, a "
+                   "careful step, a climb, a landing, a fall or a push from a hit. Only passing over spikes in the "
+                   "air (a jump) is safe; guards are not hurt by them. Falls:")
+RULESETS = ("midterm", "versus")
+
+
+def build_system_prompt(rules: str = "midterm") -> str:
+    if rules not in RULESETS:
+        raise ValueError(rules)
+    text = SYSTEM_PROMPT
+    if rules == "versus":
+        assert _MIDTERM_STEP in text and _MIDTERM_LANDING in text
+        text = text.replace(_MIDTERM_STEP, _VERSUS_STEP).replace(_MIDTERM_LANDING, _VERSUS_LANDING)
+    legend = "\n".join(f"  {sym}  {text_}" for sym, text_ in LEGEND.items())
+    return text.format(legend=legend)
 
 
 def render_room(tiles: list[str], kid: dict | None = None) -> str:
@@ -94,13 +116,13 @@ class ModelPlayer:
     source = "model"
     uses_model = True
 
-    def __init__(self, provider, variant: str = "history"):
+    def __init__(self, provider, variant: str = "history", rules: str = "midterm"):
         if variant not in ("history", "obs-only"):
             raise ValueError(variant)
         self.provider = provider
         self.variant = variant
         self.name = f"model-{variant}"
-        self.system = build_system_prompt()
+        self.system = build_system_prompt(rules)
         self.steps: list[dict] = []           # own past steps (bounded when shown)
         self.seen: dict[str, dict] = {}       # room label -> last view of that room
         self._pending: str | None = None      # last submitted action, awaiting its result

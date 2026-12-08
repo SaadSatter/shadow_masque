@@ -135,7 +135,7 @@ def test_probe_reads_only_me_figures_view():
 
 def test_real_episode_probe_matches_own_observation_only_and_is_json_safe():
     params = ppo.init_params(SIZES, seed=1)
-    e = env.play_episode(params, env.baseline_opponent(), env.TRAIN_STARTS[0], 5, "A", 3, max_frames=300)
+    e = env.play_episode(params, env.baseline_opponent(), env.TRAIN_STARTS[13], 5, "A", 3, max_frames=300)   # PT-6-impl (#266 D4): was [0], which now ends won:A (spike death); [13] is still cut at max_frames
     r = dg.episode_record(e, 0, "A", env.TRAIN_KINDS[0])
     json.dumps(dg.aggregate([r]))
     assert e["diag"]["decisions"] >= len(e["actions"])

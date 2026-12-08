@@ -39,7 +39,7 @@ class Recorder:
         return self.inner.decide(obs, legal)
 
 
-def _record_duels(seeds=range(6)):
+def _record_duels(seeds=range(12)):      # PT-6-impl (#266 D4): was range(6); games now end earlier (spike deaths), same bar of 150
     """One list of (obs, legal) per duel. A baseline duel now ends after about 145
     decisions (T05-fix1 ended the mirror deadlock), so 200 observations need several
     seeds; each duel is encoded with its own Encoder (T07-QA-1, decision #42)."""

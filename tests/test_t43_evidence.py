@@ -71,6 +71,9 @@ def _write() -> None:
 
 
 @pytest.mark.skipif(not (OUT / "episodes.json").exists(), reason="evidence not generated yet")
+@pytest.mark.skip(reason="committed episodes are valid only under the pre-PT-6 rules: R-V-PT6a to c "
+                         "(lethal spikes, guards spring them, decision #266 D4) change baseline-4 games "
+                         "the way R-V22a changed tests/test_t44_evidence.py; the files are kept unchanged")
 def test_committed_episodes_replay_exactly():
     committed = json.loads((OUT / "episodes.json").read_text())
     assert committed == json.loads(json.dumps(record()))

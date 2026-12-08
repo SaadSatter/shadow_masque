@@ -75,6 +75,8 @@ def test_jump_then_direction_ends_where_the_plain_jump_does_in_every_cell(d, gap
     hops = 0
     for room, row, col, facing in CELLS:
         start = (room, row, col, facing)
+        if arena.ROOMS[room][row][col] == "^":
+            continue                      # PT-6-impl (#266 D4): a rival placed on spikes dies on frame 1
         if "climbed" in [e for e, _ in play(episode(start), {0: "UP"}, 30)]:
             continue                      # UP under a ledge climbs: not a hop
         hops += 1

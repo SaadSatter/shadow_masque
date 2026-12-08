@@ -32,6 +32,7 @@ from dataclasses import dataclass, replace
 
 from evaluation import SCHEMA_VERSION, spec
 from pop import arena
+from pop import tiles as T
 from pop.window import build_world
 
 NOISE_E = 0.05                    # fixed before any run (E1-D4); never tuned on results
@@ -85,6 +86,10 @@ def _gap(x: int, c0: int, c1: int) -> int:
 def rules_ok(start: spec.Start) -> bool:
     """Decision #165 still holds: rivals at least 9 world columns apart, every guard span at least
     5 columns from a rival on the same or an adjacent world row, and no rival on a guard's span."""
+    for s in "AB":                       # PT-6 (#258): a start on a spike cell is fatal on frame 1
+        room, row, col = start.rivals[s][:3]
+        if arena.ROOMS[room][row][col] == T.SPIKES:
+            return False
     (ax, ay), (bx, by) = (_world(*start.rivals[s][:3]) for s in "AB")
     if abs(ax - bx) < SEP_COLS:
         return False

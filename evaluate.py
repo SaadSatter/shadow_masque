@@ -50,13 +50,14 @@ def game_version() -> str:
         return f"{GAME_VERSION}+unknown"
 
 
-def make_player(kind: str, provider_name: str, model: str | None):
+def make_player(kind: str, provider_name: str, model: str | None, rules: str = "midterm"):
+    """`rules="versus"` is for any duel; the default is the frozen midterm prompt (#270)."""
     if kind == "baseline":
         from agents.baseline import BaselinePlayer
         return BaselinePlayer()
     from agents.model_player import ModelPlayer
     from agents.providers import make_provider
-    return ModelPlayer(make_provider(provider_name, model), variant=kind.removeprefix("model-"))
+    return ModelPlayer(make_provider(provider_name, model), variant=kind.removeprefix("model-"), rules=rules)
 
 
 def _sum_cost(costs: list[float | None]) -> float | None:
