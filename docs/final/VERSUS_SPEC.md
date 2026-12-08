@@ -110,12 +110,12 @@ Frames are engine frames (12 per second). All numbers *proposed*.
 | R-V04 | Lunge: windup, active, recovery. Hits a rival or guard in the cell ahead, same row, facing, during active frames | 2 + 2 + 4 = 8 frames, reach 1 cell |
 | R-V05 | Block: a lunge is blocked if the defender is armed, facing the attacker and in the **same stance** at the active frame: no hit, and the attacker is pushed back | 1 cell, if the cell behind is free |
 | R-V06 | Hit: a lunge that is not blocked costs the defender 1 heart, pushes them back 1 cell and gives them invulnerability so one exchange cannot take two hearts | 12 frames invulnerable |
-| R-V07 | Disarm: if the defender's stance change lands **into** the attacker's height during the attacker's windup, the attacker's sword is knocked away and lands 1–2 cells behind them | Window = the 2 windup frames |
+| R-V07 | Disarm: if the defender's stance change lands **into** the attacker's height during the attacker's windup, the attacker's sword is knocked away and lands 1–2 cells behind them | Window = the 2 windup frames. A knocked-down defender cannot disarm (PT-7 p1, #273) |
 | R-V08 | Sword throw: the sword flies along the thrower's row and hits the first rival or guard (1 heart); a defender in the thrower's stance deflects it; it lands where it stops. The thrower is unarmed | 2 cells per frame; stops at walls, closed gates and room edges |
 | R-V09 | Unarmed: cannot lunge, throw or block; can kick and sweep; picks a sword up with DOWN on its cell | Pickup 6 frames |
-| R-V10 | Dive kick: during a jump's airborne frames, `KICK` drops diagonally forward. Blocked by a high stance; a hit disarms the target and knocks them down (no heart lost) | Lands 1 cell ahead; knockdown 10 frames |
-| R-V11 | Sweep: hits the cell ahead from a crouch. Avoided by a low stance or by being airborne; a hit knocks down (no heart) | 6 frames; knockdown 10 frames |
-| R-V12 | Knocked down: cannot act; a lunge on a knocked-down rival always hits | — |
+| R-V10 | Dive kick: during a jump's airborne frames, `KICK` drops diagonally forward. Blocked by a high stance; a hit knocks the target down (no heart lost) and disarms a drawn rival 1 time in 4 (PT-7 p1: one `randrange(4) == 0` roll, order cancel, roll, drop sword, knockdown) | Lands 1 cell ahead; knockdown 10 frames |
+| R-V11 | Sweep: hits the cell ahead from a crouch. Avoided by a low stance or by being airborne; a hit knocks down (no heart); same 1-in-4 disarm roll of a drawn rival as R-V10 (PT-7 p1) | 6 frames; knockdown 10 frames |
+| R-V12 | Knocked down: cannot act. PT-7 p1: a knocked-down rival or guard is **protected**: no damage, push or re-knockdown; a lunge on it is spent; a thrown sword is harmless; hazards (spikes, falls, crush, traps) still act | Counter 10; protection covers 9 contact frames after the knockdown frame |
 
 Rivals cannot walk or run through each other or through a standing guard
 **in their own room**; they can jump over a knocked-down one, and a jump to
@@ -259,3 +259,14 @@ Duel time limit (OQ-3, closed by Saad 2026-11-23: "Make the duel time limit
 the default for `Duel`, `VersusEpisode`, `arena_episode` and
 `play.py --versus`). The limit ends in `draw:time_up`; a seat's
 `minutes_left` counts down from the duel's own limit.
+
+## Historical recordings and PT-7 part 1 (note, #276)
+
+PT-7 part 1 changes how the engine consumes its seeded RNG: a kick or sweep on a drawn rival now makes one
+`randrange(4)` roll (and, on a roll of 0, one `choice((1, 2))` for the drop distance), and a protected
+(knocked-down) body takes no effect. Same seed plus same actions therefore no longer gives the same trace as
+before PT-7, from the first such contact on. Traces, replays and recordings made before PT-7 (engine
+references older than the PT-7 p1 re-pin, `e94b5d0` in `tests/test_t44c1_qa.py`) do not replay on the current
+engine and must not be read as if they did. They are preserved as they were, together with the engine
+references they were made on; nothing is regenerated. Evidence that depends on one names the engine commit it
+was made on. Determinism itself is unchanged: on one engine, same seed plus same actions is an identical trace.

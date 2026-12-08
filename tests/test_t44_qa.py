@@ -23,7 +23,8 @@ BASE = "07a141e"
 # Re-pinned again for PT-4 (thrown sword crosses rooms, #249, #266 D3): commit 2bcd1a4 (was f1b3c13).
 # INT-PT4-merge: re-pinned 2bcd1a4 -> 614b9b1 (merge of PT-4 onto PT-5: gate cut + throw change). History: f1b3c13, 9f13b87, 2bcd1a4.
 # INT-PT6-merge: re-pinned 614b9b1 -> f6d20e6 (merge of PT-6 onto PT-4+PT-5). History: f1b3c13, 9f13b87, 2bcd1a4, 614b9b1.
-VERSUS_REPIN = "f6d20e6"
+# PT-7-p1-impl: re-pinned f6d20e6 -> e94b5d0 (PT-7 part 1 engine change, #264.6, #266 D4). History: ... f6d20e6.
+VERSUS_REPIN = "e94b5d0"
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")
