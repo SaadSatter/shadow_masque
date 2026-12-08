@@ -73,3 +73,12 @@ def test_nothing_older_imports_the_new_bot_and_rl_and_pop_are_untouched():
     except (subprocess.CalledProcessError, FileNotFoundError):
         pytest.skip("base commit not available")
     assert out.strip() == ""
+
+
+@pytest.mark.parametrize("fn,scn,sid,seat", [("validation_b", "V7", "V7-7", "B"), ("validation_b", "V7", "V7-8", "A"),
+                                             ("tuning_ledge", "F5L", "F5La", "A")])
+def test_spk4_resolves_the_loops_that_spk3_had_at_v7_7_v7_8_and_f5la(fn, scn, sid, seat):
+    # QA's counter shares one "last attack" across guards, so at the multi-guard V7 starts it over-counts
+    # (67 here against 9 per guard in the 936-run harness). The criterion here is a decisive end.
+    attacks, reason = _guard_attack_loop(fn, scn, sid, seat, "standin", NAME)
+    assert reason != "draw:time_up", (attacks, reason)
