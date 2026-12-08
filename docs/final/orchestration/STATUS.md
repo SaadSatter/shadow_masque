@@ -499,3 +499,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #278 recorded. PT-7-p1-qa2 still running (interim: all r2 claims confirmed; survey matches). PT-7-pickup running.
 
 - 2026-12-08 — PT-7-p1-qa2 (gate/PT-7-p1-qa2 @ 1c9a5e1) ACCEPT WITH NOTES: 4129/65/42/0/0, +7 QA tests. Dispatching PT-7-p1-eval.
+
+- 2026-12-08 — PT-7-pickup (task/PT-7-pickup @ 16b85ff): implementer ran with anaconda python (uv env lacked numpy): 1 failed (t14 bridge seat B, also fails at base there). Gate 2 ruled applicable (disguise = hidden info). Dispatching PT-7-pickup-qa with uv.
