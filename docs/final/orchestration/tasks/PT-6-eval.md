@@ -1,5 +1,5 @@
 # PT-6-eval — Gate 2 on the PT-6 integrated candidate (Evaluation Specialist)
-Candidate: int/PT-6-on-scroll @ 706c125. Consume: reports/PT-6-impl-qa.md on gate/PT-6-impl-qa (once committed, at its commit). Decisions #262, #264.7, #268, #270, #271, #272.
+Candidate: int/PT-6-on-scroll @ 706c125. Consume: reports/PT-6-impl-qa.md on gate/PT-6-impl-qa @ 003098e (ACCEPT WITH NOTES). Decisions #262, #264.7, #268, #270, #271, #272.
 All results PROVISIONAL (pre-PT-7); final re-measurement happens after PT-7 on one integrated commit. Development starts only; never open evaluation/heldout/**; no H7 execution or modification; no retraining; no --live.
 Cover (each labelled with engine SHA and bot name+version):
 1. Historical engine (254aab7) × historical bots.
