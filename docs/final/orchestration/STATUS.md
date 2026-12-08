@@ -475,3 +475,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-6-impl-qa (gate/PT-6-impl-qa @ 003098e) ACCEPT WITH NOTES: 4050 passed / 61 skipped / 38 xfailed / 0 excluded / 0 failed; +21 QA probes. Dispatching PT-6-eval.
 
 - 2026-12-07 — PT-7-p1-prep (task/PT-7-p1-prep @ b4f1a10): brief + inventory (2 must-change, 9 D4-kind fns, 4 historical competence → history). Full suite not completed (stopped at 20%, load); targeted runs only. Counter-disarm reproduced on base. 4 decisions for Saad.
+
+- 2026-12-07 — #273 recorded. PT-7 part 1 implementation waits for PT-6 Gate 2 + merge request (#272).
