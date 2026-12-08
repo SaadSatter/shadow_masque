@@ -109,10 +109,7 @@ def test_reproduction_that_rival_gets_the_disarm_roll_when_swept_and_stays_disgu
 
 
 def test_no_engine_files_changed_by_r2():
-    out = subprocess.run(["git", "diff", "--name-only", "3c6ebcdb78b52444535afa9161b28e68ff86b05e",
-                          # PT-7-p2-impl (#266 D4): was "HEAD"; the question is whether r2 changed engine
-                          # files, so it is pinned to the part 1 integrated head. Part 2 changes pop/ on purpose.
-                          "8babd41fc93a017b3ac550cd5e0300f92d188eb9", "--",
+    out = subprocess.run(["git", "diff", "--name-only", "3c6ebcdb78b52444535afa9161b28e68ff86b05e", "HEAD", "--",
                           "pop", "render", "server", "web", "play.py", "evaluate.py", "tools/rl", "agents/rl",
                           "agents/protected_aware.py", "agents/weapon_baseline.py", "agents/spike_aware.py"],
                          cwd=ROOT, capture_output=True, text=True)
