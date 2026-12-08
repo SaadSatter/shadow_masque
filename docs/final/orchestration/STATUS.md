@@ -539,3 +539,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — SPK4 token fix (task/SPK4 @ 5a278d5): 1 failed (known r2), 4216/69/50. Dispatching PT-7-p2-qa2 (cycle 1).
 
 - 2026-12-08 — PT-7-p2-qa2 (gate/PT-7-p2-qa2 @ c86474b) ACCEPT WITH NOTES: QA-PT7p2-1 closed for spk4 (0 runs >30 guard attacks); 1 known failure; N1 stance change, N2 spk4 lunges risen disguised rival. Dispatching PT-7-p2-eval and INT-P2 in parallel.
+
+- 2026-12-08 — INT-P2 (int/P2-on-scroll @ 4e4c229): 2 failed (HEAD-relative diff tests from SPK4/QA2), 4252/71/49; conflicts mechanical; VERSUS_REPIN → 5b7b54b. Orchestrator ruling: same pattern as INT-76 (#281) — pin task commit, not HEAD. INT-P2-fix dispatched.
