@@ -469,3 +469,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-6-impl-r2 (task/PT-6-impl @ 83e8821): 4015 passed, 61 skipped (35+26 history), 38 xfailed (12+26 pending), 0 failed; history runner 26 passed at 254aab7. Dispatching INT-PT6-merge; then QA + Gate 2 (incl. H7 comparability) on the integrated candidate.
 
 - 2026-12-07 — INT-PT6-merge (int/PT-6-on-scroll @ 706c125): 4050 passed, 61 skipped, 38 xfailed, 0 failed; frozen agents/TR-2 files identical to 9b551c8; history runner 26 passed. Dispatching PT-6-impl-qa on the integrated candidate.
+
+- 2026-12-07 — #272 recorded. PT-6-eval brief ready (dispatch after QA report). PT-7-p1-prep dispatched (planning only).
