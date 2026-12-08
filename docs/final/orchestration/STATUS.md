@@ -501,3 +501,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-p1-qa2 (gate/PT-7-p1-qa2 @ 1c9a5e1) ACCEPT WITH NOTES: 4129/65/42/0/0, +7 QA tests. Dispatching PT-7-p1-eval.
 
 - 2026-12-08 — PT-7-pickup (task/PT-7-pickup @ 16b85ff): implementer ran with anaconda python (uv env lacked numpy): 1 failed (t14 bridge seat B, also fails at base there). Gate 2 ruled applicable (disguise = hidden info). Dispatching PT-7-pickup-qa with uv.
+
+- 2026-12-08 — PT-7-pickup-qa (gate/PT-7-pickup-qa @ afa5da3) ACCEPT: uv full suite 4133/65/41/0 failed (+7 QA). Finding: tests/test_gate_t14_qa_bridge.py is skipped under uv (yaml missing) and its test_human_on_seat_b_uses_seat_b_keys_only FAILS when yaml is present, at dab7c21 and earlier — a pre-existing failure hidden by the environment; also means 'uv --all-extras' doesn't install yaml. Pickup Gate 2 queued after PT-7-p1-eval.
