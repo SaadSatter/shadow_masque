@@ -30,9 +30,56 @@ SKIPS = {
 }
 
 
+# PT-6-impl-r2 (#270, precedent #228): 26 competence tests of the HISTORICAL baseline-4, baseline-disguise
+# and baseline-weapon. Each test and its bar are unchanged in substance. They are valid only under the
+# pre-PT-6 spike rules (the historical bot, byte-unchanged by #268, steps onto spikes that now kill, or is
+# pushed onto them). They last held at engine commit 254aab7 (the base of task/PT-6-impl, before
+# 66c3624 made any grounded rival on a spike cell die). The spike-aware `-spk1` bots get their own bars
+# from the final re-measurement. Keyed by full node id, so a new parametrisation is never skipped silently.
+PRE_PT6_ENGINE = "254aab7"
+PRE_PT6_HISTORY = frozenset({
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_tuning_starts[WaitController]",
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_tuning_starts[RandomController]",
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_held_out_starts[WaitController]",
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_held_out_starts[RandomController]",
+    "tests/test_versus_baseline.py::test_from_the_default_start_the_baseline_reaches_rooms_4_and_5_and_gets_a_uniform",
+    "tests/test_versus_baseline.py::test_the_baseline_does_not_die_to_a_lone_guard_from_a_guard_room_start[4]",
+    "tests/test_versus_baseline.py::test_the_baseline_does_not_die_to_a_lone_guard_from_a_guard_room_start[5]",
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_on_lower_tuning_starts[WaitController]",
+    "tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_on_lower_tuning_starts[RandomController]",
+    "tests/test_gate_t05_eval_baseline.py::test_gate_t05_eval_baseline_survives_a_guard_room_start[4]",
+    "tests/test_gate_t05_eval_baseline.py::test_gate_t05_eval_baseline_survives_a_guard_room_start[5]",
+    "tests/test_gate_t05_fix1_qa_probes.py::test_qa_fix1_independent_random_start_sweep_beats_the_opponent[WaitController]",
+    "tests/test_gate_t05_fix1_qa_probes.py::test_qa_fix1_default_start_vs_wait",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_never_needs_a_fallback_over_randomised_duels_in_every_room",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_is_a_pure_function_of_its_observation_stream_over_a_full_duel[2-WaitController-starts1]",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_beats_random_in_most_duels_from_both_seats_and_swapped_starts",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[4-mine0-theirs0-False]",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[14-mine1-theirs1-False]",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[16-mine2-theirs2-False]",
+    "tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[22-mine3-theirs3-False]",
+    "tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[B2-b]",
+    "tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[B2-c]",
+    "tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[F5-b]",
+    "tests/test_t44c1_qa.py::test_stuck_runs_full_duration_no_endless_sweep[V7-5-A-b4]",
+    "tests/test_t44c1_recovery.py::test_seat_regains_its_sword_after_a_throw[F5La-A-standin]",
+    "tests/test_t44c1_recovery.py::test_seat_regains_its_sword_after_a_throw[V7-5-A-b4]",
+})
+
+
+def _pre_pt6_marker(nodeid: str):
+    if nodeid in PRE_PT6_HISTORY:
+        return pytest.mark.skip(reason="valid only under the pre-PT-6 spike rules (historical bot, #270, "
+                                       f"precedent #228); last held at engine {PRE_PT6_ENGINE}")
+    return None
+
+
 def pytest_collection_modifyitems(config, items):
     for item in items:
         base = item.nodeid.split("[", 1)[0]
         reason = SKIPS.get(base)
         if reason:
             item.add_marker(pytest.mark.skip(reason="T28 line: " + reason))
+        marker = _pre_pt6_marker(item.nodeid)
+        if marker:
+            item.add_marker(marker)
