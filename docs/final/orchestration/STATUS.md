@@ -511,3 +511,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #279. PR #75 merged 8babd41fc93a017b3ac550cd5e0300f92d188eb9 (merge commit); VERSUS_REPIN e94b5d0 reachable and versus.py identical; pin tests rerun. PT-7-pickup-eval (gate/PT-7-pickup-eval @ 5d55eec) ACCEPT; Gate 3 passed. T14-HIDDEN fixed (stale assertion since T19; 15 hidden tests now run) → QA. TR3-PROPOSAL dispatched to ML (proposal only).
 
 - 2026-12-08 — TR3-PROPOSAL (ml/TR3-PROPOSAL @ 125cf78): train on final rules after PT-7 p2 (X) or now + fine-tune (Y); scratch with TR-2 recipe; spk opponent mix; ~90 min per run; 3–4 working days; fallback ship TR-2 with disclosure. D1–D8 for Saad. main pushed (orchestration records only).
+
+- 2026-12-08 — #280. T14-HIDDEN-qa (gate/T14-HIDDEN-qa @ 57498b5) ACCEPT: 4148/67/41/0; Gate 3 passed. PT-7-p2-impl dispatched from 8babd41.
