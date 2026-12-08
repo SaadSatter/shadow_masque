@@ -109,10 +109,13 @@ def test_the_pure_python_rival_decides_well_inside_one_runner_cadence_on_this_ma
             lat.append(time.perf_counter() - t)
     pol.PolicyMacro.choose = timed
     try:
-        rival = pol.make_rl_rival(path, sha)
-        VersusRunner(lambda: VersusEpisode(arena.situation("A"), dict(arena.STARTS), 0, 3600, arena.GUARD_POSTS),
-                     {"A": rival, "B": make_baseline()}, copy_mode="json", threaded=False,
-                     clock=lambda: 0.0).run(0)
+        # PT-6-impl (#266 D4): this duel now ends after ~15 decisions (spike death), so the same bar
+        # of more than 50 timed decisions is gathered over several seeded games, not one.
+        for seed in range(6):
+            rival = pol.make_rl_rival(path, sha)
+            VersusRunner(lambda: VersusEpisode(arena.situation("A"), dict(arena.STARTS), 0, 3600, arena.GUARD_POSTS),
+                         {"A": rival, "B": make_baseline()}, copy_mode="json", threaded=False,
+                         clock=lambda: 0.0).run(seed)
     finally:
         pol.PolicyMacro.choose = orig
     assert len(lat) > 50

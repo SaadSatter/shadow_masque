@@ -50,11 +50,15 @@ def _sig(plans):
 
 
 # ------------------------------------------------------------ baseline-4 is untouched
+# PT-6-impl (decision #266 D4): regenerated at the PT-6 commit (spike deaths and guard springs change
+# the final snapshots); `make_baseline` itself is unchanged. B4_GOLDEN above is the pre-PT-6 record (8e35b97).
+B4_GOLDEN_PT6 = {(0, True): '2785848a2ee79f7c', (0, False): 'd223c7caedbb1719', (3, True): '476dadbada99df28', (3, False): '6bcf0fb055a08406', (7, True): 'caa0337db0d3a013', (7, False): 'b80f57432fce0af5'}
+
 @pytest.mark.parametrize("key", sorted(B4_GOLDEN))
 def test_baseline_4_outcome_hashes_unchanged(key):
     p, first = key
     res = _game(p, first, {"A": make_baseline("x"), "B": make_baseline("y")})
-    assert res["final_snapshot_sha256"][:16] == B4_GOLDEN[key]
+    assert res["final_snapshot_sha256"][:16] == B4_GOLDEN_PT6[key]
 
 
 def test_versus_baseline_module_is_not_edited():

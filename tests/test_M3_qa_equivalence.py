@@ -65,7 +65,14 @@ def run_harness(tmp, monkeypatch, **over):
 # "greedy" and "rows" are unchanged. Historical values, at aa2c0dd:
 #   "train":   8686a987cef166f441802c32c2dc673c4187825dda0a7560e14062e0cf39eb64
 #   "updates": 09b0eac564fe9efc32c7dc1f3a7df1cb8d37554f703763c7ee235ed1eb567ae1
-GOLDEN = {"train": "f40a1a96ed96b626ef6f0b5e8c3457c74289ccfb1a2b5f0c316ad53bfc80b94d", "greedy": "2bc2b8e28fecc33a40bed8a49dc1cc4af894368370b34ce2638eb651ab1a84d6", "updates": "e10cc9bf1d8b28c88efc933569722e1d1d67b0f9b999c9c659af6177c7b7f560", "rows": "57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7"}
+# PT-6-impl (R-V-PT6a to c, decision #266 D4): all four digests regenerated at the PT-6 commit
+# because the seeded 300-frame training episodes include spike deaths and shorter games; no rule is
+# asserted here. Historical values, at 9f13b87 (PT-5) for train and updates, at aa2c0dd for the rest:
+#   "greedy":  2bc2b8e28fecc33a40bed8a49dc1cc4af894368370b34ce2638eb651ab1a84d6
+#   "rows":    57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7
+#   "train" (9f13b87):   f40a1a96ed96b626ef6f0b5e8c3457c74289ccfb1a2b5f0c316ad53bfc80b94d
+#   "updates" (9f13b87): e10cc9bf1d8b28c88efc933569722e1d1d67b0f9b999c9c659af6177c7b7f560
+GOLDEN = {"train": "2282069f6a24d16bcf91951bae7baf72d75af9291f2c61b47439a297e5758d63", "greedy": "6c3ee5fbeb66846d2f58df70e1de48be2015f1ef5c9140e63e92e17c22b474cb", "updates": "bcbffcdafc8320c5cc4b71b92a33e774312e377536e316600b7435a37ed8e853", "rows": "856ca6857d91d767960c5227a170e87216630c7e8c4e0c7033bf40b0a1408d0f"}
 
 
 def _cmp(res, keys=("train", "greedy", "updates", "rows")):

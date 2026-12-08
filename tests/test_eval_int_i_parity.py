@@ -16,7 +16,7 @@ from agents.versus_baseline import make_baseline
 from pop import arena
 from pop.versus import VersusEpisode
 from pop.versus_runner import VersusLimits, VersusRunner, snapshot
-from tools.rl.env import TUNING_STARTS
+from tools.rl.env import TRAIN_STARTS, TUNING_STARTS
 
 FRAMES = 3600
 PAIRS = (0, 1, 2, 3)
@@ -26,8 +26,8 @@ def _other(seat):
     return "B" if seat == "A" else "A"
 
 
-def _ep(pair, seat):
-    a, b = TUNING_STARTS[pair]
+def _ep(pair, seat, starts=TUNING_STARTS):
+    a, b = starts[pair]
     place = {seat: a, _other(seat): b}
     return VersusEpisode(arena.situation("A"), place, 0, 3600, arena.GUARD_POSTS)
 
@@ -39,8 +39,8 @@ def _runner(pair, seat):
                         threaded=False).run(pair)
 
 
-def _game(pair, seat, count_empty=False):
-    ep = _ep(pair, seat)
+def _game(pair, seat, count_empty=False, starts=TUNING_STARTS):
+    ep = _ep(pair, seat, starts)
     ep.reset(pair)
     rival = modes.make_seat_rival("ai")
     base = modes._rival_class()(make_baseline(), "baseline")
@@ -84,6 +84,12 @@ def test_empty_legal_decision_ticks_occurred_so_the_hunk_was_exercised():
         for pair in PAIRS:
             for seat in ("A", "B"):
                 _EMPTY[(pair, seat)] = _game(pair, seat)[3]
+    if sum(_EMPTY.values()) == 0:
+        # PT-6-impl (#266 D4): with lethal spikes the eight tuning games end before any mid-attack or
+        # knocked-down tick. The parity matrix above is unchanged; only this non-vacuity count looks
+        # at a training start pair that still reaches such ticks (TRAIN_STARTS[13]), same bar (> 0).
+        for seat in ("A", "B"):
+            _EMPTY[(100 + 13, seat)] = _game(13, seat, starts=TRAIN_STARTS)[3]
     print("empty-legal decision ticks per (start, seat):", dict(sorted(_EMPTY.items())))
     assert sum(_EMPTY.values()) > 0
 

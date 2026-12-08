@@ -22,7 +22,7 @@ def test_tuning_starts_begin_with_the_two_midterm_tuning_starts():
 
 def test_rollout_is_deterministic_for_a_seed():
     params = ppo.init_params(SIZES, seed=1)
-    runs = [env.play_episode(params, env.baseline_opponent(), env.TUNING_STARTS[0],
+    runs = [env.play_episode(params, env.baseline_opponent(), env.TUNING_STARTS[2],   # PT-6-impl (#266 D4): was [0], now ends after 5 decisions (spike death); same bar
                              seed=4, learner_seat="A", rng_seed=11, max_frames=720)
             for _ in range(2)]
     a, b = runs
