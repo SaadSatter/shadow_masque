@@ -92,3 +92,13 @@ Touches the knowledge boundary or AI seat: no (scripted baseline, reads only its
 
 ## Student decision required
 none.
+
+## Addendum: existing-test change (orchestrator ruling under #264.6)
+- `tests/test_pt7_p1_spk2_bot.py::test_other_spk2_names_do_not_exist`, parametrize token: old `"baseline-weapon-spk4"` -> new `"baseline-weapon-spk5"`, with a CHANGED comment citing #282. Nothing else changed. Commit acf9835.
+- Full suite once on a clean tree at acf9835:
+```
+uv run --all-extras pytest -q -p no:cacheprovider -rf
+1 failed, 4216 passed, 69 skipped, 50 xfailed, 10 warnings in 713.79s (0:11:53)
+FAILED tests/test_pt7_p1_qa2.py::test_no_engine_files_changed_by_r2
+```
+- Separated: the only failure is the known `r2` item (base predates INT-76). The spk4-name failure is gone (passed 4215 -> 4216). Skipped 69 and xfailed 50 unchanged. The minor finding above is resolved by this ruling.
