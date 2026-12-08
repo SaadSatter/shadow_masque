@@ -545,3 +545,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-p2-eval (gate/PT-7-p2-eval @ f4402db) ACCEPT WITH NOTES (provisional): TR-2 greedy 0.402 → 0.438; uniform takes 879 → 336; N1 TR-2 sweeps a guard 20+ times in 9/800 sampled episodes (was 2), mostly time-up draws — consequence of #282 rule; spk4 no loops; N2 never occurred. Observed key paths a strict subset of base (to confirm it reflects fewer uniform takes, not a removed key). Gate 2 passed; awaiting INT-P2-fix QA, then PR. N1 to Saad.
 
 - 2026-12-08 — #283. INT-P2-fix (fix/INT-P2 @ 872477f): 4254/71/49/0. Dispatching INT-P2-qa.
+
+- 2026-12-08 — INT-P2-qa (gate/INT-P2-qa @ 8d183ae) ACCEPT WITH NOTES: 4254/71/49/0; schema unchanged vs 8babd41; risk: test_spk2_and_spk3_sources_are_byte_identical_to_the_prior_review still HEAD-relative. Gate 3 passed (QA, Gate 2 f4402db, #283). PR opened into experiment/scroll; awaiting Saad's merge approval.
