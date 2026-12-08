@@ -461,3 +461,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-6-impl partial (task/PT-6-impl @ 911e516, report bac7ea0): 26 failed, 3999 passed. All 26 are competence tests of historical bots (unchanged under #268); spk1 bots still fail 11/20 baseline-4 ids. LLM prompt: versus variant added, frozen default kept. make_scripted gap for spk1 names. Awaiting Saad before QA.
 
 - 2026-12-07 — #270 recorded. INT-PT4-merge (int/PT-4-on-PT-5 @ da6bd0e) full suite 3983 passed → INT-PT4-merge-qa. PT-6-impl-r2 dispatched (apply #270, versus prompt wiring, spk1 registration).
+
+- 2026-12-07 — #271 recorded; PT-6-impl-r2 brief amended.
