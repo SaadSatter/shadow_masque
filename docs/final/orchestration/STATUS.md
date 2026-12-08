@@ -477,3 +477,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — PT-7-p1-prep (task/PT-7-p1-prep @ b4f1a10): brief + inventory (2 must-change, 9 D4-kind fns, 4 historical competence → history). Full suite not completed (stopped at 20%, load); targeted runs only. Counter-disarm reproduced on base. 4 decisions for Saad.
 
 - 2026-12-07 — #273 recorded. PT-7 part 1 implementation waits for PT-6 Gate 2 + merge request (#272).
+
+- 2026-12-07 — PT-6-eval (gate/PT-6-eval @ 2c11867) ACCEPT WITH NOTES (provisional). Gate 3 passed. PR opened; awaiting Saad's merge approval + H7 decisions.
