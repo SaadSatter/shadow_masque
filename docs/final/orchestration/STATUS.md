@@ -505,3 +505,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-pickup-qa (gate/PT-7-pickup-qa @ afa5da3) ACCEPT: uv full suite 4133/65/41/0 failed (+7 QA). Finding: tests/test_gate_t14_qa_bridge.py is skipped under uv (yaml missing) and its test_human_on_seat_b_uses_seat_b_keys_only FAILS when yaml is present, at dab7c21 and earlier — a pre-existing failure hidden by the environment; also means 'uv --all-extras' doesn't install yaml. Pickup Gate 2 queued after PT-7-p1-eval.
 
 - 2026-12-08 — T14-HIDDEN dispatched to bug-fix (module-level yaml importorskip hides 18 tests under uv; one fails when run).
+
+- 2026-12-08 — PT-7-p1-eval (gate/PT-7-p1-eval @ 09f444a) ACCEPT WITH NOTES (provisional): TR-2 greedy vs spk bots 0.685 → 0.410, driven by the disarm roll; spk3 removes knockdown chains; disarm rate compatible with 25%. Gate 3 passed. Dispatching PT-7-pickup-eval.
