@@ -86,9 +86,11 @@ def _disguised_and_armed_by_play():
 
 def test_reproduction_disguised_rival_picks_up_a_sword_by_play_and_stays_disguised():
     ep, a = _disguised_and_armed_by_play()
-    assert (a.sword, a.disguised) == ("drawn", True)
+    # INT-76-fix, per #264.6 and #277: the pickup now breaks the disguise (was: ("drawn", True) and
+    # obs["disguised"] True, the PT-7 p1 behaviour before the pickup rule). Old -> new: disguised True -> False.
+    assert (a.sword, a.disguised) == ("drawn", False)
     obs = ep.observe("A")["me"]
-    assert obs["disguised"] is True and obs["armed"] is True
+    assert obs["disguised"] is False and obs["armed"] is True
 
 
 def test_reproduction_that_rival_gets_the_disarm_roll_when_swept_and_stays_disguised():
@@ -109,7 +111,8 @@ def test_reproduction_that_rival_gets_the_disarm_roll_when_swept_and_stays_disgu
 
 
 def test_no_engine_files_changed_by_r2():
-    out = subprocess.run(["git", "diff", "--name-only", "3c6ebcdb78b52444535afa9161b28e68ff86b05e", "HEAD", "--",
+    # INT-76-fix: compare to the r2 commit dab7c21, not HEAD (intent: r2 changed no engine file); same path list.
+    out = subprocess.run(["git", "diff", "--name-only", "3c6ebcdb78b52444535afa9161b28e68ff86b05e", "dab7c21", "--",
                           "pop", "render", "server", "web", "play.py", "evaluate.py", "tools/rl", "agents/rl",
                           "agents/protected_aware.py", "agents/weapon_baseline.py", "agents/spike_aware.py"],
                          cwd=ROOT, capture_output=True, text=True)
