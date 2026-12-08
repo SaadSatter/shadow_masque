@@ -79,7 +79,14 @@ def run_harness(tmp, monkeypatch, **over):
 #   "train":   2282069f6a24d16bcf91951bae7baf72d75af9291f2c61b47439a297e5758d63
 #   "updates": bcbffcdafc8320c5cc4b71b92a33e774312e377536e316600b7435a37ed8e853
 #   "rows":    856ca6857d91d767960c5227a170e87216630c7e8c4e0c7033bf40b0a1408d0f
-GOLDEN = {"train": "a22a9c413fadef2697b1417049d1d35445ec01766ac2dc66198ad4cd7d388503", "greedy": "6c3ee5fbeb66846d2f58df70e1de48be2015f1ef5c9140e63e92e17c22b474cb", "updates": "d72995c3748c9727ad4544c2b8d7f489bbb7bf9e71e040187712a33255353d30", "rows": "e8e6d23e447145732fc6cce93ce904f2053dbe24fc13f8e288e4ef767e304500"}
+# PT-7-p2-impl (R-V16 two hearts, #264.3, #266 D4): "train", "updates" and "rows" regenerated at the
+# PT-7 part 2 engine commit because the seeded 300-frame episodes now include a guard hit that does
+# not down the guard; "greedy" is unchanged. No rule is asserted here. Historical values, at PT-7 p1
+# (e94b5d0):
+#   "train":   a22a9c413fadef2697b1417049d1d35445ec01766ac2dc66198ad4cd7d388503
+#   "updates": d72995c3748c9727ad4544c2b8d7f489bbb7bf9e71e040187712a33255353d30
+#   "rows":    e8e6d23e447145732fc6cce93ce904f2053dbe24fc13f8e288e4ef767e304500
+GOLDEN = {"train": "c82a06998f85e25a9414a0669f70052e8c29b067bd8ba2d8eab51b9c6964a77a", "greedy": "6c3ee5fbeb66846d2f58df70e1de48be2015f1ef5c9140e63e92e17c22b474cb", "updates": "c77074920bbccc2597d8296231b5c314be3a453d798580924b4a79e7d26e1db9", "rows": "a73faeb33f26330155fac9255c34bf4a191ec6d961dda94672c12efb59d82675"}
 
 
 def _cmp(res, keys=("train", "greedy", "updates", "rows")):

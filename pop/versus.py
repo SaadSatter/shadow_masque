@@ -1107,7 +1107,7 @@ class Duel:
         if g is not None:
             if not g.knocked_down and not (
                     g.armed and g.stance == sword["height"] and g.facing == -sword["dir"]):
-                g.knock_out()
+                self._hit_guard(g, sword["dir"])
             if (rest := self._settle(sword["cell"])) is not None:
                 self.swords.append(rest)
             return True
@@ -1147,6 +1147,19 @@ class Duel:
         r.invulnerable = INVULNERABLE_FRAMES
         if r.alive and not r.knocked_down:                 # R-V-PT6a (#259): a downed body is not pushed
             self._push(r, d)
+
+    def _hit_guard(self, g: Guard, d: int) -> None:
+        """A standing hit on a guard (lunge or thrown sword; d is the attacker's direction):
+        R-V16 / #264.3. Invulnerable: nothing. Else one heart; if it stays up it is pushed one
+        cell away from the attacker when free (a blocked push still costs the heart, #254.2)."""
+        if g.invulnerable or g.downed:
+            return
+        g.take_hit(d, INVULNERABLE_FRAMES)
+        if not g.downed:
+            g.invulnerable = INVULNERABLE_FRAMES
+            dest = (g.room, g.row, g.col + d)
+            if self.cell_free_for_guard(g, dest):
+                g.col = dest[2]
 
     def _body_at(self, cell, exclude) -> object | None:
         for r in self.rivals.values():
@@ -1231,7 +1244,7 @@ class Duel:
                     reason = "died:guard" if isinstance(att, Guard) else "died:stabbed"
                     self._hit(other, self._facing(att), reason)
                 else:
-                    other.knock_out()                                # R-V16
+                    self._hit_guard(other, self._facing(att))        # R-V16, #264.3
             elif kind in ("kicked", "swept"):
                 if other.knocked_down:
                     continue                    # a same-frame second knockdown is refused (#273 order)
@@ -1243,6 +1256,7 @@ class Duel:
                         self.drop_sword(other, behind=True)
                 else:
                     other.action = other.attack = None
+                    other.facing = -self._facing(att)              # #278: a knockdown turns it too
                 other.knocked_down = KNOCKDOWN_FRAMES
 
     def _push_back(self, body) -> None:

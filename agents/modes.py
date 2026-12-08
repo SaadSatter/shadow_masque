@@ -57,6 +57,8 @@ EXTRA_RIVALS: tuple[Mode, ...] = (
     Mode("baseline-weapon-spk2", "Baseline, weapon specialist, protected-body-aware v2 (scripted)", True),
     # PT-7 p1 r2 (#275, #276): spk2 plus a short hold-back on a just-risen rival.
     Mode("baseline-weapon-spk3", "Baseline, weapon specialist, hold-back-on-rising v3 (scripted)", True),
+    # SPK4 (#282): spk3 plus a lunge, not a sweep, at a guard that has been knocked down and risen.
+    Mode("baseline-weapon-spk4", "Baseline, weapon specialist, lunge-a-risen-guard v4 (scripted)", True),
 )
 RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
@@ -150,6 +152,9 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
     if m.id == "baseline-weapon":
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
+    if m.id.endswith("-spk4"):
+        from agents.lunge_aware import FACTORIES as FACTORIES_V4
+        return FACTORIES_V4[m.id]()
     if m.id.endswith("-spk3"):
         from agents.hold_aware import FACTORIES as FACTORIES_V3
         return FACTORIES_V3[m.id]()
