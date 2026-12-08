@@ -529,3 +529,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #282. INT-76-qa (gate/INT-76-qa @ 55f1f92) ACCEPT: 4159/67/41/0; Gate 3 passed. LURK-SPK1-qa (gate/LURK-SPK1-qa @ c0a1c42) ACCEPT WITH NOTES. Dispatching SPK4 (tech-lead) and LURK-SPK1-eval.
 
 - 2026-12-08 — LURK-SPK1-eval (gate/LURK-SPK1-eval @ 566b18d) ACCEPT WITH NOTES: 2 spike deaths are lunge knockback onto spikes (engine as designed); suitable as TR-3 opponent. Gate 3 passed for LURK-SPK1; held for PR with TR-3 wiring (not merged, training opponent only).
+
+- 2026-12-08 — PR #78 merged 90045f820f3cd872a0f8e1db1dd54a258773fc05 (carries #77 head 57498b5 — GitHub marked #77 merged — and the pickup engine change 16b85ff). VERSUS_REPIN e38c39c verified. Orchestrator error: closed #76 although its QA tests/reports (afa5da3, 5d55eec) were not in #78; reopened, merging after CI.
