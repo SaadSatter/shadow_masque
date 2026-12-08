@@ -451,6 +451,7 @@ class Rival(Game):
             self._result["effect"] = "no_rig"               # the floor changed under the kneel
 
     def _pickup(self):                                      # R-V09
+        self.disguised = False                              # R-V21, #277: taking up a sword breaks it, as DRAW does
         self._result["effect"] = "took_sword"
         self._plan("took_sword", PICKUP_FRAMES)
         yield from self._frames(PICKUP_FRAMES)
