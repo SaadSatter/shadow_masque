@@ -463,3 +463,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-07 — #270 recorded. INT-PT4-merge (int/PT-4-on-PT-5 @ da6bd0e) full suite 3983 passed → INT-PT4-merge-qa. PT-6-impl-r2 dispatched (apply #270, versus prompt wiring, spk1 registration).
 
 - 2026-12-07 — #271 recorded; PT-6-impl-r2 brief amended.
+
+- 2026-12-07 — INT-PT4-merge-qa (gate/INT-PT4-merge-qa @ 7440668) ACCEPT. PT-4 merged via PR #73, merge commit 8f8072b98ba61ff5c01837817bad882b660f1cf7; PR #72 closed as superseded (branch kept). Next: PT-6 integration onto experiment/scroll after r2.
