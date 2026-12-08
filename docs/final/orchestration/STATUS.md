@@ -485,3 +485,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — H7-SPIKE-CHECK (gate/H7-SPIKE-CHECK @ 72049d9): ALL VALID. Report contains method + result only (verified; filed at reports/H7-SPIKE-CHECK.md, root, not docs/final/orchestration/reports — path noted, content clean). No sealed data revealed.
 
 - 2026-12-08 — PT-7-p1-impl (task/PT-7-p1-impl @ 3c6ebcd): 4115 passed / 65 skipped / 41 xfailed / 0 failed. Registration edits (modes.py, controllers.py) ruled in scope. Finding: spk2 sweeps 194 at V7-2/B vs bound 150 → Saad. Dispatching PT-7-p1-qa.
+
+- 2026-12-08 — #275 recorded. PT-7-p1-spk2r dispatched on task/PT-7-p1-impl. PT-7-p1-qa continues on 3c6ebcd for the engine; spk2 delta gets a follow-up QA.
