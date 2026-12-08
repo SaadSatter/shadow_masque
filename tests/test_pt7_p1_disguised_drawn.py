@@ -1,12 +1,9 @@
-"""PT-7 part 1 r2 (#276): can a disguised rival hold a drawn sword, and what does the disarm roll do then?
+"""PT-7 part 1 r2 (#276) and PT-7-pickup (#277): disguise, sword pickup and the disarm roll.
 
-Finding (engine, not changed here): it is reachable. A rival that was disarmed (R-V07 or the PT-7 roll) can
-take a downed guard's uniform (R-V17; TAKE only sheathes a sword it holds), walk onto its dropped sword and
-pick it up with DOWN (R-V09). `_pickup` sets `sword = "drawn"` and does not clear `disguised`
-(`BREAKS_DISGUISE` lists DRAW, LUNGE, THROW, KICK and SWEEP, not the pickup). A kick or sweep on that rival
-then makes the PT-7 disarm roll, as on any drawn rival. The brief asked for a test that no roll occurs if the
-state is reachable; that would be a rule change (no new disguise mechanics, #276), so it is recorded as a
-strict xfail for Saad's decision, not built.
+History: part 1 r2 found a disguised rival could hold a drawn sword (pickup did not clear `disguised`).
+#277 decided: picking up a sword breaks the disguise exactly as drawing does (R-V21; `Rival._pickup`), and the
+disarm roll on a drawn rival stays. So the pickup route to a drawn disguised rival is closed; the roll test
+and the no-uniform-sheathe test remain. Changed assertions are marked CHANGED in their docstrings.
 """
 
 from __future__ import annotations
