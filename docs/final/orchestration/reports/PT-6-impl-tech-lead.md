@@ -120,3 +120,50 @@ Touches the knowledge boundary or AI seat: no for observation, legal actions and
 ## Student decision required
 1. The 26 competence tests of the historical bots (D4 B5): re-derive thresholds on the revised bots, switch those tests to the `-spk1` bots, or accept them as historical-only and skip them.
 2. Whether the default `build_system_prompt()` (frozen-suite hash) should change, or the versus variant is enough.
+
+## r2 (PT-6-impl-r2, decisions #268, #270, #271)
+Consumed: bac7ea0 and this report.
+
+1. **26 historical-bot tests**: each test and bar is byte-unchanged. A node-id list in `tests/conftest.py` (`PRE_PT6_HISTORY`) skips them with "valid only under the pre-PT-6 spike rules (historical bot, #270, precedent #228); last held at engine 254aab7" plus a per-id reason (`pre_pt6_reason`). Reasons: the historical bots step onto, or are pushed onto, spikes that now kill (win-rate, no-fallback and no-death bars; most ids); two starts are on a spike cell (`lone_guard[5]`, `survives_a_guard_room_start[5]`); `test_t43_qa` mirror assertion only maps A to B, so it holds only when the subject wins (3 ids); the weapon bot dies before 30 armed frames (3 ids, t44c1). Reproduce at the historical commit: `uv run python tests/run_pre_pt6_history.py` (detached worktree at 254aab7). I ran it: **26 passed in 16.04s** at 254aab7.
+2. **Versus prompt**: only `evaluate.make_player` builds the LLM player (midterm `evaluate.py`, `audit.py`, and `play.py --watch`, which is S1-S3 single-player). I added `rules="midterm"` to `make_player` and `start_watch`, forwarded to `ModelPlayer`; the default is the frozen prompt. No pop, web, server, evaluation or agents module builds it; an AST test fails if one does without `rules="versus"`. Unverified: no versus caller exists yet, so nothing passes `rules="versus"` in a duel; whoever wires one must.
+3. **make_scripted**: resolves the three `*-spk1` names through `agents.spike_aware.FACTORIES` (a test patches the factory and proves it is called); historical names unchanged; unknown names raise `ValueError` (before, any name fell back to `make_baseline(name)`). `SPECIALISTS` unchanged. `describe()` now writes `name`, `version` (`spk1`) and `bot_module` (`agents.spike_aware`) into evaluation rows; historical bots keep the source-hash version and `bot_module: None`.
+4. **#271 counterparts**: `tests/test_pt6_spk1_counterparts.py` has 26 pending-bar `xfail(run=False)` tests, one per id. The same test runs with the spike-aware bots via `POP_SPK1_COUNTERPART=1 uv run pytest <historical id>` (conftest swaps the bot factories). I did not measure them and claim no bar (final re-measurement, #270).
+5. `pop/versus.py` unchanged, so `VERSUS_REPIN` unchanged.
+
+Per-id list (all 26, skipped):
+
+| node id |
+| --- |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_tuning_starts[WaitController]` |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_tuning_starts[RandomController]` |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_held_out_starts[WaitController]` |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_in_most_duels_on_held_out_starts[RandomController]` |
+| `tests/test_versus_baseline.py::test_from_the_default_start_the_baseline_reaches_rooms_4_and_5_and_gets_a_uniform` |
+| `tests/test_versus_baseline.py::test_the_baseline_does_not_die_to_a_lone_guard_from_a_guard_room_start[4]` |
+| `tests/test_versus_baseline.py::test_the_baseline_does_not_die_to_a_lone_guard_from_a_guard_room_start[5]` |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_on_lower_tuning_starts[WaitController]` |
+| `tests/test_versus_baseline.py::test_baseline_beats_wait_and_random_on_lower_tuning_starts[RandomController]` |
+| `tests/test_gate_t05_eval_baseline.py::test_gate_t05_eval_baseline_survives_a_guard_room_start[4]` |
+| `tests/test_gate_t05_eval_baseline.py::test_gate_t05_eval_baseline_survives_a_guard_room_start[5]` |
+| `tests/test_gate_t05_fix1_qa_probes.py::test_qa_fix1_independent_random_start_sweep_beats_the_opponent[WaitController]` |
+| `tests/test_gate_t05_fix1_qa_probes.py::test_qa_fix1_default_start_vs_wait` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_never_needs_a_fallback_over_randomised_duels_in_every_room` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_is_a_pure_function_of_its_observation_stream_over_a_full_duel[2-WaitController-starts1]` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_beats_random_in_most_duels_from_both_seats_and_swapped_starts` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[4-mine0-theirs0-False]` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[14-mine1-theirs1-False]` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[16-mine2-theirs2-False]` |
+| `tests/test_gate_t05_qa_probes.py::test_qa_baseline_does_not_lose_to_a_wait_controller_by_fighting_a_guard[22-mine3-theirs3-False]` |
+| `tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[B2-b]` |
+| `tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[B2-c]` |
+| `tests/test_t43_qa.py::test_same_seed_twice_is_identical_and_seat_swap_mirrors_outcome[F5-b]` |
+| `tests/test_t44c1_qa.py::test_stuck_runs_full_duration_no_endless_sweep[V7-5-A-b4]` |
+| `tests/test_t44c1_recovery.py::test_seat_regains_its_sword_after_a_throw[F5La-A-standin]` |
+| `tests/test_t44c1_recovery.py::test_seat_regains_its_sword_after_a_throw[V7-5-A-b4]` |
+
+### r2 full suite (once, clean committed tree)
+```
+uv run --all-extras pytest -q -p no:cacheprovider -rf
+4015 passed, 61 skipped, 38 xfailed, 10 warnings in 636.82s (0:10:36)
+```
+Passed 4015, failed 0, skipped 61 (35 earlier + the 26 history ids), xfailed 38 (12 earlier + 26 pending counterparts), excluded 0. Skips and xfails are not passes. Two earlier r2 runs were stopped by me before finishing and are not counted.
