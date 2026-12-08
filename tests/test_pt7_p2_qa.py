@@ -309,3 +309,40 @@ def test_the_guard_hit_rule_is_seat_symmetric():
     ep.step("B", "LUNGE")
     run(ep, V.LUNGE_WINDUP + 2)
     assert g._hearts == 1 and g.col == 3 and g.facing == +1
+
+
+# --- #281: attack loops after recovery, measured with the spk bots on development starts -----------
+def _guard_attack_loop(fn, scn, sid, seat, kind, bot):
+    from evaluation import controllers as C
+    from evaluation.spec import episode_factory, load_scenario_file
+    from pop.versus_runner import VersusLimits, VersusRunner
+    from tests.test_t44c1_qa import _opp
+    sc = load_scenario_file(f"evaluation/scenarios/{fn}.json")[scn]
+    st = next(s for s in sc.starts if s.id == sid)
+    other = "B" if seat == "A" else "A"
+    cap, starts, last = {}, [0], [None]
+    base = episode_factory(sc, sid)
+
+    def fac():
+        cap["ep"] = base()
+        return cap["ep"]
+
+    def hook(_f, _v):
+        for g in cap["ep"]._duel.guards.values():
+            if g.attack is not None and g.attack is not last[0]:
+                starts[0] += 1
+            last[0] = g.attack
+
+    r = VersusRunner(fac, {seat: C.make_scripted(bot), other: _opp(st, kind)}, limits=VersusLimits(),
+                     threaded=False, on_frame=hook).run(0)
+    return starts[0], (r.get("outcome") or {}).get("reason") or r.get("status")
+
+
+@pytest.mark.xfail(strict=True, reason="FINDING QA-PT7p2-1: spk2/spk3 only sweep, a swept guard keeps its "
+                   "second heart, rises and lunges again: 95 guard attacks and a 1800-frame time_up draw "
+                   "at D1-a (base 8babd41: 5 attacks, decisive at ~500 frames); same at D1-c")
+@pytest.mark.parametrize("bot", ["baseline-weapon-spk2", "baseline-weapon-spk3"])
+@pytest.mark.parametrize("sid,seat", [("D1-a", "A"), ("D1-c", "A"), ("D1-a-B", "B"), ("D1-c-B", "B")])
+def test_no_sustained_guard_attack_loop_after_recovery_with_the_spk_bots(sid, seat, bot):
+    attacks, reason = _guard_attack_loop("tuning", "D1", sid, seat, "standin", bot)
+    assert attacks <= 30 and reason != "draw:time_up", (attacks, reason)
