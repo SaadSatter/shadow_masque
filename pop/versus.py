@@ -1151,7 +1151,7 @@ class Duel:
         """A standing hit on a guard (lunge or thrown sword; d is the attacker's direction):
         R-V16 / #264.3. Invulnerable: nothing. Else one heart; if it stays up it is pushed one
         cell away from the attacker when free (a blocked push still costs the heart, #254.2)."""
-        if g.invulnerable:
+        if g.invulnerable or g.downed:
             return
         g.take_hit(d, INVULNERABLE_FRAMES)
         if not g.downed:

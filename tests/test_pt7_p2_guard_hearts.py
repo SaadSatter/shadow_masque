@@ -249,3 +249,117 @@ def test_same_seed_same_actions_same_trace():
         run(ep, 120)
         return json.dumps([g.snapshot(), ep.observe("A")], sort_keys=True, default=str)
     assert trace() == trace()
+
+
+# --- Saad #281: recovery loops, repeated displacement, hazards, leaks, TR-2 pin ----------------
+import subprocess
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parent.parent
+BASE = "8babd41fc93a017b3ac550cd5e0300f92d188eb9"
+
+
+def test_recovery_creates_no_attack_loop():
+    """A rival that lunges at every chance: the guard never acts while recovering, never starts two
+    attacks inside its cooldown, and the exchange ends with the guard down, not a loop."""
+    ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    g = ep._duel.guards["g"]
+    draw_sword(ep, "A")
+    starts, last = [], None
+    for _ in range(600):
+        ep.step("A", "LUNGE")
+        ep.tick()
+        if g._stagger:
+            assert g.attack is None and g.action is None
+        if g.attack is not None and g.attack is not last:
+            starts.append(ep._duel.frames)
+        last = g.attack
+        if g.downed:
+            break
+    assert all(b - a >= 16 for a, b in zip(starts, starts[1:]))        # LUNGE_COOLDOWN
+    assert g._hearts <= 1                                               # it took at least one heart
+
+
+def test_repeated_displacement_ends_in_a_down_not_a_drift():
+    ep = episode(posts={"g": (2, 0, (4, 7))})
+    g = ep._duel.guards["g"]
+    ep._duel._hit_guard(g, +1)
+    assert g._hearts == 1
+    ep._duel._hit_guard(g, +1)                       # inside the window: nothing
+    assert g._hearts == 1
+    run(ep, V.INVULNERABLE_FRAMES + 60)
+    ep._duel._hit_guard(g, -1)
+    assert g.downed and g._hearts == 0
+    col = g.col
+    ep._duel._hit_guard(g, -1)                       # a downed guard is never pushed again
+    run(ep, 30)
+    assert g.col == col and g._hearts == 0
+
+
+def test_a_hit_guard_still_falls_at_once_to_a_trap_or_floor():
+    ep = episode(posts={"g": (4, 0, (5, 5))}, b=(4, 0, 6, -1))
+    g = ep._duel.guards["g"]
+    ep._duel._hit_guard(g, +1)                       # hurt, staggering; the push is blocked by B
+    assert g.col == 5 and g._hearts == 1
+    ep._duel.mech.touch_loose((4, 0, 5))
+    run(ep, 40)
+    assert g.downed
+
+
+def test_a_guard_knocked_down_by_a_sweep_is_not_downed_and_rises():
+    ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    g = ep._duel.guards["g"]
+    ep.step("A", "SWEEP")
+    run(ep, V.SWEEP_FRAMES)
+    assert g.knocked_down > 0 and not g.downed and g._hearts == 2
+    run(ep, 20)
+    assert g.knocked_down == 0 and not g.downed
+
+
+def test_hearts_do_not_reach_the_observation_legal_actions_or_duel_snapshot():
+    ep1 = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    ep2 = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    ep1._duel.guards["g"]._hearts = 1
+    assert json.dumps(ep1.observe("A"), sort_keys=True) == json.dumps(ep2.observe("A"), sort_keys=True)
+    assert ep1.legal_actions("A") == ep2.legal_actions("A")
+    snap1 = json.dumps(ep1._duel.snapshot(), sort_keys=True, default=str)
+    snap2 = json.dumps(ep2._duel.snapshot(), sort_keys=True, default=str)
+    assert snap1 == snap2 and "_hearts" not in snap1
+
+
+def test_the_llm_prompt_cannot_differ_with_hearts():
+    from agents.model_player import ModelPlayer
+    ep1 = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    ep2 = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    ep1._duel.guards["g"]._hearts = 1
+    p = ModelPlayer(object())                       # the provider is never called
+    a = p.build_user_prompt(ep1.observe("A"), ep1.legal_actions("A"))
+    b = p.build_user_prompt(ep2.observe("A"), ep2.legal_actions("A"))
+    assert a == b
+
+
+def test_no_front_end_or_agent_reads_guard_hearts():
+    for sub in ("render", "web", "agents", "server", "evaluation", "play.py"):
+        path = ROOT / sub
+        if path.is_file():
+            files = [path]
+        elif path.exists():
+            files = [f for f in path.rglob("*") if f.suffix in (".py", ".js")]
+        else:
+            files = []
+        for f in files:
+            assert "._hearts" not in f.read_text(errors="ignore"), f
+
+
+def test_tr2_locked_pipeline_is_byte_identical_to_the_base():
+    probe = subprocess.run(["git", "cat-file", "-e", f"{BASE}^{{commit}}"], cwd=ROOT, capture_output=True)
+    if probe.returncode != 0:
+        pytest.skip("base commit not in this clone")
+    out = subprocess.run(["git", "diff", "--name-only", BASE, "HEAD", "--", "agents/rl", "tools/rl",
+                          "agents/baseline.py", "agents/macros.py", "agents/versus_baseline.py",
+                          "agents/disguise_baseline.py", "pop/observation.py", "pop/interface.py",
+                          "pop/seats.py", "pop/versus_runner.py"],
+                         cwd=ROOT, capture_output=True, text=True)
+    assert out.stdout.strip() == ""
