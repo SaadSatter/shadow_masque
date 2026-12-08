@@ -1,0 +1,6554 @@
+{
+"tuning|D1-a|A|standin|ai": {
+"hash": "d072a5fab6819876",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|standin|baseline": {
+"hash": "7d42d3d52b5b6290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|standin|baseline-disguise": {
+"hash": "4a62c0643c974d6a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|standin|baseline-weapon": {
+"hash": "7d42d3d52b5b6290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|standin|baseline-weapon-spk1": {
+"hash": "28dcd9d454fb6f3e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a|A|standin|baseline-weapon-spk2": {
+"hash": "da8dac8bb1bc9e2a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a|A|standin|baseline-weapon-spk3": {
+"hash": "da8dac8bb1bc9e2a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a|A|b4|ai": {
+"hash": "8bcb5b4688244c2d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline-disguise": {
+"hash": "fe7f35d24e1eb320",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline-weapon": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline-weapon-spk1": {
+"hash": "6e29d6b912abd4b4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline-weapon-spk2": {
+"hash": "dac5d46a5742fef1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|A|b4|baseline-weapon-spk3": {
+"hash": "dac5d46a5742fef1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|ai": {
+"hash": "fe55bb3d929e7390",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline-disguise": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline-weapon": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline-weapon-spk1": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline-weapon-spk2": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|standin|baseline-weapon-spk3": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|ai": {
+"hash": "80f4bc7373e2ba2c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline-disguise": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline-weapon": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline-weapon-spk1": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline-weapon-spk2": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a|B|b4|baseline-weapon-spk3": {
+"hash": "df8bd032fdf620f8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|standin|ai": {
+"hash": "58feea7fe70d7fd3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|standin|baseline": {
+"hash": "64b0b698b056455e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|standin|baseline-disguise": {
+"hash": "64b0b698b056455e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|standin|baseline-weapon": {
+"hash": "64b0b698b056455e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|standin|baseline-weapon-spk1": {
+"hash": "4bad1a79548f0630",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b|A|standin|baseline-weapon-spk2": {
+"hash": "4bad1a79548f0630",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b|A|standin|baseline-weapon-spk3": {
+"hash": "4bad1a79548f0630",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b|A|b4|ai": {
+"hash": "6de85c6594bfd955",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|A|b4|baseline": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|A|b4|baseline-disguise": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|A|b4|baseline-weapon": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|A|b4|baseline-weapon-spk1": {
+"hash": "f554767ab39aef34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|A|b4|baseline-weapon-spk2": {
+"hash": "f554767ab39aef34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|A|b4|baseline-weapon-spk3": {
+"hash": "f554767ab39aef34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|B|standin|ai": {
+"hash": "ab0fcef08fcd1344",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline-disguise": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline-weapon": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline-weapon-spk1": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline-weapon-spk2": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|standin|baseline-weapon-spk3": {
+"hash": "74bca2c7241d3daf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|b4|ai": {
+"hash": "4a88cac9a1169c7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|b4|baseline": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|B|b4|baseline-disguise": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|B|b4|baseline-weapon": {
+"hash": "c566ea12ec10c8cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b|B|b4|baseline-weapon-spk1": {
+"hash": "1318323f8e3f2861",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|b4|baseline-weapon-spk2": {
+"hash": "1318323f8e3f2861",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b|B|b4|baseline-weapon-spk3": {
+"hash": "1318323f8e3f2861",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|A|standin|ai": {
+"hash": "8e8b5629f26fdb22",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-c|A|standin|baseline": {
+"hash": "d8154bdc01133d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|standin|baseline-disguise": {
+"hash": "85a72a70d5b50077",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|A|standin|baseline-weapon": {
+"hash": "d8154bdc01133d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|standin|baseline-weapon-spk1": {
+"hash": "d8154bdc01133d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|standin|baseline-weapon-spk2": {
+"hash": "f60c84edaf84cf03",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|standin|baseline-weapon-spk3": {
+"hash": "f60c84edaf84cf03",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|b4|ai": {
+"hash": "d78b74725eada2d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-c|A|b4|baseline": {
+"hash": "38fbf790de6945f1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|b4|baseline-disguise": {
+"hash": "98a26726eca145bc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|A|b4|baseline-weapon": {
+"hash": "3a9cfbad6dfac688",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|b4|baseline-weapon-spk1": {
+"hash": "3a9cfbad6dfac688",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|b4|baseline-weapon-spk2": {
+"hash": "50aae9a140789260",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|A|b4|baseline-weapon-spk3": {
+"hash": "3a8ea6d41e2a1bd9",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|ai": {
+"hash": "fe55bb3d929e7390",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline-disguise": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline-weapon": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline-weapon-spk1": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline-weapon-spk2": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|standin|baseline-weapon-spk3": {
+"hash": "dc006290913b480c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|b4|ai": {
+"hash": "7c99fcdf492e3506",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|B|b4|baseline": {
+"hash": "38fbf790de6945f1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|B|b4|baseline-disguise": {
+"hash": "38fbf790de6945f1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c|B|b4|baseline-weapon": {
+"hash": "fa4c805d5349e946",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|b4|baseline-weapon-spk1": {
+"hash": "fa4c805d5349e946",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|b4|baseline-weapon-spk2": {
+"hash": "fa4c805d5349e946",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c|B|b4|baseline-weapon-spk3": {
+"hash": "fa4c805d5349e946",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a-B|A|standin|ai": {
+"hash": "ffb2544e720c03d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline-disguise": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline-weapon": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline-weapon-spk1": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline-weapon-spk2": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|standin|baseline-weapon-spk3": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|ai": {
+"hash": "f7d73c816ac254d6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline-disguise": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline-weapon": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline-weapon-spk1": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline-weapon-spk2": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|A|b4|baseline-weapon-spk3": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|standin|ai": {
+"hash": "b956dc115e998034",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|standin|baseline": {
+"hash": "eba91744f2c424d2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|standin|baseline-disguise": {
+"hash": "05b32b45a5ebbe80",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|standin|baseline-weapon": {
+"hash": "eba91744f2c424d2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|standin|baseline-weapon-spk1": {
+"hash": "fb40246bd7c28806",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a-B|B|standin|baseline-weapon-spk2": {
+"hash": "a6fbd5bb3fe9ebbf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a-B|B|standin|baseline-weapon-spk3": {
+"hash": "a6fbd5bb3fe9ebbf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-a-B|B|b4|ai": {
+"hash": "b5b204027724a11a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline-disguise": {
+"hash": "ac01ad7015b24fef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline-weapon": {
+"hash": "8a5f76bd5418f3be",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline-weapon-spk1": {
+"hash": "2c224fbfd8980670",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline-weapon-spk2": {
+"hash": "de65f2831d5871ed",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-a-B|B|b4|baseline-weapon-spk3": {
+"hash": "de65f2831d5871ed",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|ai": {
+"hash": "7b60747c77f65c99",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline-disguise": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline-weapon": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline-weapon-spk1": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline-weapon-spk2": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|standin|baseline-weapon-spk3": {
+"hash": "999ef0b43f6457ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|b4|ai": {
+"hash": "1b2df8e543228904",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|b4|baseline": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|A|b4|baseline-disguise": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|A|b4|baseline-weapon": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|A|b4|baseline-weapon-spk1": {
+"hash": "2678281dab58a92f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|b4|baseline-weapon-spk2": {
+"hash": "2678281dab58a92f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|A|b4|baseline-weapon-spk3": {
+"hash": "2678281dab58a92f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|standin|ai": {
+"hash": "4197c8a13412df86",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|standin|baseline": {
+"hash": "1ebdb536fa617b38",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|standin|baseline-disguise": {
+"hash": "1ebdb536fa617b38",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|standin|baseline-weapon": {
+"hash": "1ebdb536fa617b38",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|standin|baseline-weapon-spk1": {
+"hash": "84ccd09b957a2b36",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b-B|B|standin|baseline-weapon-spk2": {
+"hash": "84ccd09b957a2b36",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b-B|B|standin|baseline-weapon-spk3": {
+"hash": "84ccd09b957a2b36",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-b-B|B|b4|ai": {
+"hash": "72cd997050b71ed5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-b-B|B|b4|baseline": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|B|b4|baseline-disguise": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|B|b4|baseline-weapon": {
+"hash": "23e4c7788a7961c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|B|b4|baseline-weapon-spk1": {
+"hash": "e30c1e184fb61e5f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|B|b4|baseline-weapon-spk2": {
+"hash": "e30c1e184fb61e5f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-b-B|B|b4|baseline-weapon-spk3": {
+"hash": "e30c1e184fb61e5f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|A|standin|ai": {
+"hash": "ffb2544e720c03d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline-disguise": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline-weapon": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline-weapon-spk1": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline-weapon-spk2": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|standin|baseline-weapon-spk3": {
+"hash": "80392a84652af15b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|b4|ai": {
+"hash": "11ee7e731fcd32e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|A|b4|baseline": {
+"hash": "d717675649e29ede",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|A|b4|baseline-disguise": {
+"hash": "d717675649e29ede",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|A|b4|baseline-weapon": {
+"hash": "9dddb5f107c36076",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|b4|baseline-weapon-spk1": {
+"hash": "9dddb5f107c36076",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|b4|baseline-weapon-spk2": {
+"hash": "9dddb5f107c36076",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|A|b4|baseline-weapon-spk3": {
+"hash": "9dddb5f107c36076",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|standin|ai": {
+"hash": "b07d59b4f73ab4f5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-c-B|B|standin|baseline": {
+"hash": "9df5ba80e7db6672",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|standin|baseline-disguise": {
+"hash": "f86b75619364765e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|standin|baseline-weapon": {
+"hash": "9df5ba80e7db6672",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|standin|baseline-weapon-spk1": {
+"hash": "9df5ba80e7db6672",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|standin|baseline-weapon-spk2": {
+"hash": "76dff4ff7ba35a4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|standin|baseline-weapon-spk3": {
+"hash": "76dff4ff7ba35a4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|b4|ai": {
+"hash": "f517270fec2a27fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|D1-c-B|B|b4|baseline": {
+"hash": "d717675649e29ede",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|D1-c-B|B|b4|baseline-disguise": {
+"hash": "0f6db04c534dfdaf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|b4|baseline-weapon": {
+"hash": "b85e3cf7ea38dbfe",
+"pickups": 2,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|b4|baseline-weapon-spk1": {
+"hash": "b85e3cf7ea38dbfe",
+"pickups": 2,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|b4|baseline-weapon-spk2": {
+"hash": "b75574c024151a64",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|D1-c-B|B|b4|baseline-weapon-spk3": {
+"hash": "5e67e73c589648c6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|A|standin|ai": {
+"hash": "ceb968ed03cb6387",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|A|standin|baseline": {
+"hash": "04c1b2c386b9e917",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|A|standin|baseline-disguise": {
+"hash": "04c1b2c386b9e917",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|A|standin|baseline-weapon": {
+"hash": "04c1b2c386b9e917",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|A|standin|baseline-weapon-spk1": {
+"hash": "a087f7ad79094e08",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|A|standin|baseline-weapon-spk2": {
+"hash": "a087f7ad79094e08",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|A|standin|baseline-weapon-spk3": {
+"hash": "a087f7ad79094e08",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|A|b4|ai": {
+"hash": "b9682d4b56889dee",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|A|b4|baseline": {
+"hash": "28fc80867f534c34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|A|b4|baseline-disguise": {
+"hash": "28fc80867f534c34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|A|b4|baseline-weapon": {
+"hash": "8f4aa7d02bbeed2b",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|A|b4|baseline-weapon-spk1": {
+"hash": "c7207158081e02db",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|A|b4|baseline-weapon-spk2": {
+"hash": "674a73fdfa17866e",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|A|b4|baseline-weapon-spk3": {
+"hash": "e96300bb32c5f328",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|standin|ai": {
+"hash": "a846f19cfdb3790e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|B|standin|baseline": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|standin|baseline-disguise": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|standin|baseline-weapon": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|standin|baseline-weapon-spk1": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|standin|baseline-weapon-spk2": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|standin|baseline-weapon-spk3": {
+"hash": "6642aef37164a7ff",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a|B|b4|ai": {
+"hash": "beaf835f7ed9269f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a|B|b4|baseline": {
+"hash": "28fc80867f534c34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|b4|baseline-disguise": {
+"hash": "28fc80867f534c34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|b4|baseline-weapon": {
+"hash": "28fc80867f534c34",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|b4|baseline-weapon-spk1": {
+"hash": "8f5aec783743f601",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|b4|baseline-weapon-spk2": {
+"hash": "8f5aec783743f601",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a|B|b4|baseline-weapon-spk3": {
+"hash": "8f5aec783743f601",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|standin|ai": {
+"hash": "c0a9fbef726c6502",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|standin|baseline": {
+"hash": "31915a785cefee0b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|standin|baseline-disguise": {
+"hash": "3758c208273cacb0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|standin|baseline-weapon": {
+"hash": "31915a785cefee0b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|standin|baseline-weapon-spk1": {
+"hash": "f0eda378ab91ff26",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|standin|baseline-weapon-spk2": {
+"hash": "f0eda378ab91ff26",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|standin|baseline-weapon-spk3": {
+"hash": "f0eda378ab91ff26",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|b4|ai": {
+"hash": "47c5d087aa41125d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|b4|baseline": {
+"hash": "5302002d832c6dbc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|b4|baseline-disguise": {
+"hash": "7d0cce22d46b0521",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|b4|baseline-weapon": {
+"hash": "5302002d832c6dbc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|A|b4|baseline-weapon-spk1": {
+"hash": "e063cb054187190a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|b4|baseline-weapon-spk2": {
+"hash": "79b34944cdc18446",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|A|b4|baseline-weapon-spk3": {
+"hash": "dfabfac281e1d670",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|B|standin|ai": {
+"hash": "8cacef633bf51157",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline-disguise": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline-weapon": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline-weapon-spk1": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline-weapon-spk2": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|standin|baseline-weapon-spk3": {
+"hash": "29e083afbb255bcc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b|B|b4|ai": {
+"hash": "3aa82080d81ebe16",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|B|b4|baseline": {
+"hash": "5302002d832c6dbc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|B|b4|baseline-disguise": {
+"hash": "5302002d832c6dbc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|B|b4|baseline-weapon": {
+"hash": "e4c363997d490054",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b|B|b4|baseline-weapon-spk1": {
+"hash": "750bbae5aa938a20",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|B|b4|baseline-weapon-spk2": {
+"hash": "750bbae5aa938a20",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b|B|b4|baseline-weapon-spk3": {
+"hash": "750bbae5aa938a20",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|standin|ai": {
+"hash": "b743d52368fa3dca",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c|A|standin|baseline": {
+"hash": "102410c33b0cf555",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|standin|baseline-disguise": {
+"hash": "ee77eb8f6c9abaee",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|standin|baseline-weapon": {
+"hash": "102410c33b0cf555",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|standin|baseline-weapon-spk1": {
+"hash": "8121338f09dcdd99",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c|A|standin|baseline-weapon-spk2": {
+"hash": "8121338f09dcdd99",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c|A|standin|baseline-weapon-spk3": {
+"hash": "8121338f09dcdd99",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c|A|b4|ai": {
+"hash": "e781b7983db22837",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|A|b4|baseline": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|b4|baseline-disguise": {
+"hash": "1f2cce732bb31093",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c|A|b4|baseline-weapon": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|A|b4|baseline-weapon-spk1": {
+"hash": "824d591d8f916f4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|A|b4|baseline-weapon-spk2": {
+"hash": "824d591d8f916f4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|A|b4|baseline-weapon-spk3": {
+"hash": "824d591d8f916f4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|B|standin|ai": {
+"hash": "200e7290c0f741d1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|B|standin|baseline": {
+"hash": "82ce219d85cc8ac1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|B|standin|baseline-disguise": {
+"hash": "82ce219d85cc8ac1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c|B|standin|baseline-weapon": {
+"hash": "7b8aa0df4058c333",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|standin|baseline-weapon-spk1": {
+"hash": "7b8aa0df4058c333",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|standin|baseline-weapon-spk2": {
+"hash": "7b8aa0df4058c333",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|standin|baseline-weapon-spk3": {
+"hash": "7b8aa0df4058c333",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|ai": {
+"hash": "db07e12c7d0ced92",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline-disguise": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline-weapon": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline-weapon-spk1": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline-weapon-spk2": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c|B|b4|baseline-weapon-spk3": {
+"hash": "d228be7c71f977c7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|A|standin|ai": {
+"hash": "9d37770f7fc4e1ca",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|A|standin|baseline": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|standin|baseline-disguise": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|standin|baseline-weapon": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|standin|baseline-weapon-spk1": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|standin|baseline-weapon-spk2": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|standin|baseline-weapon-spk3": {
+"hash": "9007d22e56572783",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|A|b4|ai": {
+"hash": "75f947024b9364af",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|A|b4|baseline": {
+"hash": "6764e85227d3972a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|A|b4|baseline-disguise": {
+"hash": "6764e85227d3972a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|A|b4|baseline-weapon": {
+"hash": "6764e85227d3972a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|A|b4|baseline-weapon-spk1": {
+"hash": "63e5362bf0bd1b92",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|A|b4|baseline-weapon-spk2": {
+"hash": "63e5362bf0bd1b92",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|A|b4|baseline-weapon-spk3": {
+"hash": "63e5362bf0bd1b92",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|standin|ai": {
+"hash": "7ecac52124eed581",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|B|standin|baseline": {
+"hash": "28f61ab22e936fc1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|standin|baseline-disguise": {
+"hash": "28f61ab22e936fc1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|standin|baseline-weapon": {
+"hash": "28f61ab22e936fc1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|standin|baseline-weapon-spk1": {
+"hash": "410236f926e26ec6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|B|standin|baseline-weapon-spk2": {
+"hash": "410236f926e26ec6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|B|standin|baseline-weapon-spk3": {
+"hash": "410236f926e26ec6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-a-B|B|b4|ai": {
+"hash": "9c3f86cb60b79c52",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|b4|baseline": {
+"hash": "6764e85227d3972a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|B|b4|baseline-disguise": {
+"hash": "6764e85227d3972a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|B|b4|baseline-weapon": {
+"hash": "d9407126698db8a0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-a-B|B|b4|baseline-weapon-spk1": {
+"hash": "9729a5fb35834889",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|B|b4|baseline-weapon-spk2": {
+"hash": "2512011782428c09",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-a-B|B|b4|baseline-weapon-spk3": {
+"hash": "57e775184751fbb7",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|A|standin|ai": {
+"hash": "15bacd5701e27dc3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline-disguise": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline-weapon": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline-weapon-spk1": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline-weapon-spk2": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|standin|baseline-weapon-spk3": {
+"hash": "21a3fedcb6742ed1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-b-B|A|b4|ai": {
+"hash": "9b6e70780efffc9c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|A|b4|baseline": {
+"hash": "5c0203dd639505f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|A|b4|baseline-disguise": {
+"hash": "5c0203dd639505f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|A|b4|baseline-weapon": {
+"hash": "f2783d79dd05262e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|A|b4|baseline-weapon-spk1": {
+"hash": "cdbbb72b77e8991a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|A|b4|baseline-weapon-spk2": {
+"hash": "cdbbb72b77e8991a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|A|b4|baseline-weapon-spk3": {
+"hash": "cdbbb72b77e8991a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|standin|ai": {
+"hash": "7f13848cc45d45c9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|standin|baseline": {
+"hash": "a862e890f6665dd6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|standin|baseline-disguise": {
+"hash": "49aabbfc1a9427ec",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|standin|baseline-weapon": {
+"hash": "a862e890f6665dd6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|standin|baseline-weapon-spk1": {
+"hash": "6bd3e2b56f01a6d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|B|standin|baseline-weapon-spk2": {
+"hash": "6bd3e2b56f01a6d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|B|standin|baseline-weapon-spk3": {
+"hash": "6bd3e2b56f01a6d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|B|b4|ai": {
+"hash": "bc75c990de96411e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|b4|baseline": {
+"hash": "5c0203dd639505f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|b4|baseline-disguise": {
+"hash": "602d2ab7155b7ba9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|b4|baseline-weapon": {
+"hash": "5f1d25343e6f1d10",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|b4|baseline-weapon-spk1": {
+"hash": "e8b74e348c547d97",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-b-B|B|b4|baseline-weapon-spk2": {
+"hash": "2d3326bb2cc07474",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-b-B|B|b4|baseline-weapon-spk3": {
+"hash": "d9721491532596da",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|A|standin|ai": {
+"hash": "786f2930cd77e037",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|A|standin|baseline": {
+"hash": "500691840def1b3d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|A|standin|baseline-disguise": {
+"hash": "500691840def1b3d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|A|standin|baseline-weapon": {
+"hash": "fff7f22480f43ba3",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|standin|baseline-weapon-spk1": {
+"hash": "fff7f22480f43ba3",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|standin|baseline-weapon-spk2": {
+"hash": "fff7f22480f43ba3",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|standin|baseline-weapon-spk3": {
+"hash": "fff7f22480f43ba3",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|ai": {
+"hash": "51e2b404f1d6f52d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline-disguise": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline-weapon": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline-weapon-spk1": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline-weapon-spk2": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|A|b4|baseline-weapon-spk3": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|standin|ai": {
+"hash": "857f7bb12235d48c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c-B|B|standin|baseline": {
+"hash": "e934d71149f99822",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|standin|baseline-disguise": {
+"hash": "bb09cec8f5b6f3e5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|standin|baseline-weapon": {
+"hash": "e934d71149f99822",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|standin|baseline-weapon-spk1": {
+"hash": "97c89d96b0e9d381",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c-B|B|standin|baseline-weapon-spk2": {
+"hash": "97c89d96b0e9d381",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c-B|B|standin|baseline-weapon-spk3": {
+"hash": "97c89d96b0e9d381",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c-B|B|b4|ai": {
+"hash": "bb160f8f804d9b30",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|b4|baseline": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|b4|baseline-disguise": {
+"hash": "e92c58337e1d13b1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|B2-c-B|B|b4|baseline-weapon": {
+"hash": "e99a9330eca69e7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|B2-c-B|B|b4|baseline-weapon-spk1": {
+"hash": "d2672d2dbe579aee",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|B|b4|baseline-weapon-spk2": {
+"hash": "d2672d2dbe579aee",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|B2-c-B|B|b4|baseline-weapon-spk3": {
+"hash": "d2672d2dbe579aee",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|A|standin|ai": {
+"hash": "9d4c82f08e264ba7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline-disguise": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline-weapon": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline-weapon-spk1": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline-weapon-spk2": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|standin|baseline-weapon-spk3": {
+"hash": "50185f52014a91c2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a|A|b4|ai": {
+"hash": "379efded54d104c5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|A|b4|baseline": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|A|b4|baseline-disguise": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|A|b4|baseline-weapon": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|A|b4|baseline-weapon-spk1": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|A|b4|baseline-weapon-spk2": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|A|b4|baseline-weapon-spk3": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|B|standin|ai": {
+"hash": "7cce3d9a3096ddc5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline-disguise": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline-weapon": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline-weapon-spk1": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline-weapon-spk2": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|standin|baseline-weapon-spk3": {
+"hash": "ef085873eeabfec8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|b4|ai": {
+"hash": "f84626b3aadf3636",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|b4|baseline": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|B|b4|baseline-disguise": {
+"hash": "8f35683ec9e34869",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|I3-a|B|b4|baseline-weapon": {
+"hash": "5f98ce46d6e9c4a7",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|b4|baseline-weapon-spk1": {
+"hash": "5f98ce46d6e9c4a7",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|b4|baseline-weapon-spk2": {
+"hash": "01bab96e4ff06b24",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a|B|b4|baseline-weapon-spk3": {
+"hash": "a99bbbb13b245933",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|ai": {
+"hash": "5a9761773e73be51",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline-disguise": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline-weapon": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline-weapon-spk1": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline-weapon-spk2": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|standin|baseline-weapon-spk3": {
+"hash": "3346c9430a3b32b0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|b4|ai": {
+"hash": "1f02a7e4bbbf8313",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|A|b4|baseline": {
+"hash": "71f69b2b668c171d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|A|b4|baseline-disguise": {
+"hash": "71f69b2b668c171d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|A|b4|baseline-weapon": {
+"hash": "71f69b2b668c171d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|A|b4|baseline-weapon-spk1": {
+"hash": "e48f59dd3d7d3f5e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|b4|baseline-weapon-spk2": {
+"hash": "e48f59dd3d7d3f5e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|A|b4|baseline-weapon-spk3": {
+"hash": "e48f59dd3d7d3f5e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|B|standin|ai": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline-disguise": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline-weapon": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline-weapon-spk1": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline-weapon-spk2": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|standin|baseline-weapon-spk3": {
+"hash": "7703a158dad74b23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|ai": {
+"hash": "054897a7511f105f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b|B|b4|baseline": {
+"hash": "71f69b2b668c171d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|baseline-disguise": {
+"hash": "71f69b2b668c171d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|baseline-weapon": {
+"hash": "df6ae6a7cb6ab84b",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|baseline-weapon-spk1": {
+"hash": "df6ae6a7cb6ab84b",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|baseline-weapon-spk2": {
+"hash": "6ddb88cbc14ae551",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b|B|b4|baseline-weapon-spk3": {
+"hash": "4ce0b022d9ad6091",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|ai": {
+"hash": "11f0013d2c6f7a69",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c|A|standin|baseline": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|baseline-disguise": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|baseline-weapon": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|baseline-weapon-spk1": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|baseline-weapon-spk2": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|standin|baseline-weapon-spk3": {
+"hash": "897d09052da0530e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|ai": {
+"hash": "3982bd3efa97df23",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c|A|b4|baseline": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|baseline-disguise": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|baseline-weapon": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|baseline-weapon-spk1": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|baseline-weapon-spk2": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|A|b4|baseline-weapon-spk3": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|ai": {
+"hash": "2dceb1935651a28b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline": {
+"hash": "36761cb83f3b7c77",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline-disguise": {
+"hash": "008afb02a5ee1975",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline-weapon": {
+"hash": "36761cb83f3b7c77",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline-weapon-spk1": {
+"hash": "36761cb83f3b7c77",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline-weapon-spk2": {
+"hash": "36761cb83f3b7c77",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|standin|baseline-weapon-spk3": {
+"hash": "36761cb83f3b7c77",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|b4|ai": {
+"hash": "4a22da8b160cc14b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c|B|b4|baseline": {
+"hash": "a94c9452dc90af54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|b4|baseline-disguise": {
+"hash": "d4a25bc45e9a94d3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c|B|b4|baseline-weapon": {
+"hash": "1ad8f4ca1ab71e53",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|b4|baseline-weapon-spk1": {
+"hash": "1ad8f4ca1ab71e53",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|b4|baseline-weapon-spk2": {
+"hash": "dac3c6f6fee831f4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c|B|b4|baseline-weapon-spk3": {
+"hash": "064884e069b05609",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|A|standin|ai": {
+"hash": "baaa032b26101c7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline-disguise": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline-weapon": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline-weapon-spk1": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline-weapon-spk2": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|standin|baseline-weapon-spk3": {
+"hash": "10ecf6e9cff8fc11",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|ai": {
+"hash": "80336a892bba65d4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline-disguise": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline-weapon": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline-weapon-spk1": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline-weapon-spk2": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|A|b4|baseline-weapon-spk3": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|standin|ai": {
+"hash": "75805fbab170ef80",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline-disguise": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline-weapon": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline-weapon-spk1": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline-weapon-spk2": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|standin|baseline-weapon-spk3": {
+"hash": "9eae3c4f1c9ed2a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-a-B|B|b4|ai": {
+"hash": "b1b461ea24a0101d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline-disguise": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline-weapon": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline-weapon-spk1": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline-weapon-spk2": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-a-B|B|b4|baseline-weapon-spk3": {
+"hash": "82371a2cc2b36ece",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|ai": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline-disguise": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline-weapon": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline-weapon-spk1": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline-weapon-spk2": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|standin|baseline-weapon-spk3": {
+"hash": "bc37016caee18e70",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|ai": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline-disguise": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline-weapon": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline-weapon-spk1": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline-weapon-spk2": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|A|b4|baseline-weapon-spk3": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|standin|ai": {
+"hash": "21d9ced34d69cbc0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline-disguise": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline-weapon": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline-weapon-spk1": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline-weapon-spk2": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|standin|baseline-weapon-spk3": {
+"hash": "8a08e4bd1a9adc3c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-b-B|B|b4|ai": {
+"hash": "088af1d8a8f01dd5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline-disguise": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline-weapon": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline-weapon-spk1": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline-weapon-spk2": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-b-B|B|b4|baseline-weapon-spk3": {
+"hash": "d7c831c02449d3a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|ai": {
+"hash": "10b15554b239d6e5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline": {
+"hash": "c0818e6b70f31345",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline-disguise": {
+"hash": "34fbaa4453dc94f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline-weapon": {
+"hash": "c0818e6b70f31345",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline-weapon-spk1": {
+"hash": "c0818e6b70f31345",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline-weapon-spk2": {
+"hash": "c0818e6b70f31345",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|standin|baseline-weapon-spk3": {
+"hash": "c0818e6b70f31345",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|b4|ai": {
+"hash": "508240bd28fcde8d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c-B|A|b4|baseline": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|b4|baseline-disguise": {
+"hash": "b09b196f0e673aa4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c-B|A|b4|baseline-weapon": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|b4|baseline-weapon-spk1": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|b4|baseline-weapon-spk2": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|A|b4|baseline-weapon-spk3": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|ai": {
+"hash": "8713699dd0c20fe7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c-B|B|standin|baseline": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|baseline-disguise": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|baseline-weapon": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|baseline-weapon-spk1": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|baseline-weapon-spk2": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|standin|baseline-weapon-spk3": {
+"hash": "9abe9d2ebef60b7a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|ai": {
+"hash": "ef96b80a3e68696f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|I3-c-B|B|b4|baseline": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|baseline-disguise": {
+"hash": "c376edc1ef917c5c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|baseline-weapon": {
+"hash": "d04a5b3dc2227ee5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|baseline-weapon-spk1": {
+"hash": "d04a5b3dc2227ee5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|baseline-weapon-spk2": {
+"hash": "7fc751d04f6388e3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|I3-c-B|B|b4|baseline-weapon-spk3": {
+"hash": "7fc751d04f6388e3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|A|standin|ai": {
+"hash": "d514d4dc5419ea1e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a|A|standin|baseline": {
+"hash": "7d3576690c0ee3d8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|standin|baseline-disguise": {
+"hash": "7d3576690c0ee3d8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|standin|baseline-weapon": {
+"hash": "7d3576690c0ee3d8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|standin|baseline-weapon-spk1": {
+"hash": "25571f8e0a8dc5e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a|A|standin|baseline-weapon-spk2": {
+"hash": "25571f8e0a8dc5e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a|A|standin|baseline-weapon-spk3": {
+"hash": "25571f8e0a8dc5e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a|A|b4|ai": {
+"hash": "543acec09b5030fc",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|A|b4|baseline": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|b4|baseline-disguise": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|b4|baseline-weapon": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|A|b4|baseline-weapon-spk1": {
+"hash": "de8c30830bb7924a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|A|b4|baseline-weapon-spk2": {
+"hash": "de8c30830bb7924a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|A|b4|baseline-weapon-spk3": {
+"hash": "de8c30830bb7924a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|B|standin|ai": {
+"hash": "75accd8f1091f1d1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a|B|standin|baseline": {
+"hash": "01a201ad6a83ffd5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|standin|baseline-disguise": {
+"hash": "01a201ad6a83ffd5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|standin|baseline-weapon": {
+"hash": "cc6e3261e18c233f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|standin|baseline-weapon-spk1": {
+"hash": "cc6e3261e18c233f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|standin|baseline-weapon-spk2": {
+"hash": "320db9546ece8ccb",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|standin|baseline-weapon-spk3": {
+"hash": "6843fcc4002810b4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|ai": {
+"hash": "cab9ba0c41eb60b9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline-disguise": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline-weapon": {
+"hash": "32d04ef97c6d8da2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline-weapon-spk1": {
+"hash": "9bfb3ca1690b9ac1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline-weapon-spk2": {
+"hash": "9bfb3ca1690b9ac1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a|B|b4|baseline-weapon-spk3": {
+"hash": "9bfb3ca1690b9ac1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|ai": {
+"hash": "021e377755ab1825",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b|A|standin|baseline": {
+"hash": "0a2f4d75e4bcbeba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|baseline-disguise": {
+"hash": "b86e005e5ce9cf86",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|baseline-weapon": {
+"hash": "0a2f4d75e4bcbeba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|baseline-weapon-spk1": {
+"hash": "0a2f4d75e4bcbeba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|baseline-weapon-spk2": {
+"hash": "0a2f4d75e4bcbeba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|standin|baseline-weapon-spk3": {
+"hash": "0a2f4d75e4bcbeba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|ai": {
+"hash": "d524fbd42426eff6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b|A|b4|baseline": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|baseline-disguise": {
+"hash": "63bfc332a96273a4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|baseline-weapon": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|baseline-weapon-spk1": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|baseline-weapon-spk2": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|A|b4|baseline-weapon-spk3": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|ai": {
+"hash": "55421347e0441c09",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline-disguise": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline-weapon": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline-weapon-spk1": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline-weapon-spk2": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|standin|baseline-weapon-spk3": {
+"hash": "abe50e79f89f927c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|ai": {
+"hash": "9bf3b14fcde6cd40",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline-disguise": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline-weapon": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline-weapon-spk1": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline-weapon-spk2": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b|B|b4|baseline-weapon-spk3": {
+"hash": "e0ff360f02c3fc63",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|A|standin|ai": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline-disguise": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline-weapon": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline-weapon-spk1": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline-weapon-spk2": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|standin|baseline-weapon-spk3": {
+"hash": "e4cafdb5ec4bb92c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|b4|ai": {
+"hash": "16d8b387f43085c0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|A|b4|baseline": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|A|b4|baseline-disguise": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|A|b4|baseline-weapon": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|A|b4|baseline-weapon-spk1": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|A|b4|baseline-weapon-spk2": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|A|b4|baseline-weapon-spk3": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|standin|ai": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline-disguise": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline-weapon": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline-weapon-spk1": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline-weapon-spk2": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|standin|baseline-weapon-spk3": {
+"hash": "5f06005c605b8923",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-c|B|b4|ai": {
+"hash": "14e6c4bc862fed54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-c|B|b4|baseline": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|b4|baseline-disguise": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|b4|baseline-weapon": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|b4|baseline-weapon-spk1": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|b4|baseline-weapon-spk2": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-c|B|b4|baseline-weapon-spk3": {
+"hash": "8eeb09bf551294f7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a-B|A|standin|ai": {
+"hash": "24096ddff7a95096",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a-B|A|standin|baseline": {
+"hash": "3e3fda455f19beb0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|standin|baseline-disguise": {
+"hash": "3e3fda455f19beb0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|standin|baseline-weapon": {
+"hash": "a16a813d782fae4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|standin|baseline-weapon-spk1": {
+"hash": "a16a813d782fae4c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|standin|baseline-weapon-spk2": {
+"hash": "733d9ac6e1450651",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|standin|baseline-weapon-spk3": {
+"hash": "faeef817ecf0a9aa",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|ai": {
+"hash": "2046e52e641d720f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline-disguise": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline-weapon": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline-weapon-spk1": {
+"hash": "064988dffb810860",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline-weapon-spk2": {
+"hash": "064988dffb810860",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|A|b4|baseline-weapon-spk3": {
+"hash": "064988dffb810860",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|standin|ai": {
+"hash": "61bea749f94d288d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a-B|B|standin|baseline": {
+"hash": "2c32c650fdebd00c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|standin|baseline-disguise": {
+"hash": "2c32c650fdebd00c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|standin|baseline-weapon": {
+"hash": "2c32c650fdebd00c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|standin|baseline-weapon-spk1": {
+"hash": "30f9a1ac94c3560e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a-B|B|standin|baseline-weapon-spk2": {
+"hash": "30f9a1ac94c3560e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a-B|B|standin|baseline-weapon-spk3": {
+"hash": "30f9a1ac94c3560e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning|F5-a-B|B|b4|ai": {
+"hash": "6d250b932b23291b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|b4|baseline": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|b4|baseline-disguise": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|b4|baseline-weapon": {
+"hash": "1790ceea8df23a85",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-a-B|B|b4|baseline-weapon-spk1": {
+"hash": "11d90ea9e78ba2e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a-B|B|b4|baseline-weapon-spk2": {
+"hash": "11d90ea9e78ba2e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-a-B|B|b4|baseline-weapon-spk3": {
+"hash": "11d90ea9e78ba2e7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b-B|A|standin|ai": {
+"hash": "c0f6f22689314c6a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline-disguise": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline-weapon": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline-weapon-spk1": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline-weapon-spk2": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|standin|baseline-weapon-spk3": {
+"hash": "f1dfac2c422b8749",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|ai": {
+"hash": "7635824774cf7789",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline-disguise": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline-weapon": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline-weapon-spk1": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline-weapon-spk2": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|A|b4|baseline-weapon-spk3": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|ai": {
+"hash": "569dce03f140cd60",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning|F5-b-B|B|standin|baseline": {
+"hash": "139dc1b98a45a7d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|baseline-disguise": {
+"hash": "d5e48f9934249b80",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|baseline-weapon": {
+"hash": "139dc1b98a45a7d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|baseline-weapon-spk1": {
+"hash": "139dc1b98a45a7d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|baseline-weapon-spk2": {
+"hash": "139dc1b98a45a7d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|standin|baseline-weapon-spk3": {
+"hash": "139dc1b98a45a7d0",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|ai": {
+"hash": "e81553c66d6acd6d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline-disguise": {
+"hash": "2f90e36c81bbf608",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline-weapon": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline-weapon-spk1": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline-weapon-spk2": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning|F5-b-B|B|b4|baseline-weapon-spk3": {
+"hash": "269473ee5662e317",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|standin|ai": {
+"hash": "078c01adb4cfa29d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|standin|baseline": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|standin|baseline-disguise": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|standin|baseline-weapon": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|standin|baseline-weapon-spk1": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|standin|baseline-weapon-spk2": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|standin|baseline-weapon-spk3": {
+"hash": "86486c85cde087fe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|b4|ai": {
+"hash": "c0dbe703b661173f",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|A|b4|baseline": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|b4|baseline-disguise": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|b4|baseline-weapon": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|b4|baseline-weapon-spk1": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|b4|baseline-weapon-spk2": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|A|b4|baseline-weapon-spk3": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|B|standin|ai": {
+"hash": "f092617720c06a03",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline-disguise": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline-weapon": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline-weapon-spk1": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline-weapon-spk2": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|standin|baseline-weapon-spk3": {
+"hash": "31071f52eb4d48b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|b4|ai": {
+"hash": "053252ded68ea32e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|b4|baseline": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|B|b4|baseline-disguise": {
+"hash": "27b43a2a0d78b172",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1La|B|b4|baseline-weapon": {
+"hash": "1047c24daf232d73",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1La|B|b4|baseline-weapon-spk1": {
+"hash": "e377cdf7ff60561b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|B|b4|baseline-weapon-spk2": {
+"hash": "e377cdf7ff60561b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1La|B|b4|baseline-weapon-spk3": {
+"hash": "e377cdf7ff60561b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|A|standin|ai": {
+"hash": "e6e919e5290f987b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline-disguise": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline-weapon": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline-weapon-spk1": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline-weapon-spk2": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|standin|baseline-weapon-spk3": {
+"hash": "e321a78ae4ca751d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|ai": {
+"hash": "95ffd62abce27225",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:both_died"
+},
+"tuning_ledge|D1Lb|A|b4|baseline": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|baseline-disguise": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|baseline-weapon": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|baseline-weapon-spk1": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|baseline-weapon-spk2": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|A|b4|baseline-weapon-spk3": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|B|standin|ai": {
+"hash": "584d62cf1f9c3458",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline-disguise": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline-weapon": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline-weapon-spk1": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline-weapon-spk2": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|standin|baseline-weapon-spk3": {
+"hash": "151ccf8dc090f514",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|D1Lb|B|b4|ai": {
+"hash": "5939d137973efc9a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|B|b4|baseline": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|B|b4|baseline-disguise": {
+"hash": "63fba9e2ce408190",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|D1Lb|B|b4|baseline-weapon": {
+"hash": "cf5b857ff96383ef",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1Lb|B|b4|baseline-weapon-spk1": {
+"hash": "cf5b857ff96383ef",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1Lb|B|b4|baseline-weapon-spk2": {
+"hash": "f5ea25c51bcd887c",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|D1Lb|B|b4|baseline-weapon-spk3": {
+"hash": "d8532e60fb3e1f3d",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2La|A|standin|ai": {
+"hash": "b01ca26b2c4cc9fa",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|standin|baseline": {
+"hash": "bd9a17605513b9c4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|A|standin|baseline-disguise": {
+"hash": "bd9a17605513b9c4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|A|standin|baseline-weapon": {
+"hash": "bd9a17605513b9c4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|A|standin|baseline-weapon-spk1": {
+"hash": "af5f25240c433f97",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|standin|baseline-weapon-spk2": {
+"hash": "af5f25240c433f97",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|standin|baseline-weapon-spk3": {
+"hash": "af5f25240c433f97",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|b4|ai": {
+"hash": "d9d55db9714d789f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|A|b4|baseline": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|b4|baseline-disguise": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|b4|baseline-weapon": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|A|b4|baseline-weapon-spk1": {
+"hash": "5647e67a35d79842",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2La|A|b4|baseline-weapon-spk2": {
+"hash": "333074e5b731f9e9",
+"pickups": 2,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|A|b4|baseline-weapon-spk3": {
+"hash": "a28336e1a056d317",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2La|B|standin|ai": {
+"hash": "a5ea19645e3627cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|standin|baseline": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|standin|baseline-disguise": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|standin|baseline-weapon": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|standin|baseline-weapon-spk1": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|standin|baseline-weapon-spk2": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|standin|baseline-weapon-spk3": {
+"hash": "f8cc749193e360ea",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|b4|ai": {
+"hash": "9caa67689ed952c1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2La|B|b4|baseline": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|b4|baseline-disguise": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|b4|baseline-weapon": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|b4|baseline-weapon-spk1": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|b4|baseline-weapon-spk2": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2La|B|b4|baseline-weapon-spk3": {
+"hash": "7b28c7a466243290",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|ai": {
+"hash": "6f6d5bb580f829df",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|A|standin|baseline": {
+"hash": "7bbf604918670fc8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|baseline-disguise": {
+"hash": "6321699e14f3dff8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|baseline-weapon": {
+"hash": "7bbf604918670fc8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|baseline-weapon-spk1": {
+"hash": "7bbf604918670fc8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|baseline-weapon-spk2": {
+"hash": "7bbf604918670fc8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|standin|baseline-weapon-spk3": {
+"hash": "7bbf604918670fc8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|A|b4|ai": {
+"hash": "9028a545235d8bb2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|A|b4|baseline": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|A|b4|baseline-disguise": {
+"hash": "6436155ef0643c64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|A|b4|baseline-weapon": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|A|b4|baseline-weapon-spk1": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|A|b4|baseline-weapon-spk2": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|A|b4|baseline-weapon-spk3": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|B|standin|ai": {
+"hash": "3472cb187b322af9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|B|standin|baseline": {
+"hash": "2d547cbf93ae39af",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|B|standin|baseline-disguise": {
+"hash": "2d547cbf93ae39af",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|B|standin|baseline-weapon": {
+"hash": "3653a9bddc9effbc",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|B|standin|baseline-weapon-spk1": {
+"hash": "fbb5818d7d825091",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|B|standin|baseline-weapon-spk2": {
+"hash": "fbb5818d7d825091",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|B|standin|baseline-weapon-spk3": {
+"hash": "fbb5818d7d825091",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|B|b4|ai": {
+"hash": "a05b0c41f6eee9ce",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|B2Lb|B|b4|baseline": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|B|b4|baseline-disguise": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|B|b4|baseline-weapon": {
+"hash": "9b1b1322481b9c18",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|B2Lb|B|b4|baseline-weapon-spk1": {
+"hash": "cf3faf511f29943d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|B|b4|baseline-weapon-spk2": {
+"hash": "cf3faf511f29943d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|B2Lb|B|b4|baseline-weapon-spk3": {
+"hash": "cf3faf511f29943d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|I3La|A|standin|ai": {
+"hash": "1b0aa192fcb08929",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3La|A|standin|baseline": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|standin|baseline-disguise": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|standin|baseline-weapon": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|standin|baseline-weapon-spk1": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|standin|baseline-weapon-spk2": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|standin|baseline-weapon-spk3": {
+"hash": "622386a88736c144",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|ai": {
+"hash": "1a6130f913830d7c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline-disguise": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline-weapon": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline-weapon-spk1": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline-weapon-spk2": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|A|b4|baseline-weapon-spk3": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|ai": {
+"hash": "9626d32286a54c7f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline-disguise": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline-weapon": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline-weapon-spk1": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline-weapon-spk2": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|standin|baseline-weapon-spk3": {
+"hash": "d737e43d8b5cd424",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|ai": {
+"hash": "8341ed8a5127c84f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline-disguise": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline-weapon": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline-weapon-spk1": {
+"hash": "a4582f7e2e4ff5ab",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline-weapon-spk2": {
+"hash": "dc992c35c1bf84fd",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3La|B|b4|baseline-weapon-spk3": {
+"hash": "dc992c35c1bf84fd",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|A|standin|ai": {
+"hash": "02f1223c55ceaf62",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|I3Lb|A|standin|baseline": {
+"hash": "a7f3aac8032e28e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|standin|baseline-disguise": {
+"hash": "8638761cbfe92f56",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|I3Lb|A|standin|baseline-weapon": {
+"hash": "a7f3aac8032e28e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|standin|baseline-weapon-spk1": {
+"hash": "a7f3aac8032e28e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|standin|baseline-weapon-spk2": {
+"hash": "a7f3aac8032e28e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|standin|baseline-weapon-spk3": {
+"hash": "a7f3aac8032e28e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|ai": {
+"hash": "8d2f706cecf98251",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|I3Lb|A|b4|baseline": {
+"hash": "a2e371e7ccec075c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|baseline-disguise": {
+"hash": "a2e371e7ccec075c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|baseline-weapon": {
+"hash": "89a47338d4c235d3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|baseline-weapon-spk1": {
+"hash": "89a47338d4c235d3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|baseline-weapon-spk2": {
+"hash": "89a47338d4c235d3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|A|b4|baseline-weapon-spk3": {
+"hash": "89a47338d4c235d3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|B|standin|ai": {
+"hash": "3a0c32134d2a7632",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline-disguise": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline-weapon": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline-weapon-spk1": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline-weapon-spk2": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|standin|baseline-weapon-spk3": {
+"hash": "62259cf53a71a920",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|b4|ai": {
+"hash": "0e15143893e81ebf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|b4|baseline": {
+"hash": "a2e371e7ccec075c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|B|b4|baseline-disguise": {
+"hash": "a2e371e7ccec075c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|B|b4|baseline-weapon": {
+"hash": "a2e371e7ccec075c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|I3Lb|B|b4|baseline-weapon-spk1": {
+"hash": "ca44365b1b183949",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|b4|baseline-weapon-spk2": {
+"hash": "ca44365b1b183949",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|I3Lb|B|b4|baseline-weapon-spk3": {
+"hash": "ca44365b1b183949",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|A|standin|ai": {
+"hash": "77f20a3ea70885f3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|standin|baseline": {
+"hash": "545aad3ac40539f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|standin|baseline-disguise": {
+"hash": "545aad3ac40539f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|standin|baseline-weapon": {
+"hash": "545aad3ac40539f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|standin|baseline-weapon-spk1": {
+"hash": "545aad3ac40539f9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|standin|baseline-weapon-spk2": {
+"hash": "e81b9d8171feaab7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5La|A|standin|baseline-weapon-spk3": {
+"hash": "eac8a9be7c77892f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5La|A|b4|ai": {
+"hash": "af8e85364dcd693b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|b4|baseline": {
+"hash": "68d16695fac8b03c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|b4|baseline-disguise": {
+"hash": "68d16695fac8b03c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|b4|baseline-weapon": {
+"hash": "aca4c7b7bdb06eba",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|b4|baseline-weapon-spk1": {
+"hash": "aca4c7b7bdb06eba",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|A|b4|baseline-weapon-spk2": {
+"hash": "f2ead3bd7b58da31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5La|A|b4|baseline-weapon-spk3": {
+"hash": "6d1b55e7eac8eeb9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5La|B|standin|ai": {
+"hash": "b3312946855a3935",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline-disguise": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline-weapon": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline-weapon-spk1": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline-weapon-spk2": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|standin|baseline-weapon-spk3": {
+"hash": "2f331d59e326c87b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|b4|ai": {
+"hash": "467f0d8321f0196b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|b4|baseline": {
+"hash": "68d16695fac8b03c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|B|b4|baseline-disguise": {
+"hash": "68d16695fac8b03c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5La|B|b4|baseline-weapon": {
+"hash": "f2eb1ea481b9f8f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|b4|baseline-weapon-spk1": {
+"hash": "f2eb1ea481b9f8f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|b4|baseline-weapon-spk2": {
+"hash": "f2eb1ea481b9f8f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5La|B|b4|baseline-weapon-spk3": {
+"hash": "f2eb1ea481b9f8f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|standin|ai": {
+"hash": "ac62b01dfaee9b51",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5Lb|A|standin|baseline": {
+"hash": "6f5a042ac8f55397",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|standin|baseline-disguise": {
+"hash": "6f5a042ac8f55397",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|standin|baseline-weapon": {
+"hash": "00f171c2c0ca921c",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|standin|baseline-weapon-spk1": {
+"hash": "cd483960f4291bb6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5Lb|A|standin|baseline-weapon-spk2": {
+"hash": "cd483960f4291bb6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5Lb|A|standin|baseline-weapon-spk3": {
+"hash": "cd483960f4291bb6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"tuning_ledge|F5Lb|A|b4|ai": {
+"hash": "b252f340823df5ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5Lb|A|b4|baseline": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|b4|baseline-disguise": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|A|b4|baseline-weapon": {
+"hash": "56a9506fbe10e1f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5Lb|A|b4|baseline-weapon-spk1": {
+"hash": "56a9506fbe10e1f6",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5Lb|A|b4|baseline-weapon-spk2": {
+"hash": "f647a2d477be4ca4",
+"pickups": 2,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5Lb|A|b4|baseline-weapon-spk3": {
+"hash": "4dc7bf2aa6211bd5",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"tuning_ledge|F5Lb|B|standin|ai": {
+"hash": "6abe8f7efe16ccb8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline-disguise": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline-weapon": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline-weapon-spk1": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline-weapon-spk2": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|standin|baseline-weapon-spk3": {
+"hash": "dbfe51cdd73f1d7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|ai": {
+"hash": "a36b571bf1f8a24f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline-disguise": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline-weapon": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline-weapon-spk1": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline-weapon-spk2": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"tuning_ledge|F5Lb|B|b4|baseline-weapon-spk3": {
+"hash": "25e3b276cd2abd2e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|A|standin|ai": {
+"hash": "8b5b09644881a75f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline-disguise": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline-weapon": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline-weapon-spk1": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline-weapon-spk2": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|standin|baseline-weapon-spk3": {
+"hash": "85f245fa25f5cb8c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-1|A|b4|ai": {
+"hash": "98bfc08e47d99273",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-1|A|b4|baseline": {
+"hash": "f57814a2aac91c7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|A|b4|baseline-disguise": {
+"hash": "f57814a2aac91c7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|A|b4|baseline-weapon": {
+"hash": "3101097ecc56bf25",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-1|A|b4|baseline-weapon-spk1": {
+"hash": "3101097ecc56bf25",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-1|A|b4|baseline-weapon-spk2": {
+"hash": "6c3b99607cdc7166",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-1|A|b4|baseline-weapon-spk3": {
+"hash": "781ac1a3ba931a9f",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|ai": {
+"hash": "3d484e55c50fd335",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline-disguise": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline-weapon": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline-weapon-spk1": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline-weapon-spk2": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|standin|baseline-weapon-spk3": {
+"hash": "b69a57de3ca1b8d7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|ai": {
+"hash": "91457f7a308099b7",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-1|B|b4|baseline": {
+"hash": "f57814a2aac91c7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|baseline-disguise": {
+"hash": "f57814a2aac91c7d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|baseline-weapon": {
+"hash": "3ac45f947332d299",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|baseline-weapon-spk1": {
+"hash": "3ac45f947332d299",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|baseline-weapon-spk2": {
+"hash": "1a12bb36c309b41d",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-1|B|b4|baseline-weapon-spk3": {
+"hash": "d1ade386d1202cce",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-2|A|standin|ai": {
+"hash": "86aa492ef67a7c5a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline-disguise": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline-weapon": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline-weapon-spk1": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline-weapon-spk2": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|standin|baseline-weapon-spk3": {
+"hash": "fca9afadcb01b295",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|A|b4|ai": {
+"hash": "acac9aa516b28cfe",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline-disguise": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline-weapon": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline-weapon-spk1": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline-weapon-spk2": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|A|b4|baseline-weapon-spk3": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|B|standin|ai": {
+"hash": "1af607dfc6336d0b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-2|B|standin|baseline": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|standin|baseline-disguise": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|standin|baseline-weapon": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|standin|baseline-weapon-spk1": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|standin|baseline-weapon-spk2": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|standin|baseline-weapon-spk3": {
+"hash": "e311422a9fe11e64",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|b4|ai": {
+"hash": "f44f840a2cf36214",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|B|b4|baseline": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|B|b4|baseline-disguise": {
+"hash": "a246d793981c0872",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|B|b4|baseline-weapon": {
+"hash": "c5a1979a80486253",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-2|B|b4|baseline-weapon-spk1": {
+"hash": "c12f825d7c68d3cf",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|b4|baseline-weapon-spk2": {
+"hash": "04d8b7245430bd5a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-2|B|b4|baseline-weapon-spk3": {
+"hash": "0a1c37eb0058eaf4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|standin|ai": {
+"hash": "0ff3e3255b6d209a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|A|standin|baseline": {
+"hash": "9aa1064842bc7a4f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|A|standin|baseline-disguise": {
+"hash": "b5e587da6d23a777",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|A|standin|baseline-weapon": {
+"hash": "9aa1064842bc7a4f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|A|standin|baseline-weapon-spk1": {
+"hash": "7968fd070ecd0575",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-3|A|standin|baseline-weapon-spk2": {
+"hash": "7968fd070ecd0575",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-3|A|standin|baseline-weapon-spk3": {
+"hash": "7968fd070ecd0575",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-3|A|b4|ai": {
+"hash": "83ac894d75d532c1",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|A|b4|baseline": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|b4|baseline-disguise": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|b4|baseline-weapon": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|b4|baseline-weapon-spk1": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|b4|baseline-weapon-spk2": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|A|b4|baseline-weapon-spk3": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|ai": {
+"hash": "e90677348a214a49",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-3|B|standin|baseline": {
+"hash": "5337f9bf8cdccd54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|baseline-disguise": {
+"hash": "1740d0e8e78c4527",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|baseline-weapon": {
+"hash": "5337f9bf8cdccd54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|baseline-weapon-spk1": {
+"hash": "5337f9bf8cdccd54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|baseline-weapon-spk2": {
+"hash": "5337f9bf8cdccd54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|standin|baseline-weapon-spk3": {
+"hash": "5337f9bf8cdccd54",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|b4|ai": {
+"hash": "ac5a8329c3846b88",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|b4|baseline": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|b4|baseline-disguise": {
+"hash": "a7a1e5c80ce6a1e6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-3|B|b4|baseline-weapon": {
+"hash": "ab1948564bbe02d9",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|B|b4|baseline-weapon-spk1": {
+"hash": "ab1948564bbe02d9",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|B|b4|baseline-weapon-spk2": {
+"hash": "905772f583e3e7bd",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-3|B|b4|baseline-weapon-spk3": {
+"hash": "f0075f0e1abae3e0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|ai": {
+"hash": "af1ca66e52fe5b8e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline-disguise": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline-weapon": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline-weapon-spk1": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline-weapon-spk2": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|standin|baseline-weapon-spk3": {
+"hash": "2ae0732a9410ca31",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|b4|ai": {
+"hash": "a846f9ff44366f3e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|A|b4|baseline": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|b4|baseline-disguise": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|b4|baseline-weapon": {
+"hash": "d4927cec23b245b8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|A|b4|baseline-weapon-spk1": {
+"hash": "ddebbc3620c39658",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|b4|baseline-weapon-spk2": {
+"hash": "ddebbc3620c39658",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|A|b4|baseline-weapon-spk3": {
+"hash": "ddebbc3620c39658",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|standin|ai": {
+"hash": "06651e5794701676",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|standin|baseline": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|standin|baseline-disguise": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|standin|baseline-weapon": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|standin|baseline-weapon-spk1": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|standin|baseline-weapon-spk2": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|standin|baseline-weapon-spk3": {
+"hash": "305e588fc7091e4d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|b4|ai": {
+"hash": "4b5f533b44e468d8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-4|B|b4|baseline": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|b4|baseline-disguise": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|b4|baseline-weapon": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|b4|baseline-weapon-spk1": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|b4|baseline-weapon-spk2": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-4|B|b4|baseline-weapon-spk3": {
+"hash": "c1c1e5d65aef0378",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|ai": {
+"hash": "22b79f613f2c763c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline-disguise": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline-weapon": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline-weapon-spk1": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline-weapon-spk2": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|standin|baseline-weapon-spk3": {
+"hash": "6b062fcbdbf391f6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|ai": {
+"hash": "f64eb2c2c827686e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-5|A|b4|baseline": {
+"hash": "52ea00008e320ea2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|baseline-disguise": {
+"hash": "52ea00008e320ea2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|baseline-weapon": {
+"hash": "fc4cca38b5509213",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|baseline-weapon-spk1": {
+"hash": "09eb4ad6c4546939",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|baseline-weapon-spk2": {
+"hash": "09eb4ad6c4546939",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|A|b4|baseline-weapon-spk3": {
+"hash": "09eb4ad6c4546939",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|B|standin|ai": {
+"hash": "2f2accedb63d4a66",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline-disguise": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline-weapon": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline-weapon-spk1": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline-weapon-spk2": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|standin|baseline-weapon-spk3": {
+"hash": "42f39545186c0fa3",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-5|B|b4|ai": {
+"hash": "a688b23c264424e4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-5|B|b4|baseline": {
+"hash": "52ea00008e320ea2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|B|b4|baseline-disguise": {
+"hash": "52ea00008e320ea2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|B|b4|baseline-weapon": {
+"hash": "52ea00008e320ea2",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-5|B|b4|baseline-weapon-spk1": {
+"hash": "b22a69eeea85a91c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-5|B|b4|baseline-weapon-spk2": {
+"hash": "b22a69eeea85a91c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-5|B|b4|baseline-weapon-spk3": {
+"hash": "b22a69eeea85a91c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|A|standin|ai": {
+"hash": "e2ccc2f8e8283486",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline": {
+"hash": "1d75722b46a57d82",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline-disguise": {
+"hash": "1d75722b46a57d82",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline-weapon": {
+"hash": "929f1acb84d769a4",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline-weapon-spk1": {
+"hash": "929f1acb84d769a4",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline-weapon-spk2": {
+"hash": "929f1acb84d769a4",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|standin|baseline-weapon-spk3": {
+"hash": "929f1acb84d769a4",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|ai": {
+"hash": "08e5f11d7ba7767c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:both_died"
+},
+"validation_b|V7-6|A|b4|baseline": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|baseline-disguise": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|baseline-weapon": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|baseline-weapon-spk1": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|baseline-weapon-spk2": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|A|b4|baseline-weapon-spk3": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|standin|ai": {
+"hash": "abfc1477663d5a7e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline-disguise": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline-weapon": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline-weapon-spk1": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline-weapon-spk2": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|standin|baseline-weapon-spk3": {
+"hash": "a369aa9fe97deaba",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-6|B|b4|ai": {
+"hash": "113770dd21d26bc6",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline-disguise": {
+"hash": "d0438b43d49c154f",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline-weapon": {
+"hash": "226222544c7b5ae0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline-weapon-spk1": {
+"hash": "226222544c7b5ae0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline-weapon-spk2": {
+"hash": "226222544c7b5ae0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-6|B|b4|baseline-weapon-spk3": {
+"hash": "226222544c7b5ae0",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|standin|ai": {
+"hash": "fe0ca2ca7303ea60",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline-disguise": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline-weapon": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline-weapon-spk1": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline-weapon-spk2": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|standin|baseline-weapon-spk3": {
+"hash": "fd76107a70ecfb74",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|A|b4|ai": {
+"hash": "36902eddf6cd55f5",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|b4|baseline": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|b4|baseline-disguise": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|b4|baseline-weapon": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|b4|baseline-weapon-spk1": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|A|b4|baseline-weapon-spk2": {
+"hash": "34958cf760ed1f4b",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-7|A|b4|baseline-weapon-spk3": {
+"hash": "b10931635a67d90c",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|standin|ai": {
+"hash": "885a4c95d09c875e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|B|standin|baseline": {
+"hash": "283dd7546949a18d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|standin|baseline-disguise": {
+"hash": "283dd7546949a18d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|standin|baseline-weapon": {
+"hash": "283dd7546949a18d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|standin|baseline-weapon-spk1": {
+"hash": "283dd7546949a18d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|standin|baseline-weapon-spk2": {
+"hash": "d07b413ac456d325",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|B|standin|baseline-weapon-spk3": {
+"hash": "d40b2d2e113464a9",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|B|b4|ai": {
+"hash": "ee1e9c6ed92b5ac8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|b4|baseline": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|b4|baseline-disguise": {
+"hash": "e26463d10fe06e6e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|b4|baseline-weapon": {
+"hash": "63bf5e6926c94771",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|B|b4|baseline-weapon-spk1": {
+"hash": "63bf5e6926c94771",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-7|B|b4|baseline-weapon-spk2": {
+"hash": "6bee1a96285ebff1",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-7|B|b4|baseline-weapon-spk3": {
+"hash": "1b8b6ca89dfbeccd",
+"pickups": 1,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|A|standin|ai": {
+"hash": "e63d2412ff10de86",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline": {
+"hash": "311b7292c782ca9e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline-disguise": {
+"hash": "311b7292c782ca9e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline-weapon": {
+"hash": "311b7292c782ca9e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline-weapon-spk1": {
+"hash": "311b7292c782ca9e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline-weapon-spk2": {
+"hash": "f35a3f85c98fda8a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|standin|baseline-weapon-spk3": {
+"hash": "0a96e6fe0edff06a",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "draw:time_up"
+},
+"validation_b|V7-8|A|b4|ai": {
+"hash": "717e1bdc4e7b2dc4",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|A|b4|baseline": {
+"hash": "9c2ba77b976720ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|A|b4|baseline-disguise": {
+"hash": "9c2ba77b976720ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|A|b4|baseline-weapon": {
+"hash": "9c2ba77b976720ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|A|b4|baseline-weapon-spk1": {
+"hash": "945d39b00399fb9d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|A|b4|baseline-weapon-spk2": {
+"hash": "945d39b00399fb9d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|A|b4|baseline-weapon-spk3": {
+"hash": "945d39b00399fb9d",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|ai": {
+"hash": "f00f5c2bca9b4c24",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline-disguise": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline-weapon": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline-weapon-spk1": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline-weapon-spk2": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|standin|baseline-weapon-spk3": {
+"hash": "82cec9704406f272",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:B"
+},
+"validation_b|V7-8|B|b4|ai": {
+"hash": "74e9e03c2f79242b",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline": {
+"hash": "9c2ba77b976720ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline-disguise": {
+"hash": "9c2ba77b976720ef",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline-weapon": {
+"hash": "a852aca9324030a8",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline-weapon-spk1": {
+"hash": "1a65435c2e97e22e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline-weapon-spk2": {
+"hash": "1a65435c2e97e22e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+},
+"validation_b|V7-8|B|b4|baseline-weapon-spk3": {
+"hash": "1a65435c2e97e22e",
+"pickups": 0,
+"pickups_disg": 0,
+"status": "won:A"
+}
+}
