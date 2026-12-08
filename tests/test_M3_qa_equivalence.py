@@ -72,7 +72,14 @@ def run_harness(tmp, monkeypatch, **over):
 #   "rows":    57710421db05c0af988b6448f15aeef76bbe872c7b1808a5cb99f56b820d5fc7
 #   "train" (9f13b87):   f40a1a96ed96b626ef6f0b5e8c3457c74289ccfb1a2b5f0c316ad53bfc80b94d
 #   "updates" (9f13b87): e10cc9bf1d8b28c88efc933569722e1d1d67b0f9b999c9c659af6177c7b7f560
-GOLDEN = {"train": "2282069f6a24d16bcf91951bae7baf72d75af9291f2c61b47439a297e5758d63", "greedy": "6c3ee5fbeb66846d2f58df70e1de48be2015f1ef5c9140e63e92e17c22b474cb", "updates": "bcbffcdafc8320c5cc4b71b92a33e774312e377536e316600b7435a37ed8e853", "rows": "856ca6857d91d767960c5227a170e87216630c7e8c4e0c7033bf40b0a1408d0f"}
+# PT-7-p1-impl (R-V12, R-V-PT7a, decision #266 D4): "train", "updates" and "rows" regenerated at the
+# PT-7 part 1 engine commit because the seeded 300-frame training episodes include knockdowns that
+# are now protected and a kick or sweep that now rolls; "greedy" is unchanged. No rule is asserted
+# here. Historical values, at the PT-6 merge (be6afaf):
+#   "train":   2282069f6a24d16bcf91951bae7baf72d75af9291f2c61b47439a297e5758d63
+#   "updates": bcbffcdafc8320c5cc4b71b92a33e774312e377536e316600b7435a37ed8e853
+#   "rows":    856ca6857d91d767960c5227a170e87216630c7e8c4e0c7033bf40b0a1408d0f
+GOLDEN = {"train": "a22a9c413fadef2697b1417049d1d35445ec01766ac2dc66198ad4cd7d388503", "greedy": "6c3ee5fbeb66846d2f58df70e1de48be2015f1ef5c9140e63e92e17c22b474cb", "updates": "d72995c3748c9727ad4544c2b8d7f489bbb7bf9e71e040187712a33255353d30", "rows": "e8e6d23e447145732fc6cce93ce904f2053dbe24fc13f8e288e4ef767e304500"}
 
 
 def _cmp(res, keys=("train", "greedy", "updates", "rows")):

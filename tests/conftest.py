@@ -69,6 +69,32 @@ PRE_PT6_HISTORY = frozenset({
 })
 
 
+# PT-7-p1-impl (#270, #271 pattern; decisions #248, #250, #251, #264, #273): 4 competence tests of the
+# HISTORICAL bots that held at be6afaf (the PT-6 merge) and miss their bar under the PT-7 part 1 rules
+# (protected downed body, 25 percent disarm roll). Each test and bar is unchanged in substance. They
+# are skipped, never edited. A protected-body-aware sword bot, `baseline-weapon-spk2`, exists for the
+# two weapon-bot ids (pending counterparts in test_pt7_p1_spk2_counterparts.py); the disguise bot and
+# baseline-4 keep their names and sources (#273 "Sword bot only"), so their two ids have no spk2 twin.
+PRE_PT7_ENGINE = "be6afaf"
+PRE_PT7_HISTORY = frozenset({
+    "tests/test_t43_baseline_disguise.py::test_d1_takes_a_uniform_early_in_every_start",
+    "tests/test_t43_baseline_disguise.py::test_duels_it_keeps_the_uniform_on_longer_than_baseline4_and_takes_it_as_often",
+    "tests/test_t44c1_qa.py::test_stuck_runs_full_duration_no_endless_sweep[V7-7-B-b4]",
+    "tests/test_t44c1_qa.py::test_no_start_has_a_new_sustained_sweep_loop[B]",
+})
+
+
+def pre_pt7_reason(nodeid: str) -> str:
+    """Why this id cannot hold under the PT-7 part 1 rules: one line per id."""
+    if "t44c1" in nodeid:
+        return ("the historical weapon bot sweeps a protected (knocked-down) body, which now does nothing, "
+                "so at V7-7 it repeats the sweep far beyond the bound (457 against 150 measured in the "
+                "PT-7-p1-prep scratch run); the correction is the new bot baseline-weapon-spk2 (#266 D1b)")
+    return ("the comparison is against the historical baseline-4, whose fixed-seed games changed under "
+            "protected knockdowns and the disarm roll (D1: it no longer takes a uniform in time; V7: the "
+            "two bots tie on disguised share); the disguise bot's own bar compared to it no longer holds")
+
+
 def pre_pt6_reason(nodeid: str) -> str:
     """Why this id cannot hold under the revised spike rules (#271): one line per id."""
     if "survives_a_guard_room_start[5]" in nodeid or "lone_guard_from_a_guard_room_start[5]" in nodeid:
@@ -87,6 +113,14 @@ def pre_pt6_reason(nodeid: str) -> str:
 
 
 _SPK1_MODE = os.environ.get("POP_SPK1_COUNTERPART") == "1"   # run the same test with the -spk1 bots
+
+
+def _pre_pt7_marker(nodeid: str):
+    if nodeid in PRE_PT7_HISTORY:
+        return pytest.mark.skip(reason="valid only under the pre-PT-7 swordplay rules (historical bot, #270, "
+                                       f"#271 pattern); last held at engine {PRE_PT7_ENGINE}; "
+                                       f"{pre_pt7_reason(nodeid)}")
+    return None
 
 
 def _pre_pt6_marker(nodeid: str):
@@ -128,5 +162,8 @@ def pytest_collection_modifyitems(config, items):
         if reason:
             item.add_marker(pytest.mark.skip(reason="T28 line: " + reason))
         marker = _pre_pt6_marker(item.nodeid)
+        if marker:
+            item.add_marker(marker)
+        marker = _pre_pt7_marker(item.nodeid)
         if marker:
             item.add_marker(marker)

@@ -90,3 +90,26 @@ def test_the_new_bot_never_lunges_or_sweeps_a_protected_body(start):
 def test_the_spk1_weapon_bot_still_strikes_a_downed_body_control():
     a, b = (6, 2, 3, +1), (6, 2, 4, -1)
     assert any(i in ("LUNGE", "SWEEP") for _, i in _inputs("baseline-weapon-spk1", a, b, downed=True))
+
+
+SWEEP_BOUND = 150
+
+
+def _spk2_sweeps(sid, seat):
+    from tests.test_t44c1_qa import _play
+    return _play("validation_b", "V7", sid, seat, "b4", wrap=lambda _ctl: modes.make_controller(NAME))["sweeps"]
+
+
+@pytest.mark.parametrize("sid,seat", [("V7-7", "A"), ("V7-7", "B"), ("V7-2", "A")])
+def test_the_new_bot_has_no_sustained_sweep_loop_where_the_historical_one_has(sid, seat):
+    """The #266 D1b symptom (457 sweeps at V7-7 seat B against the historical bound of 150). Measured
+    for the new bot; the bar for it is still pending (#270)."""
+    assert _spk2_sweeps(sid, seat) <= SWEEP_BOUND
+
+
+@pytest.mark.xfail(strict=False, reason="FINDING (PT-7-p1-impl): at V7-2 seat B the new bot still sweeps 194 "
+                   "times (spk1: 513). It is no longer sweeping a protected body; it sweeps the opponent "
+                   "again each time it rises, unarmed, so the duel becomes a sweep chain. Not fixed here: "
+                   "#273 limits spk2 to 'no strike on a protected downed body'.")
+def test_the_new_bot_sweep_chain_at_v7_2_seat_b_is_a_known_finding():
+    assert _spk2_sweeps("V7-2", "B") <= SWEEP_BOUND

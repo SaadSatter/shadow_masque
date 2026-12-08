@@ -80,11 +80,23 @@ BASELINE4_TRACES_PT6 = {
 }
 
 
+# PT-7-p1-impl (R-V12, R-V-PT7a, decision #266 D4): the two keys below changed because the fixed-seed games
+# now include a protected knockdown or a disarm roll; no rule is asserted here and the controller sources
+# are unchanged. The PT-6 values above are kept as the historical record (they hold on be6afaf).
+BASELINE4_TRACES_PT7 = {**BASELINE4_TRACES_PT6,
+    ('tuning.json', 'D1', 'D1-a', 600): (
+        'b32adcdeba2d37dca1f9f6c4e1251db22aeb8760c2b7c97be8fbd9a3ac5b28f1',
+        'b461041d653cfb09595d50a3efbca8f4411d652f9b04f8c08d8fe570a7406c41'),
+    ('validation_b.json', 'V7', 'V7-8', 1000): (
+        '2ba185fd18cabf3288877807b9882380e029357f4307285fa225e33e047e1782',
+        'e24e08cd4f20cdaefa9bc7f9be0d22f54319e18c69acc8641a59a547e8f88472')}
+
+
 @pytest.mark.parametrize("key", sorted(BASELINE4_TRACES))
 def test_baseline4_decisions_are_identical_on_fixed_seeds(key):
     fname, sid, start, frames = key
     m = play(make_baseline, scenarios(fname)[sid], start, frames=frames, seed=0)
-    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES_PT6[key]
+    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES_PT7[key]
 
 
 # --- the controller ----------------------------------------------------------------------
