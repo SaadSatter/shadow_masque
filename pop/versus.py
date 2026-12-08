@@ -1095,14 +1095,17 @@ class Duel:
         for seat, r in self.rivals.items():
             if seat == sword["owner"] or not r.alive or r.kid.cell != sword["cell"]:
                 continue
-            if not (r.armed and r.stance == sword["height"] and r.kid.facing == -sword["dir"]):
+            # R-V12 (PT-7 p1, #248, #259): a downed body is protected, the sword is harmless.
+            if not r.knocked_down and not (
+                    r.armed and r.stance == sword["height"] and r.kid.facing == -sword["dir"]):
                 self._hit(r, sword["dir"], "died:thrown_sword")
             if (rest := self._settle(sword["cell"])) is not None:
                 self.swords.append(rest)
             return True
         g = self.guard_at(sword["cell"])
         if g is not None:
-            if not (g.armed and g.stance == sword["height"] and g.facing == -sword["dir"]):
+            if not g.knocked_down and not (
+                    g.armed and g.stance == sword["height"] and g.facing == -sword["dir"]):
                 g.knock_out()
             if (rest := self._settle(sword["cell"])) is not None:
                 self.swords.append(rest)
@@ -1185,12 +1188,13 @@ class Duel:
                 continue
             facing_me = self._facing(other) == -self._facing(att)
             if a["kind"] == "lunge" and a["phase"] == "windup":
-                if (isinstance(att, Rival) and other.armed and facing_me
+                # #273 "Block it while down": a knocked-down body cannot disarm its attacker.
+                if (isinstance(att, Rival) and other.armed and facing_me and not other.knocked_down
                         and other.stance == a["height"] and other.stance_landed == self.frames):
                     effects.append(("disarm", att, other))           # R-V07 (guards cannot be disarmed)
             elif a["kind"] == "lunge" and a["phase"] == "active":
                 if other.knocked_down:
-                    effects.append(("hit", att, other))              # R-V12
+                    effects.append(("spent", att, other))            # R-V12 (PT-7 p1): protected
                 elif other.armed and facing_me and other.stance == a["height"]:
                     effects.append(("block", att, other))            # R-V05
                 elif self._flier_clears_lunge(att, other):
@@ -1198,12 +1202,16 @@ class Duel:
                 else:
                     effects.append(("hit", att, other))              # R-V06
             elif a["kind"] == "kick" and a["phase"] == "active":
-                if other.armed and facing_me and other.stance == "high":
+                if other.knocked_down:
+                    effects.append(("spent", att, other))            # R-V12: no re-knockdown
+                elif other.armed and facing_me and other.stance == "high":
                     effects.append(("blocked", att, other))
                 else:
                     effects.append(("kicked", att, other))           # R-V10
             elif a["kind"] == "sweep" and a["phase"] == "active":
-                if (other.armed and other.stance == "low") or other._airborne:
+                if other.knocked_down:
+                    effects.append(("spent", att, other))            # R-V12: no re-knockdown
+                elif (other.armed and other.stance == "low") or other._airborne:
                     effects.append(("blocked", att, other))
                 else:
                     effects.append(("swept", att, other))            # R-V11
@@ -1213,6 +1221,8 @@ class Duel:
             if kind == "disarm":
                 self.cancel(att.seat)
                 self.drop_sword(att, behind=True)
+            elif kind == "spent":
+                pass                                                 # R-V12: resolved, no effect
             elif kind == "block":
                 self._push_back(att)
             elif kind == "hit":
@@ -1222,9 +1232,13 @@ class Duel:
                 else:
                     other.knock_out()                                # R-V16
             elif kind in ("kicked", "swept"):
+                if other.knocked_down:
+                    continue                    # a same-frame second knockdown is refused (#273 order)
                 if isinstance(other, Rival):
+                    # R-V10, R-V11 (PT-7 p1, #251, #264.4): cancel, then one 25 percent roll on a
+                    # drawn sword, then drop, then knockdown. Integer draw, no float.
                     self.cancel(other.seat)
-                    if kind == "kicked" and other.sword == "drawn":
+                    if other.sword == "drawn" and self.rng.randrange(4) == 0:
                         self.drop_sword(other, behind=True)
                 else:
                     other.action = other.attack = None

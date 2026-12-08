@@ -224,13 +224,36 @@ def _jump_then_kick(ep, seat):
     run(ep, V.KICK_FRAMES + 2)
 
 
-def test_dive_kick_disarms_and_knocks_down_without_a_heart():
+class _Roll:
+    """A fixed answer to the PT-7 part 1 disarm roll (randrange(4) == 0 disarms)."""
+
+    def __init__(self, n):
+        self.n = n
+
+    def randrange(self, _):
+        return self.n
+
+    def choice(self, seq):
+        return seq[0]
+
+
+def test_dive_kick_knocks_down_without_a_heart_and_disarms_on_a_successful_roll():
+    # PT-7 p1 (#251, #264.4): was "dive kick disarms"; the guarantee is gone, 25 percent roll.
     ep = duel(a=(2, 0, 2, +1), b=(2, 0, 4, -1))
+    ep._duel.rng = _Roll(0)
     _jump_then_kick(ep, "A")
     b = me(ep, "B")
     assert b["hp"] == 3 and b["armed"] is False and b["knocked_down_frames"] > 0
     assert me(ep, "A")["col"] == 3                          # landed 1 cell ahead
     assert V.KNOCKDOWN_FRAMES == 10
+
+
+def test_dive_kick_keeps_the_sword_on_a_failed_roll():
+    ep = duel(a=(2, 0, 2, +1), b=(2, 0, 4, -1))
+    ep._duel.rng = _Roll(1)
+    _jump_then_kick(ep, "A")
+    b = me(ep, "B")
+    assert b["hp"] == 3 and b["armed"] is True and b["knocked_down_frames"] > 0
 
 
 def test_dive_kick_is_blocked_by_a_high_stance():
@@ -264,13 +287,14 @@ def test_sweep_is_avoided_by_a_low_stance():
 
 
 # R-V12 -------------------------------------------------------------------
-def test_knocked_down_cannot_act_and_a_lunge_always_hits():
+def test_knocked_down_cannot_act_and_a_lunge_on_it_does_nothing():
+    # PT-7 p1 (#248, #250, #259, #264.1): was "a lunge always hits"; a downed body is protected.
     ep = duel()
     rival(ep, "B").knocked_down = 8
     assert ep.legal_actions("B") == []
     assert ep.observe("A")["figures"][0]["posture"] == "knocked_down"
-    lunge_until_active_end(ep, "A")                        # B is mid like A: still hits
-    assert me(ep, "B")["hp"] == 2
+    lunge_until_active_end(ep, "A")                        # B is mid like A: spent, no damage
+    assert me(ep, "B")["hp"] == 3
 
 
 def test_swordplay_is_deterministic():

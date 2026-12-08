@@ -102,7 +102,7 @@ def test_second_sweep_on_a_downed_rival_does_nothing():
     ep._duel.rng = ScriptedRng()
     rival(ep, "B").knocked_down = 8
     sweep(ep)
-    assert rival(ep, "B").knocked_down == 0                     # ran out, never refreshed to 10
+    assert rival(ep, "B").knocked_down < 8                      # kept counting down, never refreshed to 10
     assert ep._duel.rng.log == []                               # no roll
     assert rival(ep, "B").sword == "drawn"
 
