@@ -30,6 +30,7 @@ SCRIPTED_SOURCES = ("agents/versus_baseline.py", "agents/macros.py", "agents/bas
 PACE = ("STEP_RIGHT", "STEP_RIGHT", WAIT, WAIT, "STEP_LEFT", "STEP_LEFT", WAIT, WAIT)
 H7_OPPONENT = "versus-baseline"       # baseline-4, path margin 1: the only H7 opponent (E1-D3)
 SPIKE_AWARE = ("baseline-4-spk1", "baseline-disguise-spk1", "baseline-weapon-spk1")   # PT-6b; not in SPECIALISTS
+PROTECTED_AWARE = ("baseline-weapon-spk2",)    # PT-7 p1 (#273); not in SPECIALISTS or SPIKE_AWARE
 SPECIALISTS = ("baseline-disguise", "baseline-weapon")          # dev and validation only (E1-D3)
 SPECIALIST_SOURCES = {"baseline-disguise": "agents/disguise_baseline.py",
                       "baseline-weapon": "agents/weapon_baseline.py"}
@@ -97,11 +98,17 @@ def make_scripted(name: str = "versus-baseline"):
         ctrl = FACTORIES[name]()
         ctrl.version, ctrl.bot_module = VERSION, "agents.spike_aware"      # written into artifacts by describe()
         return ctrl
+    if name in PROTECTED_AWARE:
+        # PT-7 p1 (#273): the sword bot that never strikes a protected body, by its own versioned name.
+        from agents.protected_aware import FACTORIES, VERSION
+        ctrl = FACTORIES[name]()
+        ctrl.version, ctrl.bot_module = VERSION, "agents.protected_aware"
+        return ctrl
     if name == H7_OPPONENT:
         from agents.versus_baseline import make_baseline
         return make_baseline(name)
     raise ValueError(f"unknown scripted opponent {name!r}; known: "
-                     f"{(H7_OPPONENT, *SPECIALISTS, *SPIKE_AWARE)}")
+                     f"{(H7_OPPONENT, *SPECIALISTS, *SPIKE_AWARE, *PROTECTED_AWARE)}")
 
 
 def build_noisy(inner, seed: int):

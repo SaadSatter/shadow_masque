@@ -64,11 +64,18 @@ def test_the_locked_modules_do_not_import_the_new_bot():
         assert "protected_aware" not in p.read_text(), p
 
 
-def _inputs(name, a, b, downed, frames=24):
+class _Downed(VersusEpisode):
+    """B is held in a knockdown for the whole run (the runner resets the episode, so a counter set
+    in the factory would not survive)."""
+
+    def tick(self):
+        super().tick()
+        self._duel.rivals["B"].knocked_down = max(self._duel.rivals["B"].knocked_down, 5)
+
+
+def _inputs(name, a, b, downed=None, frames=36):
     def factory():
-        ep = VersusEpisode(arena.situation("A"), {"A": a, "B": b}, 0, guard_posts={})
-        ep._duel.rivals["B"].knocked_down = downed
-        return ep
+        return _Downed(arena.situation("A"), {"A": a, "B": b}, 0, guard_posts={})
     r = VersusRunner(factory, {"A": modes.make_controller(name), "B": WaitController()},
                      limits=VersusLimits(max_frames=frames), threaded=False).run(0)
     return [(x["frame"], x["input"]) for x in r["traces"]["A"] if "input" in x]
@@ -77,9 +84,9 @@ def _inputs(name, a, b, downed, frames=24):
 @pytest.mark.parametrize("start", [((6, 2, 3, +1), (6, 2, 4, -1)), ((6, 2, 2, +1), (6, 2, 3, -1))])
 def test_the_new_bot_never_lunges_or_sweeps_a_protected_body(start):
     a, b = start
-    assert not any(i in ("LUNGE", "SWEEP") for _, i in _inputs(NAME, a, b, downed=200))
+    assert not any(i in ("LUNGE", "SWEEP") for _, i in _inputs(NAME, a, b, downed=True))
 
 
 def test_the_spk1_weapon_bot_still_strikes_a_downed_body_control():
     a, b = (6, 2, 3, +1), (6, 2, 4, -1)
-    assert any(i in ("LUNGE", "SWEEP") for _, i in _inputs("baseline-weapon-spk1", a, b, downed=200))
+    assert any(i in ("LUNGE", "SWEEP") for _, i in _inputs("baseline-weapon-spk1", a, b, downed=True))
