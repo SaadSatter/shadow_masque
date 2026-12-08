@@ -107,9 +107,43 @@ def test_the_new_bot_has_no_sustained_sweep_loop_where_the_historical_one_has(si
     assert _spk2_sweeps(sid, seat) <= SWEEP_BOUND
 
 
-@pytest.mark.xfail(strict=False, reason="FINDING (PT-7-p1-impl): at V7-2 seat B the new bot still sweeps 194 "
-                   "times (spk1: 513). It is no longer sweeping a protected body; it sweeps the opponent "
-                   "again each time it rises, unarmed, so the duel becomes a sweep chain. Not fixed here: "
-                   "#273 limits spk2 to 'no strike on a protected downed body'.")
-def test_the_new_bot_sweep_chain_at_v7_2_seat_b_is_a_known_finding():
+def test_the_new_bot_sweep_chain_at_v7_2_seat_b_is_gone():
+    """r2 (#275): V7-2 seat B was a sweep chain (194 sweeps against the bound of 150): the bot struck the
+    opponent again the moment it rose. The hold-back after a rise removes it."""
     assert _spk2_sweeps("V7-2", "B") <= SWEEP_BOUND
+
+
+class _FeltThenFree(VersusEpisode):
+    """B is held down until frame 30, then rises on its own; `rose` is the first frame it is up."""
+    rose = None
+
+    def tick(self):
+        super().tick()
+        b = self._duel.rivals["B"]
+        if self._duel.frames < 30:
+            b.knocked_down = max(b.knocked_down, 3)
+        elif b.knocked_down == 0 and type(self).rose is None:
+            type(self).rose = self._duel.frames
+
+
+def test_the_new_bot_holds_back_after_the_target_rises():
+    from agents import protected_aware as P
+    a, b = (6, 2, 3, +1), (6, 2, 4, -1)
+    _FeltThenFree.rose = None
+
+    def factory():
+        return _FeltThenFree(arena.situation("A"), {"A": a, "B": b}, 0, guard_posts={})
+    r = VersusRunner(factory, {"A": modes.make_controller(NAME), "B": WaitController()},
+                     limits=VersusLimits(max_frames=90), threaded=False).run(0)
+    rose = _FeltThenFree.rose
+    assert rose is not None
+    strikes = [f for f, i in ((x["frame"], x["input"]) for x in r["traces"]["A"] if "input" in x)
+               if i in ("LUNGE", "SWEEP") and f >= rose]
+    assert strikes, "the bot never strikes a risen target: the hold is a delay, not a ban"
+    assert min(strikes) - rose >= P.HOLD_FRAMES
+
+
+def test_the_hold_is_one_documented_constant_no_longer_than_the_engines_own_recovery_window():
+    from agents import protected_aware as P
+    from pop import versus as V
+    assert 0 < P.HOLD_FRAMES <= V.INVULNERABLE_FRAMES
