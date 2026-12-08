@@ -507,3 +507,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — T14-HIDDEN dispatched to bug-fix (module-level yaml importorskip hides 18 tests under uv; one fails when run).
 
 - 2026-12-08 — PT-7-p1-eval (gate/PT-7-p1-eval @ 09f444a) ACCEPT WITH NOTES (provisional): TR-2 greedy vs spk bots 0.685 → 0.410, driven by the disarm roll; spk3 removes knockdown chains; disarm rate compatible with 25%. Gate 3 passed. Dispatching PT-7-pickup-eval.
+
+- 2026-12-08 — #279. PR #75 merged 8babd41fc93a017b3ac550cd5e0300f92d188eb9 (merge commit); VERSUS_REPIN e94b5d0 reachable and versus.py identical; pin tests rerun. PT-7-pickup-eval (gate/PT-7-pickup-eval @ 5d55eec) ACCEPT; Gate 3 passed. T14-HIDDEN fixed (stale assertion since T19; 15 hidden tests now run) → QA. TR3-PROPOSAL dispatched to ML (proposal only).
