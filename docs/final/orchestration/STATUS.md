@@ -533,3 +533,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PR #78 merged 90045f820f3cd872a0f8e1db1dd54a258773fc05 (carries #77 head 57498b5 — GitHub marked #77 merged — and the pickup engine change 16b85ff). VERSUS_REPIN e38c39c verified. Orchestrator error: closed #76 although its QA tests/reports (afa5da3, 5d55eec) were not in #78; reopened, merging after CI.
 
 - 2026-12-08 — SPK4 (task/SPK4 @ 0b959f9): spk4 removes all guard loops (>30 attacks: 12 → 0; D1 draws → wins). Adds stance change before lunge (guards copy stance). New failure: spk2 test lists spk4 as non-existent → orchestrator ruled direct contradiction of #282 under #264.6; TL to change token to spk5 and rerun. Caveat: spk4 also lunges a disguised rival it saw knocked down (keys on figure kind). Gate 2 required (baseline change).
+
+- 2026-12-08 — PR #76 merged a7f34ff77ed649a7889879c8b15b67356ffb643e (reviewed head 5d55eec; adds pickup QA tests and reports; CI green). Both #76 (5d55eec) and #77 (57498b5) heads now in experiment/scroll; VERSUS_REPIN e38c39c verified.
