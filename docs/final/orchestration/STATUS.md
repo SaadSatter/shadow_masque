@@ -497,3 +497,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #277 recorded; PT-7-pickup dispatched. PT-7-p2-prep (task/PT-7-p2-prep @ 3de5b83): ~40-line engine change, 3 direct contradictions, 10 D4-kind ids; 6 decisions for Saad.
 
 - 2026-12-08 — #278 recorded. PT-7-p1-qa2 still running (interim: all r2 claims confirmed; survey matches). PT-7-pickup running.
+
+- 2026-12-08 — PT-7-p1-qa2 (gate/PT-7-p1-qa2 @ 1c9a5e1) ACCEPT WITH NOTES: 4129/65/42/0/0, +7 QA tests. Dispatching PT-7-p1-eval.
