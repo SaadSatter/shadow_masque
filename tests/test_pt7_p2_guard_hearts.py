@@ -137,12 +137,12 @@ def test_a_knocked_down_guard_takes_no_heart_no_push():
     assert g._hearts == 1
 
 
-def test_a_kick_still_knocks_a_standing_guard_down_even_inside_the_window():
+def test_a_sweep_still_knocks_a_standing_guard_down_even_inside_the_window():
     ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
     g = ep._duel.guards["g"]
     g.invulnerable = 30
-    ep.step("A", "KICK")
-    run(ep, V.KICK_FRAMES + 3)
+    ep.step("A", "SWEEP")
+    run(ep, V.SWEEP_FRAMES)
     assert g.knocked_down > 0 and g._hearts == 2
 
 
@@ -150,8 +150,8 @@ def test_a_knockdown_from_behind_also_turns_the_guard():
     ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
     g = ep._duel.guards["g"]
     assert g.facing == +1
-    ep.step("A", "KICK")
-    run(ep, V.KICK_FRAMES + 3)
+    ep.step("A", "SWEEP")
+    run(ep, V.SWEEP_FRAMES)
     assert g.knocked_down > 0 and g.facing == -1
 
 

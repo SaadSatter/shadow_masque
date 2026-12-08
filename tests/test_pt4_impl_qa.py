@@ -69,12 +69,23 @@ def test_seat_b_throw_hits_seat_a_in_the_previous_room():
     assert ep._duel.rivals["A"].kid.hp == 2
 
 
-def test_a_throw_into_the_next_room_knocks_out_a_guard_there():
+def test_a_throw_into_the_next_room_hits_a_guard_there_for_one_heart():
+    # PT-7 p2 (#264.3, #264.6): was "knocks out"; a guard now has two hearts, so the throw
+    # still reaches it and costs one, and the sword rests in that room.
     ep = arena_duel(a=(6, 2, 9, +1), b=(1, 2, 2, +1))
     g = ep._duel.guards["pit_hall"]
     assert g.cell[0] == 5 and not g.downed
     flight(ep, n=14)
-    assert g.downed and ep._duel.flying == [] and ep._duel.swords == [g.cell]
+    assert not g.downed and g._hearts == 1
+    assert ep._duel.flying == [] and len(ep._duel.swords) == 1 and ep._duel.swords[0][0] == 5
+
+
+def test_a_second_throw_into_the_next_room_knocks_out_a_guard_there():
+    ep = arena_duel(a=(6, 2, 9, +1), b=(1, 2, 2, +1))
+    g = ep._duel.guards["pit_hall"]
+    g._hearts = 1                                    # the earlier hit, without the second throw
+    flight(ep, n=14)
+    assert g.downed and ep._duel.flying == []
 
 
 def test_the_sword_rests_on_the_cell_before_a_wall_not_on_it():
