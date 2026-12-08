@@ -60,11 +60,31 @@ def test_baseline4_sources_are_byte_identical(rel):
     assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == BASELINE4_SOURCES[rel]
 
 
+# PT-6-impl (lethal spikes R-V-PT6a to c, decision #266 D4): the digests below were regenerated at the
+# PT-6 commit because the fixed-seed games now include spike deaths or the guard-spring change. The
+# controller sources are unchanged (the byte pins above still hold). The earlier values stay above as
+# the historical record (they hold on the pre-PT-6 engine, 254aab7).
+BASELINE4_TRACES_PT6 = {
+    ('tuning.json', 'B2', 'B2-b', 600): (
+        '9b362924585014952b7848d6194ba27093cf240e7ec9d747f01b5667c5339ced',
+        '4576a42961aa8a5d37417b15ba41f979e9aa9f27780d8dd942344121bf2c484c'),
+    ('tuning.json', 'D1', 'D1-a', 600): (
+        'b8d721a95877ee38e98e644745aa09a839ab0c1086cb31e32d35723108df10dd',
+        '9f78f5f598dc20581f03cc969eca7f8ba47a097d85eb2bf55dcd08aef0f8ec3c'),
+    ('validation_b.json', 'V7', 'V7-3', 900): (
+        'eb1b70d7d625719bd9dec575cfb643729a7ccdcd1e55b90c387e6b8685680df2',
+        'c87cbed7ce7b1b75d8b065d83444e08eaea55b595c1f52bc7abfead6dbaa95f2'),
+    ('validation_b.json', 'V7', 'V7-8', 1000): (
+        '8bdba934cd3fc709906747b6aef915e1ed8571e298bf5d18a0e070a0f7f5df40',
+        'b90991eb3b6e7b2bb2f8b28f7729c24b6b5b7356cff21ee65e1fc60e7505e58c'),
+}
+
+
 @pytest.mark.parametrize("key", sorted(BASELINE4_TRACES))
 def test_baseline4_decisions_are_identical_on_fixed_seeds(key):
     fname, sid, start, frames = key
     m = play(make_baseline, scenarios(fname)[sid], start, frames=frames, seed=0)
-    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES[key]
+    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES_PT6[key]
 
 
 # --- the controller ----------------------------------------------------------------------

@@ -48,6 +48,11 @@ MODE_IDS: tuple[str, ...] = tuple(m.id for m in MODES)
 EXTRA_RIVALS: tuple[Mode, ...] = (
     Mode("baseline-disguise", "Baseline, disguise specialist (scripted)", True),
     Mode("baseline-weapon", "Baseline, weapon specialist (scripted)", True),     # T44
+    # PT-6b (#268): the same three scripted bots with the spike assumption corrected, separately
+    # named and versioned (agents/spike_aware.py). The names above keep the historical planner.
+    Mode("baseline-4-spk1", "Baseline-4, spike-aware v1 (scripted)", True),
+    Mode("baseline-disguise-spk1", "Baseline, disguise specialist, spike-aware v1 (scripted)", True),
+    Mode("baseline-weapon-spk1", "Baseline, weapon specialist, spike-aware v1 (scripted)", True),
 )
 RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
@@ -141,6 +146,9 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
     if m.id == "baseline-weapon":
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
+    if m.id.endswith("-spk1"):
+        from agents.spike_aware import FACTORIES
+        return FACTORIES[m.id]()
     policy = _policy()
     path = Path(weights) if weights is not None else Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():

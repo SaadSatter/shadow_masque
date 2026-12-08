@@ -584,11 +584,11 @@ class WatchedPlayer:
 
 
 def start_watch(kind: str, situation: str, seed: int, provider: str, model: str | None,
-                out: queue.Queue) -> threading.Thread:
+                out: queue.Queue, rules: str = "midterm") -> threading.Thread:
     from evaluate import make_player
     from pop.runner import run_episode
 
-    player = WatchedPlayer(make_player(kind, provider, model), out)
+    player = WatchedPlayer(make_player(kind, provider, model, rules), out)
 
     def run():
         try:

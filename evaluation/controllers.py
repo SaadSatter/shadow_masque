@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SCRIPTED_SOURCES = ("agents/versus_baseline.py", "agents/macros.py", "agents/baseline.py")
 PACE = ("STEP_RIGHT", "STEP_RIGHT", WAIT, WAIT, "STEP_LEFT", "STEP_LEFT", WAIT, WAIT)
 H7_OPPONENT = "versus-baseline"       # baseline-4, path margin 1: the only H7 opponent (E1-D3)
+SPIKE_AWARE = ("baseline-4-spk1", "baseline-disguise-spk1", "baseline-weapon-spk1")   # PT-6b; not in SPECIALISTS
 SPECIALISTS = ("baseline-disguise", "baseline-weapon")          # dev and validation only (E1-D3)
 SPECIALIST_SOURCES = {"baseline-disguise": "agents/disguise_baseline.py",
                       "baseline-weapon": "agents/weapon_baseline.py"}
@@ -90,8 +91,17 @@ def make_scripted(name: str = "versus-baseline"):
     if name == "baseline-weapon":
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
-    from agents.versus_baseline import make_baseline
-    return make_baseline(name)
+    if name in SPIKE_AWARE:
+        # PT-6-impl-r2 (#268, #270): the revised bots are reachable only by their own versioned names.
+        from agents.spike_aware import FACTORIES, VERSION
+        ctrl = FACTORIES[name]()
+        ctrl.version, ctrl.bot_module = VERSION, "agents.spike_aware"      # written into artifacts by describe()
+        return ctrl
+    if name == H7_OPPONENT:
+        from agents.versus_baseline import make_baseline
+        return make_baseline(name)
+    raise ValueError(f"unknown scripted opponent {name!r}; known: "
+                     f"{(H7_OPPONENT, *SPECIALISTS, *SPIKE_AWARE)}")
 
 
 def build_noisy(inner, seed: int):
@@ -142,6 +152,7 @@ def describe(ctrl) -> dict:
     out = {"name": getattr(ctrl, "name", "?"), "kind": kind,
            "version": getattr(ctrl, "version", None),
            "weights_sha256": getattr(ctrl, "weights_sha256", None),
+           "bot_module": getattr(ctrl, "bot_module", None),
            "provider": "N/A", "tokens": "N/A", "cost_usd": "N/A"}
     if out["version"] is None and kind == "scripted" and out["name"].startswith("versus-baseline"):
         out["version"] = "source:" + source_sha256()[:16]
