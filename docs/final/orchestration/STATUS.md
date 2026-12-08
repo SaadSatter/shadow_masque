@@ -537,3 +537,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PR #76 merged a7f34ff77ed649a7889879c8b15b67356ffb643e (reviewed head 5d55eec; adds pickup QA tests and reports; CI green). Both #76 (5d55eec) and #77 (57498b5) heads now in experiment/scroll; VERSUS_REPIN e38c39c verified.
 
 - 2026-12-08 — SPK4 token fix (task/SPK4 @ 5a278d5): 1 failed (known r2), 4216/69/50. Dispatching PT-7-p2-qa2 (cycle 1).
+
+- 2026-12-08 — PT-7-p2-qa2 (gate/PT-7-p2-qa2 @ c86474b) ACCEPT WITH NOTES: QA-PT7p2-1 closed for spk4 (0 runs >30 guard attacks); 1 known failure; N1 stance change, N2 spk4 lunges risen disguised rival. Dispatching PT-7-p2-eval and INT-P2 in parallel.
