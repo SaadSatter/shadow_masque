@@ -527,3 +527,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-p2-qa (gate/PT-7-p2-qa @ 09ba565) REJECT: QA-PT7p2-1 major — 16 runs (D1-a/D1-c, weapon spk2/spk3) become time-up draws with 72–95 guard attacks: sweep knockdowns never cost a guard heart and the bots never lunge, so the guard rises forever. Everything else met. Intermittent test_broad_eval failure unverified. Design decision to Saad before Bug Fix cycle 1.
 
 - 2026-12-08 — #282. INT-76-qa (gate/INT-76-qa @ 55f1f92) ACCEPT: 4159/67/41/0; Gate 3 passed. LURK-SPK1-qa (gate/LURK-SPK1-qa @ c0a1c42) ACCEPT WITH NOTES. Dispatching SPK4 (tech-lead) and LURK-SPK1-eval.
+
+- 2026-12-08 — LURK-SPK1-eval (gate/LURK-SPK1-eval @ 566b18d) ACCEPT WITH NOTES: 2 spike deaths are lunge knockback onto spikes (engine as designed); suitable as TR-3 opponent. Gate 3 passed for LURK-SPK1; held for PR with TR-3 wiring (not merged, training opponent only).
