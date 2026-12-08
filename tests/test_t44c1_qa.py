@@ -26,7 +26,8 @@ STUCK = [("tuning", "F5", "F5-c", "A", "standin"), ("tuning_ledge", "F5L", "F5La
 # pop/versus.py re-pinned to the post-fix file: R-V22a (airborne-lunge rule, decision #228), commit f1b3c13.
 # PT-5-impl (decision #266 D4): re-pinned f1b3c13 -> 9f13b87 (R-V-PT5 gate cut). History: f1b3c13 (R-V22a).
 # Re-pinned again for PT-4 (thrown sword crosses rooms, #249, #266 D3): commit 2bcd1a4 (was f1b3c13).
-VERSUS_REPIN = "2bcd1a4"
+# INT-PT4-merge: re-pinned 2bcd1a4 -> 614b9b1 (merge of PT-4 onto PT-5: gate cut + throw change). History: f1b3c13, 9f13b87, 2bcd1a4.
+VERSUS_REPIN = "614b9b1"
 UNTOUCHED = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
              "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
              "pop/interface.py", "pop/versus_runner.py")
