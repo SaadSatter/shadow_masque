@@ -72,7 +72,7 @@ Run: variant (a), (b), (d) applied uncommitted, targeted files only (command and
 | `tests/test_swordplay.py::test_knocked_down_cannot_act_and_a_lunge_always_hits` | hp 2 after a lunge on a downed B | #248, #250, #259, #264.1 (R-V12) | hp stays 3; posture and legal-list asserts stay; rename |
 | `tests/test_swordplay.py::test_dive_kick_disarms_and_knocks_down_without_a_heart` | `armed is False` after a dive kick | #251, #264.4 (R-V10) | disarm follows the seeded roll; knockdown and no heart stay. Rename, and add a seed that fails and one that succeeds |
 
-**B. Fail, do not contradict a rule: #264.6 forbids changing them without Saad (D4-kind, 14 functions, 16 ids).**
+**B. Fail, do not contradict a rule: #264.6 forbids changing them without Saad (D4-kind, 9 functions, 12 ids).**
 | Group | Tests | Why | Remedy inside #266 D4 and #270 |
 | --- | --- | --- | --- |
 | B1 byte and git pins on `pop/versus.py` | `test_t44_qa::test_frozen_files_equal_the_base_commit_byte_for_byte[pop/versus.py]`, `test_t44c1_qa::test_untouched_files_equal_the_base_commit[pop/versus.py]` | any engine edit | re-pin `VERSUS_REPIN` (now f6d20e6) to the PT-7 part 1 merge commit, as #271 did for PT-6 |
