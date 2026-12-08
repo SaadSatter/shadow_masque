@@ -513,3 +513,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-PROPOSAL (ml/TR3-PROPOSAL @ 125cf78): train on final rules after PT-7 p2 (X) or now + fine-tune (Y); scratch with TR-2 recipe; spk opponent mix; ~90 min per run; 3–4 working days; fallback ship TR-2 with disclosure. D1–D8 for Saad. main pushed (orchestration records only).
 
 - 2026-12-08 — #280. T14-HIDDEN-qa (gate/T14-HIDDEN-qa @ 57498b5) ACCEPT: 4148/67/41/0; Gate 3 passed. PT-7-p2-impl dispatched from 8babd41.
+
+- 2026-12-08 — #281. #76/#77 CI fails: 2 stale tests in tests/test_pt7_p1_qa2.py (contradicted by #277; HEAD-relative diff). Not merged. INT-76-fix (bug-fix) dispatched. LURK-SPK1 and TR3-RUNSPEC (ML) dispatched. Housekeeping: diff b6219b7..origin/main outside docs/final/orchestration is empty (verified).

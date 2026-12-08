@@ -1,0 +1,6 @@
+# INT-76-fix — stale PT-7 QA2 tests break CI on PR #76/#77 (Bug Fix)
+Defect evidence: GitHub CI on PR #76 (head 5d55eec merged with experiment/scroll 8babd41): 2 failed, 4142 passed —
+1. tests/test_pt7_p1_qa2.py::test_reproduction_disguised_rival_picks_up_a_sword_by_play_and_stays_disguised (line 89) asserts ('drawn', True): pickup keeps the disguise. Directly contradicted by #277 (pickup breaks disguise). Change per #264.6 to the approved behaviour, document old→new.
+2. tests/test_pt7_p1_qa2.py::test_no_engine_files_changed_by_r2 (line 111–118) diffs 3c6ebcd against HEAD, so any later engine change fails it. Its intent is "r2 (spk3) changed no engine file": compare 3c6ebcd to dab7c21 (the r2 commit) instead of HEAD. Same assertion; no weakening.
+Base: origin/gate/T14-HIDDEN-qa @ 57498b5 merged with origin/experiment/scroll (branch fix/INT-76; merge --no-ff, no rewrite; resolve only mechanical conflicts, e.g. VERSUS_REPIN pin to the merged versus.py commit with history). Full suite once with uv on a clean tree; counts separated. Confirm PT-7 p1, pickup and T14 behaviours all present.
+Commit reports/INT-76-fix-bug-fix.md with consumed line; push. QA follows; then #76/#77 are merged via this integration.
