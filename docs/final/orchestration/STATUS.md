@@ -495,3 +495,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — spk3 (task/PT-7-p1-impl @ dab7c21): 4129/65/42/0/0; max sweeps 194→138, 0 runs over 150. Disguised+drawn is reachable via pickup and rolls → Saad. Dispatching PT-7-p1-qa2.
 
 - 2026-12-08 — #277 recorded; PT-7-pickup dispatched. PT-7-p2-prep (task/PT-7-p2-prep @ 3de5b83): ~40-line engine change, 3 direct contradictions, 10 D4-kind ids; 6 decisions for Saad.
+
+- 2026-12-08 — #278 recorded. PT-7-p1-qa2 still running (interim: all r2 claims confirmed; survey matches). PT-7-pickup running.
