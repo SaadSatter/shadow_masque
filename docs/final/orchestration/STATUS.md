@@ -523,3 +523,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — PT-7-p2-impl (task/PT-7-p2-impl @ ee01878): 1 failed (known r2 diff test), 4167 passed, 69 skipped, 42 xfailed. VERSUS_SPEC/GDD 'one hit' text and evaluation/monitors.py guard-hit metric still to update. Dispatching PT-7-p2-qa and LURK-SPK1-qa.
 
 - 2026-12-08 — INT-76-fix (fix/INT-76 @ 19e85ed): 4159/67/41/0. Dispatching INT-76-qa.
+
+- 2026-12-08 — PT-7-p2-qa (gate/PT-7-p2-qa @ 09ba565) REJECT: QA-PT7p2-1 major — 16 runs (D1-a/D1-c, weapon spk2/spk3) become time-up draws with 72–95 guard attacks: sweep knockdowns never cost a guard heart and the bots never lunge, so the guard rises forever. Everything else met. Intermittent test_broad_eval failure unverified. Design decision to Saad before Bug Fix cycle 1.
