@@ -93,8 +93,10 @@ def make_scripted(name: str = "versus-baseline"):
         return make_weapon_baseline()
     if name in SPIKE_AWARE:
         # PT-6-impl-r2 (#268, #270): the revised bots are reachable only by their own versioned names.
-        from agents.spike_aware import FACTORIES
-        return FACTORIES[name]()
+        from agents.spike_aware import FACTORIES, VERSION
+        ctrl = FACTORIES[name]()
+        ctrl.version, ctrl.bot_module = VERSION, "agents.spike_aware"      # written into artifacts by describe()
+        return ctrl
     if name == H7_OPPONENT:
         from agents.versus_baseline import make_baseline
         return make_baseline(name)
@@ -150,6 +152,7 @@ def describe(ctrl) -> dict:
     out = {"name": getattr(ctrl, "name", "?"), "kind": kind,
            "version": getattr(ctrl, "version", None),
            "weights_sha256": getattr(ctrl, "weights_sha256", None),
+           "bot_module": getattr(ctrl, "bot_module", None),
            "provider": "N/A", "tokens": "N/A", "cost_usd": "N/A"}
     if out["version"] is None and kind == "scripted" and out["name"].startswith("versus-baseline"):
         out["version"] = "source:" + source_sha256()[:16]

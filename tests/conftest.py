@@ -10,6 +10,8 @@ retrained policy, both needing Saad's approval).
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
 PINNED_T22 = ("legacy SHIPPED_* (ppo-run-1) fixture on the runner side while the game side loads TR-2 "
@@ -67,11 +69,56 @@ PRE_PT6_HISTORY = frozenset({
 })
 
 
+def pre_pt6_reason(nodeid: str) -> str:
+    """Why this id cannot hold under the revised spike rules (#271): one line per id."""
+    if "survives_a_guard_room_start[5]" in nodeid or "lone_guard_from_a_guard_room_start[5]" in nodeid:
+        return ("the fixture start (room 5, row 2, col 3) is a spike cell: the rival is now placed on it "
+                "and dies on frame 1 (R-V-PT6a); spawn on spikes is also rejected for new starts")
+    if "t43_qa" in nodeid:
+        return ("the seat-swap assertion can only map A to B, so it holds only when the subject wins; the "
+                "historical disguise bot now dies on a careful step onto spikes, so the subject loses "
+                "(won:B) and its swapped twin wins (won:A), which is the correct mirror")
+    if "t44c1" in nodeid:
+        return ("the historical weapon bot steps onto spikes that now kill and dies before it has been "
+                "armed 30 frames, so the armed-duration bound is not reached")
+    return ("the historical baseline-4 / disguise bot, byte-unchanged by #268, takes a careful step onto "
+            "spikes, or is pushed onto them by a hit (#264.1), and any grounded rival on a spike cell now "
+            "dies; its win/no-fallback/no-death bar therefore no longer holds")
+
+
+_SPK1_MODE = os.environ.get("POP_SPK1_COUNTERPART") == "1"   # run the same test with the -spk1 bots
+
+
 def _pre_pt6_marker(nodeid: str):
-    if nodeid in PRE_PT6_HISTORY:
+    if nodeid in PRE_PT6_HISTORY and not _SPK1_MODE:
         return pytest.mark.skip(reason="valid only under the pre-PT-6 spike rules (historical bot, #270, "
-                                       f"precedent #228); last held at engine {PRE_PT6_ENGINE}")
+                                       f"precedent #228); last held at engine {PRE_PT6_ENGINE}; "
+                                       f"{pre_pt6_reason(nodeid)}")
     return None
+
+
+@pytest.fixture(autouse=True)
+def _spk1_counterpart(request, monkeypatch):
+    """With POP_SPK1_COUNTERPART=1 the 26 historical tests run unchanged except that the bot factories
+    named in their module are the spike-aware ones (same procedure and statistic; used by the pending
+    counterparts in test_pt6_spk1_counterparts.py)."""
+    if not (_SPK1_MODE and request.node.nodeid in PRE_PT6_HISTORY):
+        return
+    from agents import spike_aware as SA
+    mod = request.module
+    for attr, key in (("make_baseline", SA.BASELINE_4), ("make_disguise_baseline", SA.DISGUISE),
+                      ("make_weapon_baseline", SA.WEAPON)):
+        if hasattr(mod, attr):
+            monkeypatch.setattr(mod, attr, _named(SA.FACTORIES[key]))
+
+
+def _named(factory):
+    def make(name=None, *a, **k):
+        ctrl = factory()
+        if name:
+            ctrl.name = name
+        return ctrl
+    return make
 
 
 def pytest_collection_modifyitems(config, items):

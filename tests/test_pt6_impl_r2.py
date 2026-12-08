@@ -102,3 +102,19 @@ def test_no_versus_module_builds_the_llm_player_without_the_versus_prompt():
             if not (isinstance(v, ast.Constant) and v.value == "versus"):
                 offenders.append(f"{p.relative_to(ROOT)}:{call.lineno}")
     assert offenders == [], offenders
+
+
+def test_resolved_bot_identity_is_written_into_the_artifact_row():
+    for n in C.SPIKE_AWARE:
+        d = C.describe(C.make_scripted(n))
+        assert d["name"] == n and d["version"] == "spk1" and d["bot_module"] == "agents.spike_aware"
+    d = C.describe(C.make_scripted("versus-baseline"))
+    assert d["name"] == "versus-baseline" and d["version"].startswith("source:")
+    assert d["bot_module"] is None                                  # historical: identified by source hash
+
+
+def test_every_history_id_has_a_reason_and_the_reproduction_tool_names_the_commit():
+    for nid in CF.PRE_PT6_HISTORY:
+        assert len(CF.pre_pt6_reason(nid)) > 40
+    assert CF.PRE_PT6_ENGINE == "254aab7"
+    assert (ROOT / "tests" / "run_pre_pt6_history.py").is_file()
