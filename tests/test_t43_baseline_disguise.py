@@ -92,11 +92,23 @@ BASELINE4_TRACES_PT7 = {**BASELINE4_TRACES_PT6,
         'e24e08cd4f20cdaefa9bc7f9be0d22f54319e18c69acc8641a59a547e8f88472')}
 
 
+# PT-7-p2-impl (R-V16 two hearts, #264.3, #266 D4): the two keys below changed because the fixed-seed
+# games now include a guard that takes a hit and is pushed instead of being downed; no rule is asserted
+# here and the controller sources are unchanged. The PT-7 p1 values above are kept as the history.
+BASELINE4_TRACES_PT7P2 = {**BASELINE4_TRACES_PT7,
+    ('tuning.json', 'D1', 'D1-a', 600): (
+        '5f898ce9acc6823c6bfe0ba536e89c07c6445839f391c414359e0b6cf86b3571',
+        '03b93484590c2b961416407aa75159d3522cdc1abbebacd64eaab93f2e88af19'),
+    ('validation_b.json', 'V7', 'V7-3', 900): (
+        'f266c84d232e8e6af8c8ebe6d2fd5c954d68ae3b02b6e1f5655c088014721be2',
+        '7e057893d8a731842471d1932c724e36f5d56bdd3553e437b4dad8eec19f531d')}
+
+
 @pytest.mark.parametrize("key", sorted(BASELINE4_TRACES))
 def test_baseline4_decisions_are_identical_on_fixed_seeds(key):
     fname, sid, start, frames = key
     m = play(make_baseline, scenarios(fname)[sid], start, frames=frames, seed=0)
-    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES_PT7[key]
+    assert (m["trace_sha"], m["final_sha"]) == BASELINE4_TRACES_PT7P2[key]
 
 
 # --- the controller ----------------------------------------------------------------------
