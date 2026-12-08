@@ -519,3 +519,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-RUNSPEC (ml/TR3-RUNSPEC @ c08d8d9): D6 command/config, D8 dates, C1–C8 criteria; weapon 10% kept (TR-2 beat old weapon bot 97.8% in training; weakness arose from rule/bot change). G4 date conflict in repo (12-11 internal vs 12-14 official). Presented to Saad.
 
 - 2026-12-08 — LURK-SPK1 (ml/LURK-SPK1 @ e609f2d): 4158/65/42/0. Dispatching QA (game-level spike evidence required).
+
+- 2026-12-08 — PT-7-p2-impl (task/PT-7-p2-impl @ ee01878): 1 failed (known r2 diff test), 4167 passed, 69 skipped, 42 xfailed. VERSUS_SPEC/GDD 'one hit' text and evaluation/monitors.py guard-hit metric still to update. Dispatching PT-7-p2-qa and LURK-SPK1-qa.
