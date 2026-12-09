@@ -561,3 +561,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — DOCS-PT9-r2 (task/DOCS-PT9 @ 11cdfb3); suite ran on dirty tree (3 T08 clean-tree failures), targeted 28 passed. Dispatching DOCS-PT9-qa.
 
 - 2026-12-08 — #287 relayed to TR3-D6-r2 and TR3-CRITERIA.
+
+- 2026-12-08 — LURK-FINAL-qa (gate/LURK-FINAL-qa @ 99a3090) ACCEPT WITH NOTES: all 3 failures stale (cause 0b628b2 guard combat, #278), lurk-spk1 0 crashes/fallbacks in 234 runs. The three assertion changes are applied on ml/TR3-D6 under #264.6 (documented), with independent QA in the launch gate. Lurk cleared for the TR3-CRITERIA protocol.
