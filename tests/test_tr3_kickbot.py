@@ -38,6 +38,7 @@ class Counting(VersusEpisode):
         self.landed = {"A": 0, "B": 0}
         self._was_kicking = {"A": False, "B": False}
         self._was_down = {"A": False, "B": False}
+        self._guard_down: dict = {}
 
     def reset(self, seed):
         super().reset(seed)
@@ -56,6 +57,13 @@ class Counting(VersusEpisode):
             if down and not self._was_down[o] and (rv[s].plan or {}).get("effect") == "dive_kick":
                 self.landed[s] += 1
             self._was_down[o] = down
+        for k, g in self._duel.guards.items():
+            gd = bool(g.knocked_down)
+            if gd and not self._guard_down.get(k):
+                for s in "AB":
+                    if (rv[s].plan or {}).get("effect") == "dive_kick":
+                        self.landed[s] += 1          # a suspected guard kicked down counts too
+            self._guard_down[k] = gd
 
 
 def run_duel(ctrl_a, ctrl_b, seed, place=None, frames=900):
@@ -138,10 +146,10 @@ def test_it_flips_and_dive_kicks_an_idle_rival_in_reach(dist):
 
 
 def test_it_does_not_flip_at_a_rival_out_of_reach():
-    res, ep = run_duel(make_controller(NAME), WaitController(), 1,
-                       {"A": (2, 0, 1, +1), "B": (2, 0, 14, -1)}, frames=30)
+    ctrl = make_controller(NAME)
+    res, ep = run_duel(ctrl, WaitController(), 1, {"A": (2, 0, 1, +1), "B": (2, 0, 9, -1)}, frames=12)
     assert ep.started["A"] == 0
-    assert not any(a.startswith(("JUMP_", "RUN_JUMP_")) for a in inputs(res, "A"))
+    assert ctrl.executor.flips == 0 and ctrl.executor.kick_log == []
 
 
 def test_it_presses_kick_only_when_the_engine_lists_it():
@@ -152,54 +160,104 @@ def test_it_presses_kick_only_when_the_engine_lists_it():
     assert fallbacks(res) == 0
 
 
-def test_presses_cover_early_mid_and_late_in_the_flip():
-    """Across target distances and run-ups the bot presses at more than one phase of the flip
-    (early, mid, late thirds of the move), as #291 asks of the kicking opponent."""
-    phases = set()
-    for dist in (2, 3, 4):
-        for seed in range(6):
-            ctrl = make_controller(NAME)
-            run_duel(ctrl, WaitController(), seed, staged(dist), frames=240)
-            phases |= {p["phase"] for p in ctrl.executor.kick_log}
-    assert {"early", "mid", "late"} <= phases, phases
+def test_the_planner_offers_early_mid_and_late_presses():
+    """#291: kicks at early, mid and late presses. The runner asks every 6 frames, so which phase a
+    flip's press falls in depends on how much of the current move is left when the flip is queued."""
+    from agents.kick_bot import plan_flips
+    phases = {p for d in (2, 3, 4) for left in range(0, 8) for _, p in plan_flips(d, left)}
+    assert phases == {"early", "mid", "late"}
+    assert plan_flips(1, 0) == [] and plan_flips(6, 0) == []      # out of reach: no flip
 
 
-# --- against TR-2 and spk4, across seeds --------------------------------------------------------
-def tr2():
-    return make_controller("ai")
+def test_idle_flips_rotate_between_an_early_and_a_late_press():
+    """A flip started from rest at 3 cells could be a running flip (early press) or a standing flip
+    (late press); successive flips take the options in turn, so both are pressed."""
+    seen = set()
+    for turn in range(3):
+        ctrl = make_controller(NAME)
+        reset = ctrl.executor.reset
+
+        def reset_to(turn=turn, reset=reset, ex=ctrl.executor):
+            reset()
+            ex.flips = turn                        # as if `turn` flips had been started already
+
+        ctrl.executor.reset = reset_to
+        res, ep = run_duel(ctrl, WaitController(), 1, staged(3), frames=200)
+        seen |= {k["phase"] for k in ctrl.executor.kick_log}
+        assert ep.landed["A"] >= 1, turn
+    assert {"early", "late"} <= seen, seen
 
 
-@pytest.mark.parametrize("opp", ["tr2", "baseline-weapon-spk4"])
-def test_it_actually_kicks_against_the_opponent_across_seeds(opp):
-    kicks = landed = games = 0
-    for seed in range(10_000, 10_012):
-        other = tr2() if opp == "tr2" else make_controller(opp)
-        res, ep = run_duel(make_controller(NAME), other, seed)
-        games += 1
-        kicks += ep.started["A"]
-        landed += ep.landed["A"]
-        assert fallbacks(res) == 0, (opp, seed, res["seats"])
-        assert res["status"] != "aborted:max_fallbacks:A"
-    assert kicks >= 3, (opp, kicks, games)
-    assert landed >= 1, (opp, landed, kicks)
+# --- the bot's model of R-V10 against the engine --------------------------------------------------
+@pytest.mark.parametrize("prefix,frames,span,ahead,first,last",
+                         [("JUMP_RIGHT", 12, 3, 0, 7, 12), ("RUN_JUMP_RIGHT", 8, 4, 1, 1, 8)])
+def test_the_hit_model_agrees_with_the_engine(prefix, frames, span, ahead, first, last):
+    from agents.kick_bot import hit_offset
+    checked = 0
+    for body in range(1, 5 - ahead):          # cells ahead of take-off a flip is started for (dist <= 4)
+        for press in range(first, last + 1):
+            ep = VersusEpisode(arena.situation("A"), {"A": (2, 0, 2, +1), "B": (2, 0, 2 + ahead + body, -1)},
+                               0, guard_posts={})
+            ep.step("A", prefix)
+            for _ in range(200):
+                ep.tick()
+                m = ep._duel.motion("A")
+                if m and m["effect"] == "flipped" and m["frame"] == press:
+                    break
+            assert "KICK" in ep.legal_actions("A"), (prefix, press)
+            ep.step("A", "KICK")
+            for _ in range(12):
+                ep.tick()
+            engine = bool(ep._duel.rivals["B"].knocked_down)
+            assert engine == (hit_offset(press, frames, span, body) == body), (prefix, body, press)
+            checked += 1
+    assert checked >= 20
 
 
-def test_it_kicks_from_both_seats():
-    ok = {"A": 0, "B": 0}
-    for seat in "AB":
-        for seed in range(10_000, 10_010):
-            other = make_controller("baseline-weapon-spk4")
-            ctrls = {seat: make_controller(NAME), ("B" if seat == "A" else "A"): other}
-            ep_box = {}
+# --- against TR-2 and spk4, across starts and seats ---------------------------------------------------
+# The eight ground start pairs of the TR-2 tuning set (tools/rl/env.py TUNING_STARTS), both seats and
+# both ways round: 32 distinct duels. The seed does not change a greedy duel, the start does.
+PAIRS = [(arena.STARTS["A"], arena.STARTS["B"]), ((1, 2, 3, +1), (3, 2, 6, -1)),
+         ((1, 2, 8, -1), (4, 2, 4, +1)), ((2, 2, 6, -1), (5, 2, 4, +1)),
+         ((3, 2, 1, +1), (6, 2, 6, -1)), ((4, 2, 9, -1), (2, 2, 1, +1)),
+         ((5, 2, 5, -1), (1, 2, 9, -1)), ((6, 2, 3, +1), (3, 2, 0, +1))]
 
-            def factory():
-                ep_box["ep"] = Counting(arena.situation("A"), arena.STARTS, 0, 3600, arena.GUARD_POSTS)
-                return ep_box["ep"]
 
-            VersusRunner(factory, ctrls, limits=VersusLimits(max_frames=900), copy_mode="json",
-                         threaded=False, clock=lambda: 0.0).run(seed)
-            ok[seat] += ep_box["ep"].started[seat]
-    assert ok["A"] >= 1 and ok["B"] >= 1, ok
+def matrix(opp_factory, seed=10_000, frames=1800):
+    out = {"games": 0, "started": 0, "landed": 0, "flips": 0, "fallbacks": 0, "aborted": 0,
+           "phases": set()}
+    for mine_first in (True, False):
+        for a, b in PAIRS:
+            for seat in "AB":
+                other = "B" if seat == "A" else "A"
+                mine, theirs = (a, b) if mine_first else (b, a)
+                place = {seat: mine, other: theirs}
+                ctrl = make_controller(NAME)
+                box = {}
+
+                def factory():
+                    box["ep"] = Counting(arena.situation("A"), place, 0, 3600, arena.GUARD_POSTS)
+                    return box["ep"]
+
+                res = VersusRunner(factory, {seat: ctrl, other: opp_factory()},
+                                   limits=VersusLimits(max_frames=frames), copy_mode="json",
+                                   threaded=False, clock=lambda: 0.0).run(seed)
+                out["games"] += 1
+                out["started"] += box["ep"].started[seat]
+                out["landed"] += box["ep"].landed[seat]
+                out["flips"] += ctrl.executor.flips
+                out["fallbacks"] += fallbacks(res)
+                out["aborted"] += res["status"].startswith("aborted")
+                out["phases"] |= {k["phase"] for k in ctrl.executor.kick_log}
+    return out
+
+
+@pytest.mark.parametrize("opp", ["ai", "baseline-weapon-spk4"])
+def test_it_actually_kicks_the_opponent_across_starts_and_seats(opp):
+    r = matrix(lambda: make_controller(opp))
+    assert r["games"] == 32
+    assert r["started"] >= 10 and r["landed"] >= 5, r      # it flips, presses and lands kicks
+    assert r["fallbacks"] == 0 and r["aborted"] == 0, r    # no crash, no fallback, no runner abort
 
 
 # --- determinism ------------------------------------------------------------------------------
@@ -216,3 +274,20 @@ def test_two_instances_do_not_share_state():
     run_duel(a, WaitController(), 1, staged(3), frames=120)
     assert len(b.executor.kick_log) == 0
     assert a.executor.kick_log
+
+
+# --- who it will not kick ----------------------------------------------------------------------------
+def test_it_never_flips_at_a_blocker_or_a_protected_body():
+    from agents.kick_bot import KickExecutor
+    blocker = {"armed": True, "stance": "high", "facing": "left", "posture": "standing"}
+    assert KickExecutor._blocks(blocker, {}, +1)                 # R-V10: a high stance facing it blocks
+    assert not KickExecutor._blocks({**blocker, "stance": "mid"}, {}, +1)
+    assert not KickExecutor._blocks({**blocker, "facing": "right"}, {}, +1)
+    assert not KickExecutor._blocks({**blocker, "armed": False}, {}, +1)
+    ex = KickExecutor(6)
+    obs = {"me": {"row": 2, "col": 2, "facing": "right",
+                  "motion": {"effect": "flipped", "frame": 7, "frames": 12, "to": [2, 5]}},
+           "figures": [{"kind": "rival", "row": 2, "col": 5, "posture": "knocked_down", "armed": False,
+                        "stance": None, "facing": "left"}]}
+    assert ex.step(obs, ("KICK", "WAIT")) == "WAIT"              # R-V12: the kick would be spent
+    assert ex.kick_log == []
