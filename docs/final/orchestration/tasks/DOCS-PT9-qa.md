@@ -1,0 +1,5 @@
+# DOCS-PT9-qa — Gate 1 on the docs sync (QA)
+Consume: reports/DOCS-PT9-tech-lead.md on task/DOCS-PT9 @ 11cdfb3 (r1 at 00312f8 + r2). Decisions #264.6, #285.
+Verify: docs (VERSUS_SPEC, GDD, RULE_SOURCE_MAP R-V49–R-V61 with historical ids, MACROS note, TECH_DEBT TD-1/TD-2, web/keys.js help text) match the engine on 25f7f06 — check each stated rule against code locators; no invented rules. OQ-5 row byte-identical to Saad's original wording, note separate and attributed. The one changed test (test_pt9_help_panel.py) — review old → new under #264.6: verifies current approved text and absence of outdated notices, not weaker. No doc claims the knockdown counter measures all guard hits. Scope: no engine, agents, tools/rl or other test changes vs 25f7f06.
+The implementer's full suite ran on a dirty tree (3 T08 clean-tree failures). Run the full suite once on a clean tree with uv --all-extras; counts separated; expect 0 failed.
+Commit reports/DOCS-PT9-qa.md on gate/DOCS-PT9-qa with consumed line; push.

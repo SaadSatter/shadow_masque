@@ -557,3 +557,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-D6 (ml/TR3-D6 @ b4ba9a0): proposal ready; suite 7 failed (4 pins of unwired trainer — need Saad's route; 3 lurk QA tests fail at bare merge e367e7f). LURK-FINAL-qa dispatched. D6/D8/trainer route to Saad.
 
 - 2026-12-08 — #286. Dispatching TR3-D6-r2 (ml-agent) and TR3-CRITERIA (eval). LURK-FINAL-qa running. Docs r2 running.
+
+- 2026-12-08 — DOCS-PT9-r2 (task/DOCS-PT9 @ 11cdfb3); suite ran on dirty tree (3 T08 clean-tree failures), targeted 28 passed. Dispatching DOCS-PT9-qa.
