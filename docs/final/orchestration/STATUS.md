@@ -553,3 +553,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — DOCS-PT9 (task/DOCS-PT9 @ 00312f8): 4260/71/49/0. Orchestrator: pending-note test contradicts approved rules → #264.6 change; revert OQ-5 in-row edit (Saad's voice). DOCS-PT9-r2 dispatched; then QA.
 
 - 2026-12-08 — #285 recorded; DOCS-PT9-r2 in progress, then DOCS-PT9 QA and PR.
+
+- 2026-12-08 — TR3-D6 (ml/TR3-D6 @ b4ba9a0): proposal ready; suite 7 failed (4 pins of unwired trainer — need Saad's route; 3 lurk QA tests fail at bare merge e367e7f). LURK-FINAL-qa dispatched. D6/D8/trainer route to Saad.
