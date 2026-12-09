@@ -33,7 +33,6 @@ Opponent hook. The kicking opponent is built by TR3-KICKBOT (tech lead); this mo
 
 from __future__ import annotations
 
-import importlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -263,7 +262,7 @@ VOCAB_TR3 = Vocab("tr3-10macro", MACRO_SLOTS_TR3, N_FEATURES_TR3, EncoderTR3, ma
 
 # ------------------------------------------------------------------ the kicking opponent (training only)
 KICK_OPPONENT_KIND = "baseline-kick-v1"          # name proposed in the TR3-KICKBOT brief; confirm on integration
-KICK_OPPONENT_MODULE = ("agents.kick_baseline", "make_kick_baseline")   # a guess until TR3-KICKBOT lands
+KICK_OPPONENT_FACTORY = "agents.kick_baseline.make_kick_baseline"   # a guess until TR3-KICKBOT lands
 KICK_OPPONENT_PROPOSED_SHARE = 20.0
 # Proposal for Saad (not approved): the D6 mix (20/15/20/20 scripted, 25 snapshot) with the four scripted
 # shares scaled by 55/75 and the kicker added at 20. Snapshot stays 25 so the self-play rule is unchanged.
@@ -277,10 +276,12 @@ class KickOpponentMissing(RuntimeError):
 
 
 def resolve_kick_opponent():
-    """The kicking bot's factory, or a loud error naming the task that builds it. Never a silent stand-in."""
-    mod, fn = KICK_OPPONENT_MODULE
+    """The kicking bot's factory, or a loud error naming the task that builds it. Never a silent stand-in.
+    A plain lazy import (no dynamic import: test_pt3_c1_qa); edit this line to the real module on integration."""
     try:
-        return getattr(importlib.import_module(mod), fn)
-    except (ImportError, AttributeError) as e:
-        raise KickOpponentMissing(f"{KICK_OPPONENT_KIND} not available ({mod}.{fn}): built by TR3-KICKBOT "
-                                  f"(tech lead); set KICK_OPPONENT_MODULE to its factory on integration") from e
+        from agents.kick_baseline import make_kick_baseline
+    except ImportError as e:
+        raise KickOpponentMissing(f"{KICK_OPPONENT_KIND} not available ({KICK_OPPONENT_FACTORY}): built by "
+                                  "TR3-KICKBOT (tech lead); point this import at its factory on "
+                                  "integration") from e
+    return make_kick_baseline
