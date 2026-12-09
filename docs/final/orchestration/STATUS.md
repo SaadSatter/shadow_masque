@@ -586,3 +586,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — RC4-THROW BLOCKED (task/RC4-THROW @ 8c0d253; no code): drawn strip index = frame-1, so release 4 draws index 3 (cocked back); forward swing index 4 needs THROW_RELEASE 5. #289 condition not met; options to Saad: 5 (rule), keep 4, or display re-index.
 
 - 2026-12-08 — FREEZE-TR3-fix (fix/FREEZE-TR3 @ dd54d63): captures stack; 4358/71/49/0; hashes unchanged. Dispatching QA2 and Eval re-freeze in parallel.
+- 2026-12-08 — RC4-DK submitted (task/RC4-DK @ 14e4f2a): 7 failed/4276/71/49 (4 from rule change in existing tests needing approval: t44 pins x2, pt6 spike landing, t41 driver; 3 unrelated: eval heldout on base, 2 T08 ledger under parallel load). 3 numbers, test edits and art look to Saad. Not yet to QA.
