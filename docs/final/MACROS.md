@@ -49,6 +49,14 @@ Code: `agents/macros.py` (executor, controller), `agents/versus_baseline.py`
 
 ## Baseline heuristics (`VersusBaseline`, `kind: scripted`)
 
+> **Engine rules changed since this section was written (DOCS-PT9, #248 to #284).** The bot code below is unchanged
+> (historical baselines keep their names and byte-identical sources), but the engine it plays on is not. A lunge on a
+> knocked-down body no longer hits: it is spent (R-V12, the "always hits" remarks below are history). A careful step
+> onto a spike cell now kills a rival (R-V51); `baseline-4-spk1`, `baseline-disguise-spk1` and `baseline-weapon-spk1` to
+> `spk4` (`agents/spike_aware.py`, `agents/protected_aware.py`, `agents/hold_aware.py`) are the corrected versions
+> (R-V54, R-V57, R-V58). A guard has 2 hidden hearts (R-V59), so "one clean hit" fights against a guard take two hits.
+> A thrown sword continues into the next room (R-V49). No macro, action or observation changed.
+
 First match wins: (0) a knocked-down figure within 3 cells in the row, not
 disguised: `STRIKE` (a lunge always hits, R-V12); (1) one heart and an armed or
 suspected figure within 4 cells in the row: `FLEE` (an unarmed rival cannot cost
