@@ -36,7 +36,6 @@ def test_rematch_after_epilogue_drop_of_one_seat_waits_for_reconnect():
     assert m.episode.outcome()["status"] != "terminal"
 
 
-@pytest.mark.xfail(strict=True, reason="QA-THROW-FIX-1: both seats dropped in the epilogue leave an ended match that never resets to the lobby")
 def test_both_dropped_in_epilogue_does_not_strand_the_room():
     m, now = decided_match()
     m.connection_lost("A", now); m.connection_lost("B", now)

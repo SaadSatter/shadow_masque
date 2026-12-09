@@ -191,6 +191,10 @@ class Match:
             self._push_state(seat)
             self._announce()
             return {"ok": True, "seat": seat, "token": self.tokens[seat]}
+        if self.state == "ended" and not any(self.connected.values()):
+            # QA-THROW-FIX-1: both seats dropped inside the epilogue, so the match ended with
+            # nobody to trigger the ordinary reset. The result was already recorded; reset now.
+            self._reset_lobby()
         seat = next((s for s in self.human_seats if s not in self.tokens), None)
         if seat is None:
             return {"ok": False, "code": "full"}
