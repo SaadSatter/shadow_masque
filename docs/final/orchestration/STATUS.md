@@ -567,3 +567,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — DOCS-PT9-qa (gate/DOCS-PT9-qa @ 73fe41a) ACCEPT WITH NOTES, 4260/71/49/0. N1: GDD:105 Saad decision row edited in place → DOCS-PT9-r3 restores it (#285); QA re-check then PR.
 
 - 2026-12-08 — DOCS-PT9-r3 @ 143b3b3: decision row restored; 121/122 rows identical (Guards feature row descriptive). QA2 dispatched.
+
+- 2026-12-08 — TR3-CRITERIA (gate/TR3-CRITERIA @ c85c081) ACCEPT WITH NOTES: TR-2 control 7,744 games, 0 errors/fallbacks; protocol manifest SHA-256 12478b09f36a093471d77a9a74304383a21c647b037614acd41afe3dab006790 (FROZEN). Notes: no out-of-sample start claim; 10 sampled seeds not 20; C5/C9 slack wide; C8 checks run at TR-3 time. Awaiting TR3-D6-r2, then launch QA + Eval on freeze commit.
