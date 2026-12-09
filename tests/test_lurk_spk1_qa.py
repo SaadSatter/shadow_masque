@@ -25,7 +25,12 @@ def test_spk1_survives_where_the_historical_lurk_steps_onto_spikes(fn, sid, seat
     assert not r["me_spike"], (r["me_term"], r["last_inputs"])
 
 
-@pytest.mark.parametrize("fn,sid,seat", HIST_SPIKE_DEATHS)
+# TR3-D6-r2 (#264.6): V7-8 A is no longer a historical spike death (dies stabbed after guard combat, 0b628b2;
+# LURK-FINAL-qa@99a3090). Kept in HIST_SPIKE_DEATHS for the survives test above.
+_HIST_STILL_SPIKE = tuple(x for x in HIST_SPIKE_DEATHS if x != ("validation_b", "V7-8", "A"))
+
+
+@pytest.mark.parametrize("fn,sid,seat", _HIST_STILL_SPIKE)
 def test_the_historical_lurk_does_die_there_so_the_test_above_is_red_on_it(fn, sid, seat):
     r = run_one(fn, _scn(fn, sid), sid, seat, "b4s1", "hist")
     assert r["me_spike"], (r["me_term"], r["last_inputs"])
@@ -43,7 +48,7 @@ def test_survey_covers_every_dev_start_both_seats_both_opponents(rows):
 def test_spk1_dies_on_spikes_strictly_less_than_the_historical_lurk(rows):
     hist = sum(r[4]["hist"]["me_spike"] for r in rows)
     new = sum(r[4]["spk1"]["me_spike"] for r in rows)
-    assert (hist, new) == (6, 2), (hist, new)
+    assert (hist, new) == (11, 2), (hist, new)   # was (6, 2); LURK-FINAL-qa@99a3090
     assert new < hist
 
 
@@ -63,7 +68,7 @@ def test_the_only_remaining_spk1_spike_deaths_are_the_two_known_residuals(rows):
 
 def test_lurking_is_otherwise_unchanged_most_traces_are_identical_and_every_diff_is_spike_related(rows):
     diff = [r for r in rows if r[4]["hist"]["inputs"] != r[4]["spk1"]["inputs"]]
-    assert len(rows) - len(diff) == 149 and len(diff) == 7
+    assert len(rows) - len(diff) == 144 and len(diff) == 12   # was 149/7; LURK-FINAL-qa@99a3090
     for r in diff:
         h = r[4]["hist"]["inputs"]
         s = r[4]["spk1"]["inputs"]

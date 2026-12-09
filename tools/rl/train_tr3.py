@@ -18,6 +18,7 @@ from tools.rl import train
 @dataclass
 class TR3Config(train.TrainConfig):
     redistribute_no_snapshot: bool = False
+    snapshot_integrity: bool = True      # #286: gate before self-play admission (tools/rl/snapshot_gate.py)
 
 
 def build_parser():

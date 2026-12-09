@@ -22,6 +22,15 @@ NAME = "baseline-lurk-spk1"
 LOCKED = ("agents/baseline.py", "agents/macros.py", "agents/versus_baseline.py", "agents/lurk_baseline.py",
           "agents/spike_aware.py", "agents/disguise_baseline.py", "agents/weapon_baseline.py",
           "agents/protected_aware.py", "agents/hold_aware.py", "tools/rl/env.py", "tools/rl/train.py")
+# TR3-D6-r2 (#286, #264.6): the two trainer files changed ONLY by the approved TR-3 wiring (spk kinds in env.py,
+# the redistribution rule and the snapshot integrity gate in train.py; both off for a TR-2 config, proved by
+# tests/test_TR3_D6_wiring.py and tests/test_TR3_D6_r2_gate.py). They are pinned to the approved wiring
+# instead of to the base; every other locked file stays byte-identical to the base.
+APPROVED_WIRING = {
+    "tools/rl/env.py": "b2114e22b57095fdb20d756e11d49281e0c611f86af662e09c5e5615929aee49",
+    "tools/rl/train.py": "03f6bcd72d574bdcc0b7146a16f33f7d44c4ed0b74620a40f9994c0513991d86",
+}
+LOCKED_UNCHANGED = tuple(r for r in LOCKED if r not in APPROVED_WIRING)
 
 
 def _base_blob(rel):
@@ -31,16 +40,29 @@ def _base_blob(rel):
         pytest.skip("base commit not available")
 
 
-@pytest.mark.parametrize("rel", LOCKED)
+@pytest.mark.parametrize("rel", LOCKED_UNCHANGED)
 def test_historical_files_are_byte_identical_to_the_base(rel):
     assert hashlib.sha256((ROOT / rel).read_bytes()).digest() == hashlib.sha256(_base_blob(rel)).digest()
 
 
+@pytest.mark.parametrize("rel", sorted(APPROVED_WIRING))
+def test_trainer_files_equal_the_approved_tr3_wiring(rel):
+    # was: byte-identical to the base. Now: exactly the approved wiring (#286); any further edit fails.
+    assert hashlib.sha256((ROOT / rel).read_bytes()).hexdigest() == APPROVED_WIRING[rel]
+
+
 def test_nothing_historical_or_trained_imports_the_new_bot():
     for rel in LOCKED:
+        if rel in APPROVED_WIRING:
+            continue
         assert "lurk_spike_aware" not in (ROOT / rel).read_text(), rel
-    for p in list((ROOT / "agents" / "rl").glob("*.py")) + list((ROOT / "tools" / "rl").glob("*.py")):
-        assert "lurk_spike_aware" not in p.read_text(), p
+    # was: no file under agents/rl or tools/rl names it. Now: only the approved env.py wiring, one lazy import.
+    named = [p.relative_to(ROOT).as_posix()
+             for p in list((ROOT / "agents" / "rl").glob("*.py")) + list((ROOT / "tools" / "rl").glob("*.py"))
+             if "lurk_spike_aware" in p.read_text()]
+    assert named == ["tools/rl/env.py"]
+    lines = [x for x in (ROOT / "tools/rl/env.py").read_text().splitlines() if "lurk_spike_aware" in x]
+    assert lines == ["            from agents.lurk_spike_aware import make_lurk_spike_aware as make"]
 
 
 def test_registered_resolved_and_recorded():

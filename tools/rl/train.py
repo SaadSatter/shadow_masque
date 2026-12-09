@@ -28,6 +28,7 @@ from agents.rl.policy import file_sha256, load_net, make_rl_rival
 from tools.rl import diagnostics as diag
 from tools.rl import env, ppo
 from tools.rl import provenance as prov
+from tools.rl import snapshot_gate
 
 
 class TrainingError(RuntimeError):
@@ -90,13 +91,19 @@ NO_SNAPSHOT_RULE = ("snapshot weight is not redistributed: while the pool is emp
 REDISTRIBUTE_RULE = ("snapshot weight is redistributed proportionally across the other kinds while the pool is "
                      "empty (the draw uses the non-snapshot weights rescaled to sum to 1; one random() per "
                      "episode, as always); once the pool is non-empty the full weights apply. Departure from "
-                     "TR-2 (#284). Each update logs opponent_redistributed (episodes drawn this way), "
+                     "TR-2 (#284). A snapshot that fails the integrity gate (tools/rl/snapshot_gate.py, #286) is not admitted; "
+                     "the pool stays as it was and these rules apply to the next draws. Each update logs opponent_redistributed (episodes drawn this way), "
                      "opponent_mix, opponent_sampled and snapshot_pool_size.")
 MIX_STREAM_XOR = 0x4D325F4D4958               # second stream: default_rng(seed ^ this); "M2_MIX"
 
 
 def _redistribute(cfg) -> bool:
     return bool(getattr(cfg, "redistribute_no_snapshot", False))
+
+
+def _gate_on(cfg) -> bool:
+    """TR3-D6-r2 (#286): the snapshot integrity gate; a TR3Config field only, absent from TrainConfig."""
+    return bool(getattr(cfg, "snapshot_integrity", False))
 
 
 def validate_sampling(cfg: "TrainConfig") -> None:
@@ -326,6 +333,10 @@ def train(cfg: TrainConfig) -> dict:
     stopped = "time_cap"
     policy_errors = 0
     warned = False
+    rejected = 0                                    # TR3-D6-r2: snapshots refused by the integrity gate
+    consecutive = 0                                 # #287: invalid snapshots in a row
+    fallback_total = 0                              # #287: episodes drawn by the invalid-snapshot fallback
+    stop_reason = ""
     try:
         while True:
             if cfg.max_iters is not None and update >= cfg.max_iters:
@@ -389,7 +400,17 @@ def train(cfg: TrainConfig) -> dict:
                 extra["opponent_substituted"] = dict(unavailable)
                 extra["snapshot_pool_size"] = len(pool)
                 if _redistribute(cfg):            # TR3-D6, additive, only with the flag
-                    extra["opponent_redistributed"] = 0 if pool else len(eps)
+                    # #287: normal pre-snapshot redistribution (no snapshot yet attempted) and the fallback after an
+                    # invalid snapshot are different keys; they never count the same episode.
+                    fb = (not pool) and rejected > 0 and _gate_on(cfg)
+                    extra["opponent_redistributed"] = len(eps) if (not pool and not fb) else 0
+                    if _gate_on(cfg):
+                        fallback_total += len(eps) if fb else 0
+                        extra["opponent_invalid_fallback"] = len(eps) if fb else 0
+                        extra["invalid_fallback_episodes_total"] = fallback_total
+            if _gate_on(cfg):                     # TR3-D6-r2, additive, only with the gate
+                extra["snapshots_rejected"] = rejected
+                extra["snapshots_rejected_consecutive"] = consecutive
                 if unavailable and not warned:
                     warned = True
                     print(f"opponent mix: no snapshot in the pool at update {update}; {NO_SNAPSHOT_RULE}",
@@ -426,22 +447,51 @@ def train(cfg: TrainConfig) -> dict:
                 stopped = "policy_error"
                 break
             if update % cfg.snapshot_every == 0:
-                pool.append(ppo.actor_dict(params))
-                pool = pool[-cfg.snapshot_pool:]
-                if plog is not None:
-                    plog.snapshot_added(update, pool[-1], len(pool))
+                cand = ppo.actor_dict(params)
+                ok, reason = (True, "ok")
+                if _gate_on(cfg):
+                    ok, reason = snapshot_gate.check_snapshot(cand, sizes)
+                if ok:
+                    consecutive = 0
+                    pool.append(cand)
+                    pool = pool[-cfg.snapshot_pool:]
+                    if plog is not None:
+                        plog.snapshot_added(update, pool[-1], len(pool))
+                else:
+                    rejected += 1
+                    consecutive += 1
+                    with (out / "snapshot_rejections.jsonl").open("a") as rf:
+                        rf.write(json.dumps({"update": update, "reason": reason, "pool_size": len(pool),
+                                             "rejected_total": rejected}) + "\n")
+                    print(f"SNAPSHOT REJECTED at update {update}: {reason}; not admitted to the pool "
+                          f"({rejected} rejected so far).", file=sys.stderr)
+                    if consecutive >= snapshot_gate.MAX_CONSECUTIVE_INVALID:
+                        stop_reason = (f"{consecutive} consecutive invalid snapshots (limit "
+                                       f"{snapshot_gate.MAX_CONSECUTIVE_INVALID}); last: {reason}")
+            if _gate_on(cfg) and not pool and not stop_reason and update >= snapshot_gate.NO_VALID_BY_UPDATE:
+                stop_reason = (f"no valid snapshot by update {snapshot_gate.NO_VALID_BY_UPDATE} "
+                               f"({rejected} rejected)")
+            if stop_reason:
+                stopped = "snapshot_invalid_persistent"
+                break
     finally:
         log_f.close()
         if plog is not None:
             plog.close()
         if pw:
             pw.close(); pw.join()
-    if stopped == "policy_error":
+    if stopped in ("policy_error", "snapshot_invalid_persistent"):
         summary = {"commit": _git_head(), "seed": cfg.seed, "updates": update, "episodes": episodes,
                    "steps": steps, "wall_seconds": round(time.time() - t0, 1), "stopped": stopped,
                    "policy_errors": policy_errors, "weights_sha256": None,
                    "checkpoint_chosen_by_score": False,
                    "final_check_vs_baseline_tuning_pure_python": None}
+        if stopped == "snapshot_invalid_persistent":
+            summary["snapshots_rejected"] = rejected
+            (out / "summary.json").write_text(json.dumps(summary, indent=1))
+            raise TrainingError(f"persistent snapshot validation failure at update {update}: {stop_reason}. "
+                                f"The run was stopped for investigation and no weights were exported. "
+                                f"See {out / 'snapshot_rejections.jsonl'} and {out / 'log.jsonl'}.")
         (out / "summary.json").write_text(json.dumps(summary, indent=1))
         raise TrainingError(f"policy or encoder error: {policy_errors} error(s) in update "
                             f"{update}; the run was stopped and no weights were exported. "
@@ -457,6 +507,7 @@ def train(cfg: TrainConfig) -> dict:
     summary = {"commit": _git_head(), "seed": cfg.seed, "updates": update, "episodes": episodes,
                "steps": steps, "wall_seconds": round(time.time() - t0, 1), "stopped": stopped,
                "policy_errors": policy_errors, "weights_sha256": sha, "checkpoint_chosen_by_score": False,
+               **({"snapshots_rejected": rejected} if _gate_on(cfg) else {}),
                "weights_file": "weights.failed.json" if failed else "weights.json",
                "weights_failed": failed,
                "final_check_vs_baseline_tuning_pure_python": final}

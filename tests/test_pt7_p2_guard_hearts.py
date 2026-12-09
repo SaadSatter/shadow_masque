@@ -362,4 +362,7 @@ def test_tr2_locked_pipeline_is_byte_identical_to_the_base():
                           "agents/disguise_baseline.py", "pop/observation.py", "pop/interface.py",
                           "pop/seats.py", "pop/versus_runner.py"],
                          cwd=ROOT, capture_output=True, text=True)
-    assert out.stdout.strip() == ""
+    # was: no changed path at all. Now (#286, #264.6): exactly the approved TR-3 wiring files and nothing else;
+    # their content is pinned in tests/test_lurk_spk1_bot.py::test_trainer_files_equal_the_approved_tr3_wiring.
+    assert sorted(out.stdout.split()) == ["tools/rl/env.py", "tools/rl/snapshot_gate.py", "tools/rl/train.py",
+                                          "tools/rl/train_tr3.py"]
