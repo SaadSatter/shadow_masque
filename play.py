@@ -274,7 +274,7 @@ def versus_main(args, rival=None) -> int:
             pygame.draw.rect(s, (90, 110, 70), (x - 4, y - 30, 9, 30))
 
     def draw_actor(s, view, room, seat_colour, cache_key, cache):
-        spr = versus_view.sprite(view, counts, cache, cache_key) if renderer.dungeon else None
+        spr = versus_view.sprite(view, counts) if renderer.dungeon else None
         if spr is not None:
             renderer.dungeon.blit_actor(s, "rival", spr.strip, spr.index, spr.x, spr.y,
                                         spr.facing, seat_colour, spr.spin)
@@ -354,7 +354,6 @@ def versus_main(args, rival=None) -> int:
             # PT-1R (#242): the human screen is the whole camera viewport (11 x 3), built
             # beside observe() (display only). Input, legal actions and the AI read observe().
             obs = display_observation(ep._duel, seat)
-            versus_view.set_origin(caches[seat], obs)
             scene = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
             renderer.draw_room(scene, obs, tick)
             draw_swords(scene, obs["swords"])

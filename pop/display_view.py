@@ -85,9 +85,16 @@ def _on_screen(view: DisplayView, *cells: object) -> bool:
 def _motion(m: dict | None, view: DisplayView) -> dict | None:
     if m is None:
         return None
-    return {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-            "to": _local(view, m["to"]), "to_posture": m["posture"],
-            "to_facing": "right" if m["facing"] > 0 else "left"}
+    out = {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
+           "to": _local(view, m["to"]), "to_posture": m["posture"],
+           "to_facing": "right" if m["facing"] > 0 else "left"}
+    if m.get("flip"):
+        # RC4-DK: a dive kick is drawn from where the flip it replaced had got to. The same
+        # cells a viewer saw the flip cross; display only, never in observe().
+        f = m["flip"]
+        out["flip"] = {"from": _local(view, f["take_off"]), "to": _local(view, f["to"]),
+                       "frame": f["frame"], "frames": f["frames"]}
+    return out
 
 
 def display_observation(duel: Duel, seat: str) -> dict:

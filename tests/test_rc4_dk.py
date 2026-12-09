@@ -214,13 +214,17 @@ def _view(row, col, motion, facing="right"):
             "armed": False, "stance": None, "knocked_down_frames": 0}
 
 
-def _kick_motion(frame, to):
-    return {"effect": "dive_kick", "frame": frame, "frames": 4, "to": list(to),
-            "to_posture": "standing", "to_facing": "right"}
-
-
 FLIP7 = {"effect": "flipped", "frame": 7, "frames": 12, "to": [0, 5], "to_posture": "standing",
          "to_facing": "right"}
+FROM_FLIP7 = {"from": [0, 2], "to": [0, 5], "frame": 7, "frames": 12}
+
+
+def _kick_motion(frame, to, flip=FROM_FLIP7):
+    m = {"effect": "dive_kick", "frame": frame, "frames": 4, "to": list(to),
+         "to_posture": "standing", "to_facing": "right"}
+    if flip is not None:
+        m["flip"] = flip
+    return m
 
 
 def test_every_kick_tick_shows_its_own_strip_frame_on_the_four_frame_art():
@@ -233,22 +237,34 @@ def test_the_placeholder_six_frame_strip_still_shows_four_distinct_frames_in_ord
 
 
 def test_the_kick_is_drawn_from_the_last_flip_pose_without_a_snap():
-    cache: dict = {}
-    p = VV.pose(_view(0, 2, FLIP7), "room", cache, "me")
-    s = VV.sprite(_view(0, 4, _kick_motion(1, (0, 5))), {"dive_kick": 4}, cache, "me")
+    p = VV.pose(_view(0, 2, FLIP7), "room")
+    s = VV.sprite(_view(0, 4, _kick_motion(1, (0, 5))), {"dive_kick": 4})
     assert abs(s.x - p.x) <= 16 and abs(s.y - p.y) <= 16, (s, p)     # old rule: 48 px and 14 px
-    s4 = VV.sprite(_view(0, 4, _kick_motion(4, (0, 5))), {"dive_kick": 4}, cache, "me")
+    s4 = VV.sprite(_view(0, 4, _kick_motion(4, (0, 5))), {"dive_kick": 4})
     assert (s4.x, s4.y) == stand_point(0, 5) and s4.spin % 360 == 0
 
 
 def test_the_kick_path_moves_forward_and_down_every_tick():
-    cache: dict = {}
-    VV.pose(_view(0, 2, FLIP7), "room", cache, "me")
-    pts = [VV.sprite(_view(0, 4, _kick_motion(f, (0, 5))), {"dive_kick": 4}, cache, "me")
-           for f in range(1, 5)]
+    pts = [VV.sprite(_view(0, 4, _kick_motion(f, (0, 5))), {"dive_kick": 4}) for f in range(1, 5)]
     xs, ys = [p.x for p in pts], [p.y for p in pts]
     assert xs == sorted(xs) and ys == sorted(ys) and ys[-1] > ys[0]
 
+
+def test_a_kick_with_no_flip_behind_it_still_draws_and_lands():
+    s = VV.sprite(_view(0, 4, _kick_motion(4, (0, 5), flip=None)), {"dive_kick": 4})
+    assert (s.x, s.y) == stand_point(0, 5)
+
+
+def test_the_display_observation_carries_the_flip_and_observe_does_not():
+    from pop.display_view import display_observation
+    ep = solo((2, 0, 2, +1))
+    flip_until(ep)
+    ep.step("A", "KICK")
+    ep.tick()
+    shown = display_observation(ep._duel, "A")["me"]["motion"]
+    assert shown["effect"] == "dive_kick" and shown["flip"]["frame"] == 7
+    assert shown["flip"]["from"] is not None
+    assert "flip" not in ep.observe("A")["me"]["motion"]       # the AI and wire observation
 
 # --- display through the real draw path: no snap in the seat's world position ------
 def _world_track(ep, ticks):
@@ -259,13 +275,11 @@ def _world_track(ep, ticks):
     from render import draw_list as DL
     sprites = json.loads((pathlib.Path(__file__).resolve().parent.parent
                           / "assets/generated/sprites.json").read_text())
-    cache: dict = {}
     pts = []
     for _ in range(ticks):
         ep.tick()
         obs = display_observation(ep._duel, "A")
-        VV.set_origin(cache, obs)
-        x, y = DL.me_anchor(obs, sprites, cache)
+        x, y = DL.me_anchor(obs, sprites)
         pts.append((x + obs["view"]["left"] * 32, y + obs["view"]["top"] * 63,
                     (obs["me"]["motion"] or {}).get("effect")))
     return pts

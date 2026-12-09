@@ -15,7 +15,7 @@ from dataclasses import dataclass, replace
 
 from pop import physics as P
 
-from .anim import COL_W, ROW_H, AnimState, Pose, Step, clip, idle_pose, stand_point
+from .anim import COL_W, AnimState, Pose, Step, clip, idle_pose, stand_point
 
 
 @dataclass(frozen=True)
@@ -93,67 +93,33 @@ def kick_strip_index(frame: int, frames: int, n: int) -> int:
     return max(0, min(n - 1, k * n // max(1, frames)))
 
 
-def _origin(cache: dict | None) -> tuple[int, int]:
-    """The seat's window origin (cells) the caller last drew with; (0, 0) if unknown."""
-    return (cache or {}).get("origin") or (0, 0)
+def _flip_pose(m: dict, view: dict) -> Pose | None:
+    """The pose the flip this kick replaced was last drawn in (RC4-DK): rebuilt from the
+    flip's take-off cell, planned landing and move frame, which the display observation
+    carries for a dive kick (pop/display_view.py). A pure function of that observation."""
+    f = m.get("flip")
+    if not f or f["from"] is None or f["to"] is None:
+        return None
+    flip = {"effect": "flipped", "frame": f["frame"], "frames": f["frames"], "to": f["to"],
+            "to_posture": "standing", "to_facing": m["to_facing"]}
+    return pose({**view, "row": f["from"][0], "col": f["from"][1], "motion": flip}, "")
 
 
-def set_origin(cache: dict | None, obs: dict) -> None:
-    """Tell the pose memo which window the figures are about to be drawn in (obs["view"]), so a
-    pose remembered in one window can be placed in the next (RC4-DK: the seat's window
-    recentres when a dive kick starts from further along the flip)."""
-    if cache is not None and obs.get("view"):
-        cache["origin"] = (obs["view"]["left"], obs["view"]["top"])
-
-
-def _world(cache: dict | None, x: float, y: float) -> tuple[float, float]:
-    ox, oy = _origin(cache)
-    return x + ox * COL_W, y + oy * ROW_H
-
-
-def _local(cache: dict | None, x: float, y: float) -> tuple[float, float]:
-    ox, oy = _origin(cache)
-    return x - ox * COL_W, y - oy * ROW_H
-
-
-def _kick_start(view: dict, m: dict, cache: dict | None, key: object,
-                land: tuple[float, float]) -> tuple[float, float, float]:
-    """Where the kick's drawn body starts and how far the flip had turned: the last flip pose
-    this figure was drawn at (RC4-DK, no snap), kept in the pose cache in world pixels because
-    the seat's window recentres on the kick's start cell. Falls back to the engine's start cell
-    a little above the floor when there is no flip behind it (a figure first seen kicking)."""
-    mem = cache.setdefault("mem", {}) if cache is not None else {}
-    sx, sy = stand_point(view["row"], view["col"])
-    if m["frame"] <= 1 or ("kick0", key) not in mem:
-        flip = mem.get(("flip", key))
-        if flip is not None:
-            fx, fy = _local(cache, flip[0], flip[1])
-            if abs(fx - sx) <= 2.2 * COL_W and abs(fy - sy) <= 60:
-                start = (*_world(cache, fx, fy), flip[2])
-                if cache is not None:
-                    mem[("kick0", key)] = (tuple(m["to"] or ()), *start)
-                return fx, fy, flip[2]
-        return sx, sy - 14, 0.0
-    to, wx, wy, spin = mem[("kick0", key)]
-    x, y = _local(cache, wx, wy)
-    return x, y, spin
-
-
-def _dive(view: dict, m: dict, cache: dict | None, key: object,
-          here: tuple[float, float]) -> tuple[float, float, float]:
+def _dive(view: dict, m: dict, here: tuple[float, float]) -> tuple[float, float, float]:
     """The dive kick's point and spin on tick `m["frame"]`: a straight diagonal from where the
-    flip was drawn to the landing cell's feet, arriving on the last tick, with the flip's turn
-    finishing by the second (RC4-DK, R-V10)."""
+    flip was last drawn to the landing cell's feet, arriving on the last tick, with the
+    flip's turn finishing by the second (RC4-DK, R-V10). With no flip behind it (a figure
+    first seen kicking) it starts a little above its start cell."""
     lx, ly = stand_point(*m["to"])
-    x0, y0, spin0 = _kick_start(view, m, cache, key, here)
+    p = _flip_pose(m, view)
+    x0, y0, spin0 = (p.x, p.y, p.spin) if p is not None else (here[0], here[1] - 14, 0.0)
     t = min(1.0, m["frame"] / max(1, m["frames"]))
     spin0 %= 360.0
     spin = spin0 + (360.0 - spin0) * min(1.0, 2 * t)
     return x0 + (lx - x0) * t, y0 + (ly - y0) * t, spin
 
 
-def sprite(view: dict, counts: dict[str, int], cache: dict | None = None,
-           key: object = None) -> Sprite | None:
+def sprite(view: dict, counts: dict[str, int]) -> Sprite | None:
     """A swordplay picture for `view`, or None when an ordinary pose applies.
     counts: frames per rival strip (sprites.json)."""
     f = 1 if view["facing"] == "right" else -1
@@ -167,7 +133,7 @@ def sprite(view: dict, counts: dict[str, int], cache: dict | None = None,
         if m["effect"] == "dive_kick":
             i = kick_strip_index(m["frame"], m["frames"], counts[strip])
             if m["to"] is not None:
-                x, y, spin = _dive(view, m, cache, key, (x, y))
+                x, y, spin = _dive(view, m, (x, y))
                 return Sprite(strip, i, x, y, f, spin)
         return Sprite(strip, i, x, y, f)
     if not m and view.get("armed") and view["posture"] == "standing" and view.get("stance"):
@@ -208,14 +174,9 @@ def pose(view: dict, room: str, cache: dict | None = None, key: object = None) -
             poses = flip(poses)
         poses = poses[lead:]
         if cache is not None:
-            if len(cache) > 64:                      # keep the origin and the flip memory
-                for k in [k for k in cache if k not in ("origin", "mem")]:
-                    del cache[k]
+            cache.clear() if len(cache) > 64 else None
             cache[sig] = poses
     p = poses[max(0, min(len(poses), m["frame"]) - 1)]
-    if cache is not None and m["effect"] == "flipped":
-        # RC4-DK: where the flip was last drawn, for a dive kick to start from.
-        cache.setdefault("mem", {})[("flip", key)] = (*_world(cache, p.x, p.y), p.spin)
     return p
 
 

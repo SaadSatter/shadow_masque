@@ -456,6 +456,10 @@ class Rival(Game):
             land = self.kid.cell
         self._result["effect"] = "kicked"
         self._plan("dive_kick", KICK_FRAMES, land)
+        if src is not None:
+            # Display only (pop/display_view.py): the flip this kick replaced, so the picture
+            # can start the kick from the flip's last drawn pose. Never in an observation.
+            self.plan["flip"] = dict(src)
         self.attack = {"kind": "kick", "height": "high", "phase": "windup",
                        "resolved": False, "land": land}
         try:

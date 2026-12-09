@@ -286,7 +286,7 @@ def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
     """An undisguised rival in its seat colour (play.py draw_actor)."""
     sheet = SHEET_FOR[colour]
     counts = {k: v["n"] for k, v in sprites["rival"].items()}
-    spr = versus_view.sprite(view, counts, cache, key)
+    spr = versus_view.sprite(view, counts)
     if spr is not None:
         return [actor(layer, sheet, spr.strip, spr.index, spr.x, spr.y, spr.facing,
                       sprites["rival"], spr.spin)]
@@ -443,8 +443,7 @@ def me_anchor(obs: dict, sprites: dict, cache: dict | None = None) -> tuple[floa
         spr = versus_view.guard_sprite(me, counts)
     else:
         counts = {k: v["n"] for k, v in sprites["rival"].items()}
-        versus_view.set_origin(cache, obs)
-        spr = versus_view.sprite(me, counts, cache, "me")
+        spr = versus_view.sprite(me, counts)
     if spr is None:
         p = versus_view.pose(me, room, cache, "me")
         return (p.x, p.y)
@@ -580,7 +579,6 @@ def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
                cache: dict | None = None) -> list[dict]:
     sprites = art["sprites"]
     room = obs["room"]
-    versus_view.set_origin(cache, obs)
     out = [_rect("back", 0, 0, SCREEN_W, SCREEN_H, (0, 0, 0))]
     out += room_draws(obs["tiles"], room_context(obs, tick), art)
     out += sword_draws(obs["swords"])
