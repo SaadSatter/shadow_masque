@@ -1,0 +1,40 @@
+# RC4 personal playtest (Saad), 2026-12-08
+
+Before TR-3 training. Playtest only: no gameplay code changed, no training, no H7.
+
+## Build
+
+- Worktree: `../sm-play-rc4`, detached HEAD (no branch created or moved).
+- Engine commit: `25f7f068d7137f6ef22757a4fc60ebed5f9d15c3` = `experiment/scroll`
+  after PR #79 (INT-P2 merge, #284). Server build id `34b96178`.
+- AI rival: TR-2, `agents/rl/weights/ppo-scroll-run-3.json`,
+  SHA-256 `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab`
+  (verified by `agents.modes.verify_rival()`; locked, unchanged).
+- Scripted rival: `baseline-weapon-spk4` (`agents/lunge_aware.py`, VERSION `spk4`;
+  SPK4 #282, Gate 1 c86474b, Gate 2 f4402db, merged via PR #79).
+- Help panel: PT-9 help panel as merged on `experiment/scroll` (INT-89, QA passed).
+  DOCS-PT9 (docs only, in QA, unmerged) is not included.
+- Excluded: lurk-spk1 (`ml/LURK-SPK1`, unmerged) and TR-3 trainer changes
+  (`ml/TR3-D6`, unmerged). `agents/lurk_baseline.py` on this commit is the old
+  TR-2-I training opponent and is not a selectable rival.
+
+## Servers (127.0.0.1, playtest telemetry on, logs in `../sm-play-rc4/traces/rc4/`)
+
+| Mode | Port | Command (from `../sm-play-rc4`) |
+| --- | --- | --- |
+| Human vs Human | 8471 | `uv run --extra online python -m server --host 127.0.0.1 --port 8471 --rival none --playtest --telemetry-dir traces/rc4/none --trace-dir traces/rc4/online-none` |
+| Human vs TR-2 | 8472 | `... --port 8472 --rival ai ...` |
+| Human vs spk4 | 8473 | `... --port 8473 --rival baseline-weapon-spk4 ...` |
+
+Existing servers (8000, 8765, RC3 8452) and all worktrees left untouched.
+
+## Focus list
+
+Sweeping, dive kicks, knockdown protection, disarming, two-heart guard combat,
+guard recovery, lethal spikes, cross-room throws, gate collisions,
+disguise-breaking sword pickup.
+
+## Issues reported by Saad (for triage; not acted on)
+
+| # | Mode | What Saad reported (his words) | Triage |
+| --- | --- | --- | --- |
