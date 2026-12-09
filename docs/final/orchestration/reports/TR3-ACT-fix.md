@@ -29,7 +29,7 @@ The patch is now a `hook(duel)` function, idempotent per Duel object (identity l
 - `tests/test_eval_TR3_ACT.py`: 16 passed.
 
 ## Full suite
-See the line in the final message and below.
+Run on the clean committed tree (commit before this line was added), `uv run --frozen --all-extras python -m pytest -q`: `4443 passed, 71 skipped, 49 xfailed, 10 warnings in 798.29s (0:13:18)`.
 
 ## Notes
 `agents/rl/tr3.py` is hashed into the TR-3 freeze manifest, so the manifest must be rebuilt after this lands. No training, H7, `--live`, TR-2 files, `tools/rl`, held-out, weights, rc4/rc5 or servers touched.
