@@ -220,6 +220,11 @@ class Match:
         self.held[seat] = set()
         self.rematch_pressed.discard(seat)
         self._tele(lambda r: r.disconnect(seat, now))
+        if self.state == "playing" and self.episode.outcome()["status"] == "terminal":
+            # QA-THROW-1: the engine already decided the result; the display-only epilogue
+            # (#289) keeps running to its end and no pause or forfeit may overturn it.
+            self._announce()
+            return
         if self.state == "playing":
             self._tele(lambda r: r.pause(True, now))
         if self.state == "waiting":

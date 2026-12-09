@@ -193,7 +193,6 @@ def test_time_up_draw_gets_a_quiet_epilogue_with_no_death_keys():
 
 
 # --- online: a disconnect during the epilogue ----------------------------------------------------
-@pytest.mark.xfail(strict=True, reason="QA-THROW-1: a forfeit can overturn an already-decided result during the epilogue")
 def test_winner_dropping_during_the_epilogue_does_not_turn_a_won_match_into_a_forfeit():
     from server.match import FORFEIT_GRACE_S, Match, TICK_S
     m = Match()
