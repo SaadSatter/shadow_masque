@@ -1,0 +1,5 @@
+# TR3-CRITERIA — freeze acceptance criteria and measure TR-2 control before training (Evaluation Specialist)
+Consume: reports/TR3-D6-ml-agent.md @ b4ba9a0 (ml/TR3-D6); ml/TR3-RUNSPEC @ c08d8d9 (C1–C8); #283, #286.
+On experiment/scroll @ 25f7f06 (final engine) build the frozen evaluation protocol: dev starts, opponents, seeds, game budgets, identical for TR-2 and TR-3; implement the C9 guard-sweep detector (games with ≥20 knockdowns of one guard; also report severity distribution: max/median knockdowns per affected game) without private guard state.
+Measure TR-2 (sha 254690a8…) now as the control on that protocol, for all opponents except lurk-spk1 (pending QA; add its cells later on the same protocol). Then write the frozen numeric thresholds for C1–C9 derived from the TR-2 control per the approved methodology; no change after training begins.
+Never V7/H7 starts, heldout, designated test opponents, training or --live. Commit evaluation code, tests and reports/TR3-CRITERIA.md (with a "FROZEN" criteria table and its SHA-256) on gate/TR3-CRITERIA; push.
