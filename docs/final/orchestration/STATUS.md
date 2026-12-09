@@ -621,3 +621,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-09 — TR3-ACT-fix (fix/TR3-ACT-c1 @ 44fda47): idempotent per-tick hook; 4443/71/49/0 clean. Agent used a path-scoped git stash (shared stack) — noted. TR3-ACT-fix-qa dispatched.
 - 2026-12-09 — TR3-ACT-fix-qa (acb9bd5) ACCEPT 4445/71/49/0. TR3-ACT Gate 3 PASS (gates). Next: TR3-WIRE.
 - 2026-12-09 — TR3-WIRE (ml-agent) dispatched: acb9bd5 + merge aa745eb; vocab through trainer, kicker in pool/criteria, KickMeter 30/60, TR-2 control command, D6 command, manifest rebuild. No training.
+- 2026-12-09 — TR3-WIRE (ml/TR3-WIRE @ 1d38538, code fc260b5): 4578/71/49/0 clean; manifest 49fc78f8… (provisional, control stale); D6 command drafted (tr3-run-1). Flags: 4th test narrowing (test_TR3_ACT_r1), guard-hearts allows 6 tools/rl paths, kicker 12th cell?. TR3-WIRE-qa and TR3-WIRE-eval (incl. TR-2 control re-run) dispatched.
