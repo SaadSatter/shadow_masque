@@ -238,7 +238,7 @@ implementation chose the values below; each is a constant and can change.
 | --- | --- |
 | R-V00 timing | A move's arrival is applied at the start of the next frame (the inherited macros place the kid after their last frame); same for both rivals and guards |
 | Sheathe | 3 frames, like drawing |
-| Throw | 8 frames; the blade leaves on frame 3; a sword and a body swapping cells meet |
+| Throw | 8 frames; the blade leaves on frame 4 (RC4-THROW-r1, #289), drawn at strip index 4, the forward swing; a sword and a body swapping cells meet |
 | Dive kick | 4 frames, active on the last 2; lands 1 cell ahead of where the jump is |
 | Sweep | Active on frames 3-4 of 6 |
 | Guards | Chase at run pace (4 frames per cell); cannot be disarmed; a kick or sweep knocks a guard down for 10 frames instead of downing it; patrol starts at the end its post faces from |

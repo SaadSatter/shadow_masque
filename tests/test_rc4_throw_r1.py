@@ -248,3 +248,93 @@ def test_match_finishes_only_after_the_epilogue():
         sent.append(i)
     assert m.state == "ended"
     assert len(sent) == V.Duel.EPILOGUE_TICKS - 1       # the last epilogue tick finishes the match
+
+
+# --- 6. the other things a throw meets (#289: spikes, gates, walls, guards, downed bodies) ----
+def run_throw(ep, n=14):
+    return throw_trace(ep, n=n)
+
+
+def drawn_swords(rows):
+    return [r["swords"] for r in rows]
+
+
+def test_a_throw_into_a_wall_costs_no_heart_and_draws_no_impact():
+    ep = duel(a=(2, 0, 9, +1), b=(1, 2, 2, +1), b_hp=3)
+    d = ep._duel
+    rows = run_throw(ep, n=14)
+    assert all(r["hp_b"] == 3 and r["terminal"] is None for r in rows)
+    assert d.impacts == [] and d.epilogue == 0
+
+
+def test_a_throw_into_a_closed_gate_costs_no_heart_and_draws_no_impact():
+    ep = duel(a=(2, 1, 2, +1), b=(1, 2, 2, +1), b_hp=3)
+    d = ep._duel
+    d.mech.gates[(2, 1, 5)].pos = 0
+    rows = run_throw(ep, n=10)
+    assert all(r["hp_b"] == 3 for r in rows) and d.impacts == []
+    assert [(2, 1, 4)] == d.swords
+
+
+def test_a_throw_at_a_downed_rival_is_drawn_reaching_the_body_and_costs_nothing():
+    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 5, -1), b_hp=3)
+    d = ep._duel
+    d.rivals["B"].knocked_down = 40
+    rows = run_throw(ep, n=8)
+    assert rows[-1]["hp_b"] == 3 and rows[-1]["terminal"] is None
+    assert len(d.impacts) == 1 and d.impacts[0]["cell"] == d.rivals["B"].kid.cell
+    assert d.epilogue == 0
+
+
+def test_a_throw_that_hits_a_guard_draws_the_impact_and_leaves_the_duel_running():
+    ep = VersusEpisode(arena.situation("A"), dict(arena.STARTS, A=(6, 2, 9, +1), B=(1, 2, 2, +1)),
+                       0, guard_posts=arena.GUARD_POSTS)
+    for seat in ("A", "B"):
+        ep.step(seat, "DRAW")
+    for _ in range(V.DRAW_FRAMES + 1):
+        ep.tick()
+    d = ep._duel
+    g = d.guards["pit_hall"]
+    ep.step("A", "THROW")
+    for _ in range(14):
+        ep.tick()
+    assert g._hearts == 1 and d.terminal is None
+    assert len(d.impacts) == 1 and d.impacts[0]["cell"][0] == 5   # where it met the guard, before the push-back
+    assert d.epilogue == 0
+
+
+def test_a_death_on_spikes_gets_the_same_epilogue_without_touching_the_rules():
+    ep = duel()
+    d = ep._duel
+    d.rivals["B"]._die("died:spikes")
+    ep.tick()
+    assert ep.outcome()["status"] == "terminal"
+    snap = json.dumps(d.snapshot(), sort_keys=True, default=str)
+    frames = d.frames
+    while not ep.epilogue_done:
+        ep.epilogue_tick()
+    assert json.dumps(d.snapshot(), sort_keys=True, default=str) == snap and d.frames == frames
+    fig = next(f for f in display_observation(d, "A")["figures"] if f["kind"] == "rival")
+    assert fig["posture"] == "dead" and versus_view.sprite(fig, COUNTS).index == 6
+
+
+def test_both_die_in_the_same_frame_is_a_draw_after_the_epilogue_too():
+    ep = duel()
+    d = ep._duel
+    for seat in "AB":
+        d.rivals[seat]._die("died:spikes")
+    ep.tick()
+    assert ep.outcome()["reason"] == "draw:both_died"
+    while not ep.epilogue_done:
+        ep.epilogue_tick()
+    assert ep.outcome()["reason"] == "draw:both_died"
+
+
+def test_a_throw_is_deterministic_with_the_epilogue():
+    def run():
+        ep = duel(a=(2, 0, 1, +1), b=(2, 0, 6, -1), b_hp=1, seed=3)
+        rows = throw_trace(ep)
+        while not ep.epilogue_done:
+            ep.epilogue_tick()
+        return json.dumps(ep._duel.snapshot(), sort_keys=True, default=str), [r["swords"] for r in rows]
+    assert run() == run()

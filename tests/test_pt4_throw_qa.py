@@ -37,33 +37,34 @@ def flight(ep, seat="A", n=10):
 
 
 # --- what the engine does (legitimate under R-V08) ----------------------------------------
-def test_throw_releases_on_the_third_tick_one_cell_ahead_then_two_cells_a_tick():
+def test_throw_releases_on_the_fourth_tick_one_cell_ahead_then_two_cells_a_tick():
+    """RC4-THROW-r1 (#289): was the third tick; every index below moved one tick later."""
     t = flight(duel(a=(2, 0, 2, +1)))
-    assert t[0][1] == [] and t[1][1] == []                    # wind-up: sword still in hand
-    assert t[2][1] == [(2, 0, 5)]                             # released at +1, moved +2 in the same tick
-    assert t[3][1] == [(2, 0, 7)] and t[4][1] == [(2, 0, 9)]  # 2 cells per tick (R-V08)
+    assert t[0][1] == [] and t[1][1] == [] and t[2][1] == []  # wind-up: sword still in hand
+    assert t[3][1] == [(2, 0, 5)]                             # released at +1, moved +2 in the same tick
+    assert t[4][1] == [(2, 0, 7)] and t[5][1] == [(2, 0, 9)]  # 2 cells per tick (R-V08)
     # PT-4 (#249): was `((2,0,2), [], [(2,0,9)])`, the room-edge stop. It now keeps flying into room 3.
-    assert t[5] == ((2, 0, 2), [(3, 0, 1)], [])
+    assert t[6] == ((2, 0, 2), [(3, 0, 1)], [])
 
 
 def test_throw_is_mirrored_for_seat_b_facing_left():
     t = flight(duel(a=(1, 2, 2, +1), b=(2, 0, 7, -1)), seat="B")
     # PT-4 (#249): was [..., [(2,0,0)], []] with the sword resting at (2,0,0); now it crosses into room 1.
-    assert [x[1] for x in t[2:6]] == [[(2, 0, 4)], [(2, 0, 2)], [(2, 0, 0)], [(1, 0, 8)]]
-    assert t[5][2] == []
+    assert [x[1] for x in t[3:7]] == [[(2, 0, 4)], [(2, 0, 2)], [(2, 0, 0)], [(1, 0, 8)]]
+    assert t[6][2] == []
 
 
 @pytest.mark.parametrize("col, at", [(7, (3, 0, 0)), (8, (3, 0, 1))])
 def test_a_throw_within_three_cells_of_the_room_edge_crosses_in_the_release_tick(col, at):
     """PT-4 (#249). Was: the room edge stops the flight and the sword lands 1 or 2 cells ahead."""
     t = flight(duel(a=(2, 0, col, +1)))
-    assert t[2] == ((2, 0, col), [at], [])
+    assert t[3] == ((2, 0, col), [at], [])
 
 
 def test_a_throw_from_the_last_column_flies_into_the_next_room():
     """PT-4 (#266 D3). Was: the sword dropped at the thrower's own cell."""
     t = flight(duel(a=(2, 0, 9, +1)))
-    assert t[2] == ((2, 0, 9), [(3, 0, 2)], [])
+    assert t[3] == ((2, 0, 9), [(3, 0, 2)], [])
 
 
 def test_a_throw_into_a_wall_in_the_next_room_stops_before_it():
@@ -81,8 +82,8 @@ def test_a_throw_stops_before_a_closed_gate_in_the_next_room():
 def test_a_throw_hits_a_rival_in_the_next_room():
     ep = duel(a=(2, 0, 7, +1), b=(3, 0, 1, +1))
     t = flight(ep)
-    assert t[2][1] == [(3, 0, 0)]                             # reaches B's cell on the next tick
-    assert ep._duel.rivals["B"].kid.hp == 2 and t[3][1] == []
+    assert t[3][1] == [(3, 0, 0)]                             # reaches B's cell on the next tick
+    assert ep._duel.rivals["B"].kid.hp == 2 and t[4][1] == []
 
 
 def test_a_throw_across_a_room_edge_is_deterministic():
@@ -111,14 +112,14 @@ def test_a_closed_gate_adjacent_drops_the_sword_at_the_throwers_feet():
     ep._duel.mech.gates[(2, 1, 5)].pos = 0                    # test setup: close the gate
     assert ep._duel.mech.gate_bars((2, 1, 5))
     t = flight(ep)
-    assert t[2] == ((2, 1, 4), [], [(2, 1, 4)])
+    assert t[3] == ((2, 1, 4), [], [(2, 1, 4)])
 
 
 def test_a_closed_gate_three_cells_ahead_stops_the_sword_before_it():
     ep = duel(a=(2, 1, 2, +1))
     ep._duel.mech.gates[(2, 1, 5)].pos = 0
     t = flight(ep)
-    assert t[2][2] == [(2, 1, 4)] and t[2][1] == []
+    assert t[3][2] == [(2, 1, 4)] and t[3][1] == []
 
 
 def test_a_deflected_throw_rests_in_the_cell_ahead_of_the_thrower():
@@ -126,7 +127,7 @@ def test_a_deflected_throw_rests_in_the_cell_ahead_of_the_thrower():
     ep = duel(a=(2, 0, 2, +1), b=(2, 0, 3, -1))
     t = flight(ep)
     assert ep._duel.rivals["B"].kid.hp == 3
-    assert t[2][2] == [(2, 0, 3)]
+    assert t[3][2] == [(2, 0, 3)]
 
 
 def test_throwing_straight_after_a_turn_flies_the_way_the_rival_ended_up_facing():
@@ -149,20 +150,20 @@ def test_the_ai_observation_shows_the_flight_for_one_tick_only():
     ep = duel(a=(2, 0, 1, +1))
     ep.step("A", "THROW")
     seen = []
-    for _ in range(8):
+    for _ in range(9):
         ep.tick()
         seen.append(sum(1 for s in ep.observe("A")["swords"] if s["flying"]))
-    assert seen[:5] == [0, 0, 1, 0, 0]
+    assert seen[:6] == [0, 0, 0, 1, 0, 0]
 
 
 def test_the_human_viewport_shows_the_flight_for_two_ticks_of_a_seven_cell_throw():
     ep = duel(a=(2, 0, 1, +1))
     ep.step("A", "THROW")
     flying = []
-    for _ in range(6):
+    for _ in range(7):
         ep.tick()
         flying.append(sum(1 for s in display_observation(ep._duel, "A")["swords"] if s["flying"]))
-    assert flying[:5] == [0, 0, 1, 1, 0]                      # 2 of 12 ticks per second
+    assert flying[:6] == [0, 0, 0, 1, 1, 0]                      # 2 of 12 ticks per second
 
 
 # --- suspected defect PT4-F1 ---------------------------------------------------------------
@@ -170,4 +171,4 @@ def test_a_throw_crossing_a_room_edge_the_screen_shows_keeps_flying():
     """Rooms 2 and 3 are linked. The human screen (11 columns, R-V48) shows room 3 beyond col 9,
     yet a throw from col 7 lands at col 9, 2 cells ahead, in the release tick."""
     t = flight(duel(a=(2, 0, 7, +1)))
-    assert t[2][2] != [(2, 0, 9)]
+    assert t[3][2] != [(2, 0, 9)]
