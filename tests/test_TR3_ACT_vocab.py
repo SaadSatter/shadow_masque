@@ -19,14 +19,15 @@ from pop.versus import VersusEpisode
 from pop.versus_runner import VersusLimits, VersusRunner
 
 ROOT = Path(__file__).resolve().parent.parent
-PINNED = {   # the TR-2 vocabulary, encoder, loader and macro layer as of d312a56
+PINNED = {   # the TR-2 vocabulary, encoder, loader and macro layer as of d312a56; tools/rl/{env,train,ppo}.py re-pinned
+    # at TR3-WIRE to the approved vocabulary-switch wiring (#264.6): TR-2 behaviour proved identical in tests/test_TR3_WIRE.py
     "agents/rl/encoder.py": "635138f621e826e9ad49605b6e19e10072800e425de402e3c41278fe2fc81732",
     "agents/rl/policy.py": "7e66b08e59e69892472561f9039c5ca916a389ff1f46e8c747f3305b236800d9",
     "agents/rl/sampling.py": "3a3ccbdb5c4aced31b53ef30dbced36e99a0f4dbc01b70cc2eaf44360549817c",
     "agents/macros.py": "70a664a12bcfe4d7d6b13bb5b5b4d7f57de5d27c7853c62cba99993c2d78567e",
-    "tools/rl/env.py": "5c463c43649bdbe9ffda3716b8eca56a9ca373b69c4431c046559e3603c27cb2",
-    "tools/rl/train.py": "dd962674ca1940d1837b103c178905487619d614994879e30cf5f5c420d98775",
-    "tools/rl/ppo.py": "b014d4f543f1a6e1e1b8de2490e4de8521c0d76e9b27596286d3e715a14365c1",
+    "tools/rl/env.py": "31a9bb3e14c90e9f5792a44bfd69e1356bfb17c1dae2f9f741acff327b051f30",
+    "tools/rl/train.py": "3749b514eb75808ab621b33ff5b6f04ede37cb0fd40e2f218f19e24019b60bb6",
+    "tools/rl/ppo.py": "ff11b270e2bd8d75c9de6c9b13ff2f034304caa35b621bf2be457206cfc40e8b",
 }
 
 

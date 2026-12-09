@@ -21,7 +21,7 @@ from collections import Counter
 
 import numpy as np
 
-from agents.rl.encoder import MACRO_SLOTS
+from agents.rl.tr3 import MACRO_SLOTS_TR3     # TR3-WIRE: prefix-compatible superset of the TR-2 slots (names unchanged)
 
 EVERY = 6
 
@@ -163,8 +163,8 @@ def cell(recs: list[dict], detail: bool) -> dict:
         for r in recs:
             hist.update(r["actions"])
         total = sum(hist.values()) or 1
-        out["macro_share"] = {MACRO_SLOTS[a]: round(c / total, 4) for a, c in sorted(hist.items())}
-        out["wait_share"] = round(sum(c for a, c in hist.items() if MACRO_SLOTS[a] == "WAIT") / total, 4)
+        out["macro_share"] = {MACRO_SLOTS_TR3[a]: round(c / total, 4) for a, c in sorted(hist.items())}
+        out["wait_share"] = round(sum(c for a, c in hist.items() if MACRO_SLOTS_TR3[a] == "WAIT") / total, 4)
         sight = [r for r in recs if r["seen_rival"]]
         out["seen_rival_episodes"] = len(sight)
         out["frames_since_rival_seen"] = dist(r["frames_since_rival_seen"] for r in recs)

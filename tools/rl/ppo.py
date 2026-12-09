@@ -151,17 +151,18 @@ def update(params, batch, lr, clip, epochs, minibatch, vf, ent, seed, max_norm=0
 
 
 # ------------------------------------------------------------------- export
-def actor_dict(params) -> dict:
+def actor_dict(params, macros=None) -> dict:
+    """`macros`: the slot names the actor was trained with (TR3-WIRE); None = the TR-2 list."""
     return {"format": FORMAT, "features": int(params["sizes"][0]),
             "sizes": [int(s) for s in params["sizes"]], "activation": "tanh",
-            "macros": list(MACRO_SLOTS),
+            "macros": list(MACRO_SLOTS if macros is None else macros),
             "layers": [{"w": [[float(v) for v in row] for row in w], "b": [float(v) for v in b]}
                        for w, b in params["actor"]]}
 
 
-def export_json(params, path) -> str:
+def export_json(params, path, macros=None) -> str:
     """Write the actor as plain JSON lists; return the file's SHA-256."""
-    text = json.dumps(actor_dict(params), sort_keys=True, separators=(",", ":"))
+    text = json.dumps(actor_dict(params, macros), sort_keys=True, separators=(",", ":"))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(text)
     return hashlib.sha256(text.encode()).hexdigest()

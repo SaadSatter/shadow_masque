@@ -27,7 +27,6 @@ from pathlib import Path
 import numpy as np
 
 from agents.macros import MacroController
-from agents.rl.encoder import MACRO_SLOTS, Encoder, macro_mask
 from agents.rl.policy import MACRO_EVERY, PolicyMacro, Net, nearest_target
 from agents.versus_baseline import make_baseline
 from pop import arena
@@ -130,11 +129,19 @@ def snapshot_opponent(net_dict: dict) -> dict:
 
 
 SPECIALIST_KINDS = ("baseline-disguise", "baseline-weapon", "baseline-lurk")   # M5: T43, T44; TR-2-I: lurker
+KICK_KINDS = ("baseline-kick-v1",)    # TR3-WIRE (#292.2): the training-only kicking opponent (agents/kick_bot.py)
+
+
+# TR3-D6 (#280, #284): the spike-aware / guard-combat scripted opponents for TR-3. Additive: the tuple above
+# and every TR-2 draw are unchanged. spk2 and the historical bots are deliberately absent (#281).
+SPK_KINDS = ("baseline-4-spk1", "baseline-disguise-spk1", "baseline-weapon-spk3", "baseline-weapon-spk4",
+             "baseline-lurk-spk1")
 
 
 def specialist_opponent(kind: str) -> dict:
-    if kind not in SPECIALIST_KINDS:
-        raise ValueError(f"not a specialist opponent kind: {kind!r} (known: {', '.join(SPECIALIST_KINDS)})")
+    if kind not in SPECIALIST_KINDS + SPK_KINDS + KICK_KINDS:
+        raise ValueError(f"not a specialist opponent kind: {kind!r} "
+                         f"(known: {', '.join(SPECIALIST_KINDS + SPK_KINDS + KICK_KINDS)})")
     return {"kind": kind}
 
 
@@ -154,10 +161,43 @@ def make_opponent(opp: dict):
     if opp["kind"] == "baseline-lurk":                  # TR-2-I: baseline-4 with SEARCH answered by WAIT
         from agents.lurk_baseline import make_lurk_baseline
         return make_lurk_baseline()
+    if opp["kind"] in SPK_KINDS:                        # TR3-D6: a fresh controller per episode, lazy imports
+        if opp["kind"] == "baseline-4-spk1":
+            from agents.spike_aware import make_spike_aware_baseline as make
+        elif opp["kind"] == "baseline-disguise-spk1":
+            from agents.spike_aware import make_spike_aware_disguise as make
+        elif opp["kind"] == "baseline-weapon-spk3":
+            from agents.hold_aware import make_hold_aware_weapon as make
+        elif opp["kind"] == "baseline-weapon-spk4":
+            from agents.lunge_aware import make_lunge_aware_weapon as make
+        else:
+            from agents.lurk_spike_aware import make_lurk_spike_aware as make
+        return make(opp["kind"], EVERY)
+    if opp["kind"] in KICK_KINDS:                       # TR3-WIRE: training only, never H7, never a test opponent
+        from agents.kick_bot import make_kick_bot
+        return make_kick_bot()
     net = Net(opp["net"]["sizes"], [(l["w"], l["b"]) for l in opp["net"]["layers"]])
+    if int(opp["net"]["sizes"][0]) == _tr3().N_FEATURES_TR3:    # a TR-3 snapshot: its own encoder, mask and executor
+        t = _tr3()
+        return t.Tr3MacroController(t.PolicyMacroTR3(net), name="ppo-snapshot", kind="policy",
+                                    decision_every=EVERY, macro_every=1)
     ctrl = MacroController(PolicyMacro(net), name="ppo-snapshot", kind="policy",
                            decision_every=EVERY, macro_every=1)
     return ctrl
+
+
+def _tr3():
+    """The TR-3 vocabulary module (lazy: TR-2 runs never touch it)."""
+    from agents.rl import tr3
+    return tr3
+
+
+def vocab_for(sizes_or_params):
+    """The vocabulary a net with these sizes (or a params dict) was built for: TR-3 when its input is the
+    TR-3 width, otherwise the TR-2 descriptor (TR-2 behaviour unchanged)."""
+    sizes = sizes_or_params["sizes"] if isinstance(sizes_or_params, dict) else sizes_or_params
+    t = _tr3()
+    return t.VOCAB_TR3 if int(sizes[0]) == t.N_FEATURES_TR3 else t.VOCAB_TR2
 
 
 # -------------------------------------------------------------------- learner
@@ -171,7 +211,8 @@ class TrainPolicy:
         self.ppo, self.params, self.greedy = ppo, params, greedy
         self.rng = np.random.default_rng(rng_seed)
         self.macro_every = macro_every
-        self.encoder = Encoder(EVERY)
+        self.vocab = vocab_for(params)       # TR3-WIRE: TR-2 descriptor (same encoder, mask, slots) unless TR-3 width
+        self.encoder = self.vocab.encoder(EVERY)
         self.steps: list[dict] = []
         self.errors = 0                      # T07-E4: counted, logged, and fatal for a real run
         self.pending = 0.0
@@ -201,11 +242,11 @@ class TrainPolicy:
             except Exception:                 # diagnostics must never change the episode
                 self.probe = None
         self._since += 1
-        if (status["state"] == "running" and status["macro"] in MACRO_SLOTS
+        if (status["state"] == "running" and status["macro"] in self.vocab.slots
                 and self._since < self.macro_every):
             return status["macro"], {"suspects": target}
         x = np.array(self.encoder.features(obs, legal, status))
-        mask = np.array(macro_mask(obs, legal))
+        mask = np.array(self.vocab.mask(obs, legal))
         z = self.ppo.actor_logits(self.params, x[None])
         lp = self.ppo._masked_log_softmax(z, mask[None])[0]
         if self.greedy:
@@ -225,7 +266,7 @@ class TrainPolicy:
         self.pending = 0.0
         self.steps.append({"x": x, "mask": mask, "a": a, "logp": float(lp[a]), "v": v, "r": 0.0})
         self._since = 0
-        return MACRO_SLOTS[a], {"suspects": target}
+        return self.vocab.slots[a], {"suspects": target}
 
 
 class _Shaper:
@@ -264,8 +305,8 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
     place = {learner_seat: mine, other: theirs}
     factory = lambda: VersusEpisode(arena.situation("A"), place, 0, time_limit, arena.GUARD_POSTS)
     pol = TrainPolicy(params, rng_seed, greedy, diagnostics=diagnostics)
-    learner = MacroController(pol, name="ppo-train", kind="policy", decision_every=EVERY,
-                              macro_every=1)
+    learner = pol.vocab.controller(pol, name="ppo-train", kind="policy", decision_every=EVERY,
+                                   macro_every=1)
     opp_ctrl = make_opponent(opponent)
     ctrls = {learner_seat: learner, other: opp_ctrl}
     shaper = _Shaper(learner_seat, other, pol, reward)
@@ -282,10 +323,9 @@ def play_episode(params, opponent: dict, starts, seed: int, learner_seat: str, r
     if steps:
         steps[-1]["r"] += pol.pending + term
     n = len(steps)
-    from agents.rl.encoder import N_FEATURES
-    out = {"features": (np.array([s["x"] for s in steps]) if n else np.zeros((0, N_FEATURES))),
+    out = {"features": (np.array([s["x"] for s in steps]) if n else np.zeros((0, pol.vocab.n_features))),
             "masks": (np.array([s["mask"] for s in steps], bool) if n
-                      else np.zeros((0, len(MACRO_SLOTS)), bool)),
+                      else np.zeros((0, len(pol.vocab.slots)), bool)),
             "actions": [s["a"] for s in steps], "logps": [s["logp"] for s in steps],
             "values": [s["v"] for s in steps], "rewards": [s["r"] for s in steps],
             "outcome": reason, "status": res["status"], "terminal": term, "frames": res["frames"],

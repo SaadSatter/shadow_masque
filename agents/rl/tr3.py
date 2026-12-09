@@ -304,7 +304,8 @@ def resolve_kick_opponent():
 
 
 # ------------------------------------------------------------------ kick metrics (evaluation only, not reward)
-KICK_DAMAGE_WINDOW = 60      # frames after a kick knockdown in which the victim's hearts lost are attributed to it
+KICK_DAMAGE_WINDOW = 60      # frames after a kick knockdown in which the victim's hearts lost are counted (secondary)
+KICK_DAMAGE_WINDOW_NEAR = 30  # the direct follow-up number (TR3-ACT-eval N3, Gate 2 recommendation; TR3-WIRE item 3)
 
 
 class KickMeter:
@@ -312,16 +313,23 @@ class KickMeter:
     (a drawn sword lost by a rival: by a kick, or otherwise) and hearts the victim loses within
     KICK_DAMAGE_WINDOW frames after a kick knockdown. Kept entirely outside the reward (#292.3): the trainer's
     reward never reads it. It reads the authoritative Duel, so it is an evaluator/logger tool, never given to
-    a seat. Call `update(duel)` once per tick (MeteredEpisode does)."""
+    a seat. Call `update(duel)` once per tick (MeteredEpisode does).
+
+    What the heart counts mean (TR3-WIRE, Gate 2 N3): `hearts_lost_30f` and `hearts_lost_60f` are the hearts the
+    VICTIM lost within 30 and 60 frames of a kick knockdown, from any cause, not damage the kicker is shown to
+    have caused (the meter records no source). `damage_after_kick` is the same quantity as `hearts_lost_60f`, kept
+    under its old name. `knockdowns_victim_armed` counts rival knockdowns in which the victim held a drawn sword
+    on the tick before, so disarm opportunities are countable (the disarm itself is `disarms_by_kick`)."""
 
     FIELDS = ("kick_attempts", "kick_knockdowns", "kick_guard_knockdowns", "disarms_by_kick",
-              "disarms_other", "damage_after_kick")
+              "disarms_other", "damage_after_kick", "hearts_lost_30f", "hearts_lost_60f",
+              "knockdowns_victim_armed")
 
     def __init__(self) -> None:
         self.counts = {s: dict.fromkeys(self.FIELDS, 0) for s in ("A", "B")}
         self._prev = None
         self._hp_last: dict = {}
-        self._watch: list[tuple[str, int, int]] = []      # (victim seat, expires at frame, hp at knockdown)
+        self._watch: list[tuple[str, int, int, str]] = []  # (victim seat, expires at frame, hp at knockdown, attacker)
 
     def update(self, duel) -> None:
         cur = {}
@@ -339,6 +347,8 @@ class KickMeter:
                 if kicking and cur[o]["down"] and not p[o]["down"]:
                     self.counts[s]["kick_knockdowns"] += 1
                     self._watch.append((o, duel.frames + KICK_DAMAGE_WINDOW, cur[o]["hp"], s))
+                    if p[o]["sword"] == "drawn":
+                        self.counts[s]["knockdowns_victim_armed"] += 1
                 if kicking and any(v and not gp.get(n) for n, v in gcur.items()):
                     self.counts[s]["kick_guard_knockdowns"] += 1
             keep = []
@@ -346,6 +356,9 @@ class KickMeter:
                 lost = max(0, self._hp_last.get(victim, hp0) - cur[victim]["hp"])
                 if lost:
                     self.counts[attacker]["damage_after_kick"] += lost
+                    self.counts[attacker]["hearts_lost_60f"] += lost
+                    if duel.frames <= until - KICK_DAMAGE_WINDOW + KICK_DAMAGE_WINDOW_NEAR:
+                        self.counts[attacker]["hearts_lost_30f"] += lost
                 if duel.frames < until and cur[victim]["hp"] > 0:
                     keep.append((victim, until, cur[victim]["hp"], attacker))
             self._watch = keep

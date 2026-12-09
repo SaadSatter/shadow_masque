@@ -46,7 +46,9 @@ def test_pre_snapshot_redistribution_is_proportional_over_the_other_kinds():
 def test_no_reward_or_trainer_file_reads_the_kick_metrics():
     for rel in ("tools/rl/env.py", "tools/rl/train.py", "tools/rl/ppo.py"):
         t = (ROOT / rel).read_text()
-        assert "KickMeter" not in t and "kick_knockdowns" not in t and "tr3" not in t
+        # TR3-WIRE: the trainer now imports the TR-3 vocabulary (`agents.rl.tr3`) by design (#291, #292), so the word
+        # "tr3" is no longer forbidden; what stays forbidden is any read of the kick metrics (#292.3: reward unchanged).
+        assert "KickMeter" not in t and "kick_knockdowns" not in t and "metered_episode_factory" not in t
 
 
 PAIRS = [(arena.STARTS["A"], arena.STARTS["B"]), ((1, 2, 3, +1), (3, 2, 6, -1)),

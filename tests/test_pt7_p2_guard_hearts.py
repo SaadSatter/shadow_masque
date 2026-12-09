@@ -362,7 +362,10 @@ def test_tr2_locked_pipeline_is_byte_identical_to_the_base():
                           "agents/disguise_baseline.py", "pop/observation.py", "pop/interface.py",
                           "pop/seats.py", "pop/versus_runner.py"],
                          cwd=ROOT, capture_output=True, text=True)
-    # #292.1 (Saad, 2026-12-09): the one new TR-3 file under agents/rl is allowed by exact path; every other
-    # TR-2 file, tools/rl and the observation/interface files must stay byte-identical to BASE.
-    changed = [ln for ln in out.stdout.split() if ln != "agents/rl/tr3.py"]
-    assert changed == []
+    # #292.1 (Saad, 2026-12-09): the one new TR-3 file under agents/rl is allowed by exact path. #286, #264.6 and
+    # TR3-WIRE (#287, #291): exactly the approved TR-3 trainer wiring files under tools/rl, by exact path, and nothing
+    # else; their content is pinned in tests/test_lurk_spk1_bot.py::test_trainer_files_equal_the_approved_tr3_wiring.
+    # Every other TR-2 file and the observation/interface files stay byte-identical to BASE.
+    assert sorted(out.stdout.split()) == ["agents/rl/tr3.py", "tools/rl/diagnostics.py", "tools/rl/env.py",
+                                          "tools/rl/ppo.py", "tools/rl/snapshot_gate.py", "tools/rl/train.py",
+                                          "tools/rl/train_tr3.py"]
