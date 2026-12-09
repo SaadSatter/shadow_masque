@@ -28,7 +28,8 @@ BASE = "07a141e"
 # INT-P2: re-pinned e38c39c -> 5b7b54b (merge of PT-7 p2 guard combat onto scroll; pop/versus.py of the merge). History: ... e94b5d0, e38c39c.
 # RC4-THROW-r1: re-pinned 5b7b54b -> ddcbd86 (THROW_RELEASE 4, display-only epilogue state; #289).
 # RC4-DK-r1 (#290.2): re-pinned 5b7b54b -> 14e4f2a (R-V10 dive kick from the flip position). History: ... e38c39c, 5b7b54b.
-VERSUS_REPIN = "ddcbd86"  # placeholder, set to the merge commit in the next commit
+# RC4-INT: one combined pin, 5b7b54b -> 888172a (merge of RC4-THROW and RC4-DK onto experiment/scroll; the pop/versus.py of that merge; replaces ddcbd86 and 14e4f2a).
+VERSUS_REPIN = "888172a"
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")
