@@ -620,3 +620,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-09 — TR3-ACT-eval (gate/TR3-ACT-eval @ e43afa6) ACCEPT WITH NOTES: no middle kicks = 6-frame cadence (no redesign); kicker 0 illegal in 7,326 decisions; kicker win rates 19–44%; 64 rival knockdowns of 558 attempts; TR-2 + 9 legacy controllers identical 1,152/1,152; no leak. D1 KickMeter disarms lost on reset → TR3-ACT-fix (bug-fix). Damage window: report 30 and 60. Gate 2 passed.
 - 2026-12-09 — TR3-ACT-fix (fix/TR3-ACT-c1 @ 44fda47): idempotent per-tick hook; 4443/71/49/0 clean. Agent used a path-scoped git stash (shared stack) — noted. TR3-ACT-fix-qa dispatched.
 - 2026-12-09 — TR3-ACT-fix-qa (acb9bd5) ACCEPT 4445/71/49/0. TR3-ACT Gate 3 PASS (gates). Next: TR3-WIRE.
+- 2026-12-09 — TR3-WIRE (ml-agent) dispatched: acb9bd5 + merge aa745eb; vocab through trainer, kicker in pool/criteria, KickMeter 30/60, TR-2 control command, D6 command, manifest rebuild. No training.
