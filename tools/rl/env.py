@@ -132,9 +132,16 @@ def snapshot_opponent(net_dict: dict) -> dict:
 SPECIALIST_KINDS = ("baseline-disguise", "baseline-weapon", "baseline-lurk")   # M5: T43, T44; TR-2-I: lurker
 
 
+# TR3-D6 (#280, #284): the spike-aware / guard-combat scripted opponents for TR-3. Additive: the tuple above
+# and every TR-2 draw are unchanged. spk2 and the historical bots are deliberately absent (#281).
+SPK_KINDS = ("baseline-4-spk1", "baseline-disguise-spk1", "baseline-weapon-spk3", "baseline-weapon-spk4",
+             "baseline-lurk-spk1")
+
+
 def specialist_opponent(kind: str) -> dict:
-    if kind not in SPECIALIST_KINDS:
-        raise ValueError(f"not a specialist opponent kind: {kind!r} (known: {', '.join(SPECIALIST_KINDS)})")
+    if kind not in SPECIALIST_KINDS + SPK_KINDS:
+        raise ValueError(f"not a specialist opponent kind: {kind!r} "
+                         f"(known: {', '.join(SPECIALIST_KINDS + SPK_KINDS)})")
     return {"kind": kind}
 
 
@@ -154,6 +161,18 @@ def make_opponent(opp: dict):
     if opp["kind"] == "baseline-lurk":                  # TR-2-I: baseline-4 with SEARCH answered by WAIT
         from agents.lurk_baseline import make_lurk_baseline
         return make_lurk_baseline()
+    if opp["kind"] in SPK_KINDS:                        # TR3-D6: a fresh controller per episode, lazy imports
+        if opp["kind"] == "baseline-4-spk1":
+            from agents.spike_aware import make_spike_aware_baseline as make
+        elif opp["kind"] == "baseline-disguise-spk1":
+            from agents.spike_aware import make_spike_aware_disguise as make
+        elif opp["kind"] == "baseline-weapon-spk3":
+            from agents.hold_aware import make_hold_aware_weapon as make
+        elif opp["kind"] == "baseline-weapon-spk4":
+            from agents.lunge_aware import make_lunge_aware_weapon as make
+        else:
+            from agents.lurk_spike_aware import make_lurk_spike_aware as make
+        return make(opp["kind"], EVERY)
     net = Net(opp["net"]["sizes"], [(l["w"], l["b"]) for l in opp["net"]["layers"]])
     ctrl = MacroController(PolicyMacro(net), name="ppo-snapshot", kind="policy",
                            decision_every=EVERY, macro_every=1)

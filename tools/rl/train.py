@@ -70,7 +70,7 @@ class TrainConfig:
     broad_eval_every: int = 0              # M3 (ML-D1): updates between wider greedy evals; 0 = never (sealed default)
     broad_eval_seeds: int = 2              # seeds per distinct combo (64 combos) in a wider eval
     opponent_mix: tuple = ()               # M2 hook: ((kind, weight), ...); () = the sealed snapshot_prob rule
-    #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS only (nothing else is wired).
+    #   Non-empty draws from a second RNG stream. Kinds: OPPONENT_KINDS and env.SPK_KINDS (nothing else is wired).
 
 
 # M2/M5: opponent kinds the trainer can build (the T43 `baseline-disguise` and T44 `baseline-weapon`
@@ -85,7 +85,18 @@ NO_SNAPSHOT_RULE = ("snapshot weight is not redistributed: while the pool is emp
                     "played by baseline-4 (`baseline`), the sealed no-snapshot opponent; the other weights "
                     "are never renormalised. Each update logs opponent_sampled (the draw), opponent_mix "
                     "(what was played), opponent_substituted and snapshot_pool_size.")
+# TR3-D6 (#284): selected by `redistribute_no_snapshot`, a field of `tools.rl.train_tr3.TR3Config` only (a subclass,
+# read here with getattr, so `TrainConfig`, its asdict and `build_parser` are byte-identical to TR-2); a documented departure from the TR-2 rule above.
+REDISTRIBUTE_RULE = ("snapshot weight is redistributed proportionally across the other kinds while the pool is "
+                     "empty (the draw uses the non-snapshot weights rescaled to sum to 1; one random() per "
+                     "episode, as always); once the pool is non-empty the full weights apply. Departure from "
+                     "TR-2 (#284). Each update logs opponent_redistributed (episodes drawn this way), "
+                     "opponent_mix, opponent_sampled and snapshot_pool_size.")
 MIX_STREAM_XOR = 0x4D325F4D4958               # second stream: default_rng(seed ^ this); "M2_MIX"
+
+
+def _redistribute(cfg) -> bool:
+    return bool(getattr(cfg, "redistribute_no_snapshot", False))
 
 
 def validate_sampling(cfg: "TrainConfig") -> None:
@@ -96,12 +107,15 @@ def validate_sampling(cfg: "TrainConfig") -> None:
     if cfg.snapshot_every < 1:
         raise ValueError(f"snapshot_every must be >= 1, got {cfg.snapshot_every}")
     for kind, w in cfg.opponent_mix:
-        if kind not in OPPONENT_KINDS:
-            raise ValueError(f"opponent kind {kind!r} is not wired (known: {', '.join(OPPONENT_KINDS)})")
+        if kind not in OPPONENT_KINDS + env.SPK_KINDS:
+            raise ValueError(f"opponent kind {kind!r} is not wired "
+                             f"(known: {', '.join(OPPONENT_KINDS + env.SPK_KINDS)})")
         if w < 0:
             raise ValueError(f"opponent_mix weight for {kind} must be >= 0, got {w}")
     if cfg.opponent_mix and sum(w for _, w in cfg.opponent_mix) <= 0:
         raise ValueError("opponent_mix weights must sum to more than 0")
+    if _redistribute(cfg) and sum(w for k, w in cfg.opponent_mix if k != "snapshot") <= 0:
+        raise ValueError("redistribute_no_snapshot needs a positive non-snapshot weight in opponent_mix")
 
 
 def _plan(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
@@ -118,19 +132,26 @@ def _plan(cfg: "TrainConfig", pool: list, rng, episodes: int, rng2=None):
     unavailable: dict = {}
     if cfg.opponent_mix:
         mix = {k: 0 for k in OPPONENT_KINDS}
+        mix.update({k: 0 for k, _ in cfg.opponent_mix if k in env.SPK_KINDS})     # TR3-D6: only the named ones
         if rng2 is None:
             raise ValueError("opponent_mix needs the second RNG stream (rng2)")
         validate_sampling(cfg)
         kinds = [k for k, _ in cfg.opponent_mix]
         weights = np.array([w for _, w in cfg.opponent_mix], dtype=float)
         cum = np.cumsum(weights / weights.sum())
+        if _redistribute(cfg):          # TR3-D6: the same list with snapshot at weight 0
+            ns = np.array([0.0 if k == "snapshot" else w for k, w in cfg.opponent_mix], dtype=float)
+            cum_empty = np.cumsum(ns / ns.sum())
+        else:
+            cum_empty = cum
     else:
         mix = {k: 0 for k in SEALED_KINDS}
     for k in range(cfg.episodes_per_iter):
         i = episodes + k
         starts, seat, first = _combo(i)
         if cfg.opponent_mix:
-            kind = kinds[min(int(np.searchsorted(cum, rng2.random(), side="right")), len(kinds) - 1)]
+            c = cum if pool else cum_empty
+            kind = kinds[min(int(np.searchsorted(c, rng2.random(), side="right")), len(kinds) - 1)]
             if kind == "snapshot" and not pool:
                 unavailable[kind] = unavailable.get(kind, 0) + 1
                 opp = env.baseline_opponent()
@@ -284,7 +305,7 @@ def train(cfg: TrainConfig) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     conf = asdict(cfg)
     if cfg.opponent_mix:
-        conf["opponent_rule"] = NO_SNAPSHOT_RULE            # M5: non-default mixes only
+        conf["opponent_rule"] = REDISTRIBUTE_RULE if _redistribute(cfg) else NO_SNAPSHOT_RULE   # M5; TR3-D6
     (out / "config.json").write_text(json.dumps(conf, default=str, indent=1))
     sizes = (N_FEATURES,) + tuple(cfg.hidden) + (len(MACRO_SLOTS),)
     params = ppo.init_params(sizes, cfg.seed)
@@ -367,6 +388,8 @@ def train(cfg: TrainConfig) -> dict:
                 extra["opponent_sampled"] = sampled
                 extra["opponent_substituted"] = dict(unavailable)
                 extra["snapshot_pool_size"] = len(pool)
+                if _redistribute(cfg):            # TR3-D6, additive, only with the flag
+                    extra["opponent_redistributed"] = 0 if pool else len(eps)
                 if unavailable and not warned:
                     warned = True
                     print(f"opponent mix: no snapshot in the pool at update {update}; {NO_SNAPSHOT_RULE}",
@@ -465,7 +488,7 @@ def build_parser() -> argparse.ArgumentParser:
     ap.add_argument("--snapshot-pool", type=int, default=d.snapshot_pool)
     ap.add_argument("--snapshot-every", type=int, default=d.snapshot_every)
     ap.add_argument("--opponent-mix", type=parse_mix, default=d.opponent_mix,
-                    help="kind=weight,... (non-default; second RNG stream); kinds: " + ", ".join(OPPONENT_KINDS))
+                    help="kind=weight,... (non-default; second RNG stream); kinds: " + ", ".join(OPPONENT_KINDS + env.SPK_KINDS))
     return ap
 
 
