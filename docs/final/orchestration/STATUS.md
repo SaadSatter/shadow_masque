@@ -571,3 +571,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-CRITERIA (gate/TR3-CRITERIA @ c85c081) ACCEPT WITH NOTES: TR-2 control 7,744 games, 0 errors/fallbacks; protocol manifest SHA-256 12478b09f36a093471d77a9a74304383a21c647b037614acd41afe3dab006790 (FROZEN). Notes: no out-of-sample start claim; 10 sampled seeds not 20; C5/C9 slack wide; C8 checks run at TR-3 time. Awaiting TR3-D6-r2, then launch QA + Eval on freeze commit.
 
 - 2026-12-08 — TR3-D6-r2 (ml/TR3-D6 @ 70c991a): snapshot gate, N=2/K=15 stop, separate log keys, lock + lurk test updates, TR-2 hashes match; full suite not re-run after fixes. Dispatching TR3-LAUNCH-qa; Eval launch gate after.
+
+- 2026-12-08 — DOCS-PT9-qa2 (gate/DOCS-PT9-qa2 @ cfcd3b6) ACCEPT, 4260/71/49/0. Gate 3 passed (docs-only, Gate 2 n/a). PR opened into experiment/scroll.
