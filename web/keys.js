@@ -157,7 +157,6 @@
     left: "←", right: "→", up: "↑", down: "↓", ".": ".", "/": "/", "'": "'",
     ";": ";", rshift: "Right Shift",
   });
-  const PENDING = "Current behaviour, to be updated once PT-6 and PT-7 are approved.";
 
   // mirror: the row also works with left and right swapped (action names swap LEFT/RIGHT).
   const CONTROLS = Object.freeze([
@@ -195,8 +194,8 @@
 
   // Rules, as the engine plays them today (pop/versus.py, pop/engine.py, pop/guards.py;
   // docs/RULE_SOURCE_MAP.md rows R-V01 to R-V21, R-V49 to R-V61). DOCS-PT9 (#248 to #284)
-  // synced the text to PT-4 to PT-7. `pending` is kept as it was (tests/test_pt9_help_panel.py pins
-  // it and the PENDING note); the text itself is final.
+  // synced the text to PT-4 to PT-7. PT-6 and PT-7 are approved and
+  // merged (#274, #279, #284), so no section is marked pending.
   const RULES = Object.freeze([
     { id: "hearts", title: "Hearts", pending: false,
       text: "Each rival has 3 hearts. A sword hit, a thrown sword, a guard's stab, a sprung trap " +
@@ -211,7 +210,7 @@
         "attacker while down. A sweep misses a rival in a low stance or in the air. A dive kick is " +
         "blocked by a high stance. A kick or sweep that lands on a rival holding a drawn sword " +
         "knocks the sword away one time in four. Spikes, falls and traps still hurt a body on the floor." },
-    { id: "spikes", title: "Spikes", pending: true,
+    { id: "spikes", title: "Spikes", pending: false,
       text: "Any rival standing on a spike cell dies, whether the spikes are out or not, and however " +
         "it got there: running, walking, a careful step, a climb, landing from a jump or a fall, or " +
         "a push from a hit or a block. A careful step is not safe. Only passing over spikes in the " +
@@ -220,7 +219,7 @@
     { id: "gates", title: "Gates", pending: false,
       text: "A run, careful step, flip or climb that would cross a gate while it is barred stops at " +
         "the last open cell before the gate, with no damage, even if the gate rises again a moment later." },
-    { id: "guards", title: "Guards", pending: true,
+    { id: "guards", title: "Guards", pending: false,
       text: "Guards patrol a fixed route and attack any undisguised rival in front of them within " +
         "4 cells. A guard has 2 hearts you cannot see. A sword hit or a thrown sword costs one: the " +
         "guard turns to face you, is pushed back a cell, and is stunned and unhurtable for 12 frames, " +
@@ -228,7 +227,7 @@
         "A sweep or dive kick knocks a guard down for 10 frames (it is then protected) without costing " +
         "a heart. A guard cannot be disarmed. Guards spring spikes but are immune to them, so a figure " +
         "standing on spikes is a real guard: a disguised rival there would die." },
-    { id: "disguise", title: "Disguise", pending: true,
+    { id: "disguise", title: "Disguise", pending: false,
       text: "Kneel beside or over a downed guard (or press the take key) for 12 frames to wear its " +
         "uniform. Guards then ignore you, and the other rival sees you as a guard. Running, " +
         "jumping and climbing near a guard raise its suspicion, and walking lowers it. The " +
@@ -282,7 +281,7 @@
     RULES.forEach(function (r) {
       out.push('<section class="help-rule' + (r.pending ? " help-pending" : "") + '" id="help-' + r.id +
         '"><h4>' + esc(r.title) + "</h4><p>" + esc(r.text) + "</p>" +
-        (r.pending ? '<p class="help-note">' + PENDING + "</p>" : "") + "</section>");
+        "</section>");
     });
     return out.join("\n");
   }

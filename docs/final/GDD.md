@@ -247,7 +247,7 @@ Guard and disguise art: one PixelLab guard; a disguised rival is drawn with the 
 | OQ-2 | **Decided 2026-11-17:** drawing the sword, striking, or full suspicion break the disguise; running, jumping and climbing near a guard raise suspicion. Also a stance change or losing a heart (approved 2026-11-17, [`VERSUS_SPEC.md`](VERSUS_SPEC.md) R-V21) | Saad | Greybox duel |
 | OQ-3 | **Decided 2026-11-23 (#5):** 5 minutes = 3,600 frames. (G1 text: Duel time limit, 5 min assumed) | Saad | First playtest |
 | OQ-4 | **Decided 2026-11-16:** six rooms (`pop/arena.py`) | Saad | Before G2 |
-| OQ-5 | **Decided 2026-11-17:** one clean hit or a trap; the guard stays down (R-V16). *Amended by PT-7 p2 (#254, #264.3): the guard has 2 hearts; the last one downs it* | Saad | Combat work |
+| OQ-5 | **Decided 2026-11-17:** one clean hit or a trap; the guard stays down (R-V16) | Saad | Combat work |
 | OQ-6 | **Decided 2026-11-23 (#22):** one-shot, no re-arm. (G1 text: trap re-arm time; limit of 4 per rival decided) | Saad | Trap work |
 | OQ-7 | **Decided 2026-11-24/25 (#55, #89):** WASD or arrows on a player's own machine; local two-player A = WASD, B = arrows | Saad | Browser client work |
 | OQ-8 | **Decided 2026-11-16:** our own PixelLab-generated medieval dungeon art (`assets/generated/`, [`ART_PROVENANCE.md`](ART_PROVENANCE.md)) | Saad (IP) | Before the server is reachable by anyone outside the course |
@@ -256,3 +256,5 @@ Guard and disguise art: one PixelLab guard; a disguised rival is drawn with the 
 | OQ-11 | **Decided 2026-11-23 (#12, #25):** Pyodide 0.27.7 + Phaser 3.88.2. (G1 proposal: a plain JavaScript canvas page) | Saad, on the agent's proposal | Sun 22 Nov |
 | OQ-12 | How much network delay a sword fight tolerates. *Open; no two-machine playtest has been run* | Playtest evidence | G2 |
 | OQ-13 | **Decided 2026-11-24 (#38):** pause 15 s, then forfeit; silent drops noticed in about 6 s (#48) | Saad | Server work |
+
+*Tech Lead note, 2026-12-08, per decisions #278/#282 (not part of the OQ-5 decision above), see [`VERSUS_SPEC.md`](VERSUS_SPEC.md): the guard has 2 hearts; the last one downs it (PT-7 p2, #254, #264.3).*

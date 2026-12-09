@@ -114,14 +114,22 @@ def test_html_shows_both_schemes_with_real_key_labels():
             assert label.lower() in html.lower(), name
 
 
-def test_rules_sections_are_marked_pending_pt6_pt7():
+def test_rules_sections_are_not_pending_after_pt6_pt7():
     h = help_data()
     ids = {s["id"] for s in h["rules"]}
     assert {"hearts", "knockdowns", "spikes", "guards", "disguise"} <= ids
     for s in h["rules"]:
-        assert s["pending"] == (s["id"] in {"spikes", "guards", "disguise"}), s["id"]
+        assert s["pending"] is False, s["id"]
     html = _node("K.helpHtml()")
-    assert html.count("to be updated once PT-6 and PT-7 are approved") >= 3
+    assert "to be updated once PT-6 and PT-7 are approved" not in html
+    assert "help-pending" not in html
+    # the approved PT-6/PT-7 rule text is what the panel shows (#274, #279, #284)
+    text = {s["id"]: s["text"] for s in h["rules"]}
+    assert "2 hearts" in text["guards"] and "downs it for the rest of the duel" in text["guards"]
+    assert "A careful step is not safe" in text["spikes"] and "whether the spikes are out or not" in text["spikes"]
+    assert "Each downed guard gives one uniform" in text["disguise"]
+    for phrase in ("Current behaviour", "to be updated", "pending"):
+        assert phrase.lower() not in html.lower(), phrase
 
 
 def test_spike_text_states_current_engine_behaviour():
