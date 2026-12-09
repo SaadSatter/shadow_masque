@@ -160,27 +160,32 @@ def sweep_stats(maxima: list[int]) -> dict:
 _CUR: dict = {}
 
 
-class _CaptureRunner(VersusRunner):
-    """Adds the C9 detector to `on_frame` and keeps the final snapshot (trusted harness; never given to a seat)."""
+# Stack on whatever T.VersusRunner is now (pt6_eval wraps the same way), so import order does not matter;
+# the marker stops a reload from wrapping twice.
+if not any(getattr(c, "_tr3_capture", False) for c in T.VersusRunner.__mro__):
+    class _CaptureRunner(T.VersusRunner):
+        """Adds the C9 detector to `on_frame` and keeps the final snapshot (trusted harness; never given to a seat)."""
 
-    def __init__(self, *a, on_frame=None, **k):
-        det = GuardSweepDetector()
-        _CUR["det"] = det
+        _tr3_capture = True
 
-        def hook(frame, view):
-            if on_frame is not None:
-                on_frame(frame, view)
-            s = view.snapshot()
-            det.feed(s["guards"], {seat: s["rivals"][seat]["attack"] is not None for seat in ("A", "B")})
-        super().__init__(*a, on_frame=hook, **k)
+        def __init__(self, *a, on_frame=None, **k):
+            det = GuardSweepDetector()
+            _CUR["det"] = det
 
-    def run(self, seed):
-        res = super().run(seed)
-        _CUR["snap"] = res["final_snapshot"]
-        return res
+            def hook(frame, view):
+                if on_frame is not None:
+                    on_frame(frame, view)
+                s = view.snapshot()
+                det.feed(s["guards"], {seat: s["rivals"][seat]["attack"] is not None for seat in ("A", "B")})
+            super().__init__(*a, on_frame=hook, **k)
+
+        def run(self, seed):
+            res = super().run(seed)
+            _CUR["snap"] = res["final_snapshot"]
+            return res
 
 
-T.VersusRunner = _CaptureRunner
+    T.VersusRunner = _CaptureRunner
 
 
 def cause(snap, seat):

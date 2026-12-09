@@ -50,14 +50,18 @@ def table(bots: str):
 _LAST = {}
 
 
-class _CapturingRunner(VersusRunner):
-    def run(self, seed):
-        res = super().run(seed)
-        _LAST["snap"] = res["final_snapshot"]
-        return res
+# Stack on whatever T.VersusRunner is now (tr3_criteria wraps the same way), so import order does not matter;
+# the marker stops a reload from wrapping twice.
+if not any(getattr(c, "_pt6_capture", False) for c in T.VersusRunner.__mro__):
+    class _CapturingRunner(T.VersusRunner):
+        _pt6_capture = True
 
+        def run(self, seed):
+            res = super().run(seed)
+            _LAST["snap"] = res["final_snapshot"]
+            return res
 
-T.VersusRunner = _CapturingRunner
+    T.VersusRunner = _CapturingRunner
 
 
 def cause(snap, seat):
