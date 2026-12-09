@@ -68,3 +68,39 @@ disguise-breaking sword pickup.
 - Require independent QA and human playtesting before final approval.
 
 Do not start TR-3 training until these changes have passed their respective gates.
+
+## Decision #290 (Saad, 2026-12-09, verbatim)
+
+**1. Dive-kick rules**
+- Start from the cell nearest the current visible flip position.
+- Land one cell further forward, without exceeding the original flip's landing position.
+- Approve the maximum attack reach of 4 cells for standing flips and 5 cells for running flips.
+- The kick should only hit the cell immediately beyond its landing position.
+- Preserve existing spike, gate, wall, guard, and knockdown interactions.
+- Preserve the restriction against dive kicks from vertical hops.
+
+**2. Test changes**
+- Approve updating both version pins.
+- Approve updating the spikes test, provided landing directly on spikes remains fatal and explicitly tested.
+- Investigate the random-input scrolling failure before changing its assertion. Ensure this is an expected consequence of the new movement rather than a camera regression.
+- Investigate the three unrelated failures separately. Do not weaken existing tests simply to achieve a clean run.
+
+**3. PixelLab art**
+- Approve generating the four 48×48 frames now.
+- The animation should clearly resemble a diagonal diving kick rather than a roundhouse.
+- Maintain the existing character style and proportions.
+- Show me both the individual frames and the animation in motion before final approval.
+
+**4. Sword throw**
+- Keep THROW_RELEASE at frame 4 with the drawing fix.
+- Synchronize the arm swing, sword release, visible impact, heart loss, and death animation.
+- Ensure fatal throws finish animating before displaying the victory screen.
+
+**5. Evaluation and approval**
+- Require a clean full test run.
+- Have QA independently verify the implementation.
+- Have the Evaluation Specialist run targeted scenarios where TR-2 and the other bots actually encounter or execute dive kicks. The existing 60-seed comparison is not sufficient because none performed the action.
+- Preserve TR-2 checkpoints and legacy implementations.
+- Require human playtesting and my final approval before starting TR-3.
+
+TR-3 training remains blocked until these gates are satisfied.
