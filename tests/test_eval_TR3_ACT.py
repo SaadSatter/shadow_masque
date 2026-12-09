@@ -130,9 +130,6 @@ def _staged_kick_on_armed_rival(seed, reset_like_the_runner):
     return ep._duel.rivals["B"].sword != "drawn", meter.counts["A"]["disarms_by_kick"], meter.counts["A"]["kick_knockdowns"]
 
 
-@pytest.mark.xfail(strict=True, reason="DEFECT TR3-ACT-eval D1: metered_episode_factory patches Duel.drop_sword on the "
-                   "Duel built before VersusRunner calls ep.reset(seed), which builds a new Duel; disarms are never "
-                   "counted in a runner-driven game. Remove this mark when fixed.")
 def test_kickmeter_counts_disarms_after_the_runners_reset():
     rows = [_staged_kick_on_armed_rival(s, True) for s in range(60)]
     assert sum(r[0] for r in rows) > 0                                  # the engine did drop swords
@@ -142,3 +139,36 @@ def test_kickmeter_counts_disarms_after_the_runners_reset():
 def test_kickmeter_knockdowns_survive_the_reset_so_only_disarms_are_affected():
     rows = [_staged_kick_on_armed_rival(s, True) for s in range(20)]
     assert all(r[2] == 1 for r in rows)
+
+
+def test_kickmeter_disarms_match_the_engine_in_runner_driven_games_and_the_meter_changes_nothing():
+    """D1 regression: through VersusRunner (which resets the episode), the meter counts every Duel.drop_sword call
+    the engine makes, and the game is byte-identical with and without the meter."""
+    from agents.rl.tr3 import KickMeter
+    from pop.versus import Duel
+    calls = []
+    real = Duel.drop_sword
+
+    def counting(self, r, behind):
+        calls.append(r.seat)
+        return real(self, r, behind)
+    Duel.drop_sword = counting
+    try:
+        engine = metered = 0
+        for opp in ("ai", "baseline-4-spk1"):
+            for p in range(4):
+                for seed in (10000, 10001):
+                    del calls[:]
+                    bare = play(make("baseline-kick-v1"), make(opp), p, "A", True, seed)
+                    n_bare = len(calls)
+                    del calls[:]
+                    meter = KickMeter()
+                    with_meter = play(make("baseline-kick-v1"), make(opp), p, "A", True, seed, meter=meter)
+                    assert with_meter == bare and len(calls) == n_bare
+                    t = meter.totals()
+                    assert t["disarms_by_kick"] + t["disarms_other"] == len(calls)
+                    engine += len(calls)
+                    metered += t["disarms_by_kick"] + t["disarms_other"]
+        assert engine > 0 and engine == metered
+    finally:
+        Duel.drop_sword = real

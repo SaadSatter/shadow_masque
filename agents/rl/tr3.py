@@ -374,15 +374,23 @@ def metered_episode_factory(base_factory, meter: "KickMeter"):
         ep = base_factory()
         inner = ep.tick
         meter.new_episode()
-        duel = ep._duel
-        drop = duel.drop_sword
+        hooked = []                                  # the Duel(s) already patched (VersusEpisode.reset builds a new one)
 
-        def drop_sword(r, behind):
-            meter.on_drop(duel, r)
-            return drop(r, behind)
-        duel.drop_sword = drop_sword
+        def hook(duel):
+            if any(duel is h for h in hooked):
+                return
+            hooked.append(duel)
+            drop = duel.drop_sword
+
+            def drop_sword(r, behind):
+                meter.on_drop(duel, r)
+                return drop(r, behind)
+            duel.drop_sword = drop_sword
+
+        hook(ep._duel)
 
         def tick():
+            hook(ep._duel)                           # a runner's ep.reset(seed) replaces the Duel: re-hook before stepping
             inner()
             meter.update(ep._duel)
         ep.tick = tick
