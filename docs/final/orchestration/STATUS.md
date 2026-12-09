@@ -559,3 +559,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #286. Dispatching TR3-D6-r2 (ml-agent) and TR3-CRITERIA (eval). LURK-FINAL-qa running. Docs r2 running.
 
 - 2026-12-08 — DOCS-PT9-r2 (task/DOCS-PT9 @ 11cdfb3); suite ran on dirty tree (3 T08 clean-tree failures), targeted 28 passed. Dispatching DOCS-PT9-qa.
+
+- 2026-12-08 — #287 relayed to TR3-D6-r2 and TR3-CRITERIA.
