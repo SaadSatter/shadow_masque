@@ -22,7 +22,7 @@ verdict: ACCEPT
 | No double wrap on reload | met | Diff: wrap skipped if a `_pt6_capture` / `_tr3_capture` class is already in `T.VersusRunner.__mro__`; `test_FREEZE_TR3_fix.py` reload test passes (suite). |
 | Game results unchanged | met | Six `state_hash` values identical across all four runs (old/new x both orders): 97def167..., 8a93b97d..., 7b09a8dd..., 1a16dba5..., dd23b3da..., 7b09a8dd... |
 | xfail removal justified | met | The strict xfail asserted exactly the now-fixed condition; the test passes, and it still fails against c621b0c behaviour (bug reproduced above), so it is not vacuous. |
-| Full suite once, clean tree, 0 failed | met | `uv run --frozen --all-extras pytest -q -p no:cacheprovider` on clean tree at dd54d63: `4358 passed, 71 skipped, 49 xfailed, 11 warnings in 760.77s`. Counts match the Bug Fix Agent's run. The earlier xfail count is unchanged at 49 because the Bug Fix Agent reports the same totals; the removed F1 xfail now counts as a pass. |
+| Full suite once, clean tree, 0 failed | met | `uv run --frozen --all-extras pytest -q -p no:cacheprovider` on clean tree at dd54d63: `4358 passed, 71 skipped, 49 xfailed, 11 warnings in 760.77s`. Counts match the Bug Fix Agent's run. I did not compare xfail totals with c621b0c. |
 
 ## Findings
 None. No blocker, major or minor.
