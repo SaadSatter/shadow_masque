@@ -69,3 +69,17 @@ Touches the knowledge boundary or AI seat: no (text only; hearts stay hidden, no
 
 ## Student decision required
 none.
+
+## r2 follow-ups (DOCS-PT9-r2, consumed docs/final/orchestration/tasks/DOCS-PT9-r2.md@6955594 (main); Saad approval: decision #285, #264.6)
+Base task/DOCS-PT9 @ 00312f8.
+1. `web/keys.js`: `spikes`, `guards`, `disguise` now `pending: false`; `PENDING` constant and its rendering deleted (rule text unchanged).
+2. Changed test assertion (`tests/test_pt9_help_panel.py`), the only test touched:
+   - Before, `test_rules_sections_are_marked_pending_pt6_pt7`: `s["pending"] == (s["id"] in {"spikes","guards","disguise"})` and `html.count("to be updated once PT-6 and PT-7 are approved") >= 3`.
+   - After, renamed `test_rules_sections_are_not_pending_after_pt6_pt7`: `s["pending"] is False` for every section; the PENDING phrase and `help-pending` are absent from the HTML; the approved rule text is present (guards: "2 hearts" and "downs it for the rest of the duel"; spikes: "A careful step is not safe" and "whether the spikes are out or not"; disguise: "Each downed guard gives one uniform"); "Current behaviour", "to be updated" and "pending" are absent.
+   - Why: PT-6 and PT-7 are approved and merged (#274, #279, #284); the old assertion pinned a notice that contradicts approved rules.
+3. `docs/final/GDD.md`: the OQ-5 row is back to Saad's original wording; the amendment is a separate line below the table, headed "Tech Lead note, 2026-12-08, per decisions #278/#282 (not part of the OQ-5 decision above)".
+4. `monitors.py` (`evaluation/monitors.py`) untouched. `TECH_DEBT.md` TD-2: one-heart guard hits are not observable without private state; the knockdown counter does not measure all successful guard hits. No doc describes the counter as measuring all hits (grep of docs/final, found none).
+5. R-V49 to R-V61 with historical ids: accepted (#285), no change.
+
+Tests: full suite `uv run --all-extras pytest -q -p no:cacheprovider -rf` on the uncommitted r2 tree: `3 failed, 4257 passed, 71 skipped, 49 xfailed, 10 warnings in 837.20s (0:13:57)`. The 3 failures (tests/test_qa_T08_probes.py, two named; error: "a real held-out run needs a clean tree", decision #64) are caused by the dirty tree. After committing, `tests/test_qa_T08_probes.py tests/test_pt9_help_panel.py tests/test_docs_pt9_sync.py`: `28 passed, 1 xfailed`. The full suite was not re-run on the clean tree.
+Scope: `git diff --name-only 00312f8..HEAD` = web/keys.js, tests/test_pt9_help_panel.py, docs/final/GDD.md, docs/final/orchestration/TECH_DEBT.md, this report.
