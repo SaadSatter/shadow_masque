@@ -179,12 +179,16 @@ def test_a_downed_opponent_is_protected_from_a_second_knockdown():
 
 
 def test_kick_start_inside_the_next_room_is_consistent():
+    ctl = solo((2, 0, 8, +1))
+    ctl.step("A", "JUMP_RIGHT")
+    settle(ctl, 16)                                  # the plain flip's landing, for comparison
     ep = solo((2, 0, 8, +1))
     flip_until(ep)
-    kick_trace(ep)
+    tr = kick_trace(ep)
     settle(ep)
-    k = rv(ep).kid
-    assert k.room == 3 and k.posture == "standing" and k.row == 0
+    k, c = rv(ep).kid, rv(ctl).kid
+    assert tr[0][0][0] == 3 and k.room == c.room == 3          # the kick began in the next room
+    assert k.col <= c.col and k.hp == 3 and k.posture == "standing"
 
 
 def test_no_dive_kick_from_a_vertical_hop():
@@ -244,3 +248,41 @@ def test_the_kick_path_moves_forward_and_down_every_tick():
            for f in range(1, 5)]
     xs, ys = [p.x for p in pts], [p.y for p in pts]
     assert xs == sorted(xs) and ys == sorted(ys) and ys[-1] > ys[0]
+
+
+# --- display through the real draw path: no snap in the seat's world position ------
+def _world_track(ep, ticks):
+    """World-pixel x and y of seat A's drawn point each tick (me_anchor plus the window origin)."""
+    import json
+    import pathlib
+    from pop.display_view import display_observation
+    from render import draw_list as DL
+    sprites = json.loads((pathlib.Path(__file__).resolve().parent.parent
+                          / "assets/generated/sprites.json").read_text())
+    cache: dict = {}
+    pts = []
+    for _ in range(ticks):
+        ep.tick()
+        obs = display_observation(ep._duel, "A")
+        VV.set_origin(cache, obs)
+        x, y = DL.me_anchor(obs, sprites, cache)
+        pts.append((x + obs["view"]["left"] * 32, y + obs["view"]["top"] * 63,
+                    (obs["me"]["motion"] or {}).get("effect")))
+    return pts
+
+
+@pytest.mark.parametrize("extra", [0, 2, 4])
+def test_the_drawn_body_never_snaps_back_from_flip_to_kick_to_landing(extra):
+    ep = solo((2, 0, 2, +1))
+    ep.step("A", "JUMP_RIGHT")
+    pts = []
+    kicked = False
+    for t in range(40):
+        pts += _world_track(ep, 1)
+        if not kicked and "KICK" in ep.legal_actions("A") and len(pts) >= 7 + extra:
+            ep.step("A", "KICK")
+            kicked = True
+    assert kicked and any(p[2] == "dive_kick" for p in pts)
+    for a, b in zip(pts, pts[1:]):
+        assert -3 <= b[0] - a[0] <= 24, (a, b)       # forward, never back; at most 24 px a tick
+        assert abs(b[1] - a[1]) <= 24, (a, b)
