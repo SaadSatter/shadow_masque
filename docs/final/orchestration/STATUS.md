@@ -589,3 +589,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — RC4-DK submitted (task/RC4-DK @ 14e4f2a): 7 failed/4276/71/49 (4 from rule change in existing tests needing approval: t44 pins x2, pt6 spike landing, t41 driver; 3 unrelated: eval heldout on base, 2 T08 ledger under parallel load). 3 numbers, test edits and art look to Saad. Not yet to QA.
 
 - 2026-12-08 — FREEZE-TR3-qa2 (gate/FREEZE-TR3-qa2 @ d6b1318) ACCEPT, 4358/71/49/0. Awaiting TR3-REFREEZE.
+
+- 2026-12-08 23:35 — TR3-REFREEZE (gate/TR3-REFREEZE @ aa745eb) ACCEPT: control identical (7,744 games), manifest SHA c79332a35d4154ea379e9955366f842596886797a500a7b174b17b0dccf412ec (old 12478b09… in history); orchestrator verified 72/72 pinned files. Full suite on aa745eb, clean tree: 4358 passed, 71 skipped, 49 xfailed, 0 failed. Gate 3: launch-ready; awaiting Saad's explicit approval of aa745eb. No training run.
