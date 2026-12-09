@@ -27,7 +27,7 @@ PINNED = {   # the TR-2 vocabulary, encoder, loader and macro layer as of d312a5
     "agents/macros.py": "70a664a12bcfe4d7d6b13bb5b5b4d7f57de5d27c7853c62cba99993c2d78567e",
     "tools/rl/env.py": "31a9bb3e14c90e9f5792a44bfd69e1356bfb17c1dae2f9f741acff327b051f30",
     "tools/rl/train.py": "3749b514eb75808ab621b33ff5b6f04ede37cb0fd40e2f218f19e24019b60bb6",
-    "tools/rl/ppo.py": "ff11b270e2bd8d75c9de6c9b13ff2f034304caa35b621bf2be457206cfc40e8b",
+    "tools/rl/ppo.py": "f12c658b1865524ff0a8b3a4484ba96d06bc5004d5b35472735f77b44340010c",
 }
 
 

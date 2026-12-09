@@ -5,18 +5,20 @@
    "agents/baseline.py": "aacf45171f4efb4e2247a5e35de05d1a06d273eb42893513c2ada56f5e3706a1",
    "agents/disguise_baseline.py": "500bac2c594a0533264a00b883636d24736287d014a51773afcfee5ae8d5cfba",
    "agents/hold_aware.py": "cabfd6ead2e50b952a81bdb4a5bddaa1217a990115ca40cb27d19b86a4d29937",
+   "agents/kick_bot.py": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
    "agents/lunge_aware.py": "a85db4991ef5dae7fe740963c14e23bd8d28038133646ab0191c5a4b5668b1d3",
    "agents/lurk_baseline.py": "784ae2488b1eeedcad7ff74b2b9eda6c939bd5ff81bbdaa1225aa753389627aa",
    "agents/lurk_spike_aware.py": "4e8bedeccd95250c6f9f951b94b8af15acbfdb6b9a69a1babcc7523cb78c6196",
    "agents/macros.py": "70a664a12bcfe4d7d6b13bb5b5b4d7f57de5d27c7853c62cba99993c2d78567e",
    "agents/model_player.py": "1e63a5dd4f34d839d4b12d89a04bd37d89126ce04d9e80c684f782e68b06c134",
-   "agents/modes.py": "0f878ef90df9e6e470f1603856661b6d3731d2bbf7334f6a5a87b6f4c68d3598",
+   "agents/modes.py": "3171ce42650cd44b7b31d9854a6ff38f48ad8283c47ff496472dc544c7e6692c",
    "agents/protected_aware.py": "fdbac139ed289dd516a0150698c788ba05cd774f9b2c37b247e78e0f537f4654",
    "agents/providers.py": "1237b89aea25182ff392d20f133ef87f332f3a21d4de9218163b345b1d124c6c",
    "agents/rl/__init__.py": "21bc19c9e4b325661d6d4ac68853f92e32001718089763504fc7aedfc89c11f6",
    "agents/rl/encoder.py": "635138f621e826e9ad49605b6e19e10072800e425de402e3c41278fe2fc81732",
    "agents/rl/policy.py": "7e66b08e59e69892472561f9039c5ca916a389ff1f46e8c747f3305b236800d9",
    "agents/rl/sampling.py": "3a3ccbdb5c4aced31b53ef30dbced36e99a0f4dbc01b70cc2eaf44360549817c",
+   "agents/rl/tr3.py": "f4c4b35bd2ec65b1dcc47f683ff64d395f3781e5c578c773d0955510d8b4c8f8",
    "agents/spike_aware.py": "1e0067d7012e5df6fe3c52b11f3d1d91f4f985c67c0ad52d5d8eab0894fbd0a1",
    "agents/versus_baseline.py": "54fabb83016d9c29017eb73abfa835c9b59b2718189ea811ef93d8ea4630fc5f",
    "agents/weapon_baseline.py": "33465edfba878daa22a95a8ecd4680adc8cadde33a80cd2dfb0393ef06fee363"
@@ -35,19 +37,28 @@
    "evaluation/pt7_p1_eval.py": "308873ed1cab7efc68ca3df88e780a8ec743d08b2f684d18be7119a214e196f1",
    "evaluation/pt7_p1_loops.py": "51307dcc4649fe2b6b49c4a00e167470893cdeac7bd14a69a9568e76c9d790b8",
    "evaluation/pt7_p1_probe.py": "fc0c0247ecd0ba4f319c778a01dfa28bfdafaa1d9cab424b8ef9eb98a04c51b4",
+   "evaluation/rc4_dk_eval.py": "50917c70cf52d0dc696684780eb4d265b8c62a7f0a2b59f2791865e81ab56e3e",
    "evaluation/spec.py": "45e172ee2758479d62d7488f8d9f4f05fd02c242426c3bf702eb1f21f21b4b39",
    "evaluation/stats.py": "9ac0fb371449e8b4c2f42ed46dcced86157855769920b58fad3d8dd744be66d0",
    "evaluation/suite.py": "febfa0f06684cb00d817952bc00c8b9672beffb6f313a40c83f3ae324b5a8df5",
    "evaluation/t19_compare.py": "37eb695aa54178d5b5b0e7d12da7741299ab02baa6b29013cbffbf366710767c",
    "evaluation/t24_compare.py": "585956b5378b9779bf850e5efcf76ddbc7ae12e8b6742d46b2e4ff9805ee31b8",
    "evaluation/tr2_eval.py": "071ffc4bfaebc08127ec656cdab13b7c17a063f996c01217b4efb61ef05de7f9",
-   "evaluation/tr3_criteria.py": "a1ae41015e239ccb0eae22395a03ab92dcd4402cbad65fa7fb80cde878f149af",
-   "evaluation/tr3_thresholds.py": "db63d72ad3a8c9348b93207b5cf0f4fc0b4a07348ec00f51e15c1e16a7e25492"
+   "evaluation/tr3_act_armed.py": "64834e6e03091d200620f8c8f794ee5fcb57cdbbf70ac3e62a0a31dc76094295",
+   "evaluation/tr3_act_boundary.py": "5c5e8a9031240f1861e04e8f65956870e2d787035e1bc5b1da8973c63aceb2d8",
+   "evaluation/tr3_act_disarm.py": "cc831960aa5365ea5fc76e210aa6232a25733ed2d3cc6861ebb1accbd5a19d92",
+   "evaluation/tr3_act_eval.py": "a8a041222d2af6b8ea90702a08a0769c447ba06e138596f20c67ffabbc6b6f89",
+   "evaluation/tr3_act_legal.py": "0247bf8f428f65447ecfbb759d99063f2dad0bd9d46569dad5e1c8906b88c6c5",
+   "evaluation/tr3_act_phases.py": "955150132f1963c21435b7f2502f3c009839e78d94037b3c98886348a2d3230d",
+   "evaluation/tr3_act_subst.py": "38df25382dd1364da763c57cff6c63ef6285a8215955c787a69825a46e76f38a",
+   "evaluation/tr3_act_summarise.py": "20a47e23c6f1c3bf1feea67a3be9a524a4f8fc71bf3097afc4bdfe127560cb8d",
+   "evaluation/tr3_criteria.py": "d8111d8f937cd75bc979e685ad610a980fa0f9eb6ad4f625c10de90a87b2a4e6",
+   "evaluation/tr3_thresholds.py": "7208b0939806db330b6132a814808435da48676dc3ca60d80727a27ab933473d"
   },
   "pop": {
    "pop/__init__.py": "e951adc102b6552b0bb4ca87b6a565a0bd2cf3108c7e8d28f654b650baaf5f2f",
    "pop/arena.py": "a36059e8b8fcf3aa3488372f1b9530cfd32757eecd827dbf8585ae504b575d7d",
-   "pop/display_view.py": "9aff9ba1b15bc0050c9b173e9edc4597dac5067ee33434ed6bf02714e978ab8e",
+   "pop/display_view.py": "d664d482c9269cafb582bb9498f912f1ad9377f1a1f8890d3b675977f92a8c96",
    "pop/engine.py": "32a875adab73ec0fd464fe73ad85897ee3915388b68da33b244df2a41236f0ab",
    "pop/guards.py": "303bdddcf65c47983c2a70361168fa56c95000acbe980e7cd8d32ab17b77faff",
    "pop/interface.py": "be81df0868452e07d0a83b64f09bf5d484f59a2f453d1fe7471febc4bbfc3327",
@@ -60,7 +71,7 @@
    "pop/seats.py": "de98eb25e3de054683e431665cff6fe1eef425f66d7f7b88a2361de6b85d8a63",
    "pop/situations.py": "d39969250a465014930db06ab907d73d77cd6426c916edec4800b1d59566e85c",
    "pop/tiles.py": "440ce38c66ee4a566eb52dc5640fbf9a8174943ed219858a9f1c5f0cfe8664d0",
-   "pop/versus.py": "fb18d6cfcb18df5edb01d20b101119c0b654764ff85314c56dd2f832214509e4",
+   "pop/versus.py": "af5e1b19721d6236d1ce0530bf3a6b529a579bbc86ec690fbc2291087145f616",
    "pop/versus_runner.py": "b047252ffe3be26fd460c6d666a8fe7ad92ba5fe9b3ba4f97c6b61507f7ce512",
    "pop/window.py": "fd3da319a60fd48b68274479366be089e7925074fe32673fcf080aa66e11d70f"
   },
@@ -74,15 +85,15 @@
   "tools_rl": {
    "tools/rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "tools/rl/completion.py": "1d2bfaf46c7abec7a48e9bfeb1ca1c2f789703db1ad599d00929fba9279a1307",
-   "tools/rl/diagnostics.py": "435af3006c323b72737f1c33ea80e6e852475532cb0881c38b304e2061e59c9f",
-   "tools/rl/env.py": "b2114e22b57095fdb20d756e11d49281e0c611f86af662e09c5e5615929aee49",
+   "tools/rl/diagnostics.py": "bed5d9c8b430238b41c9afec5dfec4f5be74fdb405b22e8fbb05815d712c946f",
+   "tools/rl/env.py": "31a9bb3e14c90e9f5792a44bfd69e1356bfb17c1dae2f9f741acff327b051f30",
    "tools/rl/m5_measure.py": "80b29c9a3ad387741de7786271616b0586b8fdfb0595447f5ff5ed64d1c5e2b7",
-   "tools/rl/ppo.py": "b014d4f543f1a6e1e1b8de2490e4de8521c0d76e9b27596286d3e715a14365c1",
+   "tools/rl/ppo.py": "f12c658b1865524ff0a8b3a4484ba96d06bc5004d5b35472735f77b44340010c",
    "tools/rl/provenance.py": "392d32bc3532170f2d02ecd960a661e94f5193bb7f8a53cdc5fdef7b776fd15f",
    "tools/rl/replay.py": "fe51dbebbe834ccaf671d1cedfd7b4cdcd507c207ec7301638cf0635349b12f8",
-   "tools/rl/snapshot_gate.py": "275836b9795ebe20dba5af7e77d16aefcc73e63b6deb5621aa1c7ebc6d47083d",
-   "tools/rl/train.py": "14a26c1570c317dc3fd685ab62314cd8c82768b67f30f51f74e675227e146aae",
-   "tools/rl/train_tr3.py": "25023fb35b1f9fd1918f27dd70ae7a04e9ac965acb070364cd2590e03f9b355f"
+   "tools/rl/snapshot_gate.py": "5128c1a42a4afef374998a770c25989cd087f4d037bd2cccb8597f266b64e334",
+   "tools/rl/train.py": "3749b514eb75808ab621b33ff5b6f04ede37cb0fd40e2f218f19e24019b60bb6",
+   "tools/rl/train_tr3.py": "d8e8d8746a5bbc73ecd3febe9929814beba6109d352b88807862b08ed3a5d3ee"
   }
  },
  "control": {
@@ -90,9 +101,10 @@
   "results_file": "evaluation/results/TR3-CRITERIA/tr2_control.jsonl",
   "results_sha256": "683f1e122957519c01228c7856adb39fef62d40e8becc52006eefd7ab5268093",
   "rows": 7744,
+  "status": "STALE: the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then",
   "weights_sha256": "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
  },
- "engine_commit": "25f7f06",
+ "engine_commit": "888172a",
  "game_counts": {
   "cells": 11,
   "per_cell": 704,
@@ -268,7 +280,7 @@
  "protocol": {
   "conditions": "evaluation.tr2_eval.conditions() with set == 'train' (64), V7 excluded",
   "decision_every": 6,
-  "engine": "25f7f06",
+  "engine": "888172a",
   "games_per_opponent": 704,
   "greedy_seed": 10000,
   "limit_frames": 3600,
@@ -305,6 +317,11 @@
     "baseline-disguise-spk1",
     "spk1",
     "in"
+   ],
+   "kick": [
+    "baseline-kick-v1",
+    "v1",
+    "train-only"
    ],
    "lurk": [
     "baseline-lurk",
@@ -349,7 +366,7 @@
   "sweep_loop_min": 20,
   "temperature": 1.0
  },
- "protocol_sha256": "31a3d097b017c3b64e1416d28676ac656d698888b60ee71509233ac1caff0dff",
+ "protocol_sha256": "bafaf7c24bb9a47dce1cc4b5173743c8ed6b9ab312848fe61d0bd9142a6301e5",
  "schema": "tr3-protocol-manifest-1",
  "seeds": {
   "greedy": 10000,
@@ -1646,8 +1663,8 @@
   "heldout_excluded": true,
   "v7_excluded": true
  },
- "status": "FINAL (all eleven cells, none pending)",
- "task": "TR3-CRITERIA",
+ "status": "CODE FREEZE ONLY: the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then",
+ "task": "TR3-WIRE",
  "thresholds_frozen": {
   "c1_control_wilson_upper": 0.5143,
   "c1_control_wins": 116,
@@ -1667,11 +1684,21 @@
   "c5_max_time_up": 71,
   "c6_max_losses": 148,
   "c6_n": 352,
-  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 26.7/20/26.7/26.7/0 (updates 1-5) and 20/15/20/20/25 (update 6 on); opponent_substituted empty; opponent_redistributed 16 then 0",
+  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed 16 then 0",
   "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean",
   "c9_max_loops_greedy": 12,
   "c9_max_loops_sampled": 124,
   "c9_n_greedy": 704,
-  "c9_n_sampled": 7040
+  "c9_n_sampled": 7040,
+  "provisional": "the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then"
+ },
+ "training_only_opponents": {
+  "kick": {
+   "in_measured_cells": false,
+   "name": "baseline-kick-v1",
+   "never_h7": true,
+   "source_sha256": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
+   "stratum": "train-only"
+  }
  }
 }

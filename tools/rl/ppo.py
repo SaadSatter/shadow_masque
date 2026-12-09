@@ -162,7 +162,7 @@ def actor_dict(params, macros=None) -> dict:
 
 def export_json(params, path, macros=None) -> str:
     """Write the actor as plain JSON lists; return the file's SHA-256."""
-    text = json.dumps(actor_dict(params, macros), sort_keys=True, separators=(",", ":"))
+    text = json.dumps(actor_dict(params) if macros is None else actor_dict(params, macros), sort_keys=True, separators=(",", ":"))
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     Path(path).write_text(text)
     return hashlib.sha256(text.encode()).hexdigest()
