@@ -609,3 +609,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-09 — RC4-THROW-fix2 (fix/RC4-THROW-c2 @ 98274fd): lazy lobby reset in join(); clean shards 4311/71/49/0. RC4-THROW-fix2-qa dispatched (cycle 2).
 - 2026-12-09 — RC4-THROW-fix2-qa (d99855d) ACCEPT, 4315/71/49/0. Gate 3 PASS (gates) for RC4-DK and RC4-THROW; final approval pending art, integration QA, Saad playtest. RC4-INT (tech-lead) dispatched onto experiment/scroll 1d2583d.
 - 2026-12-09 — RC4-INT (int/RC4-on-scroll @ 56f6712, work 81305ad): merges mechanical, VERSUS_REPIN 888172a; 1 failed/4369/71/49 — guard-hearts text test trips on eval harness self._hearts (name collision). RC4-INT-eval-fix (evaluation-specialist) dispatched.
+- 2026-12-09 — RC4-INT-eval-fix (gate/RC4-INT-eval-fix @ 14fd665): 2-line rename; 4370/71/49/0 clean. RC4-INT-qa dispatched.
