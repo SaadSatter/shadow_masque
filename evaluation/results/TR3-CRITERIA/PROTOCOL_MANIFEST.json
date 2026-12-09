@@ -24,14 +24,14 @@
   "evaluation": {
    "evaluation/__init__.py": "8cc010eb647fea2b430f9d00ffc9e217b201b2f224ea8e68c12d02d7f36a2ebc",
    "evaluation/analysis.py": "8473c845e2c79df6ac08c6f9f8634ae099b56950e09a6a1ad151c90cc351d003",
-   "evaluation/controllers.py": "eb97956cb5fbdb4a557817b39086ed334dd4a49800a7a9cf8acf8048eeeb0bce",
+   "evaluation/controllers.py": "3eb818e2228784b21ecfca85a0e353a9dbbb5d766739555c9c4861a2bbc48ba3",
    "evaluation/e1_reporting.py": "8a5603ed1d79d6d6223722252d912903cb86df1e8a2ec2eb9226c8070f5eaabe",
    "evaluation/e1_variants.py": "640e4ca5a953bb22942ad5ea02ca09f1d35cbc4d38646d04392d1e6b2f79db75",
    "evaluation/greedy_vs_sampled.py": "4b68d76bf8317e05696bef9a9990c6270881cc34d478bd6a863c1297188e282c",
    "evaluation/h7_decision.py": "a02144ae433abdf494429ac8b606304bd387282e7460cc35e4e46fdd497d52b1",
    "evaluation/manifest.py": "56a8482ec0343af9e3cdbe48546eb5a4d009c0f72ddb6c0dbcc2053ecdae8248",
    "evaluation/monitors.py": "0bc59f9799626942510f301a05de527aed1c2448247fe03c0789895a90c9806e",
-   "evaluation/pt6_eval.py": "97124ab1884950ec51ffa90fa11b26d4b615d69c5b7590b03a96703b15d2d394",
+   "evaluation/pt6_eval.py": "7787f74b7e8df1185c1370ca3458fda728780d98ba3f011d1148ccf37aae73dc",
    "evaluation/pt7_p1_eval.py": "308873ed1cab7efc68ca3df88e780a8ec743d08b2f684d18be7119a214e196f1",
    "evaluation/pt7_p1_loops.py": "51307dcc4649fe2b6b49c4a00e167470893cdeac7bd14a69a9568e76c9d790b8",
    "evaluation/pt7_p1_probe.py": "fc0c0247ecd0ba4f319c778a01dfa28bfdafaa1d9cab424b8ef9eb98a04c51b4",
@@ -41,7 +41,7 @@
    "evaluation/t19_compare.py": "37eb695aa54178d5b5b0e7d12da7741299ab02baa6b29013cbffbf366710767c",
    "evaluation/t24_compare.py": "585956b5378b9779bf850e5efcf76ddbc7ae12e8b6742d46b2e4ff9805ee31b8",
    "evaluation/tr2_eval.py": "071ffc4bfaebc08127ec656cdab13b7c17a063f996c01217b4efb61ef05de7f9",
-   "evaluation/tr3_criteria.py": "47ce9f9f5126542403777c8f86d2fb2061fdb3ade1fbfc1fa36ee41a1b9b9fdd",
+   "evaluation/tr3_criteria.py": "a1ae41015e239ccb0eae22395a03ab92dcd4402cbad65fa7fb80cde878f149af",
    "evaluation/tr3_thresholds.py": "db63d72ad3a8c9348b93207b5cf0f4fc0b4a07348ec00f51e15c1e16a7e25492"
   },
   "pop": {
@@ -75,12 +75,14 @@
    "tools/rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
    "tools/rl/completion.py": "1d2bfaf46c7abec7a48e9bfeb1ca1c2f789703db1ad599d00929fba9279a1307",
    "tools/rl/diagnostics.py": "435af3006c323b72737f1c33ea80e6e852475532cb0881c38b304e2061e59c9f",
-   "tools/rl/env.py": "5c463c43649bdbe9ffda3716b8eca56a9ca373b69c4431c046559e3603c27cb2",
+   "tools/rl/env.py": "b2114e22b57095fdb20d756e11d49281e0c611f86af662e09c5e5615929aee49",
    "tools/rl/m5_measure.py": "80b29c9a3ad387741de7786271616b0586b8fdfb0595447f5ff5ed64d1c5e2b7",
    "tools/rl/ppo.py": "b014d4f543f1a6e1e1b8de2490e4de8521c0d76e9b27596286d3e715a14365c1",
    "tools/rl/provenance.py": "392d32bc3532170f2d02ecd960a661e94f5193bb7f8a53cdc5fdef7b776fd15f",
    "tools/rl/replay.py": "fe51dbebbe834ccaf671d1cedfd7b4cdcd507c207ec7301638cf0635349b12f8",
-   "tools/rl/train.py": "dd962674ca1940d1837b103c178905487619d614994879e30cf5f5c420d98775"
+   "tools/rl/snapshot_gate.py": "275836b9795ebe20dba5af7e77d16aefcc73e63b6deb5621aa1c7ebc6d47083d",
+   "tools/rl/train.py": "14a26c1570c317dc3fd685ab62314cd8c82768b67f30f51f74e675227e146aae",
+   "tools/rl/train_tr3.py": "25023fb35b1f9fd1918f27dd70ae7a04e9ac965acb070364cd2590e03f9b355f"
   }
  },
  "control": {
