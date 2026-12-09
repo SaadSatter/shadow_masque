@@ -77,7 +77,7 @@ class Ep(VersusEpisode):
     """Pre-armed duel at chosen starts and hearts (both rivals draw first)."""
 
     def __init__(self, starts, hearts):
-        self._hearts = hearts
+        self._start_hp = hearts
         super().__init__(arena.situation("A"), dict(arena.STARTS, **starts), 0)
 
     def reset(self, seed):
@@ -87,7 +87,7 @@ class Ep(VersusEpisode):
         for _ in range(V.DRAW_FRAMES + 1):
             self.tick()
         for s in ("A", "B"):
-            self._duel.rivals[s].kid.hp = self._hearts[s]
+            self._duel.rivals[s].kid.hp = self._start_hp[s]
 
 
 def run(rel, thrower, target, geom, seat, hp_target, seed, cap=900):
