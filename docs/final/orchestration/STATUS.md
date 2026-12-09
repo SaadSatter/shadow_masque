@@ -551,3 +551,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — #284. PR #79 merged 25f7f06 (merge commit; VERSUS_REPIN 5b7b54b verified). Killed abandoned wait loop pid 26018; only servers on reserved ports and IDE processes remain. Dispatching TR3-D6 (ml-agent) and DOCS-PT9 (tech-lead).
 
 - 2026-12-08 — DOCS-PT9 (task/DOCS-PT9 @ 00312f8): 4260/71/49/0. Orchestrator: pending-note test contradicts approved rules → #264.6 change; revert OQ-5 in-row edit (Saad's voice). DOCS-PT9-r2 dispatched; then QA.
+
+- 2026-12-08 — #285 recorded; DOCS-PT9-r2 in progress, then DOCS-PT9 QA and PR.
