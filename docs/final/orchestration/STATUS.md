@@ -591,3 +591,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — FREEZE-TR3-qa2 (gate/FREEZE-TR3-qa2 @ d6b1318) ACCEPT, 4358/71/49/0. Awaiting TR3-REFREEZE.
 
 - 2026-12-08 23:35 — TR3-REFREEZE (gate/TR3-REFREEZE @ aa745eb) ACCEPT: control identical (7,744 games), manifest SHA c79332a35d4154ea379e9955366f842596886797a500a7b174b17b0dccf412ec (old 12478b09… in history); orchestrator verified 72/72 pinned files. Full suite on aa745eb, clean tree: 4358 passed, 71 skipped, 49 xfailed, 0 failed. Gate 3: launch-ready; awaiting Saad's explicit approval of aa745eb. No training run.
+
+- 2026-12-09 — #290. PR #80 merged → experiment/scroll 1d2583d. TR-3 launch held: #289 conditions unmet (RC4-THROW blocked on Saad's THROW_RELEASE choice; RC4-DK awaiting Saad's 3 numbers, 4 test edits, art). aa745eb will need rebuilding on the final engine (TR-2 control re-measured, criteria re-frozen) once RC4 changes are accepted.
