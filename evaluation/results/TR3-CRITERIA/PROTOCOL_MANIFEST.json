@@ -52,7 +52,7 @@
    "evaluation/tr3_act_phases.py": "955150132f1963c21435b7f2502f3c009839e78d94037b3c98886348a2d3230d",
    "evaluation/tr3_act_subst.py": "38df25382dd1364da763c57cff6c63ef6285a8215955c787a69825a46e76f38a",
    "evaluation/tr3_act_summarise.py": "20a47e23c6f1c3bf1feea67a3be9a524a4f8fc71bf3097afc4bdfe127560cb8d",
-   "evaluation/tr3_criteria.py": "d8111d8f937cd75bc979e685ad610a980fa0f9eb6ad4f625c10de90a87b2a4e6",
+   "evaluation/tr3_criteria.py": "c5c2e0bfe090f84a6353bbd04d93ff7067710f9d1dc9ec2430fd62dbbc7c0f07",
    "evaluation/tr3_thresholds.py": "7208b0939806db330b6132a814808435da48676dc3ca60d80727a27ab933473d"
   },
   "pop": {
@@ -93,7 +93,7 @@
    "tools/rl/replay.py": "fe51dbebbe834ccaf671d1cedfd7b4cdcd507c207ec7301638cf0635349b12f8",
    "tools/rl/snapshot_gate.py": "5128c1a42a4afef374998a770c25989cd087f4d037bd2cccb8597f266b64e334",
    "tools/rl/train.py": "bb640013141c8daf67872e3bd9cfc3d51dc22196599c969bfbe58c3863b1331a",
-   "tools/rl/train_tr3.py": "d8e8d8746a5bbc73ecd3febe9929814beba6109d352b88807862b08ed3a5d3ee"
+   "tools/rl/train_tr3.py": "8a42e3aa5b5938851d0d324e5e2cc3173b4ac43cb0f424687f18316760b0f5fa"
   }
  },
  "control": {

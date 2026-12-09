@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import sys
 from dataclasses import dataclass
+from pathlib import Path
 
 from tools.rl import train
 
@@ -40,6 +41,10 @@ def config_from_args(a) -> TR3Config:
 
 def main() -> None:
     a = build_parser().parse_args()
+    if Path(a.out).exists():     # decision #290: the D6 run never overwrites or reuses an output directory
+        print(f"REFUSED: --out {a.out} already exists; choose a new directory (the TR-3 run never reuses one).",
+              file=sys.stderr)
+        sys.exit(2)
     try:
         summary = train.train(config_from_args(a))
     except train.TrainingError as e:

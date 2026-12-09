@@ -244,12 +244,38 @@ def use_vocab(vocab: str) -> None:
 _PROBE_TR2 = T._Probe
 
 
+class ResumeRefused(RuntimeError):
+    """The output file must not be written or resumed (stale control, or rows of another identity)."""
+
+
+STALE_CONTROL = Path(__file__).resolve().parent / "results" / "TR3-CRITERIA" / "tr2_control.jsonl"
+
+
+def _guard_out(out, sha, label) -> list[dict]:
+    """Refuse before any write: the stale TR-2 control path, and any existing row whose engine, weights SHA-256 or
+    policy label differs from this run (a resume would silently skip those games). Returns the existing rows."""
+    out = Path(out)
+    if out.resolve() == STALE_CONTROL:
+        raise ResumeRefused("tr2_control.jsonl is the STALE control (engine 25f7f06); write the RC4 control to a new file")
+    if not out.exists():
+        return []
+    rows = [json.loads(l) for l in out.read_text().splitlines() if l.strip()]
+    want = (FINAL_ENGINE, str(sha).lower(), label)
+    for i, r in enumerate(rows, 1):
+        have = (r.get("engine"), str(r.get("weights_sha256", "")).lower(), r.get("policy_label"))
+        if have != want:
+            raise ResumeRefused(f"{out} row {i} has engine/weights/label {have}, this run is {want}; "
+                                "write to a new file instead of resuming it")
+    return rows
+
+
 def run(weights, sha, label, out, keys, budget_s=None, vocab="tr2", max_games=None) -> int:
+    out = Path(out)
+    _guard_out(out, sha, label)
     net, sha = load_checkpoint(weights, sha, vocab)
     use_vocab(vocab)
     for k in keys:
         T.OPPONENTS[k] = factory(k)
-    out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     seen = {json.loads(l)["gid"] for l in out.read_text().splitlines() if l.strip()} if out.exists() else set()
     t0 = time.perf_counter()
@@ -334,14 +360,15 @@ def main(argv=None) -> int:
     if ns.cmd == "plan":
         print(json.dumps(PROTOCOL, indent=1, sort_keys=True), protocol_sha(), len(games()), sep="\n")
         return 0
-    if ns.cmd == "run":
-        return run(ns.weights, ns.sha, ns.label, ns.out, ns.opps.split(","), ns.budget_s, ns.vocab, ns.max_games)
-    if ns.cmd == "control":
-        if Path(ns.out).resolve() == (Path(__file__).resolve().parent / "results" / "TR3-CRITERIA" / "tr2_control.jsonl"):
-            print("refused: tr2_control.jsonl is the STALE control (engine 25f7f06); write the RC4 control to a new file",
-                  file=sys.stderr)
-            return 2
-        return run(TR2_WEIGHTS, TR2_SHA, "tr2-control-rc4", ns.out, ns.opps.split(","), ns.budget_s, "tr2", ns.max_games)
+    try:
+        if ns.cmd == "run":
+            return run(ns.weights, ns.sha, ns.label, ns.out, ns.opps.split(","), ns.budget_s, ns.vocab, ns.max_games)
+        if ns.cmd == "control":
+            return run(TR2_WEIGHTS, TR2_SHA, "tr2-control-rc4", ns.out, ns.opps.split(","), ns.budget_s, "tr2",
+                       ns.max_games)
+    except ResumeRefused as e:
+        print(f"refused: {e}", file=sys.stderr)
+        return 2
     report(ns.files)
     return 0
 
