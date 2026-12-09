@@ -583,3 +583,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 
 - 2026-12-08 — FREEZE-TR3-qa (gate/FREEZE-TR3-qa @ c621b0c): F1 import-order monkeypatch clash between pt6_eval and tr3_criteria (introduced c85c081), not engine nondeterminism. Route: Bug Fix → QA → Eval re-freeze (new checksum, identical results) → launch report.
 - 2026-12-08 — #288, #289. RC4-THROW and RC4-DK (tech-lead) dispatched in parallel. TR-3 launch BLOCKED until both pass QA, Gate 2 (AI re-evaluation under revised rules) and Saad playtest; TR-3 prep tasks continue.
+- 2026-12-08 — RC4-THROW BLOCKED (task/RC4-THROW @ 8c0d253; no code): drawn strip index = frame-1, so release 4 draws index 3 (cocked back); forward swing index 4 needs THROW_RELEASE 5. #289 condition not met; options to Saad: 5 (rule), keep 4, or display re-index.
