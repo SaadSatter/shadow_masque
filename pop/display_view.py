@@ -99,7 +99,9 @@ IMPACT_TICKS = 2                    # a sword that met a body stays drawn there 
 def _death_age(duel: Duel, seat: str) -> int | None:
     """Display ticks since this rival died (frozen engine time plus the epilogue)."""
     at = duel.died_at.get(seat)
-    return None if at is None else duel.frames + duel.epilogue - at
+    if at is None or duel.epilogue == 0:        # play-time records keep their old keys (PT-1R gate)
+        return None
+    return duel.frames + duel.epilogue - at
 
 
 def display_observation(duel: Duel, seat: str) -> dict:

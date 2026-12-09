@@ -82,9 +82,10 @@ def sprite(view: dict, counts: dict[str, int]) -> Sprite | None:
     x, y = stand_point(view["row"], view["col"])
     if view["posture"] == "knocked_down" or view.get("knocked_down_frames"):
         return Sprite("death", 6, x, y, f)                       # lying on the floor
-    if view["posture"] == "dead" and view.get("death_age") is not None:
-        # RC4-THROW-r1: the fall plays frame by frame from the tick the blow lands.
-        return Sprite("death", max(0, min(DEATH_FRAMES - 1, view["death_age"])), x, y, f)
+    if view["posture"] == "dead":
+        # RC4-THROW-r1: the fall plays frame by frame from the tick the blow lands; the key
+        # appears only once the epilogue runs, so the terminal tick itself is frame 0.
+        return Sprite("death", max(0, min(DEATH_FRAMES - 1, view.get("death_age", 0))), x, y, f)
     m = view.get("motion")
     if m and m["effect"] in COMBAT_STRIPS:
         strip = COMBAT_STRIPS[m["effect"]] or f"lunge_{view.get('stance') or 'mid'}"
