@@ -31,6 +31,7 @@ LUNGE_COOLDOWN = 16              # R-V15
 ALERT_DRAW_FRAMES = 3            # draws like a rival (R-V02)
 PATROL_FRAMES = P.STEP           # R-V13: step speed
 CHASE_FRAMES = P.RUN             # implementation choice: run pace
+GUARD_HEARTS = 2                 # R-V16 (#264.3); private, never observed or in a snapshot
 
 
 @dataclass
@@ -57,6 +58,9 @@ class Guard:
     turn_due: bool = False
     _airborne: bool = field(default=False, repr=False)
     invulnerable: int = 0
+    _hearts: int = field(default=GUARD_HEARTS, repr=False)      # underscore: out of snapshot()
+    _stagger: int = field(default=0, repr=False)                # frames it does nothing after a hit
+    _displaced: bool = field(default=False, repr=False)         # pushed by a hit: walk back (#278)
 
     @classmethod
     def at_post(cls, name: str, post: tuple) -> "Guard":
@@ -82,6 +86,19 @@ class Guard:
         self.action = self.attack = None
         self.stance, self.stance_change, self.target = None, None, None
 
+    def take_hit(self, push: int, stagger: int) -> None:
+        """A standing hit (R-V16, #264.3): one heart; the last one downs it for good. Otherwise it
+        faces the attacker (a hit from behind turns it, #254.3), drops what it was doing and
+        recovers for `stagger` frames (the 12 invulnerable ones, #278)."""
+        self._hearts -= 1
+        if self._hearts <= 0:
+            self.knock_out()
+            return
+        self.action = self.attack = None
+        self.facing = -push
+        self._stagger = stagger
+        self._displaced = True
+
     def motion(self) -> dict | None:
         """The action in progress as a rival's move would report it."""
         if self.attack:
@@ -102,6 +119,9 @@ class Guard:
         self.cooldown = max(0, self.cooldown - 1)
         if self.knocked_down:
             return
+        if self._stagger:
+            self._stagger -= 1
+            return
         if self.stance_change and self.armed:                       # R-V15 reaction
             target, left = self.stance_change
             if left <= 1:
@@ -110,6 +130,8 @@ class Guard:
                 self.stance_change = (target, left - 1)
         seen = duel.guard_sees(self)
         self.target = seen
+        if seen:
+            self._displaced = False         # it fights now; walk-back is for hit pushes only (#278)
         if seen and self.armed:
             r = duel.rivals[seen]
             want = r.stance if r.armed else None
@@ -178,6 +200,21 @@ class Guard:
         at_end = (self.facing > 0 and self.col >= self.c1) or (self.facing < 0 and self.col <= self.c0)
         if self.c0 <= self.col <= self.c1 and at_end:
             self.pause, self.turn_due = PATROL_PAUSE, True
+            return
+        if self._displaced and self.c0 <= self.col <= self.c1:
+            self._displaced = False
+        if self._displaced:                                       # pushed off its post: walk back
+            want = 1 if self.col < self.c0 else -1
+            if self.facing != want:
+                self.facing = want
+                self._start("turned", P.TURN, to_facing=want)
+                return
+            nxt = (self.room, self.row, self.col + want)
+            if duel.cell_free_for_guard(self, nxt):
+                self._start("moved", PATROL_FRAMES, to=nxt)
+            else:                                                 # blocked: this cell is the post now
+                self.c0 = self.c1 = self.col
+                self._displaced = False
             return
         nxt = (self.room, self.row, self.col + self.facing)
         if duel.cell_free_for_guard(self, nxt):
