@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/RC4-THROW-r1.md@09f102a, docs/final/orchestration/tasks/RC4-THROW.md@09f102a, docs/final/orchestration/PLAYTEST-RC4-2026-12-08.md (#289, #290), reports/RC4-THROW-tech-lead.md@8c0d253
 source_branch: task/RC4-THROW-r1
-source_commit: SOURCE_SHA
+source_commit: a323cbd
 reviewed_commit: n/a
 verdict: n/a
 ---
@@ -65,6 +65,11 @@ legacy bots untouched).
 - `tests/test_pt4_throw_qa.py`: 13 tests shifted one tick later; third-tick test renamed fourth-tick.
 - `tests/test_pt4_impl_qa.py`: 2 tests, `t[2]` -> `t[3]`.
 - `tests/test_qa_T25_probes.py::test_rematch_in_a_private_room_is_one_press`: waits 3+10 ticks.
+- End-of-match tests now wait for the epilogue (11 to 13 ticks instead of 1 to 3): `tests/test_t22_server.py`,
+  `tests/test_server_match.py` (3), `tests/test_server_ws.py`, `tests/test_qa_T22_probes.py` (3),
+  `tests/test_web_bridge.py::test_outcome_and_rematch` (a time-up draw also gets the epilogue),
+  `tests/test_gate_t14_eval_boundary.py`, `tests/test_gate_t14_qa_bridge.py`,
+  `tests/test_gate_t14_qa_main_contract.py` (read the outcome after the epilogue).
 - `tests/test_t44_qa.py`, `tests/test_t44c1_qa.py`: `VERSUS_REPIN` 5b7b54b -> ddcbd86 (`pop/versus.py`
   is byte-pinned; ddcbd86 holds this branch's final versus.py).
 Nothing weakened or deleted. No digest or trace-hash test needed a change (the epilogue is outside the trace).
@@ -81,12 +86,22 @@ Nothing weakened or deleted. No digest or trace-hash test needed a change (the e
 ## Tests run
 ```
 uv run --all-extras pytest -q -p no:cacheprovider
-SUITE_LINE
+6 shards run in parallel (tests/test_*.py split by index mod 6; a single serial run took over 2 hours on this loaded machine):
+shard0 751 passed, 10 skipped, 4 xfailed
+shard1 651 passed, 2 skipped, 10 xfailed
+shard2 570 passed, 10 skipped, 2 xfailed
+shard3 817 passed, 11 skipped, 4 xfailed
+shard4 749 passed, 18 skipped, 29 xfailed
+shard5 752 passed, 20 skipped
+sum: 4290 passed, 71 skipped, 49 xfailed, 0 failed (= 4410 collected)
 ```
 (`uv run pytest -q` without extras fails at collection: numpy, websockets, pygame are needed.)
 
 ## Findings
-No new defects. Unverified concerns:
+Review fix to the WIP: it added a `death_age` key to display figures during play, which broke the
+PT-1R gate (`test_eval_pt1r_gate`: display records equal AI records). `death_age` is now emitted only
+once the epilogue runs (after the end); `render/versus_view.sprite` treats a dead figure without it as
+frame 0. No other WIP change was needed. No new defects. Unverified concerns:
 - No browser or pygame frame inspected; sync shown at engine and payload level only.
 - `Duel.impacts` grows by one entry per hit per duel (small, display only).
 - A hit on a downed body also draws the sword on the body for 2 ticks (no heart loss), by design.
@@ -99,7 +114,7 @@ No new defects. Unverified concerns:
 None from this run.
 
 ## Requested next action
-Commit to review: SOURCE_SHA on task/RC4-THROW-r1
+Commit to review: a323cbd on task/RC4-THROW-r1
 What changed: a thrown sword leaves on frame 4 (forward swing, strip index 4); after the end, 10
 display-only ticks let the throw, impact, heart loss and full death animation play, and the victory
 text and match end wait for them. Rules, trace and seat observations are untouched.
