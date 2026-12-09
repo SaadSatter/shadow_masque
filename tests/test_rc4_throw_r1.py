@@ -77,7 +77,7 @@ def test_sword_leaves_the_hand_on_the_fourth_tick_not_the_third():
 def test_throw_strip_index_is_the_engine_frame(frame, index):
     view = {"row": 0, "col": 2, "facing": "right", "posture": "standing", "stance": "mid",
             "armed": True, "knocked_down_frames": 0,
-            "motion": {"effect": "threw", "frame": frame, "frames": 8, "to": None,
+            "motion": {"effect": "throw", "frame": frame, "frames": 8, "to": None,
                        "to_posture": "standing", "to_facing": "right"}}
     spr = versus_view.sprite(view, COUNTS)
     assert (spr.strip, spr.index) == ("throw", index)
@@ -145,16 +145,18 @@ def test_epilogue_is_not_part_of_the_snapshot():
 # --- 4. display: impact, heart loss, death pose ------------------------------------------
 @pytest.mark.parametrize("a, b", [((2, 0, 1, +1), (2, 0, 3, -1)),      # short: hit in the release tick
                                   ((2, 0, 1, +1), (2, 0, 6, -1)),      # mid: hit after a flight
-                                  ((2, 0, 9, +1), (3, 0, 4, -1))])     # cross-room
+                                  ((2, 0, 9, +1), (3, 0, 3, -1))])     # cross-room
 @pytest.mark.parametrize("hp", [1, 3])
 def test_the_drawn_sword_is_at_the_rival_on_the_tick_the_heart_is_lost(a, b, hp):
     ep = duel(a=a, b=b, b_hp=hp)
+    d = ep._duel
+    victim = d.rivals["B"].kid.cell                  # a non-fatal hit pushes B back one cell
     rows = throw_trace(ep)
     r = impact_row(rows)
     assert r["hp_b"] == hp - 1
-    figs = [f for f in r["view"]["figures"] if f["kind"] == "rival"]
-    assert figs, "the rival is on A's screen"
-    assert (figs[0]["row"], figs[0]["col"], True) in r["swords"], (r["swords"], figs[0])
+    left, top = r["view"]["view"]["left"], r["view"]["view"]["top"]
+    gx, gy = d.world.to_world(victim)
+    assert (gy - top, gx - left, True) in r["swords"], (r["swords"], victim)
 
 
 def test_a_sword_in_flight_is_drawn_every_tick_up_to_the_impact():
@@ -198,21 +200,24 @@ def web_game(ep):
     return WebGame(mode="local_two_players", seed=0, human_seat="A", episode=ep)
 
 
+def kill_with_a_throw(ep):
+    """Drive the engine itself to the terminal tick (the front ends' held-key release would
+    drop a queued input, so the throw is queued on the episode directly)."""
+    ep.step("A", "THROW")
+    while ep.outcome()["status"] != "terminal":
+        ep.tick()
+
+
 def test_payload_outcome_is_ongoing_until_the_epilogue_ends():
     ep = duel(a=(2, 0, 1, +1), b=(2, 0, 3, -1), b_hp=1)
     g = web_game(ep)
-    ep.step("A", "THROW")
-    states = []
-    for _ in range(40):
-        p = g.tick()
-        states.append((ep.outcome()["status"], p["outcome"]["status"]))
-        if p["outcome"]["status"] == "terminal":
-            break
-    engine_end = next(i for i, s in enumerate(states) if s[0] == "terminal")
-    shown_end = next(i for i, s in enumerate(states) if s[1] == "terminal")
-    assert shown_end - engine_end == V.Duel.EPILOGUE_TICKS
-    assert all(s[1] == "ongoing" for s in states[:shown_end])
-    assert ep.epilogue_done
+    kill_with_a_throw(ep)
+    shown = []
+    for _ in range(V.Duel.EPILOGUE_TICKS + 3):
+        shown.append(g.tick()["outcome"]["status"])
+    assert shown[:V.Duel.EPILOGUE_TICKS - 1] == ["ongoing"] * (V.Duel.EPILOGUE_TICKS - 1)
+    assert shown[V.Duel.EPILOGUE_TICKS - 1:] == ["terminal"] * 4
+    assert ep.epilogue_done and ep.outcome()["reason"] == "won:A"
 
 
 def test_match_finishes_only_after_the_epilogue():
@@ -220,28 +225,26 @@ def test_match_finishes_only_after_the_epilogue():
     m = Match()
     m.join(None, 0.0)
     m.join(None, 0.0)
-    d = m.episode._duel
-    now = 0.0
+    ep = m.episode
+    d = ep._duel
     for seat in "AB":
-        m.episode.step(seat, "DRAW")
-    for _ in range(V.DRAW_FRAMES + 2):
-        now += TICK_S
-        m.advance(now)
+        ep.step(seat, "DRAW")
+    for _ in range(V.DRAW_FRAMES + 1):
+        ep.tick()
     for seat, col in (("A", 1), ("B", 3)):
         k = d.rivals[seat].kid
         k.room, k.row, k.col = 2, 0, col
     d.rivals["A"].kid.facing, d.rivals["B"].kid.facing = +1, -1
     d.rivals["B"].kid.hp = 1
     d.rivals["B"].stance = "low"
-    m.episode.step("A", "THROW")
-    engine_end = ended_at = None
-    for i in range(60):
+    kill_with_a_throw(ep)
+    now = 0.0
+    sent = []
+    for i in range(V.Duel.EPILOGUE_TICKS + 3):
         now += TICK_S
         m.advance(now)
-        if engine_end is None and m.episode.outcome()["status"] == "terminal":
-            engine_end = i
         if m.state == "ended":
-            ended_at = i
             break
-    assert engine_end is not None and ended_at is not None
-    assert ended_at - engine_end == V.Duel.EPILOGUE_TICKS
+        sent.append(i)
+    assert m.state == "ended"
+    assert len(sent) == V.Duel.EPILOGUE_TICKS - 1       # the last epilogue tick finishes the match

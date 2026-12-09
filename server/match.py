@@ -309,7 +309,17 @@ class Match:
 
     def _tick(self) -> None:
         if self.episode.outcome()["status"] == "terminal":
-            self._finish()
+            # RC4-THROW-r1: the end is shown only after the epilogue (display frames; the rules
+            # stay frozen). The last state message carries the terminal outcome.
+            if self.episode.epilogue_done:
+                self._finish()
+                return
+            payload = self.game.tick()
+            for seat in self.human_seats:
+                if self.connected.get(seat):
+                    self._outbox[seat].append(self._state_message(seat, payload))
+            if self.episode.epilogue_done:
+                self._finish()
             return
         if self.rival:                    # one human seat: the bridge reads both sets itself
             keys = {name: True for seat in self.human_seats for name in self.held[seat]}
@@ -325,12 +335,9 @@ class Match:
         self._releases.append(list(self.game.released))   # replay needs them: a release changes the engine
         self._tele(lambda r: r.after_tick(accepted, self._now))
         self._note_fallbacks()
-        ended = self.episode.outcome()["status"] == "terminal"
         for seat in self.human_seats:
             if self.connected.get(seat):
                 self._outbox[seat].append(self._state_message(seat, payload))
-        if ended:
-            self._finish()
 
     def _fallback_counts(self) -> tuple[int, int, int]:
         rival = self.game.rival if self.rival else None
