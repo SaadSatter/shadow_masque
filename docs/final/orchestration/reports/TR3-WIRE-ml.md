@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/TR3-WIRE.md@32403cf (main); DECISIONS-2026-11-28.md rows 286, 287, 289-292 and DECISION-292-TR3-2026-12-09.md@32403cf; reports TR3-ACT-ml@b50bf5f, TR3-ACT-r1-ml@371df95, TR3-ACT-eval@e43afa6, TR3-ACT-fix-qa@acb9bd5, TR3-D6, TR3-D6-r2, TR3-RUNSPEC, TR3-CRITERIA, TR3-REFREEZE (all read from the merged tree)
 source_branch: ml/TR3-WIRE
-source_commit: see section "Commits" (code and tests commit; the report commits come after it)
+source_commit: fc260b5 (merge, code, tests, manifest; the report commit is after it)
 reviewed_commit: n/a
 verdict: n/a
 ---
@@ -28,7 +28,7 @@ Branch `ml/TR3-WIRE` = `origin/gate/TR3-ACT-fix-qa` (acb9bd5) + merge of `origin
 6. **Re-pins and manifest** (section 6).
 
 ## 2. Paths
-Changed: `tools/rl/env.py`, `train.py`, `ppo.py`, `diagnostics.py`, `snapshot_gate.py`, `train_tr3.py`; `agents/rl/tr3.py` (KickMeter fields only); `evaluation/tr3_criteria.py`, `evaluation/tr3_thresholds.py`; `evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json` and `.sha256`; tests `tests/test_TR3_WIRE.py` (new, 31 tests), `tests/test_lurk_spk1_bot.py`, `tests/test_TR3_ACT_vocab.py`, `tests/test_TR3_ACT_r1.py`, `tests/test_pt7_p2_guard_hearts.py`; this report.
+Changed: `tools/rl/env.py`, `train.py`, `ppo.py`, `diagnostics.py`, `snapshot_gate.py`, `train_tr3.py`; `agents/rl/tr3.py` (KickMeter fields only); `evaluation/tr3_criteria.py`, `evaluation/tr3_thresholds.py`; `evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json` and `.sha256`; tests `tests/test_TR3_WIRE.py` (new, 32 tests), `tests/test_lurk_spk1_bot.py`, `tests/test_TR3_ACT_vocab.py`, `tests/test_TR3_ACT_r1.py`, `tests/test_pt7_p2_guard_hearts.py`; this report.
 
 ## 3. Acceptance criteria to evidence
 | # | Criterion | Met? | Evidence |
@@ -39,10 +39,10 @@ Changed: `tools/rl/env.py`, `train.py`, `ppo.py`, `diagnostics.py`, `snapshot_ga
 | 4 | TR-2 control re-run command on RC4, small smoke only | Yes | `test_the_control_command_refuses_the_stale_file_and_plays_a_smoke`, `test_the_engine_in_the_protocol_is_...` |
 | 5 | D6 command: new mix, 263-64-64-11, new output dir | Yes | section 5; `test_the_d6_command_in_the_report_parses_...` parses this report's command |
 | 6 | Re-pin hashes (each listed), regenerate manifest | Yes | section 6 |
-| 7 | Full suite on the clean committed tree | see section 4 | |
+| 7 | Full suite on the clean committed tree | Yes | section 9: 4578 passed, 0 failed |
 
 ## 4. Tests run
-Targeted, on the final code: `tests/test_TR3_WIRE.py`: 31 passed (plus the D6-command test, which needs this report and passes once it is committed). Full suite: see the line copied in section 9 (run once, on the clean committed tree).
+`tests/test_TR3_WIRE.py`: 32 tests (31 plus the D6-command test that parses section 5 of this report); all pass in the full run. Full suite: section 9.
 
 ## 5. D6 command (nothing run; for Saad's approval)
 Differences from the sealed TR3-D6 command: `--vocab tr3` (263 features, 11 macros), the six-kind mix of #292.2, output directory `tools/rl/logs/tr3-run-1` (does not exist, never used, not `scroll-run-3`/`4`; the test checks it is absent). Everything else (seed 0, 5100 s, 2 workers, the redistribution flag, broad eval every 25 updates with 1 seed) is the TR3-D6 command's. Hyperparameters, reward shaping, architecture (hidden 64-64, so sizes 263-64-64-11), snapshot schedule (every 5, pool 6) and the integrity gate are the existing defaults.
@@ -82,10 +82,18 @@ Manifest: `evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json`, new file sha
 - `tr3_criteria.use_vocab` swaps module attributes of `tr2_eval`; it is process-global (the TR-3 run restores `tr2` only if called, tests do).
 
 ## 9. Full suite
-(filled in below from the real run)
+One run on the clean committed tree fc260b5 (code and tests; `git status` empty before and after), no shards:
+```
+uv run --frozen --all-extras pytest -q -rfs
+4578 passed, 71 skipped, 49 xfailed, 11 warnings in 685.24s (0:11:25)
+```
+An earlier full run on c8bcc19 had 1 failure, `tests/test_gate_w3_eval_T07_probes.py::test_trainer_exports_the_last_weights_once_and_never_selects_by_score` (it requires exactly one `export_json(` in `train.py`; my TR-2/TR-3 conditional had two). Fixed in fc260b5 by one call with `None` for TR-2, then the whole suite was re-run as above. The 71 skips are existing ones (e.g. `PIL` missing).
 
 ## 10. Requested next action
 QA Gate 1 on `ml/TR3-WIRE` (read `tools/rl/env.py`, `train.py`, `snapshot_gate.py`, `tests/test_TR3_WIRE.py`; check the TR-2 golden and the hidden-information claim for the new encoder inputs); Evaluation Specialist Gate 2 (vocabulary, kicker in the pool, KickMeter fields, the control run); then Saad's approval of the exact command in section 5 against the final frozen SHA.
+
+## Commits
+Merge and wiring 729a646; export fix, re-pins and manifest c8bcc19 and fc260b5; report after fc260b5. Frozen code SHA to approve against: the final head of `ml/TR3-WIRE` (the report commit changes only docs).
 
 ## 11. Student decision required
 Saad: whether the kicker should be a twelfth measured cell (finding 1), and approval of the section 5 command and frozen commit (not answered here).
