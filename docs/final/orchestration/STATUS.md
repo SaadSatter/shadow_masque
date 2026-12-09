@@ -582,3 +582,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — freeze/TR3 @ 4912570 (70c991a + c85c081): manifest SHA unchanged; exactly the 3 expected file differences. TR3-LAUNCH-eval (gate/TR3-LAUNCH-eval @ cd19aad) ACCEPT WITH NOTES. Full suite on freeze: 1 failed test_eval_pt6_eval determinism test (passes alone ×2). Launch blocked pending FREEZE-TR3-qa.
 
 - 2026-12-08 — FREEZE-TR3-qa (gate/FREEZE-TR3-qa @ c621b0c): F1 import-order monkeypatch clash between pt6_eval and tr3_criteria (introduced c85c081), not engine nondeterminism. Route: Bug Fix → QA → Eval re-freeze (new checksum, identical results) → launch report.
+- 2026-12-08 — #288, #289. RC4-THROW and RC4-DK (tech-lead) dispatched in parallel. TR-3 launch BLOCKED until both pass QA, Gate 2 (AI re-evaluation under revised rules) and Saad playtest; TR-3 prep tasks continue.
