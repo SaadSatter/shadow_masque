@@ -38,3 +38,4 @@ disguise-breaking sword pickup.
 
 | # | Mode | What Saad reported (his words) | Triage |
 | --- | --- | --- | --- |
+| 1 | not stated (online, RC4 25f7f06) | "There seems to be a slight lag, as in, if the last move to kill the rival is a sword throw, the animation stops at winding the sword" | Untriaged. To check: does the duel end (final state frozen) on the hit tick before the throw/flight frames are drawn, or is it client lag? Display-only or engine timing? |
