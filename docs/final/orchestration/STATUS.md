@@ -611,3 +611,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-09 — RC4-INT (int/RC4-on-scroll @ 56f6712, work 81305ad): merges mechanical, VERSUS_REPIN 888172a; 1 failed/4369/71/49 — guard-hearts text test trips on eval harness self._hearts (name collision). RC4-INT-eval-fix (evaluation-specialist) dispatched.
 - 2026-12-09 — RC4-INT-eval-fix (gate/RC4-INT-eval-fix @ 14fd665): 2-line rename; 4370/71/49/0 clean. RC4-INT-qa dispatched.
 - 2026-12-09 — RC4-INT-qa (d312a56) ACCEPT; Gate 3 PASS (gates). RC5 playtest ../sm-play-rc5 @ d312a56, servers 8481 HvH / 8482 TR-2 / 8483 spk4 (PLAYTEST-RC5-2026-12-09.md). Awaiting Saad playtest, art, and answers on CQ-1 THROW/KICK macros, kicking opponent, standing-kick reach.
+- 2026-12-09 — #291: THROW+KICK macros for TR-3, kicking opponent. TR3-ACT (ml-agent) and TR3-KICKBOT (tech-lead) dispatched from d312a56. TR-3 freeze aa745eb to be rebuilt after. RC5 playtest open.
