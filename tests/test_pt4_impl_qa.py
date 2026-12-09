@@ -47,7 +47,7 @@ def void_duel(links_patch, a, b=(1, 2, 2, +1)):
 def test_a_throw_from_the_last_column_into_the_void_drops_at_the_feet():
     ep = void_duel({2: (1, 0, 0, 6)}, a=(2, 0, 9, +1))
     t = flight(ep, n=6)
-    assert t[2] == ((2, 0, 9), [], [(2, 0, 9)])
+    assert t[3] == ((2, 0, 9), [], [(2, 0, 9)])  # RC4-THROW-r1: release on tick 4 (was t[2])
 
 
 def test_a_flight_that_runs_into_the_void_rests_on_the_last_open_cell():
@@ -60,7 +60,7 @@ def test_a_flight_that_runs_into_the_void_rests_on_the_last_open_cell():
 def test_seat_b_crosses_leftwards_from_the_first_column_of_a_room():
     ep = duel(a=(1, 2, 2, +1), b=(2, 0, 0, -1))
     t = flight(ep, seat="B")
-    assert t[2] == ((2, 0, 0), [(1, 0, 7)], [])
+    assert t[3] == ((2, 0, 0), [(1, 0, 7)], [])  # RC4-THROW-r1: release on tick 4 (was t[2])
 
 
 def test_seat_b_throw_hits_seat_a_in_the_previous_room():

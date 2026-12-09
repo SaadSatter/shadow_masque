@@ -345,7 +345,10 @@ def versus_main(args, rival=None) -> int:
             ep.step(seat, act)
         if rival is not None:
             modes.step_ai_seat(ep, rival)              # its own observation and legal list only
-        ep.tick()
+        if ep.outcome()["status"] == "terminal":
+            ep.epilogue_tick()                 # RC4-THROW-r1: display frames only; rules stay frozen
+        else:
+            ep.tick()
         if rec is not None:
             record_tick(rec, ep, logged_before)
 
@@ -391,7 +394,7 @@ def versus_main(args, rival=None) -> int:
                     "  DISGUISED" if obs["me"]["disguised"] else "")
             window.blit(font.render(label, True, (200, 200, 200)), (x + 6, panel_h + 2))
         out = ep.outcome()
-        if out["status"] == "terminal":
+        if out["status"] == "terminal" and ep.epilogue_done:   # after the death animation
             vs = f" vs {rival.mode_label}" if rival is not None else ""
             msg = font.render(f"{out['reason']}{vs}   R to restart, Esc to quit", True, (240, 220, 120))
             window.blit(msg, (panel_w - msg.get_width() // 2, panel_h + 2))

@@ -271,9 +271,9 @@ def ended(**kw):
     m, a, b = two(episode=ep, **kw)
     now = run(m, 0.0, 3)
     ep._duel.terminal = "won:A"
-    m.advance(now + T)
+    now = run(m, now, 11)           # RC4-THROW-r1 (#289): the match ends after the 10-tick epilogue
     assert m.state == "ended"
-    return m, a, b, now + T
+    return m, a, b, now
 
 
 def test_rematch_is_ignored_while_the_duel_is_running():
@@ -316,8 +316,8 @@ def test_rematch_status_is_the_same_whatever_the_hidden_state():
         m, _, _ = two(episode=ep)
         now = run(m, 0.0, 3)
         ep._duel.terminal = "won:A"
-        m.advance(now + T)
-        m.receive("A", '{"type":"rematch"}', now + T)
+        now = run(m, now, 11)       # RC4-THROW-r1 (#289): epilogue first
+        m.receive("A", '{"type":"rematch"}', now)
         return json.dumps([x for x in m.drain("B") if x["type"] == "status"], sort_keys=True)
     assert texts(False) == texts(True)
 
@@ -339,9 +339,9 @@ def test_in_the_ai_mode_one_press_restarts():
     now = run(m, 0.0, 5)
     assert frames(m) == 5
     m.episode._duel.terminal = "won:B"
-    m.advance(now + T)
+    now = run(m, now, 11)           # RC4-THROW-r1 (#289): the match ends after the 10-tick epilogue
     assert m.state == "ended"
-    m.receive("A", '{"type":"rematch"}', now + T)
+    m.receive("A", '{"type":"rematch"}', now)
     assert m.state == "playing" and frames(m) == 0 and m.episode.seed == 2
 
 

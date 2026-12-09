@@ -64,6 +64,8 @@ def test_ai_mode_outcome_keeps_the_raw_reason_by_decision_25():
     from pop.versus import arena_episode
     ep = arena_episode(0)
     ep._duel.terminal = "won:B"
+    while not ep.epilogue_done:     # RC4-THROW-r1 (#289): the end is reported after the epilogue (was at once)
+        ep.epilogue_tick()
     g = WebGame(seed=0, episode=ep)
     o = g._outcome("A")
     assert o["reason"] == "won:B" and o["result"] == "lost"

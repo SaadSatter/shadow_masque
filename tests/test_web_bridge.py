@@ -232,7 +232,7 @@ def test_placeholder_rivals_are_labelled():
 def test_outcome_and_rematch():
     g = bridge.WebGame(mode="human_vs_ai", seed=0, art=bridge.load_art(),
                        episode=arena_episode(0, time_limit_frames=3))
-    for _ in range(3):
+    for _ in range(3 + 10):         # RC4-THROW-r1 (#289): the end shows after the 10-tick epilogue
         p = g.tick()
     assert p["outcome"] == {"status": "terminal", "reason": "draw:time_up", "result": "draw"}
     g.rematch()

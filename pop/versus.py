@@ -69,7 +69,9 @@ STANCE_FRAMES = 2                     # R-V03
 LUNGE_WINDUP, LUNGE_ACTIVE, LUNGE_RECOVERY = 2, 2, 4          # R-V04
 INVULNERABLE_FRAMES = 12              # R-V06
 THROW_SPEED = 2                       # R-V08, cells per frame
-THROW_FRAMES, THROW_RELEASE = 8, 3    # implementation choice: the blade leaves on frame 3
+# RC4-THROW-r1 (Saad #289, #290.4): the blade leaves on frame 4, drawn at strip index 4, the
+# forward swing (assets/generated/rival/throw.png; render/versus_view.py draws index = frame).
+THROW_FRAMES, THROW_RELEASE = 8, 4
 THROW_RECOVERY = THROW_FRAMES - THROW_RELEASE
 PICKUP_FRAMES = 6                     # R-V09
 KICK_FRAMES = 4                       # implementation choice: active on its last 2 frames (R-V10)
@@ -506,6 +508,25 @@ class Duel:
         self.rigs: dict[Cell, dict[str, str]] = {}
         self.traps_left: dict[str, int] = {seat: TRAPS_PER_RIVAL for seat in SEATS}
         self.sprung: set[Cell] = set()
+        # RC4-THROW-r1, DISPLAY ONLY (R-V-RC4-EP): none of this is in snapshot() or observe().
+        self.epilogue = 0                       # post-terminal display ticks played
+        self.impacts: list[dict] = []           # {"cell", "frame"}: where a thrown sword met a body
+        self.died_at: dict[str, int] = {}       # seat -> frame its rival died
+
+    # Display ticks after `terminal`: the thrower finishes the throw (<= THROW_RECOVERY),
+    # the loser plays the whole death strip (7 frames) and holds one more tick.
+    EPILOGUE_TICKS = 10
+
+    def epilogue_tick(self) -> None:
+        """One display-only frame after `terminal`. It advances a counter and nothing else:
+        no rule runs, `frames`, hearts, `terminal`, the snapshot and every observation stay
+        as they were. The display reads the counter (pop/display_view.py)."""
+        if self.terminal is not None and self.epilogue < self.EPILOGUE_TICKS:
+            self.epilogue += 1
+
+    @property
+    def epilogue_done(self) -> bool:
+        return self.terminal is not None and self.epilogue >= self.EPILOGUE_TICKS
 
     # --- queries ------------------------------------------------------
     def standing_at(self, cell: Cell, other_than: str) -> bool:
@@ -1097,6 +1118,7 @@ class Duel:
             if seat == sword["owner"] or not r.alive or r.kid.cell != sword["cell"]:
                 continue
             # R-V12 (PT-7 p1, #248, #259): a downed body is protected, the sword is harmless.
+            self.impacts.append({"cell": sword["cell"], "frame": self.frames})
             if not r.knocked_down and not (
                     r.armed and r.stance == sword["height"] and r.kid.facing == -sword["dir"]):
                 self._hit(r, sword["dir"], "died:thrown_sword")
@@ -1105,6 +1127,7 @@ class Duel:
             return True
         g = self.guard_at(sword["cell"])
         if g is not None:
+            self.impacts.append({"cell": sword["cell"], "frame": self.frames})
             if not g.knocked_down and not (
                     g.armed and g.stance == sword["height"] and g.facing == -sword["dir"]):
                 self._hit_guard(g, sword["dir"])
@@ -1269,6 +1292,8 @@ class Duel:
 
     def _check_end(self) -> None:
         dead = [seat for seat, r in self.rivals.items() if r.kid.posture == "dead"]
+        for seat in dead:
+            self.died_at.setdefault(seat, self.frames)      # display only: the death animation clock
         if len(dead) == 2:
             self.terminal = "draw:both_died"
         elif len(dead) == 1:
@@ -1464,6 +1489,15 @@ class VersusEpisode:
                 "invalid_inputs": dict(self.invalid),
                 "stale_inputs": dict(self._duel.stale),
                 "replaced_inputs": dict(self._duel.replaced)}
+
+    def epilogue_tick(self) -> None:
+        """RC4-THROW-r1: one display-only frame after the end (Duel.epilogue_tick). A runner or
+        front end calls it until `epilogue_done`; seats never do. No effect on outcome()."""
+        self._duel.epilogue_tick()
+
+    @property
+    def epilogue_done(self) -> bool:
+        return self._duel.epilogue_done
 
     def release(self, seat: str) -> None:
         """T23, decision #93: a key-driven (human) seat has no key held this tick, so
