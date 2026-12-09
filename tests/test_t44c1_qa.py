@@ -31,7 +31,8 @@ STUCK = [("tuning", "F5", "F5-c", "A", "standin"), ("tuning_ledge", "F5L", "F5La
 # PT-7-p1-impl: re-pinned f6d20e6 -> e94b5d0 (PT-7 part 1 engine change, #264.6, #266 D4). History: ... f6d20e6.
 # PT-7-pickup: re-pinned e94b5d0 -> e38c39c (pickup breaks the disguise, #277, R-V21). History: ... f6d20e6, e94b5d0.
 # INT-P2: re-pinned e38c39c -> 5b7b54b (merge of PT-7 p2 guard combat onto scroll; pop/versus.py of the merge). History: ... e94b5d0, e38c39c.
-VERSUS_REPIN = "5b7b54b"
+# RC4-DK-r1 (#290.2): re-pinned 5b7b54b -> 14e4f2a (R-V10 dive kick from the flip position). History: ... e38c39c, 5b7b54b.
+VERSUS_REPIN = "14e4f2a"
 UNTOUCHED = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
              "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
              "pop/interface.py", "pop/versus_runner.py")
