@@ -30,7 +30,7 @@ LOCKED = ("agents/baseline.py", "agents/macros.py", "agents/versus_baseline.py",
 # on top of that wiring; the TR-2 path is proved byte-identical in behaviour by tests/test_TR3_WIRE.py.
 APPROVED_WIRING = {
     "tools/rl/env.py": "31a9bb3e14c90e9f5792a44bfd69e1356bfb17c1dae2f9f741acff327b051f30",
-    "tools/rl/train.py": "3749b514eb75808ab621b33ff5b6f04ede37cb0fd40e2f218f19e24019b60bb6",
+    "tools/rl/train.py": "bb640013141c8daf67872e3bd9cfc3d51dc22196599c969bfbe58c3863b1331a",
 }
 LOCKED_UNCHANGED = tuple(r for r in LOCKED if r not in APPROVED_WIRING)
 

@@ -515,8 +515,7 @@ def train(cfg: TrainConfig) -> dict:
         raise TrainingError(f"policy or encoder error: {policy_errors} error(s) in update "
                             f"{update}; the run was stopped and no weights were exported. "
                             f"See {out / 'log.jsonl'}.")
-    sha = (ppo.export_json(params, out / "weights.json") if vocab is VOCAB_TR2
-           else ppo.export_json(params, out / "weights.json", vocab.slots))
+    sha = ppo.export_json(params, out / "weights.json", None if vocab is VOCAB_TR2 else vocab.slots)
     final = final_check(out / "weights.json", sha, cfg.final_eval_seeds, vocab) if cfg.final_eval_seeds else None
     if final and final["failed"]:
         stopped = "final_check_policy_error"             # #47: an error in the shipped path fails the check
