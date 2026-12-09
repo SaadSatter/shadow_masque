@@ -297,7 +297,11 @@ def test_dk3_no_controller_macro_or_baseline_can_emit_kick():
     """TR-2 (agents/rl via agents/macros.py) and every scripted baseline never emit KICK, so
     the AI cannot kick in any situation; humans can (above). Pins the fact, not a defect in
     itself: the balance question is whether it should."""
+    # #292.1 (Saad, 2026-12-09): exactly these two TR-3 files may name KICK, by exact path, no globs.
+    allowed = {ROOT / "agents" / "kick_bot.py", ROOT / "agents" / "rl" / "tr3.py"}
     for p in sorted((ROOT / "agents").rglob("*.py")):
+        if p in allowed:
+            continue
         assert "KICK" not in p.read_text(), p
     from agents.macros import MACROS
     assert "KICK" not in MACROS

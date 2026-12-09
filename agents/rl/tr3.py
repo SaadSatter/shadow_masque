@@ -261,14 +261,32 @@ VOCAB_TR3 = Vocab("tr3-10macro", MACRO_SLOTS_TR3, N_FEATURES_TR3, EncoderTR3, ma
                   Tr3MacroController)
 
 # ------------------------------------------------------------------ the kicking opponent (training only)
-KICK_OPPONENT_KIND = "baseline-kick-v1"          # name proposed in the TR3-KICKBOT brief; confirm on integration
-KICK_OPPONENT_FACTORY = "agents.kick_baseline.make_kick_baseline"   # a guess until TR3-KICKBOT lands
-KICK_OPPONENT_PROPOSED_SHARE = 20.0
-# Proposal for Saad (not approved): the D6 mix (20/15/20/20 scripted, 25 snapshot) with the four scripted
-# shares scaled by 55/75 and the kicker added at 20. Snapshot stays 25 so the self-play rule is unchanged.
-TR3_MIX_PROPOSAL = {"baseline-4-spk1": 15.0, "baseline-disguise-spk1": 10.0, "baseline-weapon-spk4": 15.0,
-                    "baseline-lurk-spk1": 15.0, KICK_OPPONENT_KIND: KICK_OPPONENT_PROPOSED_SHARE,
-                    "snapshot": 25.0}
+KICK_OPPONENT_KIND = "baseline-kick-v1"          # agents/kick_bot.py NAME (TR3-KICKBOT, cea972c)
+KICK_OPPONENT_FACTORY = "agents.kick_bot.make_kick_bot"
+KICK_OPPONENT_SHARE = 20.0
+KICK_OPPONENT_PROPOSED_SHARE = KICK_OPPONENT_SHARE      # name kept from the TR3-ACT report
+SNAPSHOT_SHARE = 25.0
+# #292.2 (Saad, 2026-12-09): kicker 20, snapshot 25, the four scripted shares reduced proportionally so that
+# the four sum to 55. Exact scale 55/75 of 20/15/20/20 = 14.667 / 11 / 14.667 / 14.667; integers by the
+# largest-remainder rule (floors 14/11/14/14 = 53, remainders .667/0/.667/.667, the two extra points go to the
+# first two tied remainders in listing order): 15 / 11 / 15 / 14, sum 55. (The TR3-ACT proposal rounded to
+# 15/10/15/15; disguise at 10 was 0.33 lower than the exact scale 11.) Training only; never H7.
+D6_SCRIPTED_MIX = {"baseline-4-spk1": 20, "baseline-disguise-spk1": 15, "baseline-weapon-spk4": 20,
+                   "baseline-lurk-spk1": 20}
+TR3_MIX = {"baseline-4-spk1": 15.0, "baseline-disguise-spk1": 11.0, "baseline-weapon-spk4": 15.0,
+           "baseline-lurk-spk1": 14.0, KICK_OPPONENT_KIND: KICK_OPPONENT_SHARE, "snapshot": SNAPSHOT_SHARE}
+TR3_MIX_PROPOSAL = TR3_MIX                       # old name, now the approved mix
+
+
+def mix_before_first_snapshot(mix: dict | None = None) -> dict:
+    """The pre-snapshot rule unchanged (decision #203/#284, tools/rl/train.py NO_SNAPSHOT_RULE): the snapshot
+    share is not redistributed in the config; while the pool is empty a `snapshot` draw is replaced by a draw
+    among the other kinds in proportion to their weights. This returns those proportions (percent), so the
+    early-update kicker share is 20/75 = 26.67 percent. A helper for the trainer wiring and tests only."""
+    mix = dict(TR3_MIX if mix is None else mix)
+    rest = {k: v for k, v in mix.items() if k != "snapshot"}
+    total = sum(rest.values())
+    return {k: 100.0 * v / total for k, v in rest.items()}
 
 
 class KickOpponentMissing(RuntimeError):
@@ -276,12 +294,97 @@ class KickOpponentMissing(RuntimeError):
 
 
 def resolve_kick_opponent():
-    """The kicking bot's factory, or a loud error naming the task that builds it. Never a silent stand-in.
-    A plain lazy import (no dynamic import: test_pt3_c1_qa); edit this line to the real module on integration."""
+    """The kicking bot's factory (agents.kick_bot.make_kick_bot, a MacroController). Plain lazy import (no
+    dynamic import: test_pt3_c1_qa). Never a silent stand-in."""
     try:
-        from agents.kick_baseline import make_kick_baseline
+        from agents.kick_bot import make_kick_bot
     except ImportError as e:
-        raise KickOpponentMissing(f"{KICK_OPPONENT_KIND} not available ({KICK_OPPONENT_FACTORY}): built by "
-                                  "TR3-KICKBOT (tech lead); point this import at its factory on "
-                                  "integration") from e
-    return make_kick_baseline
+        raise KickOpponentMissing(f"{KICK_OPPONENT_KIND} not available ({KICK_OPPONENT_FACTORY})") from e
+    return make_kick_bot
+
+
+# ------------------------------------------------------------------ kick metrics (evaluation only, not reward)
+KICK_DAMAGE_WINDOW = 60      # frames after a kick knockdown in which the victim's hearts lost are attributed to it
+
+
+class KickMeter:
+    """Counts, per seat, kicks started, kicks that knocked a rival down, kicks that downed a guard, disarms
+    (a drawn sword lost by a rival: by a kick, or otherwise) and hearts the victim loses within
+    KICK_DAMAGE_WINDOW frames after a kick knockdown. Kept entirely outside the reward (#292.3): the trainer's
+    reward never reads it. It reads the authoritative Duel, so it is an evaluator/logger tool, never given to
+    a seat. Call `update(duel)` once per tick (MeteredEpisode does)."""
+
+    FIELDS = ("kick_attempts", "kick_knockdowns", "kick_guard_knockdowns", "disarms_by_kick",
+              "disarms_other", "damage_after_kick")
+
+    def __init__(self) -> None:
+        self.counts = {s: dict.fromkeys(self.FIELDS, 0) for s in ("A", "B")}
+        self._prev = None
+        self._hp_last: dict = {}
+        self._watch: list[tuple[str, int, int]] = []      # (victim seat, expires at frame, hp at knockdown)
+
+    def update(self, duel) -> None:
+        cur = {}
+        for s, r in duel.rivals.items():
+            cur[s] = {"kick": bool(r.attack and r.attack.get("kind") == "kick"), "down": r.knocked_down,
+                      "sword": r.sword, "hp": r.kid.hp}
+        gcur = {n: (g.knocked_down) for n, g in duel.guards.items()}
+        if self._prev is not None:
+            p, gp = self._prev
+            for s in cur:
+                o = "B" if s == "A" else "A"
+                kicking = cur[s]["kick"] or p[s]["kick"]
+                if cur[s]["kick"] and not p[s]["kick"]:
+                    self.counts[s]["kick_attempts"] += 1
+                if kicking and cur[o]["down"] and not p[o]["down"]:
+                    self.counts[s]["kick_knockdowns"] += 1
+                    self._watch.append((o, duel.frames + KICK_DAMAGE_WINDOW, cur[o]["hp"], s))
+                if kicking and any(v and not gp.get(n) for n, v in gcur.items()):
+                    self.counts[s]["kick_guard_knockdowns"] += 1
+            keep = []
+            for victim, until, hp0, attacker in self._watch:
+                lost = max(0, self._hp_last.get(victim, hp0) - cur[victim]["hp"])
+                if lost:
+                    self.counts[attacker]["damage_after_kick"] += lost
+                if duel.frames < until and cur[victim]["hp"] > 0:
+                    keep.append((victim, until, cur[victim]["hp"], attacker))
+            self._watch = keep
+        self._hp_last = {s: cur[s]["hp"] for s in cur}
+        self._prev = (cur, gcur)
+
+    def new_episode(self) -> None:
+        """Counts accumulate over episodes; the per-tick comparison state does not."""
+        self._prev, self._hp_last, self._watch = None, {}, []
+
+    def on_drop(self, duel, victim) -> None:
+        """Called by metered_episode_factory whenever the engine knocks a rival's sword away (Duel.drop_sword:
+        the disarm contact R-V07 or a kick's 25 percent roll R-V10). Attributed to the other seat."""
+        attacker = "B" if victim.seat == "A" else "A"
+        a = duel.rivals[attacker].attack
+        field = "disarms_by_kick" if a and a.get("kind") == "kick" else "disarms_other"
+        self.counts[attacker][field] += 1
+
+    def totals(self) -> dict:
+        return {f: sum(self.counts[s][f] for s in self.counts) for f in self.FIELDS}
+
+
+def metered_episode_factory(base_factory, meter: "KickMeter"):
+    """Wrap a VersusEpisode factory so each tick feeds `meter`. Evaluation and logging only."""
+    def make():
+        ep = base_factory()
+        inner = ep.tick
+        meter.new_episode()
+        duel = ep._duel
+        drop = duel.drop_sword
+
+        def drop_sword(r, behind):
+            meter.on_drop(duel, r)
+            return drop(r, behind)
+        duel.drop_sword = drop_sword
+
+        def tick():
+            inner()
+            meter.update(ep._duel)
+        ep.tick = tick
+        return ep
+    return make

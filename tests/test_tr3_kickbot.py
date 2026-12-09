@@ -113,6 +113,8 @@ def test_legacy_bots_and_tr2_do_not_import_the_new_file():
             continue                       # the registry imports it lazily, by name
         assert "kick_bot" not in text, path.name
     for path in (ROOT / "agents" / "rl").glob("*.py"):
+        if path.name == "tr3.py":
+            continue                       # TR3-ACT-r1 (#292): the TR-3 pool hook, by exact name, imports it lazily
         assert "kick_bot" not in path.read_text(), path.name
 
 

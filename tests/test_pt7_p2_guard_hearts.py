@@ -362,4 +362,7 @@ def test_tr2_locked_pipeline_is_byte_identical_to_the_base():
                           "agents/disguise_baseline.py", "pop/observation.py", "pop/interface.py",
                           "pop/seats.py", "pop/versus_runner.py"],
                          cwd=ROOT, capture_output=True, text=True)
-    assert out.stdout.strip() == ""
+    # #292.1 (Saad, 2026-12-09): the one new TR-3 file under agents/rl is allowed by exact path; every other
+    # TR-2 file, tools/rl and the observation/interface files must stay byte-identical to BASE.
+    changed = [ln for ln in out.stdout.split() if ln != "agents/rl/tr3.py"]
+    assert changed == []
