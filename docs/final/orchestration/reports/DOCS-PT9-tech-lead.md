@@ -83,3 +83,9 @@ Base task/DOCS-PT9 @ 00312f8.
 
 Tests: full suite `uv run --all-extras pytest -q -p no:cacheprovider -rf` on the uncommitted r2 tree: `3 failed, 4257 passed, 71 skipped, 49 xfailed, 10 warnings in 837.20s (0:13:57)`. The 3 failures (tests/test_qa_T08_probes.py, two named; error: "a real held-out run needs a clean tree", decision #64) are caused by the dirty tree. After committing, `tests/test_qa_T08_probes.py tests/test_pt9_help_panel.py tests/test_docs_pt9_sync.py`: `28 passed, 1 xfailed`. The full suite was not re-run on the clean tree.
 Scope: `git diff --name-only 00312f8..HEAD` = web/keys.js, tests/test_pt9_help_panel.py, docs/final/GDD.md, docs/final/orchestration/TECH_DEBT.md, this report.
+
+## r3 (DOCS-PT9-r3, QA notes N1 and N2, decision #285)
+- `docs/final/GDD.md`: the "Disguise and guards (2026-11-17, OQ-2, OQ-5)" decision row is restored byte-identical to 25f7f06 (Saad's wording).
+- The PT-7 p2 amendment is now a separate italic line "Tech Lead note, 2026-12-08, per decisions #278/#282 ..." directly under that decision table, which also holds the OQ-5 row. The earlier OQ-5 note at the end of the file moved there (one note covers both; it says Saad's row stands unchanged). No other change.
+- Proof: a script compared every table row at 25f7f06 (122) with the new file. 121 are byte-identical, including every decision row (decision tables, OQ rows). The one that differs is the Section 5 feature-table row "**Guards**" (not a dated Saad decision row), amended in r1 and left alone here because the brief says no other change. Orchestrator may ask for it to be handled the same way.
+- Tests: `uv run pytest -q tests/test_docs_pt9_sync.py tests/test_pt9_help_panel.py` gives `14 passed in 0.79s`. Full suite not run (targeted only, per instruction).

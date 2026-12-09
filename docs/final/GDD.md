@@ -102,8 +102,10 @@ The agent drafted these decisions. Saad confirmed them on 2026-11-15:
 | Art (2026-11-16, OQ-8) | Our own **medieval stone dungeon** art, made with PixelLab plus hand-drawn frames; 32 px rivals and guards; pillars in the background; frameless iron portcullis gates. Committed in `assets/generated/` ([`ART_PROVENANCE.md`](ART_PROVENANCE.md)). Saad's reading of PixelLab's terms (30 Oct 2026): outputs may be published in the public repository | Second rival is the first recoloured crimson (same frames, same size) |
 | Swordplay (2026-11-17) | *Nidhogg*-style: high/mid/low stances, block by matching height, disarm; lunge, sword throw, dive kick and sweep all in the first playable. **3 hearts kept**: a clean hit costs 1 heart. Rules and proposed numbers: [`VERSUS_SPEC.md`](VERSUS_SPEC.md) | Numbers approved 2026-11-17 |
 | Two-seat timing (2026-11-17, CQ-1) | Real-time ticks: one shared game advanced 12 frames per second; both rivals' moves overlap | Observation fields and key map approved 2026-11-17 ([`VERSUS_SPEC.md`](VERSUS_SPEC.md)) |
-| Disguise and guards (2026-11-17, OQ-2, OQ-5) | A trap, or (PT-7 p2, 2026-12: a guard has 2 hearts; was one clean hit) a second standing hit, downs a guard for good; DOWN beside it takes the uniform; running, jumping, climbing, a drawn sword or striking near a guard raise its suspicion, walking lowers it; full suspicion breaks the disguise; each meter is shown only to the suspected rival. The suspicion meter stays in scope | Rates approved 2026-11-17 ([`VERSUS_SPEC.md`](VERSUS_SPEC.md)) |
+| Disguise and guards (2026-11-17, OQ-2, OQ-5) | One clean hit or a trap downs a guard for good; DOWN beside it takes the uniform; running, jumping, climbing, a drawn sword or striking near a guard raise its suspicion, walking lowers it; full suspicion breaks the disguise; each meter is shown only to the suspected rival. The suspicion meter stays in scope | Rates approved 2026-11-17 ([`VERSUS_SPEC.md`](VERSUS_SPEC.md)) |
 | Arena size (2026-11-16, OQ-4) | **Six rooms** in a 3 x 2 loop, our own layouts ([`pop/arena.py`](../../pop/arena.py)); see Section 5.2 | Guard routes and two-seat starts wait for the two-seat engine (CQ-1) |
+
+*Tech Lead note, 2026-12-08, per decisions #278/#282 (not part of the OQ-5 or OQ-2 decision rows above; Saad's row stands unchanged), see [`VERSUS_SPEC.md`](VERSUS_SPEC.md): a guard now has 2 hearts; a trap or the second standing hit downs it (PT-7 p2, #254, #264.3; was one clean hit).*
 
 ---
 
@@ -256,5 +258,3 @@ Guard and disguise art: one PixelLab guard; a disguised rival is drawn with the 
 | OQ-11 | **Decided 2026-11-23 (#12, #25):** Pyodide 0.27.7 + Phaser 3.88.2. (G1 proposal: a plain JavaScript canvas page) | Saad, on the agent's proposal | Sun 22 Nov |
 | OQ-12 | How much network delay a sword fight tolerates. *Open; no two-machine playtest has been run* | Playtest evidence | G2 |
 | OQ-13 | **Decided 2026-11-24 (#38):** pause 15 s, then forfeit; silent drops noticed in about 6 s (#48) | Saad | Server work |
-
-*Tech Lead note, 2026-12-08, per decisions #278/#282 (not part of the OQ-5 decision above), see [`VERSUS_SPEC.md`](VERSUS_SPEC.md): the guard has 2 hearts; the last one downs it (PT-7 p2, #254, #264.3).*
