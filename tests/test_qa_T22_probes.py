@@ -509,7 +509,7 @@ def test_rematch_over_sockets_one_press_vs_ai_and_both_vs_human():
             await r.ticks(2)
             assert m.state == "playing"
             m.episode._duel.terminal = "won:B"
-            await r.ticks(3)
+            await r.ticks(13)           # RC4-THROW-r1 (#289): after the epilogue
             assert m.state == "ended"
             await wa.send(json.dumps({"type": "rematch"}))
             await asyncio.sleep(0.1)
@@ -522,7 +522,7 @@ def test_rematch_over_sockets_one_press_vs_ai_and_both_vs_human():
             await r.ticks(3)
             hm = r.made["BBBB"]
             hm.episode._duel.terminal = "won:B"
-            await r.ticks(3)
+            await r.ticks(13)           # RC4-THROW-r1 (#289): after the epilogue
             assert hm.state == "ended"
             await wh.send(json.dumps({"type": "rematch"}))
             await asyncio.sleep(0.1)
@@ -542,7 +542,7 @@ def test_rematch_keeps_fallbacks_per_duel_and_labelled():
     m.join(None, 0.0)
     now = ticks(m, 0.0, 20)
     m.episode._duel.terminal = "won:B"
-    now = ticks(m, now, 2)
+    now = ticks(m, now, 12)         # RC4-THROW-r1 (#289): the match ends after the epilogue
     m.receive("A", '{"type":"rematch"}', now)
     assert m.state == "playing"
     ticks(m, now, 30)

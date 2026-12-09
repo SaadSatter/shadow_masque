@@ -113,7 +113,7 @@ def test_rematch_is_one_press_against_an_ai_and_both_against_a_human():
     m.join(None, 0.0)
     now = run_ticks(m, 0.0, 3)
     m.episode._duel.terminal = "won:B"
-    now = run_ticks(m, now, 2)
+    now = run_ticks(m, now, 12)  # RC4-THROW-r1 (#289): the match ends after the 10-tick epilogue
     assert m.state == "ended"
     m.receive("A", '{"type":"rematch"}', now)
     assert m.state == "playing"
@@ -122,7 +122,7 @@ def test_rematch_is_one_press_against_an_ai_and_both_against_a_human():
     h.join(None, 0.0)
     now = run_ticks(h, 0.0, 3)
     h.episode._duel.terminal = "won:B"
-    now = run_ticks(h, now, 2)
+    now = run_ticks(h, now, 12)  # RC4-THROW-r1 (#289): the match ends after the 10-tick epilogue
     h.receive("A", '{"type":"rematch"}', now)
     assert h.state == "ended"
     h.receive("B", '{"type":"rematch"}', now)
