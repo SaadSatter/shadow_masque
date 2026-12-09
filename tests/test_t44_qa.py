@@ -27,7 +27,8 @@ BASE = "07a141e"
 # PT-7-pickup: re-pinned e94b5d0 -> e38c39c (pickup breaks the disguise, #277, R-V21). History: ... f6d20e6, e94b5d0.
 # INT-P2: re-pinned e38c39c -> 5b7b54b (merge of PT-7 p2 guard combat onto scroll; pop/versus.py of the merge). History: ... e94b5d0, e38c39c.
 # RC4-THROW-r1: re-pinned 5b7b54b -> ddcbd86 (THROW_RELEASE 4, display-only epilogue state; #289).
-VERSUS_REPIN = "ddcbd86"
+# RC4-DK-r1 (#290.2): re-pinned 5b7b54b -> 14e4f2a (R-V10 dive kick from the flip position). History: ... e38c39c, 5b7b54b.
+VERSUS_REPIN = "ddcbd86"  # placeholder, set to the merge commit in the next commit
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")

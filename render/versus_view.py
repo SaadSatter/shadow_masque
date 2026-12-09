@@ -27,6 +27,7 @@ class Sprite:
     x: float
     y: float
     facing: int
+    spin: float = 0.0              # degrees, as Pose.spin (a kick unwinding the flip's turn)
 
 
 # T19 (Saad, 2026-11-24, item 3): rigging a trap, picking up a dropped sword and taking
@@ -75,6 +76,52 @@ def _strip_index(frame: int, frames: int, n: int) -> int:
     return max(0, min(n - 1, (max(1, frame) - 1) * n // max(1, frames)))
 
 
+# RC4-DK (#288, #289): the dive kick's art slot. The strip is `assets/generated/rival/dive_kick.png`;
+# the new PixelLab strip is 4 frames, one per kick tick (docs/final/RC4_DK_ART_SPEC.md), so it
+# drops in with no code change. Until it lands the old 6-frame strip is in the slot and four of its
+# frames are shown, in order, none repeated (the tuck, the two leg-out frames, the recoil).
+DIVE_KICK_STRIP = "dive_kick"
+OLD_DIVE_KICK_FRAMES = (1, 2, 3, 4)
+
+
+def kick_strip_index(frame: int, frames: int, n: int) -> int:
+    """Strip frame for kick tick `frame` of `frames`: one art frame per tick when the strip has
+    exactly one per tick; otherwise (the placeholder strip) the first `frames` frames of
+    OLD_DIVE_KICK_FRAMES, never skipping or repeating one."""
+    k = max(1, min(frames, frame)) - 1
+    if n == frames:
+        return k
+    if frames == len(OLD_DIVE_KICK_FRAMES) and n > max(OLD_DIVE_KICK_FRAMES):
+        return OLD_DIVE_KICK_FRAMES[k]
+    return max(0, min(n - 1, k * n // max(1, frames)))
+
+
+def _flip_pose(m: dict, view: dict) -> Pose | None:
+    """The pose the flip this kick replaced was last drawn in (RC4-DK): rebuilt from the
+    flip's take-off cell, planned landing and move frame, which the display observation
+    carries for a dive kick (pop/display_view.py). A pure function of that observation."""
+    f = m.get("flip")
+    if not f or f["from"] is None or f["to"] is None:
+        return None
+    flip = {"effect": "flipped", "frame": f["frame"], "frames": f["frames"], "to": f["to"],
+            "to_posture": "standing", "to_facing": m["to_facing"]}
+    return pose({**view, "row": f["from"][0], "col": f["from"][1], "motion": flip}, "")
+
+
+def _dive(view: dict, m: dict, here: tuple[float, float]) -> tuple[float, float, float]:
+    """The dive kick's point and spin on tick `m["frame"]`: a straight diagonal from where the
+    flip was last drawn to the landing cell's feet, arriving on the last tick, with the
+    flip's turn finishing by the second (RC4-DK, R-V10). With no flip behind it (a figure
+    first seen kicking) it starts a little above its start cell."""
+    lx, ly = stand_point(*m["to"])
+    p = _flip_pose(m, view)
+    x0, y0, spin0 = (p.x, p.y, p.spin) if p is not None else (here[0], here[1] - 14, 0.0)
+    t = min(1.0, m["frame"] / max(1, m["frames"]))
+    spin0 %= 360.0
+    spin = spin0 + (360.0 - spin0) * min(1.0, 2 * t)
+    return x0 + (lx - x0) * t, y0 + (ly - y0) * t, spin
+
+
 def sprite(view: dict, counts: dict[str, int]) -> Sprite | None:
     """A swordplay picture for `view`, or None when an ordinary pose applies.
     counts: frames per rival strip (sprites.json)."""
@@ -94,10 +141,11 @@ def sprite(view: dict, counts: dict[str, int]) -> Sprite | None:
             # RC4-THROW-r1 (#290.4): strip index = engine frame, so the blade leaves (frame 4)
             # on the forward swing, index 4. Frame 8 holds the last picture.
             i = max(0, min(counts[strip] - 1, m["frame"]))
-        if m["effect"] == "dive_kick" and m["to"] is not None:
-            tx, ty = stand_point(*m["to"])
-            t = min(1.0, m["frame"] / max(1, m["frames"]))
-            x, y = x + (tx - x) * t, y + (ty - y) * t - 10 * (1 - t)   # dropping in
+        if m["effect"] == "dive_kick":
+            i = kick_strip_index(m["frame"], m["frames"], counts[strip])
+            if m["to"] is not None:
+                x, y, spin = _dive(view, m, (x, y))
+                return Sprite(strip, i, x, y, f, spin)
         return Sprite(strip, i, x, y, f)
     if not m and view.get("armed") and view["posture"] == "standing" and view.get("stance"):
         return Sprite(f"stance_{view['stance']}", 0, x, y, f)

@@ -289,7 +289,7 @@ def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
     spr = versus_view.sprite(view, counts)
     if spr is not None:
         return [actor(layer, sheet, spr.strip, spr.index, spr.x, spr.y, spr.facing,
-                      sprites["rival"])]
+                      sprites["rival"], spr.spin)]
     return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key), sprites)
 
 

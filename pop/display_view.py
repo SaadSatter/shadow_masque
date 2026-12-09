@@ -87,10 +87,17 @@ def _motion(m: dict | None, view: DisplayView, ahead: int = 0) -> dict | None:
     to its last frame; the rule engine is frozen and never runs these frames."""
     if m is None:
         return None
-    return {"effect": m["effect"], "frame": min(m["frames"], m["frame"] + ahead),
-            "frames": m["frames"],
-            "to": _local(view, m["to"]), "to_posture": m["posture"],
-            "to_facing": "right" if m["facing"] > 0 else "left"}
+    out = {"effect": m["effect"], "frame": min(m["frames"], m["frame"] + ahead),
+           "frames": m["frames"],
+           "to": _local(view, m["to"]), "to_posture": m["posture"],
+           "to_facing": "right" if m["facing"] > 0 else "left"}
+    if m.get("flip"):
+        # RC4-DK: a dive kick is drawn from where the flip it replaced had got to. The same
+        # cells a viewer saw the flip cross; display only, never in observe().
+        f = m["flip"]
+        out["flip"] = {"from": _local(view, f["take_off"]), "to": _local(view, f["to"]),
+                       "frame": f["frame"], "frames": f["frames"]}
+    return out
 
 
 IMPACT_TICKS = 2                    # a sword that met a body stays drawn there this long

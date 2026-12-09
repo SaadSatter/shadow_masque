@@ -277,7 +277,7 @@ def versus_main(args, rival=None) -> int:
         spr = versus_view.sprite(view, counts) if renderer.dungeon else None
         if spr is not None:
             renderer.dungeon.blit_actor(s, "rival", spr.strip, spr.index, spr.x, spr.y,
-                                        spr.facing, seat_colour)
+                                        spr.facing, seat_colour, spr.spin)
             return
         p = versus_view.pose(view, room, cache, cache_key)
         if renderer.dungeon:

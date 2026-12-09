@@ -108,13 +108,28 @@ def test_a_flip_landing_on_spikes_kills_even_when_they_were_retracted_at_take_of
 
 
 def test_a_dive_kick_that_lands_on_spikes_kills():
+    # RC4-DK-r1 (#290.2): the kick now starts where the flip has got to (col 5) and lands one cell
+    # on (col 4), never past the flip's landing; the arena's spikes at col 6 are flown over. So the
+    # spikes move to the landing cell (this engine instance only), and a kick landing on them still
+    # kills. The flight over the old spike cell is checked in test_a_dive_kick_flies_over_spikes...
     ep = episode("A", (4, 2, 7, -1))
+    ep._duel.geom.set_tile((4, 2, 4), T.SPIKES)
     do(ep, "A", "JUMP_LEFT", 8)
     assert "KICK" in ep.legal_actions("A")
     assert ep.step("A", "KICK")["accepted"]
     for _ in range(12):
         ep.tick()
-    assert body(ep, "A").kid.cell == (4, 2, 6) and body(ep, "A").kid.posture == "dead"
+    assert body(ep, "A").kid.cell == (4, 2, 4) and body(ep, "A").kid.posture == "dead"
+
+
+def test_a_dive_kick_flies_over_spikes_that_it_does_not_land_on():
+    ep = episode("A", (4, 2, 7, -1))
+    assert tile(ep, (4, 2, 6)) == T.SPIKES
+    do(ep, "A", "JUMP_LEFT", 8)
+    assert ep.step("A", "KICK")["accepted"]
+    for _ in range(12):
+        ep.tick()
+    assert body(ep, "A").kid.cell == (4, 2, 4) and body(ep, "A").kid.posture == "standing"
 
 
 @pytest.mark.parametrize("seat", ["A", "B"])
