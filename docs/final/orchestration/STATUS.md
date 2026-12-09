@@ -573,3 +573,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-D6-r2 (ml/TR3-D6 @ 70c991a): snapshot gate, N=2/K=15 stop, separate log keys, lock + lurk test updates, TR-2 hashes match; full suite not re-run after fixes. Dispatching TR3-LAUNCH-qa; Eval launch gate after.
 
 - 2026-12-08 — DOCS-PT9-qa2 (gate/DOCS-PT9-qa2 @ cfcd3b6) ACCEPT, 4260/71/49/0. Gate 3 passed (docs-only, Gate 2 n/a). PR opened into experiment/scroll.
+
+- 2026-12-08 — RC4 playtest (Saad): ../sm-play-rc4 @ 25f7f06, TR-2 254690a8, spk4; servers 8471 HvH / 8472 TR-2 / 8473 spk4. Issues 1, 1a, 2 logged (PLAYTEST-RC4-2026-12-08.md). RC4-TRIAGE (tech-lead, investigation only, brief 0cb4942) dispatched at Saad's request.
