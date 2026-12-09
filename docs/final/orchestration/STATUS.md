@@ -565,3 +565,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — LURK-FINAL-qa (gate/LURK-FINAL-qa @ 99a3090) ACCEPT WITH NOTES: all 3 failures stale (cause 0b628b2 guard combat, #278), lurk-spk1 0 crashes/fallbacks in 234 runs. The three assertion changes are applied on ml/TR3-D6 under #264.6 (documented), with independent QA in the launch gate. Lurk cleared for the TR3-CRITERIA protocol.
 
 - 2026-12-08 — DOCS-PT9-qa (gate/DOCS-PT9-qa @ 73fe41a) ACCEPT WITH NOTES, 4260/71/49/0. N1: GDD:105 Saad decision row edited in place → DOCS-PT9-r3 restores it (#285); QA re-check then PR.
+
+- 2026-12-08 — DOCS-PT9-r3 @ 143b3b3: decision row restored; 121/122 rows identical (Guards feature row descriptive). QA2 dispatched.
