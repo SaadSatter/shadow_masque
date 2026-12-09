@@ -336,7 +336,7 @@ def train(cfg: TrainConfig) -> dict:
     rejected = 0                                    # TR3-D6-r2: snapshots refused by the integrity gate
     consecutive = 0                                 # #287: invalid snapshots in a row
     fallback_total = 0                              # #287: episodes drawn by the invalid-snapshot fallback
-    stop_reason = ""
+    halt_why = ""
     try:
         while True:
             if cfg.max_iters is not None and update >= cfg.max_iters:
@@ -408,13 +408,13 @@ def train(cfg: TrainConfig) -> dict:
                         fallback_total += len(eps) if fb else 0
                         extra["opponent_invalid_fallback"] = len(eps) if fb else 0
                         extra["invalid_fallback_episodes_total"] = fallback_total
-            if _gate_on(cfg):                     # TR3-D6-r2, additive, only with the gate
-                extra["snapshots_rejected"] = rejected
-                extra["snapshots_rejected_consecutive"] = consecutive
                 if unavailable and not warned:
                     warned = True
                     print(f"opponent mix: no snapshot in the pool at update {update}; {NO_SNAPSHOT_RULE}",
                           file=sys.stderr)
+            if _gate_on(cfg):                     # TR3-D6-r2, additive, only with the gate
+                extra["snapshots_rejected"] = rejected
+                extra["snapshots_rejected_consecutive"] = consecutive
             if cfg.diagnostics:
                 # M3: alongside, never replacing. Stochastic = the training rollouts (sampled
                 # policy, all opponents); greedy = the per-update argmax eval above (baseline).
@@ -466,12 +466,12 @@ def train(cfg: TrainConfig) -> dict:
                     print(f"SNAPSHOT REJECTED at update {update}: {reason}; not admitted to the pool "
                           f"({rejected} rejected so far).", file=sys.stderr)
                     if consecutive >= snapshot_gate.MAX_CONSECUTIVE_INVALID:
-                        stop_reason = (f"{consecutive} consecutive invalid snapshots (limit "
+                        halt_why = (f"{consecutive} consecutive invalid snapshots (limit "
                                        f"{snapshot_gate.MAX_CONSECUTIVE_INVALID}); last: {reason}")
-            if _gate_on(cfg) and not pool and not stop_reason and update >= snapshot_gate.NO_VALID_BY_UPDATE:
-                stop_reason = (f"no valid snapshot by update {snapshot_gate.NO_VALID_BY_UPDATE} "
+            if _gate_on(cfg) and not pool and not halt_why and update >= snapshot_gate.NO_VALID_BY_UPDATE:
+                halt_why = (f"no valid snapshot by update {snapshot_gate.NO_VALID_BY_UPDATE} "
                                f"({rejected} rejected)")
-            if stop_reason:
+            if halt_why:
                 stopped = "snapshot_invalid_persistent"
                 break
     finally:
@@ -489,7 +489,7 @@ def train(cfg: TrainConfig) -> dict:
         if stopped == "snapshot_invalid_persistent":
             summary["snapshots_rejected"] = rejected
             (out / "summary.json").write_text(json.dumps(summary, indent=1))
-            raise TrainingError(f"persistent snapshot validation failure at update {update}: {stop_reason}. "
+            raise TrainingError(f"persistent snapshot validation failure at update {update}: {halt_why}. "
                                 f"The run was stopped for investigation and no weights were exported. "
                                 f"See {out / 'snapshot_rejections.jsonl'} and {out / 'log.jsonl'}.")
         (out / "summary.json").write_text(json.dumps(summary, indent=1))

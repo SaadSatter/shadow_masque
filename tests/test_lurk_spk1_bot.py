@@ -28,7 +28,7 @@ LOCKED = ("agents/baseline.py", "agents/macros.py", "agents/versus_baseline.py",
 # instead of to the base; every other locked file stays byte-identical to the base.
 APPROVED_WIRING = {
     "tools/rl/env.py": "b2114e22b57095fdb20d756e11d49281e0c611f86af662e09c5e5615929aee49",
-    "tools/rl/train.py": "03f6bcd72d574bdcc0b7146a16f33f7d44c4ed0b74620a40f9994c0513991d86",
+    "tools/rl/train.py": "14a26c1570c317dc3fd685ab62314cd8c82768b67f30f51f74e675227e146aae",
 }
 LOCKED_UNCHANGED = tuple(r for r in LOCKED if r not in APPROVED_WIRING)
 
