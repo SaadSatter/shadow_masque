@@ -580,3 +580,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-08 — TR3-LAUNCH-qa (gate/TR3-LAUNCH-qa @ 3318747) ACCEPT WITH NOTES: 4337/71/49/0; TR-2 hashes reproduced; gate rejects all crafted snapshots; M1 two new files pinned by name only; M2 evaluation/controllers.py +8 lines (lurk factory) unlisted; workers=2 untested. Dispatching TR3-LAUNCH-eval.
 
 - 2026-12-08 — freeze/TR3 @ 4912570 (70c991a + c85c081): manifest SHA unchanged; exactly the 3 expected file differences. TR3-LAUNCH-eval (gate/TR3-LAUNCH-eval @ cd19aad) ACCEPT WITH NOTES. Full suite on freeze: 1 failed test_eval_pt6_eval determinism test (passes alone ×2). Launch blocked pending FREEZE-TR3-qa.
+
+- 2026-12-08 — FREEZE-TR3-qa (gate/FREEZE-TR3-qa @ c621b0c): F1 import-order monkeypatch clash between pt6_eval and tr3_criteria (introduced c85c081), not engine nondeterminism. Route: Bug Fix → QA → Eval re-freeze (new checksum, identical results) → launch report.
