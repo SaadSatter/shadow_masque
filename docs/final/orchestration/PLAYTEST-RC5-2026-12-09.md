@@ -29,3 +29,5 @@ Human vs Human: create and join the room on the same port (8481).
 
 "I have completed RC5 human playtesting and am satisfied with the gameplay. Mark the human playtest gate as passed and record my approval."
 Human playtest gate: **PASSED** for RC5 (d312a56). No issues reported. Played with the old dive-kick strip (new PixelLab art not generated).
+
+Re-opened at Saad's request 2026-12-10 (same build d312a56). Saad: "It's approved". #295 stands.
