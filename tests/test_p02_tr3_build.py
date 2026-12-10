@@ -16,7 +16,9 @@ from pathlib import Path
 import pytest
 
 from agents import modes
-from agents.rl import policy, tr3
+from agents.rl import policy
+
+import sm_playtest
 
 ROOT = Path(__file__).resolve().parent.parent
 TR3_SHA = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"
@@ -37,13 +39,17 @@ def _build():
 
 @pytest.fixture
 def tr3_on(monkeypatch):
+    """SM_RIVAL=tr3 then install(); monkeypatch restores the three rebound names afterwards."""
+    for obj, name in ((policy, "RIVAL_WEIGHTS"), (policy, "RIVAL_SHA256"), (modes, "_rl_rival")):
+        monkeypatch.setattr(obj, name, getattr(obj, name))
     monkeypatch.setenv("SM_RIVAL", "tr3")
+    assert sm_playtest.install() == "tr3"
 
 
 def test_the_tr3_weights_file_is_the_run_bytes():
     p = ROOT / "agents" / "rl" / "weights" / "tr3-run-1.json"
-    assert _sha(p) == TR3_SHA == tr3.TR3_SHA256
-    assert Path(tr3.TR3_WEIGHTS) == p
+    assert _sha(p) == TR3_SHA == sm_playtest.TR3_SHA256
+    assert Path(sm_playtest.TR3_WEIGHTS) == p
 
 
 def test_tr2_is_still_the_default_and_byte_identical(monkeypatch):
@@ -56,7 +62,7 @@ def test_tr2_is_still_the_default_and_byte_identical(monkeypatch):
 def test_an_unknown_selector_is_an_error_not_a_silent_tr2(monkeypatch):
     monkeypatch.setenv("SM_RIVAL", "tr9")
     with pytest.raises(policy.WeightsError):
-        modes.verify_shipped()
+        sm_playtest.install()
 
 
 def test_tr3_loads_by_its_sha_and_the_shipped_check_passes(tr3_on):
@@ -67,13 +73,13 @@ def test_tr3_loads_by_its_sha_and_the_shipped_check_passes(tr3_on):
 
 
 def test_a_wrong_or_tampered_tr3_file_is_refused(tr3_on, monkeypatch, tmp_path):
-    monkeypatch.setattr(tr3, "TR3_SHA256", "0" * 64)
+    monkeypatch.setattr(policy, "RIVAL_SHA256", "0" * 64)
     with pytest.raises(policy.WeightsError):
         modes.verify_shipped()
-    monkeypatch.setattr(tr3, "TR3_SHA256", TR3_SHA)
+    monkeypatch.setattr(policy, "RIVAL_SHA256", TR3_SHA)
     bad = tmp_path / "w.json"
-    bad.write_bytes(Path(tr3.TR3_WEIGHTS).read_bytes() + b"\n")
-    monkeypatch.setattr(tr3, "TR3_WEIGHTS", bad)
+    bad.write_bytes(Path(sm_playtest.TR3_WEIGHTS).read_bytes() + b"\n")
+    monkeypatch.setattr(policy, "RIVAL_WEIGHTS", bad)
     with pytest.raises(policy.WeightsError):
         modes.verify_shipped()
     with pytest.raises(policy.WeightsError):
@@ -118,11 +124,11 @@ def test_the_web_build_bundles_exactly_one_rival(monkeypatch, tmp_path):
     monkeypatch.delenv("SM_RIVAL", raising=False)
     names2 = {n for n, _ in build.python_files()}
     assert "agents/rl/weights/tr3-run-1.json" not in names2          # the default build is unchanged
-    assert "agents/rl/rival.json" not in names2
+    assert "rival.json" not in names2
     files3 = dict(build.python_files("tr3"))
     assert "agents/rl/weights/ppo-scroll-run-3.json" not in files3
     assert hashlib.sha256(files3["agents/rl/weights/tr3-run-1.json"]).hexdigest() == TR3_SHA
-    assert json.loads(files3["agents/rl/rival.json"]) == {"rival": "tr3"}
+    assert json.loads(files3["rival.json"]) == {"rival": "tr3"}
     assert "agents/rl/tr3.py" in files3
     m = build.build(tmp_path / "dist", rival="tr3")
     assert m["weights_sha256"] == TR3_SHA
@@ -146,6 +152,7 @@ def test_the_tr3_archive_runs_the_rival_on_its_own(tmp_path):
         z.extractall(tmp_path)
     code = (
         "import sys; sys.path.insert(0, %r)\n"
+        "import sm_playtest; sm_playtest.install()          # what web/bridge.make_game does\n"
         "from agents import modes\n"
         "from pop.versus import arena_episode\n"
         "print(modes.verify_shipped())\n"

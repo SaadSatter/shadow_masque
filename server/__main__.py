@@ -117,7 +117,9 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
     from agents import modes
     from agents.rl.policy import WeightsError
+    import sm_playtest                          # P02 (#300): SM_RIVAL=tr3 picks the TR-3 rival; default TR-2
     try:
+        sm_playtest.install()
         modes.verify_shipped()                  # the AI rooms need the weights: fail now, clearly
     except WeightsError as exc:
         print(f"error: {exc}", file=sys.stderr)

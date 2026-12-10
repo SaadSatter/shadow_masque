@@ -73,7 +73,7 @@ def versions() -> dict:
 
 def python_files(rival: str = "tr2") -> list[tuple[str, bytes]]:
     """`rival` "tr3" (P02-TR3-BUILD, #300) swaps the TR-2 weights for TR-3's, adds agents/rl/tr3.py and
-    the `rival.json` marker `agents.modes.active_rival` reads. The default build is unchanged."""
+    sm_playtest.py and the `rival.json` marker it reads. The default build is unchanged."""
     files = [(f"pop/{p.name}", p.read_bytes()) for p in sorted((ROOT / "pop").glob("*.py"))]
     files += [(f"render/{n}", (ROOT / "render" / n).read_bytes()) for n in RENDER_MODULES]
     files += [(f"web/{n}", (WEB / n).read_bytes()) for n in WEB_MODULES]
@@ -81,7 +81,8 @@ def python_files(rival: str = "tr2") -> list[tuple[str, bytes]]:
     rl_files = RL_FILES
     if rival == "tr3":
         rl_files = tuple(n for n in RL_FILES if not n.startswith("weights/")) + TR3_FILES
-        files.append(("agents/rl/rival.json", b'{"rival": "tr3"}'))
+        files.append(("rival.json", b'{"rival": "tr3"}'))
+        files.append(("sm_playtest.py", (ROOT / "sm_playtest.py").read_bytes()))
     elif rival != "tr2":
         raise SystemExit(f"unknown rival {rival!r}: tr2 or tr3")
     files += [(f"agents/rl/{n}", (ROOT / "agents" / "rl" / n).read_bytes()) for n in rl_files]
@@ -151,9 +152,9 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
     if rival == "tr3":                              # check the pin the page will load
-        from agents.rl import tr3
-        weights_sha = hashlib.sha256(Path(tr3.TR3_WEIGHTS).read_bytes()).hexdigest()
-        if weights_sha != tr3.TR3_SHA256:
+        import sm_playtest
+        weights_sha = hashlib.sha256(Path(sm_playtest.TR3_WEIGHTS).read_bytes()).hexdigest()
+        if weights_sha != sm_playtest.TR3_SHA256:
             raise SystemExit(f"TR-3 weights hash mismatch: {weights_sha}")
     else:
         weights_sha = modes.verify_shipped()       # refuses to build around a wrong file

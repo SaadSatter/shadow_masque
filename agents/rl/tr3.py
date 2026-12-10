@@ -409,11 +409,3 @@ def metered_episode_factory(base_factory, meter: "KickMeter"):
         ep.tick = tick
         return ep
     return make
-
-
-# ------------------------------------------------------------------ the playtest rival (P02-TR3-BUILD, #300)
-# TR-3 (tr3-run-1, last weights, greedy) is selected for the external playtest by a documented exception.
-# It is opt-in: `agents.modes` uses it only when `SM_RIVAL=tr3` or the build carries `agents/rl/rival.json`.
-# The default rival stays TR-2 (`policy.RIVAL_*`), byte-identical.
-TR3_WEIGHTS = Path(__file__).resolve().parent / "weights" / "tr3-run-1.json"
-TR3_SHA256 = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"

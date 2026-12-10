@@ -88,40 +88,17 @@ def _policy():
     return policy
 
 
-def active_rival() -> str:
-    """"tr2" (the default) or "tr3" (P02-TR3-BUILD, #300). Chosen by the `SM_RIVAL` environment
-    variable, else by `agents/rl/rival.json` (written into a hosted build made with `--rival tr3`).
-    Anything else is an error: a typo must not quietly give the other rival."""
-    import json
-    import os
-    want = os.environ.get("SM_RIVAL")
-    if want is None:
-        marker = Path(__file__).resolve().parent / "rl" / "rival.json"
-        want = json.loads(marker.read_text()).get("rival") if marker.is_file() else "tr2"
-    if want not in ("tr2", "tr3"):
-        raise _policy().WeightsError(f"unknown rival {want!r}: expected tr2 or tr3")
-    return want
-
-
-def _rival_pin():
-    """(path, sha256) of the playable rival chosen by `active_rival()`."""
-    policy = _policy()
-    if active_rival() == "tr3":
-        from agents.rl import tr3
-        return Path(tr3.TR3_WEIGHTS), tr3.TR3_SHA256
-    return Path(policy.RIVAL_WEIGHTS), policy.RIVAL_SHA256
-
-
 def verify_rival() -> str:
-    """Check the playable rival's weights (TR-2 `policy.RIVAL_*`, or TR-3 when selected) by hash,
-    no inference. Raises WeightsError. Returns the hash."""
+    """Check the playable rival's weights (TR-2, `policy.RIVAL_*`) by hash, no inference.
+    Raises WeightsError. Returns the hash."""
     policy = _policy()
-    path, want = _rival_pin()
+    path = Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
         raise policy.WeightsError(f"rival weights are missing: {path}")
     got = policy.file_sha256(path)
-    if got != want:
-        raise policy.WeightsError(f"weights hash mismatch: file {got}, expected {want}")
+    if got != policy.RIVAL_SHA256:
+        raise policy.WeightsError(
+            f"weights hash mismatch: file {got}, expected {policy.RIVAL_SHA256}")
     return got
 
 
@@ -193,20 +170,10 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
         from agents.spike_aware import FACTORIES
         return FACTORIES[m.id]()
     policy = _policy()
-    pin_path, pin_sha = _rival_pin()
-    path = Path(weights) if weights is not None else pin_path
+    path = Path(weights) if weights is not None else Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
         raise policy.WeightsError(f"weights are missing: {path}")
-    sha = sha256 if sha256 is not None else pin_sha
-    if active_rival() == "tr3":
-        return _tr3_rival(path, sha)
-    return _rl_rival(policy, path, sha)
-
-
-def _tr3_rival(path: Path, sha256: str):
-    """The TR-3 controller (agents/rl/tr3.py), same cadence and greedy policy; hash checked on load."""
-    from agents.rl import tr3
-    return tr3.make_tr3_rival(path, sha256)
+    return _rl_rival(policy, path, sha256 if sha256 is not None else policy.RIVAL_SHA256)
 
 
 def _rival_class():
