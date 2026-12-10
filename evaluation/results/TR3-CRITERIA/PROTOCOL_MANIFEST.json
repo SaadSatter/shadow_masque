@@ -52,8 +52,8 @@
    "evaluation/tr3_act_phases.py": "955150132f1963c21435b7f2502f3c009839e78d94037b3c98886348a2d3230d",
    "evaluation/tr3_act_subst.py": "38df25382dd1364da763c57cff6c63ef6285a8215955c787a69825a46e76f38a",
    "evaluation/tr3_act_summarise.py": "20a47e23c6f1c3bf1feea67a3be9a524a4f8fc71bf3097afc4bdfe127560cb8d",
-   "evaluation/tr3_criteria.py": "c5c2e0bfe090f84a6353bbd04d93ff7067710f9d1dc9ec2430fd62dbbc7c0f07",
-   "evaluation/tr3_thresholds.py": "7208b0939806db330b6132a814808435da48676dc3ca60d80727a27ab933473d"
+   "evaluation/tr3_criteria.py": "86ece6e02c50bc3a642813f1b4b60d7672b149cf66d301e49ce3d66b410eeec8",
+   "evaluation/tr3_thresholds.py": "b750d90e4dd67c51c7a10d12d15265ee7460c5f90cfff650227f43df0bcf1f63"
   },
   "pop": {
    "pop/__init__.py": "e951adc102b6552b0bb4ca87b6a565a0bd2cf3108c7e8d28f654b650baaf5f2f",
@@ -97,17 +97,36 @@
   }
  },
  "control": {
+  "engine_commit": "888172a",
+  "evaluation_config": {
+   "conditions": 64,
+   "decision_every": 6,
+   "greedy_seed": 10000,
+   "heldout_excluded": true,
+   "limit_frames": 3600,
+   "sampled_seeds": [
+    60000,
+    60009
+   ],
+   "temperature": 1.0,
+   "v7_excluded": true
+  },
   "policy": "ppo-scroll-run-3 (TR-2)",
-  "results_file": "evaluation/results/TR3-CRITERIA/tr2_control.jsonl",
-  "results_sha256": "683f1e122957519c01228c7856adb39fef62d40e8becc52006eefd7ab5268093",
+  "policy_label": "tr2-control-rc4",
+  "protocol_sha256": "bafaf7c24bb9a47dce1cc4b5173743c8ed6b9ab312848fe61d0bd9142a6301e5",
+  "results_file": "evaluation/results/TR3-CRITERIA/tr2_control_rc4.jsonl",
+  "results_sha256": "846b67a4945d6def8ea5b1ccbccfb2b57a41c9a2e60efb02e79e0ece8c61f3cb",
   "rows": 7744,
-  "status": "STALE: the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then",
+  "verified": "every row: engine, label, vocab, weights sha, protocol sha; gids equal the protocol's; policy_errors 0; fallbacks 0",
+  "vocab": "tr2",
   "weights_sha256": "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
  },
  "engine_commit": "888172a",
  "game_counts": {
   "cells": 11,
   "per_cell": 704,
+  "reported_games_per_policy": 704,
+  "reported_ungated_cells": 1,
   "total_per_policy": 7744
  },
  "opponents": {
@@ -220,7 +239,7 @@
    "control_greedy_wins": 29,
    "control_loop_games_greedy": 0,
    "control_loop_games_sampled": 3,
-   "control_sampled_wins": 325,
+   "control_sampled_wins": 322,
    "games": 704,
    "greedy": 64,
    "name": "baseline-weapon-spk1",
@@ -235,7 +254,7 @@
    "control_greedy_wins": 25,
    "control_loop_games_greedy": 0,
    "control_loop_games_sampled": 3,
-   "control_sampled_wins": 320,
+   "control_sampled_wins": 319,
    "games": 704,
    "greedy": 64,
    "name": "baseline-weapon-spk2",
@@ -250,7 +269,7 @@
    "control_greedy_wins": 27,
    "control_loop_games_greedy": 0,
    "control_loop_games_sampled": 3,
-   "control_sampled_wins": 316,
+   "control_sampled_wins": 317,
    "games": 704,
    "greedy": 64,
    "name": "baseline-weapon-spk3",
@@ -265,7 +284,7 @@
    "control_greedy_wins": 27,
    "control_loop_games_greedy": 0,
    "control_loop_games_sampled": 3,
-   "control_sampled_wins": 334,
+   "control_sampled_wins": 335,
    "games": 704,
    "greedy": 64,
    "name": "baseline-weapon-spk4",
@@ -367,6 +386,138 @@
   "temperature": 1.0
  },
  "protocol_sha256": "bafaf7c24bb9a47dce1cc4b5173743c8ed6b9ab312848fe61d0bd9142a6301e5",
+ "reported_cells": {
+  "kick": {
+   "conditions": "the same 64 development conditions, seeds and temperature as the eleven cells",
+   "decision": "#293.1",
+   "games": 704,
+   "gated": false,
+   "greedy": 64,
+   "name": "baseline-kick-v1",
+   "reported_fields": [
+    "win rate (Wilson 95%)",
+    "kick attempts",
+    "successful kicks (kick knockdowns)",
+    "knockdowns",
+    "disarms (by kick and other)",
+    "hearts lost within 30 and 60 frames of a kick knockdown (any cause)",
+    "knockdowns on an armed victim"
+   ],
+   "sampled": 640,
+   "source_module": "agents/kick_bot.py",
+   "source_sha256": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
+   "stratum": "train-only (in-sample: a training opponent, no generalisation claim)",
+   "threshold": null,
+   "tr2_reference": {
+    "results_file": "evaluation/results/TR3-WIRE-eval/tr2_control_rc4_kick.jsonl",
+    "results_sha256": "c32ffb31f6f981300b90423181add6641783aa50a4d187dd3f25e106d3bf363a",
+    "rows": 704,
+    "summary": {
+     "all": {
+      "draws": 5,
+      "games": 704,
+      "games_with_kicker_knockdown": 124,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 14,
+       "disarms_other": 98,
+       "hearts_lost_30f": 41,
+       "hearts_lost_60f": 125,
+       "kick_attempts": 656,
+       "kick_guard_knockdowns": 361,
+       "kick_knockdowns": 157,
+       "knockdowns_victim_armed": 114
+      },
+      "losses": 274,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 128,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.5671,
+       0.6392
+      ],
+      "win_rate": 0.6037,
+      "wins": 425
+     },
+     "greedy": {
+      "draws": 0,
+      "games": 64,
+      "games_with_kicker_knockdown": 16,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 2,
+       "disarms_other": 14,
+       "hearts_lost_30f": 3,
+       "hearts_lost_60f": 15,
+       "kick_attempts": 61,
+       "kick_guard_knockdowns": 30,
+       "kick_knockdowns": 19,
+       "knockdowns_victim_armed": 12
+      },
+      "losses": 28,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 13,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.4409,
+       0.6771
+      ],
+      "win_rate": 0.5625,
+      "wins": 36
+     },
+     "sampled": {
+      "draws": 5,
+      "games": 640,
+      "games_with_kicker_knockdown": 108,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 12,
+       "disarms_other": 84,
+       "hearts_lost_30f": 38,
+       "hearts_lost_60f": 110,
+       "kick_attempts": 595,
+       "kick_guard_knockdowns": 331,
+       "kick_knockdowns": 138,
+       "knockdowns_victim_armed": 102
+      },
+      "losses": 246,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 115,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.5695,
+       0.6449
+      ],
+      "win_rate": 0.6078,
+      "wins": 389
+     }
+    }
+   },
+   "tr3_command": "python -m evaluation.tr3_criteria run --weights W --sha HEX --label NAME --vocab tr3 --opps kick --out FILE   (then: python -m evaluation.tr3_thresholds kick FILE)",
+   "version": "v1"
+  }
+ },
  "schema": "tr3-protocol-manifest-1",
  "seeds": {
   "greedy": 10000,
@@ -1663,8 +1814,8 @@
   "heldout_excluded": true,
   "v7_excluded": true
  },
- "status": "CODE FREEZE ONLY: the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then",
- "task": "TR3-WIRE",
+ "status": "FINAL (eleven gated cells C1-C9 and one reported ungated kicker cell, none pending; #293)",
+ "task": "TR3-FINAL",
  "thresholds_frozen": {
   "c1_control_wilson_upper": 0.5143,
   "c1_control_wins": 116,
@@ -1684,13 +1835,12 @@
   "c5_max_time_up": 71,
   "c6_max_losses": 148,
   "c6_n": 352,
-  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed 16 then 0",
+  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed equals the episodes of the update while the snapshot pool is empty (updates 1-5) and 0 once it is not",
   "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean",
   "c9_max_loops_greedy": 12,
   "c9_max_loops_sampled": 124,
   "c9_n_greedy": 704,
-  "c9_n_sampled": 7040,
-  "provisional": "the 7,744-game TR-2 control (tr2_control.jsonl) was played on engine 25f7f06 before the RC4 rules and must be re-run on engine 888172a with 'python -m evaluation.tr3_criteria control'; thresholds_frozen are provisional until then"
+  "c9_n_sampled": 7040
  },
  "training_only_opponents": {
   "kick": {
@@ -1698,7 +1848,8 @@
    "name": "baseline-kick-v1",
    "never_h7": true,
    "source_sha256": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
-   "stratum": "train-only"
+   "stratum": "train-only",
+   "training_share": "20 percent (26.67 percent while the snapshot pool is empty)"
   }
  }
 }

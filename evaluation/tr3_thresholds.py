@@ -4,7 +4,8 @@ replay determinism and build the protocol manifest. Pure functions over the rows
 heldout, no designated test opponent.
 
     python -m evaluation.tr3_thresholds derive CONTROL.jsonl
-    python -m evaluation.tr3_thresholds manifest CONTROL.jsonl OUT.json     (writes OUT.json and OUT.json.sha256)
+    python -m evaluation.tr3_thresholds manifest CONTROL.jsonl OUT.json [KICK.jsonl]  (writes OUT.json and OUT.json.sha256)
+    python -m evaluation.tr3_thresholds kick KICK_CELL.jsonl                 (reported, ungated twelfth cell)
     python -m evaluation.tr3_thresholds judge CONTROL.jsonl CANDIDATE.jsonl  (mechanical C1..C6, C9 verdicts)
     python -m evaluation.tr3_thresholds replay CONTROL.jsonl                 (C8: same-seed replay, 5 games per opponent)
 
@@ -24,7 +25,8 @@ Rules (all comparisons TR-3 versus TR-2 on the SAME games; Wilson 95% intervals 
   C7  training integrity: `policy_errors` 0, no `weights.failed.json`, `checkpoint_chosen_by_score` false,
       completion verdict recorded; realised mix per phase within 4 binomial standard deviations of the expected
       share (updates 1-5: 20/14.7/20/18.7/26.7/0; update 6 on: 15/11/15/14/20/25; mix #292.2, kicker last before snapshot); `opponent_substituted` empty;
-      `opponent_redistributed` == 16 for updates 1-5 and 0 after. Not control-derived.
+      `opponent_redistributed` == the episodes of that update while the snapshot pool is empty (updates 1-5) and 0 after
+      (what `mix_check` compares; at 16 episodes per update that is 16 then 0). Not control-derived.
   C8  hidden information and determinism: 0 mismatches in same-seed replay (state hash equal) on 5 games per
       opponent cell; 76 key paths / 21-action vocabulary unchanged; source scan of the opponent kinds. 0 allowed.
   C9  guard-sweep loops (#283; a loop game has one guard knocked down >= 20 times WITH THE LEARNER's attack
@@ -100,7 +102,8 @@ def derive(ctl) -> dict:
         "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; "
               "realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), "
               "in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); "
-              "opponent_substituted empty; opponent_redistributed 16 then 0",
+              "opponent_substituted empty; opponent_redistributed equals the episodes of the update while the snapshot pool is "
+              "empty (updates 1-5) and 0 once it is not",
         "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean",
         "c9_max_loops_greedy": sw["greedy"], "c9_max_loops_sampled": sw["sampled"],
         "c9_n_greedy": len(_sel(ctl, "G")), "c9_n_sampled": len(_sel(ctl, "S1")),
@@ -200,6 +203,57 @@ def replay(ctl, per_cell=5) -> int:
     return 1 if bad else 0
 
 
+
+# ------------------------------------------------------------------ TR3-FINAL: control identity, kicker 12th cell
+KICK_CONTROL = "evaluation/results/TR3-WIRE-eval/tr2_control_rc4_kick.jsonl"
+KICK_FIELDS = ("kick_attempts", "kick_knockdowns", "kick_guard_knockdowns", "disarms_by_kick", "disarms_other",
+               "hearts_lost_30f", "hearts_lost_60f", "knockdowns_victim_armed")
+
+
+def verify_control(ctl, cells, label="tr2-control-rc4") -> dict:
+    """The control must be the TR-2 net on the final engine under the frozen protocol: every row carries engine
+    FINAL_ENGINE, label, vocab tr2, TR2_SHA, the protocol hash, no policy error and no fallback, and the gids are
+    exactly those of the protocol for `cells`. Raises ValueError listing what differs; returns the identity."""
+    want = {g.gid for g in C.games(cells)}
+    got = [r["gid"] for r in ctl]
+    bad = []
+    if len(got) != len(set(got)) or set(got) != want:
+        bad.append(f"gids: {len(got)} rows, {len(set(got))} unique, {len(want)} expected, symmetric difference "
+                   f"{len(set(got) ^ want)}")
+    for field, val in (("engine", C.FINAL_ENGINE), ("policy_label", label), ("vocab", "tr2"),
+                       ("weights_sha256", C.TR2_SHA), ("protocol_sha256", C.protocol_sha())):
+        n = sum(r.get(field) != val for r in ctl)
+        if n:
+            bad.append(f"{field}: {n} rows differ from {val!r}")
+    if any(r["policy_errors"] for r in ctl) or any(r["fallback_total"] for r in ctl):
+        bad.append("policy_errors or fallbacks present")
+    if bad:
+        raise ValueError("control does not match the frozen protocol: " + "; ".join(bad))
+    return {"engine_commit": C.FINAL_ENGINE, "policy_label": label, "vocab": "tr2", "weights_sha256": C.TR2_SHA,
+            "protocol_sha256": C.protocol_sha(), "rows": len(ctl), "policy_errors": 0, "fallbacks": 0}
+
+
+def kick_report(rows) -> dict:
+    """The reported, UNGATED twelfth cell (#293.1): the kicker `baseline-kick-v1`, the same 64 conditions, seeds and
+    temperature as the eleven measured cells. Per arm: games, wins/losses/draws, win rate with its Wilson interval,
+    and the KickMeter counts of the kicker seat (`kick_opp`, the opponent) and of the policy seat (`kick_learner`):
+    kick attempts, successful kicks (a kick that knocked a rival down = knockdowns), guard knockdowns, disarms by
+    kick and from other causes, hearts the victim lost within 30 and 60 frames of a kick knockdown (any cause, not
+    proven to be caused by the kick), knockdowns on an armed victim. No threshold is attached to any number."""
+    out = {}
+    for name, arms in (("greedy", ("G",)), ("sampled", ("S1",)), ("all", ("G", "S1"))):
+        rs = [r for r in rows if r["arm"] in arms]
+        n, w = len(rs), _wins(rs)
+        lo, hi = wilson(w, n) if n else (None, None)
+        out[name] = {"games": n, "wins": w, "losses": sum(r["result"] == "loss" for r in rs),
+                     "draws": sum(r["result"] == "draw" for r in rs), "win_rate": round(w / n, 4) if n else None,
+                     "wilson95": [round(lo, 4), round(hi, 4)] if n else None,
+                     "kicker_seat": {k: sum(r["kick_opp"][k] for r in rs) for k in KICK_FIELDS},
+                     "policy_seat": {k: sum(r["kick_learner"][k] for r in rs) for k in KICK_FIELDS},
+                     "games_with_kicker_knockdown": sum(r["kick_opp"]["kick_knockdowns"] > 0 for r in rs),
+                     "games_with_policy_knockdown": sum(r["kick_learner"]["kick_knockdowns"] > 0 for r in rs)}
+    return out
+
 # ------------------------------------------------------------------ manifest
 def file_sha(p) -> str:
     return hashlib.sha256(Path(ROOT / p).read_bytes()).hexdigest()
@@ -213,11 +267,18 @@ def _tree(pattern_dirs):
     return out
 
 
-def manifest(ctl_path, control_note: str | None = None) -> dict:
-    """`control_note`: set when the control file is not a control on the current engine (TR3-WIRE: the 7,744-game
-    control was played on engine 25f7f06 and must be re-run on the RC4 engine). The manifest then says so in
-    `status`, in `control.status` and in `thresholds_frozen["provisional"]`, instead of presenting stale numbers as final."""
+def _rel(p) -> str:
+    return str(Path(p).resolve().relative_to(ROOT))
+
+
+def manifest(ctl_path, kick_path=KICK_CONTROL) -> dict:
+    """The final protocol manifest (TR3-FINAL, #293.5). `ctl_path` must be the TR-2 control on the final engine for the
+    eleven measured cells (checked by `verify_control`, which raises otherwise); `kick_path` is the same TR-2 policy
+    against the kicker, the twelfth REPORTED cell, which carries no threshold."""
     ctl = C.load([ctl_path])
+    ident = verify_control(ctl, C.MEASURED_NOW)
+    kick = C.load([kick_path])
+    verify_control(kick, ("kick",))
     t = derive(ctl)
     cell = {}
     for k in C.MEASURED_NOW:
@@ -239,22 +300,45 @@ def manifest(ctl_path, control_note: str | None = None) -> dict:
                                                        "tests/test_tr3_thresholds.py": file_sha("tests/test_tr3_thresholds.py")},
             "start_distribution": {"evaluation/t28prepdist/train_distribution.json":
                                    file_sha("evaluation/t28prepdist/train_distribution.json")}}
+    kname, kver, kstratum, (kmod, _fn) = C.OPPONENTS["kick"]
     return {
-        "schema": "tr3-protocol-manifest-1", "task": "TR3-WIRE" if control_note else "TR3-CRITERIA",
-        "status": (f"CODE FREEZE ONLY: {control_note}" if control_note else "FINAL (all eleven cells, none pending)"),
+        "schema": "tr3-protocol-manifest-1", "task": "TR3-FINAL",
+        "status": "FINAL (eleven gated cells C1-C9 and one reported ungated kicker cell, none pending; #293)",
         "engine_commit": C.FINAL_ENGINE, "protocol": C.PROTOCOL, "protocol_sha256": C.protocol_sha(),
         "start_manifest": {"count": len(starts), "v7_excluded": True, "heldout_excluded": True, "conditions": starts},
         "opponents": cell, "seeds": {"greedy": C.GREEDY_SEED, "sampled": [C.SAMPLED_SEEDS[0], C.SAMPLED_SEEDS[-1]],
                                      "temperature": 1.0},
-        "game_counts": {"per_cell": 704, "cells": len(C.MEASURED_NOW), "total_per_policy": 704 * len(C.MEASURED_NOW)},
-        "control": {"policy": "ppo-scroll-run-3 (TR-2)", "weights_sha256": C.TR2_SHA,
-                    "results_file": "evaluation/results/TR3-CRITERIA/tr2_control.jsonl",
-                    "results_sha256": hashlib.sha256(Path(ctl_path).read_bytes()).hexdigest(), "rows": len(ctl),
-                    **({"status": "STALE: " + control_note} if control_note else {})},
-        "training_only_opponents": {"kick": {"name": C.OPPONENTS["kick"][0], "stratum": C.OPPONENTS["kick"][2],
-                                             "source_sha256": file_sha("agents/kick_bot.py"), "in_measured_cells": False,
-                                             "never_h7": True}},
-        "thresholds_frozen": ({**t, "provisional": control_note} if control_note else t), "code_sha256": code,
+        "game_counts": {"per_cell": 704, "cells": len(C.MEASURED_NOW), "total_per_policy": 704 * len(C.MEASURED_NOW),
+                        "reported_ungated_cells": 1, "reported_games_per_policy": 704},
+        "control": {"policy": "ppo-scroll-run-3 (TR-2)", "weights_sha256": ident["weights_sha256"],
+                    "policy_label": ident["policy_label"], "vocab": ident["vocab"],
+                    "engine_commit": ident["engine_commit"], "protocol_sha256": ident["protocol_sha256"],
+                    "evaluation_config": {"conditions": 64, "greedy_seed": C.GREEDY_SEED,
+                                          "sampled_seeds": [C.SAMPLED_SEEDS[0], C.SAMPLED_SEEDS[-1]],
+                                          "temperature": 1.0, "limit_frames": C.T.LIMIT_FRAMES,
+                                          "decision_every": C.T.EVERY, "v7_excluded": True, "heldout_excluded": True},
+                    "verified": "every row: engine, label, vocab, weights sha, protocol sha; gids equal the protocol's; "
+                                "policy_errors 0; fallbacks 0",
+                    "results_file": _rel(ctl_path),
+                    "results_sha256": hashlib.sha256(Path(ctl_path).read_bytes()).hexdigest(), "rows": len(ctl)},
+        "training_only_opponents": {"kick": {"name": kname, "stratum": kstratum, "source_sha256": file_sha("agents/kick_bot.py"),
+                                             "in_measured_cells": False, "never_h7": True,
+                                             "training_share": "20 percent (26.67 percent while the snapshot pool is empty)"}},
+        "reported_cells": {"kick": {
+            "name": kname, "version": kver, "stratum": "train-only (in-sample: a training opponent, no generalisation claim)",
+            "gated": False, "threshold": None, "decision": "#293.1",
+            "source_module": kmod.replace(".", "/") + ".py", "source_sha256": file_sha(kmod.replace(".", "/") + ".py"),
+            "conditions": "the same 64 development conditions, seeds and temperature as the eleven cells",
+            "games": 704, "greedy": 64, "sampled": 640,
+            "reported_fields": ["win rate (Wilson 95%)", "kick attempts", "successful kicks (kick knockdowns)",
+                                "knockdowns", "disarms (by kick and other)", "hearts lost within 30 and 60 frames of a kick "
+                                "knockdown (any cause)", "knockdowns on an armed victim"],
+            "tr3_command": "python -m evaluation.tr3_criteria run --weights W --sha HEX --label NAME --vocab tr3 "
+                           "--opps kick --out FILE   (then: python -m evaluation.tr3_thresholds kick FILE)",
+            "tr2_reference": {"results_file": _rel(kick_path),
+                              "results_sha256": hashlib.sha256(Path(kick_path).read_bytes()).hexdigest(),
+                              "rows": len(kick), "summary": kick_report(kick)}}},
+        "thresholds_frozen": t, "code_sha256": code,
     }
 
 
@@ -267,8 +351,7 @@ def main(argv=None) -> int:
     if cmd == "derive":
         print(json.dumps(derive(C.load([a[1]])), indent=1))
     elif cmd == "manifest":
-        note = a[3] if len(a) > 3 else None            # optional 4th argument: why the control is not final
-        text = json.dumps(manifest(a[1], note), indent=1, sort_keys=True) + "\n"
+        text = json.dumps(manifest(a[1], *(a[3:4])), indent=1, sort_keys=True) + "\n"   # optional 4th: kicker control
         Path(a[2]).write_text(text)
         h = hashlib.sha256(text.encode()).hexdigest()
         Path(a[2] + ".sha256").write_text(f"{h}  {Path(a[2]).name}\n")
@@ -276,6 +359,8 @@ def main(argv=None) -> int:
     elif cmd == "judge":
         print(json.dumps(judge(C.load([a[1]]), C.load([a[2]])), indent=1))
         print(json.dumps(sweep_report(C.load([a[2]])), indent=1))
+    elif cmd == "kick":                     # python -m evaluation.tr3_thresholds kick FILE  (the reported, ungated cell)
+        print(json.dumps(kick_report(C.load([a[1]])), indent=1))
     elif cmd == "sweeps":
         print(json.dumps(sweep_report(C.load([a[1]])), indent=1))
     elif cmd == "mix":                      # python -m evaluation.tr3_thresholds mix RUN/log.jsonl

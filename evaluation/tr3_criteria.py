@@ -75,7 +75,8 @@ OPPONENTS = {
     "lurk": ("baseline-lurk", "hist", "out", ("agents.lurk_baseline", "make_lurk_baseline")),
     # TR3-WIRE (#292.2): the training-only kicker. A labelled stratum "train-only", NOT in MEASURED_NOW, IN_KEYS or
     # OUT_KEYS: no C1..C6 threshold counts it and the game budget is unchanged (704 x 11). It can be played with
-    # `--opps kick` (never a designated test opponent, never H7); whether to add it as a twelfth cell is Evaluation's call.
+    # `--opps kick` (never a designated test opponent, never H7). #293.1: it is the twelfth REPORTED cell, ungated, played
+    # for TR-2 and TR-3 under identical conditions; see `tr3_thresholds.kick_report` and the manifest `reported_cells`.
     "kick": ("baseline-kick-v1", "v1", "train-only", ("agents.kick_bot", "make_kick_bot")),
 }
 MEASURED_NOW = ("b4s1", "diss1", "wpns4", "lurks1", "wpns3", "wpns2", "wpns1", "b4", "dis", "wpn", "lurk")
