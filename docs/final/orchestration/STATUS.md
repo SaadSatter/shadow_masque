@@ -632,3 +632,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-10 — TR3-FINAL-qa ACCEPT (ab79d21) of 7996dc5; Gate 3 PASS. Frozen config presented to Saad; launch awaits explicit approval.
 
 - 2026-12-10 — #296. TR-3 launched from ../sm-tr3-run @ 7996dc5 (clean; out dir absent; manifest c4a0034e… verified) with the exact §6 command; Chrome kept open at Saad's request, Token Meter closed. stdout ../tr3-run-1.stdout.log. One run; no auto-restart.
+
+- 2026-12-10 03:35 — TR-3 run done: exit 0, time_cap 5111.8 s, 1722 updates, 27,552 episodes, 0 policy errors, 0 snapshots rejected; weights 7723bcee…7ab. In-run check vs baseline tuning 118/128. TR3-EVAL dispatched.
