@@ -646,3 +646,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-10 — TR3-FT-IMPL (ml/TR3-FT @ 4db0153, code c10be4a): 4663/72/49/0 clean; 33 tests; no existing files changed; command drafted. Dispatching TR3-FT-qa and TR3-FT-eval in parallel.
 
 - 2026-12-10 — TR3-FT-eval (gate/TR3-FT-eval @ 41f1374) APPROVE wiring with conditions C-1 (approval quotes commit + sha256 of train_tr3_ft.py), C-2 (C7 uses FT_MIX), C-3 (any rejection/error = result, no retry). Awaiting TR3-FT-qa.
+
+- 2026-12-10 05:27 — TR3-FT-qa (gate/TR3-FT-qa @ 8d6a8de) ACCEPT, 4664/71/49/0 + 10 QA tests. Gate 3 PASS. Frozen commit 4db0153 (code c10be4a); train_tr3_ft.py sha256 184a1f9c7098be560bb26e4605c931d61840bc5f9abe51cd62a9519f7f5f4cc7; manifest c4a0034e… verified. Run worktree ../sm-tr3ft-run prepared (clean except copied TR-3 weights 7723bcee… at tools/rl/logs/tr3-run-1, out dir absent). Awaiting Saad's approval.
