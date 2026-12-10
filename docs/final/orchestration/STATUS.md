@@ -652,3 +652,6 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 
 ## TR3-FT run (2026-12-10, #299)
 Launched 11:24 at 4db0153 in ../sm-tr3ft-run; exit 0 at 11:44, time_cap, 1206.5 s. 423 updates, 6768 episodes, 787,301 steps (~650 steps/s). 0 policy errors, 0 snapshots rejected. Weights 4ce94660…76af. Final check 122/128 vs tuning baseline. Opponents: lurk-spk1 2065, 4-spk1 995, weapon-spk4 947, disguise-spk1 666, kick 666, snapshot 1429. Training time-ups 3117/6768; first-100-updates 45.4% vs last-100 47.5%; lurk 1794/2065. Load ~3.4 at start. Next: TR3-FT-RESULT-EVAL (evaluation-specialist).
+
+## TR3-FT-RESULT-EVAL (2026-12-10)
+Gate 2 report gate/TR3-FT-RESULT-EVAL @ 8664d9b, read by orchestrator. Verdict REJECT: C1 146/256 (<148), C5 180/704 (>71); C2, C3, C4, C6, C7 (FT_MIX), C8, C9 pass. 8,448 games, 0 errors/fallbacks. Lurk cells: 114 time-ups (same as TR-3); sighting 0.125; WAIT 41% vs lurkers. Per #298 TR-2 remains fallback; policy selection is Saad's (cutoff 12-11 12:00). Original TR-3 REJECT preserved (gate/TR3-EVAL @ f511ea5). Note: test_TR3_FT report-command test fails only when a finished run folder is present in the worktree (environmental). No further fine-tuning without approval.
