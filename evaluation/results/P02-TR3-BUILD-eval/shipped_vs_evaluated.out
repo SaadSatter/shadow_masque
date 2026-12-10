@@ -1,0 +1,1 @@
+{"games": 768, "per_opp": {"b4s1": 64, "diss1": 64, "wpns4": 64, "lurks1": 64, "wpns3": 64, "wpns2": 64, "wpns1": 64, "b4": 64, "dis": 64, "wpn": 64, "lurk": 64, "kick": 64}, "macro_picks_compared": 45176, "mismatch_vs_stored_row": 0, "mismatch_vs_fresh_evaluated_path_or_picks": 0, "policy_errors": 0, "fallbacks": 0, "aborted": 0, "max_frames": 3600, "mismatched": []}
