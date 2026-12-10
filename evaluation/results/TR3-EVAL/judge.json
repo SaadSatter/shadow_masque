@@ -1,0 +1,118 @@
+{
+ "thresholds": {
+  "c1_min_wins": 148,
+  "c1_n": 256,
+  "c1_control_wins": 116,
+  "c1_control_wilson_upper": 0.5143,
+  "c2_min_wins": 205,
+  "c2_n": 448,
+  "c2_control_wins": 227,
+  "c3_max_spike_deaths": 64,
+  "c3_n": 704,
+  "c3_control_spike_deaths": 128,
+  "c4_min_wins_spk4": 20,
+  "c4_min_wins_spk2": 18,
+  "c4_n_each": 64,
+  "c5_max_time_up": 71,
+  "c5_control_time_up": 36,
+  "c5_max_aborted": 0,
+  "c6_max_losses": 148,
+  "c6_n": 352,
+  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed equals the episodes of the update while the snapshot pool is empty (updates 1-5) and 0 once it is not",
+  "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean",
+  "c9_max_loops_greedy": 12,
+  "c9_max_loops_sampled": 124,
+  "c9_n_greedy": 704,
+  "c9_n_sampled": 7040
+ },
+ "verdicts": {
+  "C1": false,
+  "C2": true,
+  "C3": true,
+  "C4": true,
+  "C5": false,
+  "C6": true,
+  "C9_greedy": true,
+  "C9_sampled": true
+ },
+ "C7": "from the trainer log (not here)",
+ "C8": "run `replay`"
+}
+{
+ "G": {
+  "n": 704,
+  "affected": 4,
+  "rate": 0.005681818181818182,
+  "ci": [
+   0.0022,
+   0.0145
+  ],
+  "severity_max": 89,
+  "severity_median": 89.0,
+  "time_up_with_loop": 4,
+  "by_cell": {
+   "baseline-lurk": 2,
+   "baseline-lurk-spk1": 2
+  },
+  "any_cause": {
+   "n": 704,
+   "affected": 12,
+   "rate": 0.017045454545454544,
+   "ci": [
+    0.0098,
+    0.0296
+   ],
+   "severity_max": 184,
+   "severity_median": 138.0
+  },
+  "opponent_attributed": {
+   "n": 704,
+   "affected": 8,
+   "rate": 0.011363636363636364,
+   "ci": [
+    0.0058,
+    0.0223
+   ],
+   "severity_max": 184,
+   "severity_median": 161.0
+  }
+ },
+ "S1": {
+  "n": 7040,
+  "affected": 26,
+  "rate": 0.003693181818181818,
+  "ci": [
+   0.0025,
+   0.0054
+  ],
+  "severity_max": 74,
+  "severity_median": 48.0,
+  "time_up_with_loop": 6,
+  "by_cell": {
+   "baseline-lurk": 13,
+   "baseline-lurk-spk1": 13
+  },
+  "any_cause": {
+   "n": 7040,
+   "affected": 112,
+   "rate": 0.015909090909090907,
+   "ci": [
+    0.0132,
+    0.0191
+   ],
+   "severity_max": 191,
+   "severity_median": 138.0
+  },
+  "opponent_attributed": {
+   "n": 7040,
+   "affected": 86,
+   "rate": 0.012215909090909092,
+   "ci": [
+    0.0099,
+    0.0151
+   ],
+   "severity_max": 191,
+   "severity_median": 147.5
+  }
+ }
+}
