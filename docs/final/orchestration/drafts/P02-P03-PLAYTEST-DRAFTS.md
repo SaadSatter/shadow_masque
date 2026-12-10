@@ -1,6 +1,6 @@
 # P02 and P03 external playtests: invitation and session-instruction drafts
 
-**Status:** DRAFT by the orchestrator for Saad (decision #300). Not approved. Saad edits, sends and runs. Nothing here is written in Saad's voice except where he adopts it.
+**Status:** Structure approved by Saad (decision #301): single core-loop session against TR-3; blind TR-2 vs TR-3 comparison deferred; TR-3 items are supplemental observer notes; frozen protocol and its version preserved; neutral "Rival" label. Times, places and URLs stay placeholders for Saad. Saad sends and runs.
 The frozen kit (PROTOCOL.md, CONSENT.md, QUESTIONNAIRE.md, OBSERVATION_TEMPLATE.md, decision #126) is not changed by this file. The extra TR-3 observations below are **observer notes added to the existing sheet**, not new questionnaire items, so the protocol version stays the same. If Saad wants them as scored items, that's a new protocol version recorded in LOG.md first.
 
 Placeholders to fill in: `[DATE/TIME]`, `[PLACE or LINK]`, `[BUILD URL / COMMIT]`.
@@ -35,7 +35,7 @@ Eligibility check before confirming (PROTOCOL §1): external person, not Saad, n
 **Session type:** A (core loop), with the rival seat set to **TR-3**. Not Session B: there's no blind comparison.
 
 ### Before the player arrives
-1. Build: TR-3 playtest build `[BUILD URL / COMMIT]`. Record the URL or commit, and TR-3 weights sha `7723bcee…7ab`, on the sheet header. TR-2 (`254690a8…`) is the immutable fallback and is **not** swapped in mid-session.
+1. Build: TR-3 playtest build, commit `e7a3145`, worktree `../sm-play-rc4-tr3`, launched with `SM_RIVAL=tr3 uv run --frozen --extra online python -m server --host 127.0.0.1 --port 8791 --rival ai --playtest --neutral`, public URL `[BUILD URL]`. Record the URL or commit, and TR-3 weights sha `7723bcee…7ab`, on the sheet header. TR-2 (`254690a8…`) is the immutable fallback and is **not** swapped in mid-session.
 2. Check that the round timer shows 5:00 (3,600 frames) at round start (PROTOCOL §4 item 6).
 3. Consent option: (a) notes only, unless you've seen the round file save, in which case (b) is allowed (CONSENT.md, "Logging rule").
 4. Have ready: consent script, player-code card (P02 or P03), controls card, observation sheet, questionnaire, and a visible clock.
@@ -83,5 +83,7 @@ The existing part R questions already cover tension (R1) and fairness (R4). Don'
 - If consent (b) was used, round files to `docs/final/playtest/telemetry/`. The orchestrator can then ask the telemetry analyst for counts (time to first encounter, time-ups, idle spans).
 - Record "stopped at mm:ss" with no reason unless the player gives one.
 
-### Debrief line about the rival (after all questions; drafted for Saad to approve)
-> The rival you played against is a neural-network policy trained by self-play against scripted bots. It's good at sword fighting and avoiding spikes, but it's known to sometimes wait instead of searching for you. That's one of the things I was watching for, so thank you.
+### Debrief line about the rival (Saad's wording, decision #301; say it only after all feedback is collected)
+> "The rival you played against was controlled by a reinforcement learning policy trained through simulated gameplay. This playtest helps us understand how its learned behavior translates into an actual human gameplay experience."
+
+Don't mention TR-3's known exploration weakness, waiting or time-ups, before, during or after the session.
