@@ -1,0 +1,381 @@
+{
+ "control": {
+  "games": 7744,
+  "greedy": 704,
+  "C1_in_wins": 116,
+  "C1_n": 256,
+  "C1_wilson": [
+   0.3932873375109957,
+   0.5143486490289297
+  ],
+  "C2_out_wins": 227,
+  "C2_n": 448,
+  "C2_wilson": [
+   0.46054103508838123,
+   0.5527379588659584
+  ],
+  "C3_spike_deaths": 128,
+  "C4_spk4": 27,
+  "C4_spk2": 25,
+  "C5_time_up": 36,
+  "C5_aborted": 0,
+  "C6_losses_tuning": 148,
+  "C6_n": 352,
+  "all_greedy_wins": 343,
+  "all_greedy_losses": 323,
+  "all_greedy_draws": 38,
+  "policy_errors": 0,
+  "fallback_total": 0,
+  "per_opp_greedy": {
+   "b4s1": {
+    "n": 64,
+    "W": 35,
+    "L": 27,
+    "D": 2,
+    "time_up": 2,
+    "spike_deaths": 14
+   },
+   "diss1": {
+    "n": 64,
+    "W": 34,
+    "L": 26,
+    "D": 4,
+    "time_up": 4,
+    "spike_deaths": 13
+   },
+   "wpns4": {
+    "n": 64,
+    "W": 27,
+    "L": 37,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 14
+   },
+   "lurks1": {
+    "n": 64,
+    "W": 20,
+    "L": 34,
+    "D": 10,
+    "time_up": 10,
+    "spike_deaths": 15
+   },
+   "wpns3": {
+    "n": 64,
+    "W": 27,
+    "L": 35,
+    "D": 2,
+    "time_up": 2,
+    "spike_deaths": 12
+   },
+   "wpns2": {
+    "n": 64,
+    "W": 25,
+    "L": 35,
+    "D": 4,
+    "time_up": 4,
+    "spike_deaths": 12
+   },
+   "wpns1": {
+    "n": 64,
+    "W": 29,
+    "L": 35,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 12
+   },
+   "b4": {
+    "n": 64,
+    "W": 46,
+    "L": 16,
+    "D": 2,
+    "time_up": 2,
+    "spike_deaths": 7
+   },
+   "dis": {
+    "n": 64,
+    "W": 44,
+    "L": 16,
+    "D": 4,
+    "time_up": 2,
+    "spike_deaths": 7
+   },
+   "wpn": {
+    "n": 64,
+    "W": 38,
+    "L": 26,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 6
+   },
+   "lurk": {
+    "n": 64,
+    "W": 18,
+    "L": 36,
+    "D": 10,
+    "time_up": 10,
+    "spike_deaths": 16
+   }
+  },
+  "sampled": {
+   "n": 7040,
+   "in_wins": 1247,
+   "in_n": 2560,
+   "out_wins": 2518,
+   "out_n": 4480,
+   "spike_deaths": 1530,
+   "time_up": 235
+  },
+  "by_start_label_greedy": {
+   "other_train": {
+    "n": 352,
+    "wins": 159,
+    "losses": 175
+   },
+   "tuning": {
+    "n": 352,
+    "wins": 184,
+    "losses": 148
+   }
+  }
+ },
+ "candidate": {
+  "games": 7744,
+  "greedy": 704,
+  "C1_in_wins": 146,
+  "C1_n": 256,
+  "C1_wilson": [
+   0.5090737118284735,
+   0.6294723083616384
+  ],
+  "C2_out_wins": 314,
+  "C2_n": 448,
+  "C2_wilson": [
+   0.6569327052013174,
+   0.7414371134288715
+  ],
+  "C3_spike_deaths": 0,
+  "C4_spk4": 48,
+  "C4_spk2": 42,
+  "C5_time_up": 180,
+  "C5_aborted": 0,
+  "C6_losses_tuning": 40,
+  "C6_n": 352,
+  "all_greedy_wins": 460,
+  "all_greedy_losses": 64,
+  "all_greedy_draws": 180,
+  "policy_errors": 0,
+  "fallback_total": 0,
+  "per_opp_greedy": {
+   "b4s1": {
+    "n": 64,
+    "W": 43,
+    "L": 5,
+    "D": 16,
+    "time_up": 16,
+    "spike_deaths": 0
+   },
+   "diss1": {
+    "n": 64,
+    "W": 51,
+    "L": 5,
+    "D": 8,
+    "time_up": 8,
+    "spike_deaths": 0
+   },
+   "wpns4": {
+    "n": 64,
+    "W": 48,
+    "L": 10,
+    "D": 6,
+    "time_up": 6,
+    "spike_deaths": 0
+   },
+   "lurks1": {
+    "n": 64,
+    "W": 4,
+    "L": 0,
+    "D": 60,
+    "time_up": 60,
+    "spike_deaths": 0
+   },
+   "wpns3": {
+    "n": 64,
+    "W": 42,
+    "L": 10,
+    "D": 12,
+    "time_up": 12,
+    "spike_deaths": 0
+   },
+   "wpns2": {
+    "n": 64,
+    "W": 42,
+    "L": 10,
+    "D": 12,
+    "time_up": 12,
+    "spike_deaths": 0
+   },
+   "wpns1": {
+    "n": 64,
+    "W": 40,
+    "L": 12,
+    "D": 12,
+    "time_up": 12,
+    "spike_deaths": 0
+   },
+   "b4": {
+    "n": 64,
+    "W": 61,
+    "L": 3,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 0
+   },
+   "dis": {
+    "n": 64,
+    "W": 59,
+    "L": 5,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 0
+   },
+   "wpn": {
+    "n": 64,
+    "W": 60,
+    "L": 4,
+    "D": 0,
+    "time_up": 0,
+    "spike_deaths": 0
+   },
+   "lurk": {
+    "n": 64,
+    "W": 10,
+    "L": 0,
+    "D": 54,
+    "time_up": 54,
+    "spike_deaths": 0
+   }
+  },
+  "sampled": {
+   "n": 7040,
+   "in_wins": 1592,
+   "in_n": 2560,
+   "out_wins": 3346,
+   "out_n": 4480,
+   "spike_deaths": 98,
+   "time_up": 1481
+  },
+  "by_start_label_greedy": {
+   "other_train": {
+    "n": 352,
+    "wins": 234,
+    "losses": 24
+   },
+   "tuning": {
+    "n": 352,
+    "wins": 226,
+    "losses": 40
+   }
+  }
+ },
+ "kick_cell": {
+  "greedy": {
+   "games": 64,
+   "wins": 60,
+   "losses": 4,
+   "draws": 0,
+   "win_rate": 0.9375,
+   "wilson95": [
+    0.85,
+    0.9754
+   ],
+   "kicker_seat": {
+    "kick_attempts": 78,
+    "kick_knockdowns": 6,
+    "kick_guard_knockdowns": 48,
+    "disarms_by_kick": 0,
+    "disarms_other": 2,
+    "hearts_lost_30f": 0,
+    "hearts_lost_60f": 4,
+    "knockdowns_victim_armed": 4
+   },
+   "policy_seat": {
+    "kick_attempts": 0,
+    "kick_knockdowns": 0,
+    "kick_guard_knockdowns": 0,
+    "disarms_by_kick": 0,
+    "disarms_other": 2,
+    "hearts_lost_30f": 0,
+    "hearts_lost_60f": 0,
+    "knockdowns_victim_armed": 0
+   },
+   "games_with_kicker_knockdown": 6,
+   "games_with_policy_knockdown": 0
+  },
+  "sampled": {
+   "games": 640,
+   "wins": 600,
+   "losses": 40,
+   "draws": 0,
+   "win_rate": 0.9375,
+   "wilson95": [
+    0.916,
+    0.9538
+   ],
+   "kicker_seat": {
+    "kick_attempts": 770,
+    "kick_knockdowns": 93,
+    "kick_guard_knockdowns": 465,
+    "disarms_by_kick": 7,
+    "disarms_other": 18,
+    "hearts_lost_30f": 17,
+    "hearts_lost_60f": 50,
+    "knockdowns_victim_armed": 47
+   },
+   "policy_seat": {
+    "kick_attempts": 3,
+    "kick_knockdowns": 0,
+    "kick_guard_knockdowns": 1,
+    "disarms_by_kick": 0,
+    "disarms_other": 32,
+    "hearts_lost_30f": 0,
+    "hearts_lost_60f": 0,
+    "knockdowns_victim_armed": 0
+   },
+   "games_with_kicker_knockdown": 70,
+   "games_with_policy_knockdown": 0
+  },
+  "all": {
+   "games": 704,
+   "wins": 660,
+   "losses": 44,
+   "draws": 0,
+   "win_rate": 0.9375,
+   "wilson95": [
+    0.9171,
+    0.9531
+   ],
+   "kicker_seat": {
+    "kick_attempts": 848,
+    "kick_knockdowns": 99,
+    "kick_guard_knockdowns": 513,
+    "disarms_by_kick": 7,
+    "disarms_other": 20,
+    "hearts_lost_30f": 17,
+    "hearts_lost_60f": 54,
+    "knockdowns_victim_armed": 51
+   },
+   "policy_seat": {
+    "kick_attempts": 3,
+    "kick_knockdowns": 0,
+    "kick_guard_knockdowns": 1,
+    "disarms_by_kick": 0,
+    "disarms_other": 34,
+    "hearts_lost_30f": 0,
+    "hearts_lost_60f": 0,
+    "knockdowns_victim_armed": 0
+   },
+   "games_with_kicker_knockdown": 76,
+   "games_with_policy_knockdown": 0
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "seed": 1,
+ "total_seconds": 1200.0,
+ "episodes_per_iter": 16,
+ "workers": 2,
+ "max_iters": null,
+ "max_frames": null,
+ "out_dir": "tools/rl/logs/tr3-ft-run-1",
+ "hidden": [
+  64,
+  64
+ ],
+ "gamma": 0.995,
+ "lam": 0.95,
+ "lr": 0.0002,
+ "clip": 0.2,
+ "epochs": 4,
+ "minibatch": 256,
+ "vf": 0.5,
+ "ent": 0.01,
+ "snapshot_every": 5,
+ "snapshot_pool": 6,
+ "snapshot_prob": 0.5,
+ "eval_episodes": 8,
+ "final_eval_seeds": 2,
+ "shaping": true,
+ "fail_on_policy_error": true,
+ "diagnostics": true,
+ "broad_eval_every": 25,
+ "broad_eval_seeds": 1,
+ "opponent_mix": [
+  [
+   "baseline-lurk-spk1",
+   30.0
+  ],
+  [
+   "baseline-4-spk1",
+   14.0
+  ],
+  [
+   "baseline-disguise-spk1",
+   10.0
+  ],
+  [
+   "baseline-weapon-spk4",
+   14.0
+  ],
+  [
+   "baseline-kick-v1",
+   10.0
+  ],
+  [
+   "snapshot",
+   22.0
+  ]
+ ],
+ "redistribute_no_snapshot": true,
+ "snapshot_integrity": true,
+ "vocab": "tr3",
+ "init_weights": "tools/rl/logs/tr3-run-1/weights.json",
+ "init_sha256": "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab",
+ "critic_warmup_updates": 10,
+ "time_up_draw": 0.25,
+ "opponent_rule": "snapshot weight is redistributed proportionally across the other kinds while the pool is empty (the draw uses the non-snapshot weights rescaled to sum to 1; one random() per episode, as always); once the pool is non-empty the full weights apply. Departure from TR-2 (#284). A snapshot that fails the integrity gate (tools/rl/snapshot_gate.py, #286) is not admitted; the pool stays as it was and these rules apply to the next draws. Each update logs opponent_redistributed (episodes drawn this way), opponent_mix, opponent_sampled and snapshot_pool_size."
+}

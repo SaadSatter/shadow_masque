@@ -1,0 +1,44 @@
+{
+ "label": "tr3-ft",
+ "cells": {
+  "lurks1": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 16010,
+   "share": {
+    "BLEND": 0.4339,
+    "CLIMB": 0.0456,
+    "FLEE": 0.0017,
+    "SEARCH": 0.0029,
+    "STRIKE": 0.1041,
+    "WAIT": 0.4119
+   }
+  },
+  "lurk": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 14878,
+   "share": {
+    "BLEND": 0.4023,
+    "CLIMB": 0.0452,
+    "FLEE": 0.0018,
+    "SEARCH": 0.0031,
+    "STRIKE": 0.112,
+    "WAIT": 0.4357
+   }
+  },
+  "kick": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 744,
+   "share": {
+    "BLEND": 0.5054,
+    "CLIMB": 0.129,
+    "FLEE": 0.0323,
+    "SEARCH": 0.0484,
+    "STRIKE": 0.0349,
+    "WAIT": 0.25
+   }
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "label": "tr2",
+ "cells": {
+  "lurks1": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 3044,
+   "share": {
+    "BLEND": 0.1117,
+    "CLIMB": 0.1367,
+    "DISGUISE": 0.0302,
+    "FLEE": 0.0177,
+    "FOLLOW": 0.0802,
+    "SEARCH": 0.1439,
+    "STRIKE": 0.4786,
+    "WAIT": 0.001
+   }
+  },
+  "lurk": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 3016,
+   "share": {
+    "BLEND": 0.1111,
+    "CLIMB": 0.1383,
+    "DISGUISE": 0.0305,
+    "FLEE": 0.0186,
+    "FOLLOW": 0.0779,
+    "SEARCH": 0.1432,
+    "STRIKE": 0.4794,
+    "WAIT": 0.001
+   }
+  },
+  "kick": {
+   "games_matched": 64,
+   "games_mismatched": 0,
+   "decisions": 666,
+   "share": {
+    "BLEND": 0.1321,
+    "CLIMB": 0.0901,
+    "FLEE": 0.015,
+    "FOLLOW": 0.1306,
+    "SEARCH": 0.2913,
+    "STRIKE": 0.3378,
+    "WAIT": 0.003
+   }
+  }
+ }
+}

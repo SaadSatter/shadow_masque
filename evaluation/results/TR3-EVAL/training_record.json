@@ -1,0 +1,605 @@
+{
+ "summary": {
+  "commit": "7996dc529b12cb14f688e1bb7320e760c7e66d50",
+  "seed": 0,
+  "updates": 1722,
+  "episodes": 27552,
+  "steps": 2486210,
+  "wall_seconds": 5111.8,
+  "stopped": "time_cap",
+  "policy_errors": 0,
+  "weights_sha256": "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab",
+  "checkpoint_chosen_by_score": false,
+  "snapshots_rejected": 0,
+  "weights_file": "weights.json",
+  "weights_failed": false,
+  "final_check_vs_baseline_tuning_pure_python": {
+   "episodes": 128,
+   "wins": 118,
+   "draws": 0,
+   "losses": 10,
+   "win_rate": 0.921875,
+   "policy_errors": 0,
+   "failed": false
+  }
+ },
+ "weights_sha256": "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab",
+ "failed_marker_present": false,
+ "updates": 1722,
+ "episodes_log": 27552,
+ "games_rows": 27552,
+ "update_numbers_contiguous": true,
+ "steps_sum": 2486210,
+ "episodes_per_update_all_16": true,
+ "phases": {
+  "pool_empty": {
+   "updates": 5,
+   "episodes": 80,
+   "drawn": {
+    "baseline-4-spk1": 12,
+    "baseline-disguise-spk1": 11,
+    "baseline-weapon-spk4": 12,
+    "baseline-lurk-spk1": 22,
+    "baseline-kick-v1": 23
+   },
+   "share_pct": {
+    "baseline-4-spk1": 15.0,
+    "baseline-disguise-spk1": 13.75,
+    "baseline-weapon-spk4": 15.0,
+    "baseline-lurk-spk1": 27.5,
+    "baseline-kick-v1": 28.75
+   }
+  },
+  "pool_nonempty": {
+   "updates": 1717,
+   "episodes": 27472,
+   "drawn": {
+    "snapshot": 6883,
+    "baseline-4-spk1": 4138,
+    "baseline-disguise-spk1": 3055,
+    "baseline-weapon-spk4": 4060,
+    "baseline-lurk-spk1": 3788,
+    "baseline-kick-v1": 5548
+   },
+   "share_pct": {
+    "snapshot": 25.05,
+    "baseline-4-spk1": 15.06,
+    "baseline-disguise-spk1": 11.12,
+    "baseline-weapon-spk4": 14.78,
+    "baseline-lurk-spk1": 13.79,
+    "baseline-kick-v1": 20.2
+   }
+  }
+ },
+ "games_by_opponent_kind": {
+  "baseline-4-spk1": 4150,
+  "baseline-kick-v1": 5571,
+  "baseline-disguise-spk1": 3066,
+  "baseline-lurk-spk1": 3810,
+  "baseline-weapon-spk4": 4072,
+  "snapshot": 6883
+ },
+ "redistributed_total": 80,
+ "redistributed_updates": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "invalid_fallback_sum": 0,
+ "invalid_fallback_episodes_total_last": 0,
+ "substituted_nonempty_updates": [],
+ "policy_errors_sum": 0,
+ "fallbacks_sum": 0,
+ "snapshots_rejected_max": 0,
+ "snapshots_rejected_consecutive_max": 0,
+ "snapshots": {
+  "registered": 344,
+  "unique": 344,
+  "missing_files": 0,
+  "hash_mismatch": 0,
+  "max_pool": 6,
+  "first_update": 5,
+  "spacing": [
+   5
+  ],
+  "files_in_dir": 1722
+ },
+ "first_nonempty_pool_update": 6,
+ "throughput": {
+  "elapsed_last_update_s": 5103.0,
+  "updates_per_min": 20.25,
+  "steps_per_s": 487.2,
+  "episodes_per_s": 5.4,
+  "mean_steps_per_episode_first_50_updates": 24.1,
+  "mean_steps_per_episode_last_50_updates": 85.9,
+  "first_update_elapsed_s": 1.0
+ },
+ "curves": [
+  {
+   "updates": "1-172",
+   "episodes": 2752,
+   "train_win_rate": 0.436,
+   "train_loss_rate": 0.309,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     434,
+     0.532
+    ],
+    "baseline-disguise-spk1": [
+     289,
+     0.581
+    ],
+    "baseline-kick-v1": [
+     547,
+     0.77
+    ],
+    "baseline-lurk-spk1": [
+     414,
+     0.024
+    ],
+    "baseline-weapon-spk4": [
+     396,
+     0.631
+    ],
+    "snapshot": [
+     672,
+     0.177
+    ]
+   },
+   "mean_terminal": 0.127,
+   "mean_entropy": 1.105,
+   "mean_value_loss": 0.088,
+   "eval_vs_baseline_tuning_win_rate": 0.956
+  },
+  {
+   "updates": "173-344",
+   "episodes": 2752,
+   "train_win_rate": 0.492,
+   "train_loss_rate": 0.113,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     422,
+     0.614
+    ],
+    "baseline-disguise-spk1": [
+     303,
+     0.706
+    ],
+    "baseline-kick-v1": [
+     574,
+     0.913
+    ],
+    "baseline-lurk-spk1": [
+     363,
+     0.006
+    ],
+    "baseline-weapon-spk4": [
+     431,
+     0.787
+    ],
+    "snapshot": [
+     659,
+     0.024
+    ]
+   },
+   "mean_terminal": 0.379,
+   "mean_entropy": 0.67,
+   "mean_value_loss": 0.021,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "345-516",
+   "episodes": 2752,
+   "train_win_rate": 0.505,
+   "train_loss_rate": 0.08,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     430,
+     0.677
+    ],
+    "baseline-disguise-spk1": [
+     315,
+     0.771
+    ],
+    "baseline-kick-v1": [
+     554,
+     0.928
+    ],
+    "baseline-lurk-spk1": [
+     378,
+     0.026
+    ],
+    "baseline-weapon-spk4": [
+     386,
+     0.788
+    ],
+    "snapshot": [
+     689,
+     0.042
+    ]
+   },
+   "mean_terminal": 0.426,
+   "mean_entropy": 0.605,
+   "mean_value_loss": 0.016,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "517-688",
+   "episodes": 2752,
+   "train_win_rate": 0.535,
+   "train_loss_rate": 0.11,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     399,
+     0.712
+    ],
+    "baseline-disguise-spk1": [
+     320,
+     0.797
+    ],
+    "baseline-kick-v1": [
+     560,
+     0.923
+    ],
+    "baseline-lurk-spk1": [
+     367,
+     0.038
+    ],
+    "baseline-weapon-spk4": [
+     376,
+     0.819
+    ],
+    "snapshot": [
+     730,
+     0.13
+    ]
+   },
+   "mean_terminal": 0.425,
+   "mean_entropy": 0.474,
+   "mean_value_loss": 0.022,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "689-860",
+   "episodes": 2752,
+   "train_win_rate": 0.569,
+   "train_loss_rate": 0.115,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     407,
+     0.708
+    ],
+    "baseline-disguise-spk1": [
+     293,
+     0.816
+    ],
+    "baseline-kick-v1": [
+     550,
+     0.956
+    ],
+    "baseline-lurk-spk1": [
+     375,
+     0.099
+    ],
+    "baseline-weapon-spk4": [
+     430,
+     0.835
+    ],
+    "snapshot": [
+     697,
+     0.168
+    ]
+   },
+   "mean_terminal": 0.454,
+   "mean_entropy": 0.486,
+   "mean_value_loss": 0.028,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "861-1032",
+   "episodes": 2752,
+   "train_win_rate": 0.573,
+   "train_loss_rate": 0.102,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     404,
+     0.713
+    ],
+    "baseline-disguise-spk1": [
+     308,
+     0.812
+    ],
+    "baseline-kick-v1": [
+     562,
+     0.961
+    ],
+    "baseline-lurk-spk1": [
+     396,
+     0.083
+    ],
+    "baseline-weapon-spk4": [
+     417,
+     0.837
+    ],
+    "snapshot": [
+     665,
+     0.176
+    ]
+   },
+   "mean_terminal": 0.471,
+   "mean_entropy": 0.421,
+   "mean_value_loss": 0.026,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "1033-1204",
+   "episodes": 2752,
+   "train_win_rate": 0.579,
+   "train_loss_rate": 0.108,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     378,
+     0.733
+    ],
+    "baseline-disguise-spk1": [
+     333,
+     0.829
+    ],
+    "baseline-kick-v1": [
+     553,
+     0.946
+    ],
+    "baseline-lurk-spk1": [
+     386,
+     0.075
+    ],
+    "baseline-weapon-spk4": [
+     396,
+     0.891
+    ],
+    "snapshot": [
+     706,
+     0.193
+    ]
+   },
+   "mean_terminal": 0.472,
+   "mean_entropy": 0.39,
+   "mean_value_loss": 0.028,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "1205-1376",
+   "episodes": 2752,
+   "train_win_rate": 0.578,
+   "train_loss_rate": 0.11,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     447,
+     0.727
+    ],
+    "baseline-disguise-spk1": [
+     282,
+     0.801
+    ],
+    "baseline-kick-v1": [
+     584,
+     0.947
+    ],
+    "baseline-lurk-spk1": [
+     350,
+     0.049
+    ],
+    "baseline-weapon-spk4": [
+     430,
+     0.835
+    ],
+    "snapshot": [
+     659,
+     0.168
+    ]
+   },
+   "mean_terminal": 0.468,
+   "mean_entropy": 0.483,
+   "mean_value_loss": 0.025,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "1377-1548",
+   "episodes": 2752,
+   "train_win_rate": 0.535,
+   "train_loss_rate": 0.067,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     413,
+     0.697
+    ],
+    "baseline-disguise-spk1": [
+     321,
+     0.801
+    ],
+    "baseline-kick-v1": [
+     551,
+     0.975
+    ],
+    "baseline-lurk-spk1": [
+     382,
+     0.029
+    ],
+    "baseline-weapon-spk4": [
+     392,
+     0.839
+    ],
+    "snapshot": [
+     693,
+     0.072
+    ]
+   },
+   "mean_terminal": 0.468,
+   "mean_entropy": 0.284,
+   "mean_value_loss": 0.018,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "1549-1720",
+   "episodes": 2752,
+   "train_win_rate": 0.543,
+   "train_loss_rate": 0.104,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     413,
+     0.709
+    ],
+    "baseline-disguise-spk1": [
+     301,
+     0.757
+    ],
+    "baseline-kick-v1": [
+     528,
+     0.968
+    ],
+    "baseline-lurk-spk1": [
+     393,
+     0.046
+    ],
+    "baseline-weapon-spk4": [
+     412,
+     0.842
+    ],
+    "snapshot": [
+     705,
+     0.136
+    ]
+   },
+   "mean_terminal": 0.439,
+   "mean_entropy": 0.156,
+   "mean_value_loss": 0.025,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  },
+  {
+   "updates": "1721-1722",
+   "episodes": 32,
+   "train_win_rate": 0.594,
+   "train_loss_rate": 0.031,
+   "by_opponent_win_rate": {
+    "baseline-4-spk1": [
+     3,
+     1.0
+    ],
+    "baseline-disguise-spk1": [
+     1,
+     1.0
+    ],
+    "baseline-kick-v1": [
+     8,
+     1.0
+    ],
+    "baseline-lurk-spk1": [
+     6,
+     0.0
+    ],
+    "baseline-weapon-spk4": [
+     6,
+     1.0
+    ],
+    "snapshot": [
+     8,
+     0.125
+    ]
+   },
+   "mean_terminal": 0.562,
+   "mean_entropy": 0.126,
+   "mean_value_loss": 0.015,
+   "eval_vs_baseline_tuning_win_rate": 1.0
+  }
+ ],
+ "outcome_kinds": {
+  "won": 18083,
+  "draw": 9469
+ },
+ "c7_mix_check": {
+  "ok": true,
+  "phases": {
+   "pool_empty": {
+    "episodes": 80,
+    "updates": 5,
+    "kinds": {
+     "baseline-4-spk1": {
+      "expected": 16.0,
+      "got": 12,
+      "sd": 3.58,
+      "p": 0.2
+     },
+     "baseline-disguise-spk1": {
+      "expected": 11.73,
+      "got": 11,
+      "sd": 3.16,
+      "p": 0.1467
+     },
+     "baseline-weapon-spk4": {
+      "expected": 16.0,
+      "got": 12,
+      "sd": 3.58,
+      "p": 0.2
+     },
+     "baseline-lurk-spk1": {
+      "expected": 14.93,
+      "got": 22,
+      "sd": 3.49,
+      "p": 0.1867
+     },
+     "baseline-kick-v1": {
+      "expected": 21.33,
+      "got": 23,
+      "sd": 3.96,
+      "p": 0.2667
+     }
+    }
+   },
+   "pool_nonempty": {
+    "episodes": 27472,
+    "updates": 1717,
+    "kinds": {
+     "baseline-4-spk1": {
+      "expected": 4120.8,
+      "got": 4138,
+      "sd": 59.18,
+      "p": 0.15
+     },
+     "baseline-disguise-spk1": {
+      "expected": 3021.92,
+      "got": 3055,
+      "sd": 51.86,
+      "p": 0.11
+     },
+     "baseline-weapon-spk4": {
+      "expected": 4120.8,
+      "got": 4060,
+      "sd": 59.18,
+      "p": 0.15
+     },
+     "baseline-lurk-spk1": {
+      "expected": 3846.08,
+      "got": 3788,
+      "sd": 57.51,
+      "p": 0.14
+     },
+     "baseline-kick-v1": {
+      "expected": 5494.4,
+      "got": 5548,
+      "sd": 66.3,
+      "p": 0.2
+     },
+     "snapshot": {
+      "expected": 6868.0,
+      "got": 6883,
+      "sd": 71.77,
+      "p": 0.25
+     }
+    }
+   }
+  },
+  "problems": []
+ }
+}

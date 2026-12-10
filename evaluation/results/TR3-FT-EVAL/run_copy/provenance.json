@@ -1,0 +1,13 @@
+{
+ "format": "sm-provenance-1",
+ "commit": "4db0153d381b8ee0845f8eac38145fe2f57f5047",
+ "game_version": "0.1.0",
+ "derivation": {
+  "seed": "cfg.seed * 100003 + episode",
+  "rng_seed": "cfg.seed * 7919 + episode",
+  "start": "TRAIN_COMBOS[episode % len(TRAIN_COMBOS)] = (pair index, learner seat, learner_first)",
+  "episode": "0-based index over training rollout games (16 per update by default)",
+  "trace_sha256": "sha256 of the per-seat decision traces (frame, input, source, fallback_reason, obs_sha256, legal_sha256; latency and controller names excluded)"
+ },
+ "replay": "python -m tools.rl.replay tools/rl/logs/tr3-ft-run-1"
+}

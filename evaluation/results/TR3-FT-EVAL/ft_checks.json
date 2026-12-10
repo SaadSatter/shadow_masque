@@ -1,0 +1,69 @@
+{
+ "weights_sha_differs_from_tr3": true,
+ "ft_event_rows": 423,
+ "critic_only_first10_then_false": true,
+ "penalty_total_eq_0.25_x_penalised": true,
+ "penalised_equals_games_time_up_per_update": true,
+ "time_up_total_games": 3117,
+ "penalised_total": 3117,
+ "time_up_first100_updates": [
+  726,
+  1600,
+  0.454
+ ],
+ "time_up_last100_updates": [
+  760,
+  1600,
+  0.475
+ ],
+ "time_up_by_opponent": {
+  "baseline-4-spk1": [
+   146,
+   995,
+   0.147
+  ],
+  "baseline-disguise-spk1": [
+   66,
+   666,
+   0.099
+  ],
+  "baseline-kick-v1": [
+   3,
+   666,
+   0.005
+  ],
+  "baseline-lurk-spk1": [
+   1794,
+   2065,
+   0.869
+  ],
+  "baseline-weapon-spk4": [
+   35,
+   947,
+   0.037
+  ],
+  "snapshot": [
+   1073,
+   1429,
+   0.751
+  ]
+ },
+ "lurk_time_up_first100_last100": [
+  [
+   410,
+   467,
+   0.878
+  ],
+  [
+   432,
+   505,
+   0.855
+  ]
+ ],
+ "snapshot_dupes": 1,
+ "first_snapshots_are_tr3": [
+  true,
+  true,
+  false
+ ]
+}
