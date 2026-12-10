@@ -1,0 +1,136 @@
+"""P02-TR3-BUILD (decision #300): TR-3 as an opt-in playtest rival.
+
+TR-2 stays the default and byte-identical (tests/test_int_i_pin.py is untouched). TR-3 is selected only
+by `SM_RIVAL=tr3` (pygame, server) or by a build made with `--rival tr3` (hosted page). Both reach the
+same hash-checked loader. No training, no model call, no held-out file.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import io
+import json
+import zipfile
+from pathlib import Path
+
+import pytest
+
+from agents import modes
+from agents.rl import policy, tr3
+
+ROOT = Path(__file__).resolve().parent.parent
+TR3_SHA = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"
+TR2_SHA = "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
+
+
+def _sha(p) -> str:
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
+def _build():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("web_build_p02", ROOT / "tools" / "web" / "build.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+@pytest.fixture
+def tr3_on(monkeypatch):
+    monkeypatch.setenv("SM_RIVAL", "tr3")
+
+
+def test_the_tr3_weights_file_is_the_run_bytes():
+    p = ROOT / "agents" / "rl" / "weights" / "tr3-run-1.json"
+    assert _sha(p) == TR3_SHA == tr3.TR3_SHA256
+    assert Path(tr3.TR3_WEIGHTS) == p
+
+
+def test_tr2_is_still_the_default_and_byte_identical(monkeypatch):
+    monkeypatch.delenv("SM_RIVAL", raising=False)
+    assert policy.RIVAL_SHA256 == TR2_SHA == _sha(policy.RIVAL_WEIGHTS)
+    assert modes.verify_shipped() == TR2_SHA
+    assert modes.make_controller("ai").name == f"ppo-{TR2_SHA[:8]}"
+
+
+def test_an_unknown_selector_is_an_error_not_a_silent_tr2(monkeypatch):
+    monkeypatch.setenv("SM_RIVAL", "tr9")
+    with pytest.raises(policy.WeightsError):
+        modes.verify_shipped()
+
+
+def test_tr3_loads_by_its_sha_and_the_shipped_check_passes(tr3_on):
+    assert modes.verify_shipped() == TR3_SHA == modes.verify_rival()
+    c = modes.make_controller("ai")
+    assert c.name == f"ppo-tr3-{TR3_SHA[:8]}" and c.kind == "policy"
+    assert c.policy_macro.sampler is None                       # greedy only
+
+
+def test_a_wrong_or_tampered_tr3_file_is_refused(tr3_on, monkeypatch, tmp_path):
+    monkeypatch.setattr(tr3, "TR3_SHA256", "0" * 64)
+    with pytest.raises(policy.WeightsError):
+        modes.verify_shipped()
+    monkeypatch.setattr(tr3, "TR3_SHA256", TR3_SHA)
+    bad = tmp_path / "w.json"
+    bad.write_bytes(Path(tr3.TR3_WEIGHTS).read_bytes() + b"\n")
+    monkeypatch.setattr(tr3, "TR3_WEIGHTS", bad)
+    with pytest.raises(policy.WeightsError):
+        modes.verify_shipped()
+    with pytest.raises(policy.WeightsError):
+        modes.make_controller("ai")
+
+
+@pytest.mark.parametrize("seed", [0, 7])
+def test_a_full_duel_reaches_a_terminal_state_with_no_errors_or_fallbacks(tr3_on, seed):
+    from agents.versus_baseline import make_baseline
+    from pop.versus import arena_episode
+    ep = arena_episode(seed)
+    ep.reset(seed)
+    assert ep.time_limit == 3600
+    a = modes._rival_class()(make_baseline(), "baseline")
+    b = modes.make_seat_rival("ai")
+    a.reset(seed)
+    b.reset(seed)
+    n = 0
+    while ep.outcome()["status"] == "ongoing":
+        modes.step_ai_seat(ep, a, "A")
+        modes.step_ai_seat(ep, b, "B")
+        ep.tick()
+        n += 1
+        assert n <= 3600 + 10, "the duel did not stop at the 3,600-frame limit"
+    out = ep.outcome()
+    assert out["status"] != "ongoing" and ep.terminal is not None
+    assert out["frames"] <= 3600
+    assert b.policy_errors == 0 and b.fallbacks == 0 and b.fallback_log == []
+    assert b.controller.policy_macro.picks, "the rival never chose a macro"
+
+
+def test_the_labels_do_not_name_the_rival_type(tr3_on):
+    assert modes.label("ai") == "AI Model (trained)"
+    assert modes.manifest_modes() == [
+        {"id": "ai", "label": "AI Model (trained)", "ai": True},
+        {"id": "baseline", "label": "Baseline (scripted)", "ai": True},
+        {"id": "human", "label": "Human vs Human", "ai": False}]
+
+
+def test_the_web_build_bundles_exactly_one_rival(monkeypatch, tmp_path):
+    build = _build()
+    monkeypatch.delenv("SM_RIVAL", raising=False)
+    names2 = {n for n, _ in build.python_files()}
+    assert "agents/rl/weights/tr3-run-1.json" not in names2          # the default build is unchanged
+    assert "agents/rl/rival.json" not in names2
+    files3 = dict(build.python_files("tr3"))
+    assert "agents/rl/weights/ppo-scroll-run-3.json" not in files3
+    assert hashlib.sha256(files3["agents/rl/weights/tr3-run-1.json"]).hexdigest() == TR3_SHA
+    assert json.loads(files3["agents/rl/rival.json"]) == {"rival": "tr3"}
+    assert "agents/rl/tr3.py" in files3
+    m = build.build(tmp_path / "dist", rival="tr3")
+    assert m["weights_sha256"] == TR3_SHA
+    z = zipfile.ZipFile(io.BytesIO((tmp_path / "dist" / "game.zip").read_bytes()))
+    assert "agents/rl/weights/tr3-run-1.json" in z.namelist()
+
+
+def test_the_default_web_build_still_pins_tr2(monkeypatch, tmp_path):
+    build = _build()
+    monkeypatch.delenv("SM_RIVAL", raising=False)
+    assert build.build(tmp_path / "dist")["weights_sha256"] == TR2_SHA
