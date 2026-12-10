@@ -638,3 +638,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-10 — TR3-EVAL (gate/TR3-EVAL @ f511ea5) REJECT vs frozen criteria: C1 FAIL 146/256 (≥148), C5 FAIL 186 time-ups (≤71; 114 from lurk cells); C2–C4, C6–C9 PASS (C3 0 spike deaths). Kicker cell 672/704. Evaluation valid, no leak. TR-2 remains the game's AI. Policy decision to Saad.
 
 - 2026-12-10 — #297. TR3-FT-PROPOSAL (ml-agent, proposal only) dispatched.
+
+- 2026-12-10 — TR3-FT-PROPOSAL (ml/TR3-FT-PROPOSAL @ e5facd9): diagnosis = TR-3 rarely finds the lurker (58/64 greedy lurk games no sighting); time-up pays 0, engaging ≈ +0.03. Warm start actor + fresh critic (no optimizer state saved), 10 critic warm-up updates, new tools/rl_ft wrapper (no edits; manifest unchanged), lr 2e-4, 1,200 s seed 1, mix lurk 30/14/10/14/10/22, draw penalty −0.25. Cutoffs: approval 12-10 14:00, train start 22:00, eval start 12-11 06:00, Gate 3 verdict 12-11 12:00; else TR-2. To Saad.
