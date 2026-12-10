@@ -1,0 +1,6 @@
+G 64 wins 36 loss 28 draw 0 wilson [0.441, 0.677] spk 14 tu 0 loops 0
+S1 640 wins 389 loss 246 draw 5 wilson [0.569, 0.645] spk 146 tu 5 loops 1
+Counter({'train-only': 704}) Counter({'tr2-control-rc4': 704}) errs 0 fb 0
+kick_opp {'damage_after_kick': 125, 'disarms_by_kick': 14, 'disarms_other': 98, 'hearts_lost_30f': 41, 'hearts_lost_60f': 125, 'kick_attempts': 656, 'kick_guard_knockdowns': 361, 'kick_knockdowns': 157, 'knockdowns_victim_armed': 114}
+kick_learner {'damage_after_kick': 0, 'disarms_by_kick': 0, 'disarms_other': 128, 'hearts_lost_30f': 0, 'hearts_lost_60f': 0, 'kick_attempts': 0, 'kick_guard_knockdowns': 0, 'kick_knockdowns': 0, 'knockdowns_victim_armed': 0}
+games with opp knockdown 124
