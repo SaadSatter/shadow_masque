@@ -24,3 +24,8 @@ Human vs Human: create and join the room on the same port (8481).
 ## Issues reported by Saad (for triage; not acted on)
 | # | Mode | What Saad reported (his words) | Triage |
 | --- | --- | --- | --- |
+
+## Result (Saad, 2026-12-10, decision #295)
+
+"I have completed RC5 human playtesting and am satisfied with the gameplay. Mark the human playtest gate as passed and record my approval."
+Human playtest gate: **PASSED** for RC5 (d312a56). No issues reported. Played with the old dive-kick strip (new PixelLab art not generated).

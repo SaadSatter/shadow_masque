@@ -627,3 +627,4 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-09 — TR3-WIRE-fix (fix/TR3-WIRE-c1 @ 045545c): F2 guard in train_tr3.main, F1 _guard_out in tr3_criteria; 4611/71/49/0 clean; manifest 4b923791… (still provisional). TR3-WIRE-fix-qa dispatched.
 - 2026-12-09 — TR3-WIRE-fix-qa (8fcc8a7) ACCEPT; 1 load-induced websocket timeout (passes alone). TR3-WIRE Gate 3 PASS (gates). Final freeze task held for Saad's 5 answers.
 - 2026-12-10 — #293. TR3-FINAL (ml-agent) dispatched: final manifest on RC4 control, C7 wording, 12th ungated kicker cell, clean suite. TR-3 launch needs Saad approval of frozen config AND finished playtest.
+- 2026-12-10 — #294 freeze review checks; #295 RC5 playtest PASSED. TR3-FINAL running. TR-3 launch needs explicit approval of frozen config.
