@@ -644,3 +644,5 @@ Deadline pressure: G2/G3 recording and the official-repository move are due **Sa
 - 2026-12-10 — #298. Kicker confirmed train-only (manifest) → mix unchanged. TR3-FT-IMPL (ml-agent) dispatched. Deadlines: train start 22:00, eval start 12-11 06:00, verdict 12-11 12:00.
 
 - 2026-12-10 — TR3-FT-IMPL (ml/TR3-FT @ 4db0153, code c10be4a): 4663/72/49/0 clean; 33 tests; no existing files changed; command drafted. Dispatching TR3-FT-qa and TR3-FT-eval in parallel.
+
+- 2026-12-10 — TR3-FT-eval (gate/TR3-FT-eval @ 41f1374) APPROVE wiring with conditions C-1 (approval quotes commit + sha256 of train_tr3_ft.py), C-2 (C7 uses FT_MIX), C-3 (any rejection/error = result, no retry). Awaiting TR3-FT-qa.
