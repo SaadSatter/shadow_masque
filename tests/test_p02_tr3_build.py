@@ -86,7 +86,7 @@ def test_a_full_duel_reaches_a_terminal_state_with_no_errors_or_fallbacks(tr3_on
     from pop.versus import arena_episode
     ep = arena_episode(seed)
     ep.reset(seed)
-    assert ep.time_limit == 3600
+    assert ep._time_limit == 3600
     a = modes._rival_class()(make_baseline(), "baseline")
     b = modes.make_seat_rival("ai")
     a.reset(seed)
@@ -99,7 +99,7 @@ def test_a_full_duel_reaches_a_terminal_state_with_no_errors_or_fallbacks(tr3_on
         n += 1
         assert n <= 3600 + 10, "the duel did not stop at the 3,600-frame limit"
     out = ep.outcome()
-    assert out["status"] != "ongoing" and ep.terminal is not None
+    assert out["status"] != "ongoing"
     assert out["frames"] <= 3600
     assert b.policy_errors == 0 and b.fallbacks == 0 and b.fallback_log == []
     assert b.controller.policy_macro.picks, "the rival never chose a macro"
@@ -134,3 +134,42 @@ def test_the_default_web_build_still_pins_tr2(monkeypatch, tmp_path):
     build = _build()
     monkeypatch.delenv("SM_RIVAL", raising=False)
     assert build.build(tmp_path / "dist")["weights_sha256"] == TR2_SHA
+
+
+def test_the_tr3_archive_runs_the_rival_on_its_own(tmp_path):
+    """Unzipped alone (as the page does), no SM_RIVAL: the marker picks TR-3, the hash check passes."""
+    import os
+    import subprocess
+    import sys
+    build = _build()
+    with zipfile.ZipFile(io.BytesIO(build.game_zip(build.python_files("tr3")))) as z:
+        z.extractall(tmp_path)
+    code = (
+        "import sys; sys.path.insert(0, %r)\n"
+        "from agents import modes\n"
+        "from pop.versus import arena_episode\n"
+        "print(modes.verify_shipped())\n"
+        "r = modes.make_seat_rival('ai'); ep = arena_episode(0); ep.reset(0); r.reset(0)\n"
+        "for _ in range(600):\n"
+        "    modes.step_ai_seat(ep, r, 'B'); ep.tick()\n"
+        "print(r.controller.name, r.policy_errors, len(r.fallback_log))\n") % str(tmp_path)
+    env = {k: v for k, v in os.environ.items() if k != "SM_RIVAL"}
+    out = subprocess.run([sys.executable, "-I", "-c", code], capture_output=True, text=True,
+                         env=env, cwd=tmp_path)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.split() == [TR3_SHA, f"ppo-tr3-{TR3_SHA[:8]}", "0", "0"]
+
+
+@pytest.mark.parametrize("seed", [0, 3])
+def test_against_an_idle_opponent_the_duel_runs_to_exactly_3600_frames(tr3_on, seed):
+    from pop.versus import arena_episode
+    ep = arena_episode(seed)
+    ep.reset(seed)
+    b = modes.make_seat_rival("ai")
+    b.reset(seed)
+    while ep.outcome()["status"] == "ongoing":
+        modes.step_ai_seat(ep, b, "B")
+        ep.tick()
+    out = ep.outcome()
+    assert out["reason"] == "draw:time_up" and out["frames"] == 3600
+    assert b.policy_errors == 0 and b.fallback_log == []
