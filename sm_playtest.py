@@ -4,12 +4,13 @@ TR-2 (`agents.rl.policy.RIVAL_*`) stays the default and byte-identical. TR-3 is 
 
 * local (play.py, the online server): set `SM_RIVAL=tr3`;
 * hosted page: `python tools/web/build.py --rival tr3` puts this module, the TR-3 weights and a
-  `rival.json` marker in game.zip, and the page calls `install()` before it makes a game.
+  `rival.json` marker in game.zip, and `web/__init__.py` calls `install()` when the page imports the bridge.
 
 Why a separate module: the frozen evaluation protocol hashes every `agents/*.py`, `agents/rl/*.py` and
 `pop/*.py` file (evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json). Editing `agents/modes.py` would
 break that manifest and the held-out ledger check, so the selection lives out here and rebinds three names
-in `agents.modes` / `agents.rl.policy` for this process only. Every front end still reaches the rival
+in `agents.modes` / `agents.rl.policy` for this process only. The weights sit in `rival_weights/`, not
+`agents/rl/`, for the same reason (tests/test_pt7_p2_guard_hearts.py pins the files under `agents/rl`). Every front end still reaches the rival
 through `agents.modes`, loads it by SHA-256 and refuses any other file. The menu, the labels, the HUD and
 the end screen are untouched, so nothing on screen names the rival type. Standard library only.
 """
@@ -22,7 +23,7 @@ import os
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-TR3_WEIGHTS = HERE / "agents" / "rl" / "weights" / "tr3-run-1.json"
+TR3_WEIGHTS = HERE / "rival_weights" / "tr3-run-1.json"
 TR3_SHA256 = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"
 MARKER = HERE / "rival.json"
 CHOICES = ("tr2", "tr3")

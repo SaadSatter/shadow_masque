@@ -47,7 +47,7 @@ def tr3_on(monkeypatch):
 
 
 def test_the_tr3_weights_file_is_the_run_bytes():
-    p = ROOT / "agents" / "rl" / "weights" / "tr3-run-1.json"
+    p = ROOT / "rival_weights" / "tr3-run-1.json"
     assert _sha(p) == TR3_SHA == sm_playtest.TR3_SHA256
     assert Path(sm_playtest.TR3_WEIGHTS) == p
 
@@ -123,17 +123,17 @@ def test_the_web_build_bundles_exactly_one_rival(monkeypatch, tmp_path):
     build = _build()
     monkeypatch.delenv("SM_RIVAL", raising=False)
     names2 = {n for n, _ in build.python_files()}
-    assert "agents/rl/weights/tr3-run-1.json" not in names2          # the default build is unchanged
+    assert "rival_weights/tr3-run-1.json" not in names2          # the default build is unchanged
     assert "rival.json" not in names2
     files3 = dict(build.python_files("tr3"))
     assert "agents/rl/weights/ppo-scroll-run-3.json" not in files3
-    assert hashlib.sha256(files3["agents/rl/weights/tr3-run-1.json"]).hexdigest() == TR3_SHA
+    assert hashlib.sha256(files3["rival_weights/tr3-run-1.json"]).hexdigest() == TR3_SHA
     assert json.loads(files3["rival.json"]) == {"rival": "tr3"}
     assert "agents/rl/tr3.py" in files3
     m = build.build(tmp_path / "dist", rival="tr3")
     assert m["weights_sha256"] == TR3_SHA
     z = zipfile.ZipFile(io.BytesIO((tmp_path / "dist" / "game.zip").read_bytes()))
-    assert "agents/rl/weights/tr3-run-1.json" in z.namelist()
+    assert "rival_weights/tr3-run-1.json" in z.namelist()
 
 
 def test_the_default_web_build_still_pins_tr2(monkeypatch, tmp_path):
@@ -152,7 +152,7 @@ def test_the_tr3_archive_runs_the_rival_on_its_own(tmp_path):
         z.extractall(tmp_path)
     code = (
         "import sys; sys.path.insert(0, %r)\n"
-        "import sm_playtest; sm_playtest.install()          # what web/bridge.make_game does\n"
+        "import web                                  # its __init__ installs the build rival\n"
         "from agents import modes\n"
         "from pop.versus import arena_episode\n"
         "print(modes.verify_shipped())\n"

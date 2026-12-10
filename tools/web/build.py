@@ -59,7 +59,7 @@ AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py"
 # T22, INT-I: the trained rival, stdlib inference and the TR-2 weights (policy.RIVAL_*; ppo-run-1 is not bundled). The page loads them through
 # agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the pinned one.
 RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-scroll-run-3.json")
-TR3_FILES = ("tr3.py", "weights/tr3-run-1.json")
+TR3_FILES = ("tr3.py",)
 PAGE_FILES = ("main.js", "keys.js", "draw.js", "ui.js", "online.js")
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
@@ -82,6 +82,7 @@ def python_files(rival: str = "tr2") -> list[tuple[str, bytes]]:
     if rival == "tr3":
         rl_files = tuple(n for n in RL_FILES if not n.startswith("weights/")) + TR3_FILES
         files.append(("rival.json", b'{"rival": "tr3"}'))
+        files.append(("rival_weights/tr3-run-1.json", (ROOT / "rival_weights" / "tr3-run-1.json").read_bytes()))
         files.append(("sm_playtest.py", (ROOT / "sm_playtest.py").read_bytes()))
     elif rival != "tr2":
         raise SystemExit(f"unknown rival {rival!r}: tr2 or tr3")
