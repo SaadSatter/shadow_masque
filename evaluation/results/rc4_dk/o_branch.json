@@ -1,0 +1,4144 @@
+{
+"pop": "/Users/saadsatter/Classes/AI_Pract_Building_Games/princeofpersia_reconstruction/.claude/worktrees/agent-a48edc8aba196befc/pop/__init__.py",
+"rows": [
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2g",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_RIGHT": 1,
+"RIGHT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 2,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 3,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 4,
+"asked": 9,
+"kick_legal_decisions": 3,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 2
+}
+},
+{
+"ctrl": "tr2s",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 5,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"WAIT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "b4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "dis",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "spk4",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_RIGHT": 1,
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"WAIT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "stand",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 2,
+"answers_when_kick_legal": {
+"JUMP_LEFT": 1,
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "A",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "RIGHT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"LEFT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 2,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 0,
+"answers_when_kick_legal": {}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 3,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 4,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+},
+{
+"ctrl": "wpn",
+"jump": "run",
+"att": "B",
+"dir": "LEFT",
+"dist": 5,
+"seed": 1,
+"asked": 9,
+"kick_legal_decisions": 1,
+"answers_when_kick_legal": {
+"RIGHT": 1
+}
+}
+],
+"macro_slots": [
+"BLEND",
+"DISGUISE",
+"WAIT",
+"FOLLOW",
+"STRIKE",
+"FLEE",
+"CLIMB",
+"SEARCH",
+"RIG_TRAP"
+]
+}

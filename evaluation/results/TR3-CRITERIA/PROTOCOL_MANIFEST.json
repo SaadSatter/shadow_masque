@@ -1,0 +1,1855 @@
+{
+ "code_sha256": {
+  "agents": {
+   "agents/__init__.py": "4dbee14f73e54fe33a49fa3e13a6be0ff904ed27b5db3af68967217f8aef52aa",
+   "agents/baseline.py": "aacf45171f4efb4e2247a5e35de05d1a06d273eb42893513c2ada56f5e3706a1",
+   "agents/disguise_baseline.py": "500bac2c594a0533264a00b883636d24736287d014a51773afcfee5ae8d5cfba",
+   "agents/hold_aware.py": "cabfd6ead2e50b952a81bdb4a5bddaa1217a990115ca40cb27d19b86a4d29937",
+   "agents/kick_bot.py": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
+   "agents/lunge_aware.py": "a85db4991ef5dae7fe740963c14e23bd8d28038133646ab0191c5a4b5668b1d3",
+   "agents/lurk_baseline.py": "784ae2488b1eeedcad7ff74b2b9eda6c939bd5ff81bbdaa1225aa753389627aa",
+   "agents/lurk_spike_aware.py": "4e8bedeccd95250c6f9f951b94b8af15acbfdb6b9a69a1babcc7523cb78c6196",
+   "agents/macros.py": "70a664a12bcfe4d7d6b13bb5b5b4d7f57de5d27c7853c62cba99993c2d78567e",
+   "agents/model_player.py": "1e63a5dd4f34d839d4b12d89a04bd37d89126ce04d9e80c684f782e68b06c134",
+   "agents/modes.py": "3171ce42650cd44b7b31d9854a6ff38f48ad8283c47ff496472dc544c7e6692c",
+   "agents/protected_aware.py": "fdbac139ed289dd516a0150698c788ba05cd774f9b2c37b247e78e0f537f4654",
+   "agents/providers.py": "1237b89aea25182ff392d20f133ef87f332f3a21d4de9218163b345b1d124c6c",
+   "agents/rl/__init__.py": "21bc19c9e4b325661d6d4ac68853f92e32001718089763504fc7aedfc89c11f6",
+   "agents/rl/encoder.py": "635138f621e826e9ad49605b6e19e10072800e425de402e3c41278fe2fc81732",
+   "agents/rl/policy.py": "7e66b08e59e69892472561f9039c5ca916a389ff1f46e8c747f3305b236800d9",
+   "agents/rl/sampling.py": "3a3ccbdb5c4aced31b53ef30dbced36e99a0f4dbc01b70cc2eaf44360549817c",
+   "agents/rl/tr3.py": "f4c4b35bd2ec65b1dcc47f683ff64d395f3781e5c578c773d0955510d8b4c8f8",
+   "agents/spike_aware.py": "1e0067d7012e5df6fe3c52b11f3d1d91f4f985c67c0ad52d5d8eab0894fbd0a1",
+   "agents/versus_baseline.py": "54fabb83016d9c29017eb73abfa835c9b59b2718189ea811ef93d8ea4630fc5f",
+   "agents/weapon_baseline.py": "33465edfba878daa22a95a8ecd4680adc8cadde33a80cd2dfb0393ef06fee363"
+  },
+  "evaluation": {
+   "evaluation/__init__.py": "8cc010eb647fea2b430f9d00ffc9e217b201b2f224ea8e68c12d02d7f36a2ebc",
+   "evaluation/analysis.py": "8473c845e2c79df6ac08c6f9f8634ae099b56950e09a6a1ad151c90cc351d003",
+   "evaluation/controllers.py": "3eb818e2228784b21ecfca85a0e353a9dbbb5d766739555c9c4861a2bbc48ba3",
+   "evaluation/e1_reporting.py": "8a5603ed1d79d6d6223722252d912903cb86df1e8a2ec2eb9226c8070f5eaabe",
+   "evaluation/e1_variants.py": "640e4ca5a953bb22942ad5ea02ca09f1d35cbc4d38646d04392d1e6b2f79db75",
+   "evaluation/greedy_vs_sampled.py": "4b68d76bf8317e05696bef9a9990c6270881cc34d478bd6a863c1297188e282c",
+   "evaluation/h7_decision.py": "a02144ae433abdf494429ac8b606304bd387282e7460cc35e4e46fdd497d52b1",
+   "evaluation/manifest.py": "56a8482ec0343af9e3cdbe48546eb5a4d009c0f72ddb6c0dbcc2053ecdae8248",
+   "evaluation/monitors.py": "0bc59f9799626942510f301a05de527aed1c2448247fe03c0789895a90c9806e",
+   "evaluation/pt6_eval.py": "7787f74b7e8df1185c1370ca3458fda728780d98ba3f011d1148ccf37aae73dc",
+   "evaluation/pt7_p1_eval.py": "308873ed1cab7efc68ca3df88e780a8ec743d08b2f684d18be7119a214e196f1",
+   "evaluation/pt7_p1_loops.py": "51307dcc4649fe2b6b49c4a00e167470893cdeac7bd14a69a9568e76c9d790b8",
+   "evaluation/pt7_p1_probe.py": "fc0c0247ecd0ba4f319c778a01dfa28bfdafaa1d9cab424b8ef9eb98a04c51b4",
+   "evaluation/rc4_dk_eval.py": "50917c70cf52d0dc696684780eb4d265b8c62a7f0a2b59f2791865e81ab56e3e",
+   "evaluation/spec.py": "45e172ee2758479d62d7488f8d9f4f05fd02c242426c3bf702eb1f21f21b4b39",
+   "evaluation/stats.py": "9ac0fb371449e8b4c2f42ed46dcced86157855769920b58fad3d8dd744be66d0",
+   "evaluation/suite.py": "febfa0f06684cb00d817952bc00c8b9672beffb6f313a40c83f3ae324b5a8df5",
+   "evaluation/t19_compare.py": "37eb695aa54178d5b5b0e7d12da7741299ab02baa6b29013cbffbf366710767c",
+   "evaluation/t24_compare.py": "585956b5378b9779bf850e5efcf76ddbc7ae12e8b6742d46b2e4ff9805ee31b8",
+   "evaluation/tr2_eval.py": "071ffc4bfaebc08127ec656cdab13b7c17a063f996c01217b4efb61ef05de7f9",
+   "evaluation/tr3_act_armed.py": "64834e6e03091d200620f8c8f794ee5fcb57cdbbf70ac3e62a0a31dc76094295",
+   "evaluation/tr3_act_boundary.py": "5c5e8a9031240f1861e04e8f65956870e2d787035e1bc5b1da8973c63aceb2d8",
+   "evaluation/tr3_act_disarm.py": "cc831960aa5365ea5fc76e210aa6232a25733ed2d3cc6861ebb1accbd5a19d92",
+   "evaluation/tr3_act_eval.py": "a8a041222d2af6b8ea90702a08a0769c447ba06e138596f20c67ffabbc6b6f89",
+   "evaluation/tr3_act_legal.py": "0247bf8f428f65447ecfbb759d99063f2dad0bd9d46569dad5e1c8906b88c6c5",
+   "evaluation/tr3_act_phases.py": "955150132f1963c21435b7f2502f3c009839e78d94037b3c98886348a2d3230d",
+   "evaluation/tr3_act_subst.py": "38df25382dd1364da763c57cff6c63ef6285a8215955c787a69825a46e76f38a",
+   "evaluation/tr3_act_summarise.py": "20a47e23c6f1c3bf1feea67a3be9a524a4f8fc71bf3097afc4bdfe127560cb8d",
+   "evaluation/tr3_criteria.py": "86ece6e02c50bc3a642813f1b4b60d7672b149cf66d301e49ce3d66b410eeec8",
+   "evaluation/tr3_thresholds.py": "b750d90e4dd67c51c7a10d12d15265ee7460c5f90cfff650227f43df0bcf1f63"
+  },
+  "pop": {
+   "pop/__init__.py": "e951adc102b6552b0bb4ca87b6a565a0bd2cf3108c7e8d28f654b650baaf5f2f",
+   "pop/arena.py": "a36059e8b8fcf3aa3488372f1b9530cfd32757eecd827dbf8585ae504b575d7d",
+   "pop/display_view.py": "d664d482c9269cafb582bb9498f912f1ad9377f1a1f8890d3b675977f92a8c96",
+   "pop/engine.py": "32a875adab73ec0fd464fe73ad85897ee3915388b68da33b244df2a41236f0ab",
+   "pop/guards.py": "303bdddcf65c47983c2a70361168fa56c95000acbe980e7cd8d32ab17b77faff",
+   "pop/interface.py": "be81df0868452e07d0a83b64f09bf5d484f59a2f453d1fe7471febc4bbfc3327",
+   "pop/levelfile.py": "b761248010ed085ba14249d3b4dd5479fe95ae57e0f96e58974b04e3ac187881",
+   "pop/levels.py": "b5fb970f4b6991aa792f0c435f1a7f2b76bc390c45b87c83534b8bf0551fc9d7",
+   "pop/mechanics.py": "74263f4b89a63923e6050dc51e581c821fd18d40199036b5a15fd2e3d86aed93",
+   "pop/observation.py": "bca3bda961c9e75a8ffbcfd21c3980f1c93b8cdbc3bba6e42bad825689994695",
+   "pop/physics.py": "69d7f0c43f0789910cad7b577b391db55ccf56aac400797f62e1e3094a3c06ab",
+   "pop/runner.py": "573a91f2f7da0834e0600f665c86a6eadaa476501e3556ea241f6337d56393d2",
+   "pop/seats.py": "de98eb25e3de054683e431665cff6fe1eef425f66d7f7b88a2361de6b85d8a63",
+   "pop/situations.py": "d39969250a465014930db06ab907d73d77cd6426c916edec4800b1d59566e85c",
+   "pop/tiles.py": "440ce38c66ee4a566eb52dc5640fbf9a8174943ed219858a9f1c5f0cfe8664d0",
+   "pop/versus.py": "af5e1b19721d6236d1ce0530bf3a6b529a579bbc86ec690fbc2291087145f616",
+   "pop/versus_runner.py": "b047252ffe3be26fd460c6d666a8fe7ad92ba5fe9b3ba4f97c6b61507f7ce512",
+   "pop/window.py": "fd3da319a60fd48b68274479366be089e7925074fe32673fcf080aa66e11d70f"
+  },
+  "start_distribution": {
+   "evaluation/t28prepdist/train_distribution.json": "122c4fc32c527d7f4a51f99b76866546bd73c755647ec01eadcd62fcdb0eb545"
+  },
+  "tests": {
+   "tests/test_tr3_criteria.py": "493cd2d7bade6843ae373c3953d76160aeeebce4b346f367c039aa4fc0c51071",
+   "tests/test_tr3_thresholds.py": "74474257e7bce62db0a9bca687fae1f7dfe36ca167fc83a946004df19387065d"
+  },
+  "tools_rl": {
+   "tools/rl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "tools/rl/completion.py": "1d2bfaf46c7abec7a48e9bfeb1ca1c2f789703db1ad599d00929fba9279a1307",
+   "tools/rl/diagnostics.py": "bed5d9c8b430238b41c9afec5dfec4f5be74fdb405b22e8fbb05815d712c946f",
+   "tools/rl/env.py": "31a9bb3e14c90e9f5792a44bfd69e1356bfb17c1dae2f9f741acff327b051f30",
+   "tools/rl/m5_measure.py": "80b29c9a3ad387741de7786271616b0586b8fdfb0595447f5ff5ed64d1c5e2b7",
+   "tools/rl/ppo.py": "f12c658b1865524ff0a8b3a4484ba96d06bc5004d5b35472735f77b44340010c",
+   "tools/rl/provenance.py": "392d32bc3532170f2d02ecd960a661e94f5193bb7f8a53cdc5fdef7b776fd15f",
+   "tools/rl/replay.py": "fe51dbebbe834ccaf671d1cedfd7b4cdcd507c207ec7301638cf0635349b12f8",
+   "tools/rl/snapshot_gate.py": "5128c1a42a4afef374998a770c25989cd087f4d037bd2cccb8597f266b64e334",
+   "tools/rl/train.py": "bb640013141c8daf67872e3bd9cfc3d51dc22196599c969bfbe58c3863b1331a",
+   "tools/rl/train_tr3.py": "8a42e3aa5b5938851d0d324e5e2cc3173b4ac43cb0f424687f18316760b0f5fa"
+  }
+ },
+ "control": {
+  "engine_commit": "888172a",
+  "evaluation_config": {
+   "conditions": 64,
+   "decision_every": 6,
+   "greedy_seed": 10000,
+   "heldout_excluded": true,
+   "limit_frames": 3600,
+   "sampled_seeds": [
+    60000,
+    60009
+   ],
+   "temperature": 1.0,
+   "v7_excluded": true
+  },
+  "policy": "ppo-scroll-run-3 (TR-2)",
+  "policy_label": "tr2-control-rc4",
+  "protocol_sha256": "bafaf7c24bb9a47dce1cc4b5173743c8ed6b9ab312848fe61d0bd9142a6301e5",
+  "results_file": "evaluation/results/TR3-CRITERIA/tr2_control_rc4.jsonl",
+  "results_sha256": "846b67a4945d6def8ea5b1ccbccfb2b57a41c9a2e60efb02e79e0ece8c61f3cb",
+  "rows": 7744,
+  "verified": "every row: engine, label, vocab, weights sha, protocol sha; gids equal the protocol's; policy_errors 0; fallbacks 0",
+  "vocab": "tr2",
+  "weights_sha256": "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
+ },
+ "engine_commit": "888172a",
+ "game_counts": {
+  "cells": 11,
+  "per_cell": 704,
+  "reported_games_per_policy": 704,
+  "reported_ungated_cells": 1,
+  "total_per_policy": 7744
+ },
+ "opponents": {
+  "b4": {
+   "control_greedy_wins": 46,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 0,
+   "control_sampled_wins": 458,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-4",
+   "sampled": 640,
+   "source_module": "agents/versus_baseline.py",
+   "source_sha256": "54fabb83016d9c29017eb73abfa835c9b59b2718189ea811ef93d8ea4630fc5f",
+   "status": "final",
+   "stratum": "out",
+   "version": "hist"
+  },
+  "b4s1": {
+   "control_greedy_wins": 35,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 3,
+   "control_sampled_wins": 353,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-4-spk1",
+   "sampled": 640,
+   "source_module": "agents/spike_aware.py",
+   "source_sha256": "1e0067d7012e5df6fe3c52b11f3d1d91f4f985c67c0ad52d5d8eab0894fbd0a1",
+   "status": "final",
+   "stratum": "in",
+   "version": "spk1"
+  },
+  "dis": {
+   "control_greedy_wins": 44,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 0,
+   "control_sampled_wins": 472,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-disguise",
+   "sampled": 640,
+   "source_module": "agents/disguise_baseline.py",
+   "source_sha256": "500bac2c594a0533264a00b883636d24736287d014a51773afcfee5ae8d5cfba",
+   "status": "final",
+   "stratum": "out",
+   "version": "hist"
+  },
+  "diss1": {
+   "control_greedy_wins": 34,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 2,
+   "control_sampled_wins": 366,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-disguise-spk1",
+   "sampled": 640,
+   "source_module": "agents/spike_aware.py",
+   "source_sha256": "1e0067d7012e5df6fe3c52b11f3d1d91f4f985c67c0ad52d5d8eab0894fbd0a1",
+   "status": "final",
+   "stratum": "in",
+   "version": "spk1"
+  },
+  "lurk": {
+   "control_greedy_wins": 18,
+   "control_loop_games_greedy": 6,
+   "control_loop_games_sampled": 53,
+   "control_sampled_wins": 207,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-lurk",
+   "sampled": 640,
+   "source_module": "agents/lurk_baseline.py",
+   "source_sha256": "784ae2488b1eeedcad7ff74b2b9eda6c939bd5ff81bbdaa1225aa753389627aa",
+   "status": "final",
+   "stratum": "out",
+   "version": "hist"
+  },
+  "lurks1": {
+   "control_greedy_wins": 20,
+   "control_loop_games_greedy": 6,
+   "control_loop_games_sampled": 54,
+   "control_sampled_wins": 193,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-lurk-spk1",
+   "sampled": 640,
+   "source_module": "agents/lurk_spike_aware.py",
+   "source_sha256": "4e8bedeccd95250c6f9f951b94b8af15acbfdb6b9a69a1babcc7523cb78c6196",
+   "status": "final",
+   "stratum": "in",
+   "version": "spk1"
+  },
+  "wpn": {
+   "control_greedy_wins": 38,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 0,
+   "control_sampled_wins": 423,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-weapon",
+   "sampled": 640,
+   "source_module": "agents/weapon_baseline.py",
+   "source_sha256": "33465edfba878daa22a95a8ecd4680adc8cadde33a80cd2dfb0393ef06fee363",
+   "status": "final",
+   "stratum": "out",
+   "version": "hist"
+  },
+  "wpns1": {
+   "control_greedy_wins": 29,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 3,
+   "control_sampled_wins": 322,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-weapon-spk1",
+   "sampled": 640,
+   "source_module": "agents/spike_aware.py",
+   "source_sha256": "1e0067d7012e5df6fe3c52b11f3d1d91f4f985c67c0ad52d5d8eab0894fbd0a1",
+   "status": "final",
+   "stratum": "out",
+   "version": "spk1"
+  },
+  "wpns2": {
+   "control_greedy_wins": 25,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 3,
+   "control_sampled_wins": 319,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-weapon-spk2",
+   "sampled": 640,
+   "source_module": "agents/protected_aware.py",
+   "source_sha256": "fdbac139ed289dd516a0150698c788ba05cd774f9b2c37b247e78e0f537f4654",
+   "status": "final",
+   "stratum": "out",
+   "version": "spk2"
+  },
+  "wpns3": {
+   "control_greedy_wins": 27,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 3,
+   "control_sampled_wins": 317,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-weapon-spk3",
+   "sampled": 640,
+   "source_module": "agents/hold_aware.py",
+   "source_sha256": "cabfd6ead2e50b952a81bdb4a5bddaa1217a990115ca40cb27d19b86a4d29937",
+   "status": "final",
+   "stratum": "out",
+   "version": "spk3"
+  },
+  "wpns4": {
+   "control_greedy_wins": 27,
+   "control_loop_games_greedy": 0,
+   "control_loop_games_sampled": 3,
+   "control_sampled_wins": 335,
+   "games": 704,
+   "greedy": 64,
+   "name": "baseline-weapon-spk4",
+   "sampled": 640,
+   "source_module": "agents/lunge_aware.py",
+   "source_sha256": "a85db4991ef5dae7fe740963c14e23bd8d28038133646ab0191c5a4b5668b1d3",
+   "status": "final",
+   "stratum": "in",
+   "version": "spk4"
+  }
+ },
+ "protocol": {
+  "conditions": "evaluation.tr2_eval.conditions() with set == 'train' (64), V7 excluded",
+  "decision_every": 6,
+  "engine": "888172a",
+  "games_per_opponent": 704,
+  "greedy_seed": 10000,
+  "limit_frames": 3600,
+  "measured_now": [
+   "b4s1",
+   "diss1",
+   "wpns4",
+   "lurks1",
+   "wpns3",
+   "wpns2",
+   "wpns1",
+   "b4",
+   "dis",
+   "wpn",
+   "lurk"
+  ],
+  "opponents": {
+   "b4": [
+    "baseline-4",
+    "hist",
+    "out"
+   ],
+   "b4s1": [
+    "baseline-4-spk1",
+    "spk1",
+    "in"
+   ],
+   "dis": [
+    "baseline-disguise",
+    "hist",
+    "out"
+   ],
+   "diss1": [
+    "baseline-disguise-spk1",
+    "spk1",
+    "in"
+   ],
+   "kick": [
+    "baseline-kick-v1",
+    "v1",
+    "train-only"
+   ],
+   "lurk": [
+    "baseline-lurk",
+    "hist",
+    "out"
+   ],
+   "lurks1": [
+    "baseline-lurk-spk1",
+    "spk1",
+    "in"
+   ],
+   "wpn": [
+    "baseline-weapon",
+    "hist",
+    "out"
+   ],
+   "wpns1": [
+    "baseline-weapon-spk1",
+    "spk1",
+    "out"
+   ],
+   "wpns2": [
+    "baseline-weapon-spk2",
+    "spk2",
+    "out"
+   ],
+   "wpns3": [
+    "baseline-weapon-spk3",
+    "spk3",
+    "out"
+   ],
+   "wpns4": [
+    "baseline-weapon-spk4",
+    "spk4",
+    "in"
+   ]
+  },
+  "sampled_seeds": [
+   60000,
+   60009
+  ],
+  "sweep_loop_min": 20,
+  "temperature": 1.0
+ },
+ "protocol_sha256": "bafaf7c24bb9a47dce1cc4b5173743c8ed6b9ab312848fe61d0bd9142a6301e5",
+ "reported_cells": {
+  "kick": {
+   "conditions": "the same 64 development conditions, seeds and temperature as the eleven cells",
+   "decision": "#293.1",
+   "games": 704,
+   "gated": false,
+   "greedy": 64,
+   "name": "baseline-kick-v1",
+   "reported_fields": [
+    "win rate (Wilson 95%)",
+    "kick attempts",
+    "successful kicks (kick knockdowns)",
+    "knockdowns",
+    "disarms (by kick and other)",
+    "hearts lost within 30 and 60 frames of a kick knockdown (any cause)",
+    "knockdowns on an armed victim"
+   ],
+   "sampled": 640,
+   "source_module": "agents/kick_bot.py",
+   "source_sha256": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
+   "stratum": "train-only (in-sample: a training opponent, no generalisation claim)",
+   "threshold": null,
+   "tr2_reference": {
+    "results_file": "evaluation/results/TR3-WIRE-eval/tr2_control_rc4_kick.jsonl",
+    "results_sha256": "c32ffb31f6f981300b90423181add6641783aa50a4d187dd3f25e106d3bf363a",
+    "rows": 704,
+    "summary": {
+     "all": {
+      "draws": 5,
+      "games": 704,
+      "games_with_kicker_knockdown": 124,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 14,
+       "disarms_other": 98,
+       "hearts_lost_30f": 41,
+       "hearts_lost_60f": 125,
+       "kick_attempts": 656,
+       "kick_guard_knockdowns": 361,
+       "kick_knockdowns": 157,
+       "knockdowns_victim_armed": 114
+      },
+      "losses": 274,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 128,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.5671,
+       0.6392
+      ],
+      "win_rate": 0.6037,
+      "wins": 425
+     },
+     "greedy": {
+      "draws": 0,
+      "games": 64,
+      "games_with_kicker_knockdown": 16,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 2,
+       "disarms_other": 14,
+       "hearts_lost_30f": 3,
+       "hearts_lost_60f": 15,
+       "kick_attempts": 61,
+       "kick_guard_knockdowns": 30,
+       "kick_knockdowns": 19,
+       "knockdowns_victim_armed": 12
+      },
+      "losses": 28,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 13,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.4409,
+       0.6771
+      ],
+      "win_rate": 0.5625,
+      "wins": 36
+     },
+     "sampled": {
+      "draws": 5,
+      "games": 640,
+      "games_with_kicker_knockdown": 108,
+      "games_with_policy_knockdown": 0,
+      "kicker_seat": {
+       "disarms_by_kick": 12,
+       "disarms_other": 84,
+       "hearts_lost_30f": 38,
+       "hearts_lost_60f": 110,
+       "kick_attempts": 595,
+       "kick_guard_knockdowns": 331,
+       "kick_knockdowns": 138,
+       "knockdowns_victim_armed": 102
+      },
+      "losses": 246,
+      "policy_seat": {
+       "disarms_by_kick": 0,
+       "disarms_other": 115,
+       "hearts_lost_30f": 0,
+       "hearts_lost_60f": 0,
+       "kick_attempts": 0,
+       "kick_guard_knockdowns": 0,
+       "kick_knockdowns": 0,
+       "knockdowns_victim_armed": 0
+      },
+      "wilson95": [
+       0.5695,
+       0.6449
+      ],
+      "win_rate": 0.6078,
+      "wins": 389
+     }
+    }
+   },
+   "tr3_command": "python -m evaluation.tr3_criteria run --weights W --sha HEX --label NAME --vocab tr3 --opps kick --out FILE   (then: python -m evaluation.tr3_thresholds kick FILE)",
+   "version": "v1"
+  }
+ },
+ "schema": "tr3-protocol-manifest-1",
+ "seeds": {
+  "greedy": 10000,
+  "sampled": [
+   60000,
+   60009
+  ],
+  "temperature": 1.0
+ },
+ "start_manifest": {
+  "conditions": [
+   {
+    "cid": "train/p00f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p00f",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      2,
+      7,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p00l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p00l",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      2,
+      7,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p00f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p00f",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      2,
+      7,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p00l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p00l",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      3,
+      2,
+      7,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p01f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p01f",
+    "starts": [
+     [
+      1,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p01l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p01l",
+    "starts": [
+     [
+      1,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p01f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p01f",
+    "starts": [
+     [
+      1,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p01l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p01l",
+    "starts": [
+     [
+      1,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p02f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p02f",
+    "starts": [
+     [
+      1,
+      2,
+      8,
+      -1
+     ],
+     [
+      4,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p02l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p02l",
+    "starts": [
+     [
+      1,
+      2,
+      8,
+      -1
+     ],
+     [
+      4,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p02f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p02f",
+    "starts": [
+     [
+      1,
+      2,
+      8,
+      -1
+     ],
+     [
+      4,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p02l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p02l",
+    "starts": [
+     [
+      1,
+      2,
+      8,
+      -1
+     ],
+     [
+      4,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p03f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p03f",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      5,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p03l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p03l",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      5,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p03f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p03f",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      5,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p03l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p03l",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      5,
+      2,
+      4,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p04f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p04f",
+    "starts": [
+     [
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      6,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p04l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p04l",
+    "starts": [
+     [
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      6,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p04f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p04f",
+    "starts": [
+     [
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      6,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p04l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p04l",
+    "starts": [
+     [
+      3,
+      2,
+      1,
+      1
+     ],
+     [
+      6,
+      2,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p05f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p05f",
+    "starts": [
+     [
+      4,
+      2,
+      9,
+      -1
+     ],
+     [
+      2,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p05l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p05l",
+    "starts": [
+     [
+      4,
+      2,
+      9,
+      -1
+     ],
+     [
+      2,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p05f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p05f",
+    "starts": [
+     [
+      4,
+      2,
+      9,
+      -1
+     ],
+     [
+      2,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p05l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p05l",
+    "starts": [
+     [
+      4,
+      2,
+      9,
+      -1
+     ],
+     [
+      2,
+      2,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p06f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p06f",
+    "starts": [
+     [
+      5,
+      2,
+      5,
+      -1
+     ],
+     [
+      1,
+      2,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p06l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p06l",
+    "starts": [
+     [
+      5,
+      2,
+      5,
+      -1
+     ],
+     [
+      1,
+      2,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p06f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p06f",
+    "starts": [
+     [
+      5,
+      2,
+      5,
+      -1
+     ],
+     [
+      1,
+      2,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p06l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p06l",
+    "starts": [
+     [
+      5,
+      2,
+      5,
+      -1
+     ],
+     [
+      1,
+      2,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p07f/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p07f",
+    "starts": [
+     [
+      6,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p07l/A",
+    "label": "tuning",
+    "seat": "A",
+    "start": "p07l",
+    "starts": [
+     [
+      6,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p07f/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p07f",
+    "starts": [
+     [
+      6,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p07l/B",
+    "label": "tuning",
+    "seat": "B",
+    "start": "p07l",
+    "starts": [
+     [
+      6,
+      2,
+      3,
+      1
+     ],
+     [
+      3,
+      2,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p08f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p08f",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p08l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p08l",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p08f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p08f",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p08l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p08l",
+    "starts": [
+     [
+      1,
+      2,
+      2,
+      1
+     ],
+     [
+      2,
+      1,
+      9,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p09f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p09f",
+    "starts": [
+     [
+      3,
+      2,
+      6,
+      -1
+     ],
+     [
+      4,
+      0,
+      8,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p09l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p09l",
+    "starts": [
+     [
+      3,
+      2,
+      6,
+      -1
+     ],
+     [
+      4,
+      0,
+      8,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p09f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p09f",
+    "starts": [
+     [
+      3,
+      2,
+      6,
+      -1
+     ],
+     [
+      4,
+      0,
+      8,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p09l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p09l",
+    "starts": [
+     [
+      3,
+      2,
+      6,
+      -1
+     ],
+     [
+      4,
+      0,
+      8,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p10f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p10f",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      0,
+      4,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p10l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p10l",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      0,
+      4,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p10f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p10f",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      0,
+      4,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p10l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p10l",
+    "starts": [
+     [
+      2,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      0,
+      4,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p11f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p11f",
+    "starts": [
+     [
+      6,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      1,
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p11l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p11l",
+    "starts": [
+     [
+      6,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      1,
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p11f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p11f",
+    "starts": [
+     [
+      6,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      1,
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p11l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p11l",
+    "starts": [
+     [
+      6,
+      2,
+      6,
+      -1
+     ],
+     [
+      1,
+      1,
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p12f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p12f",
+    "starts": [
+     [
+      3,
+      0,
+      0,
+      1
+     ],
+     [
+      6,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p12l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p12l",
+    "starts": [
+     [
+      3,
+      0,
+      0,
+      1
+     ],
+     [
+      6,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p12f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p12f",
+    "starts": [
+     [
+      3,
+      0,
+      0,
+      1
+     ],
+     [
+      6,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p12l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p12l",
+    "starts": [
+     [
+      3,
+      0,
+      0,
+      1
+     ],
+     [
+      6,
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p13f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p13f",
+    "starts": [
+     [
+      4,
+      1,
+      9,
+      -1
+     ],
+     [
+      3,
+      1,
+      5,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p13l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p13l",
+    "starts": [
+     [
+      4,
+      1,
+      9,
+      -1
+     ],
+     [
+      3,
+      1,
+      5,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p13f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p13f",
+    "starts": [
+     [
+      4,
+      1,
+      9,
+      -1
+     ],
+     [
+      3,
+      1,
+      5,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p13l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p13l",
+    "starts": [
+     [
+      4,
+      1,
+      9,
+      -1
+     ],
+     [
+      3,
+      1,
+      5,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p14f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p14f",
+    "starts": [
+     [
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      5,
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p14l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p14l",
+    "starts": [
+     [
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      5,
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p14f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p14f",
+    "starts": [
+     [
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      5,
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p14l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p14l",
+    "starts": [
+     [
+      2,
+      0,
+      0,
+      1
+     ],
+     [
+      5,
+      1,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p15f/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p15f",
+    "starts": [
+     [
+      6,
+      1,
+      4,
+      -1
+     ],
+     [
+      5,
+      0,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p15l/A",
+    "label": "other_train",
+    "seat": "A",
+    "start": "p15l",
+    "starts": [
+     [
+      6,
+      1,
+      4,
+      -1
+     ],
+     [
+      5,
+      0,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p15f/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p15f",
+    "starts": [
+     [
+      6,
+      1,
+      4,
+      -1
+     ],
+     [
+      5,
+      0,
+      6,
+      -1
+     ]
+    ]
+   },
+   {
+    "cid": "train/p15l/B",
+    "label": "other_train",
+    "seat": "B",
+    "start": "p15l",
+    "starts": [
+     [
+      6,
+      1,
+      4,
+      -1
+     ],
+     [
+      5,
+      0,
+      6,
+      -1
+     ]
+    ]
+   }
+  ],
+  "count": 64,
+  "heldout_excluded": true,
+  "v7_excluded": true
+ },
+ "status": "FINAL (eleven gated cells C1-C9 and one reported ungated kicker cell, none pending; #293)",
+ "task": "TR3-FINAL",
+ "thresholds_frozen": {
+  "c1_control_wilson_upper": 0.5143,
+  "c1_control_wins": 116,
+  "c1_min_wins": 148,
+  "c1_n": 256,
+  "c2_control_wins": 227,
+  "c2_min_wins": 205,
+  "c2_n": 448,
+  "c3_control_spike_deaths": 128,
+  "c3_max_spike_deaths": 64,
+  "c3_n": 704,
+  "c4_min_wins_spk2": 18,
+  "c4_min_wins_spk4": 20,
+  "c4_n_each": 64,
+  "c5_control_time_up": 36,
+  "c5_max_aborted": 0,
+  "c5_max_time_up": 71,
+  "c6_max_losses": 148,
+  "c6_n": 352,
+  "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed equals the episodes of the update while the snapshot pool is empty (updates 1-5) and 0 once it is not",
+  "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean",
+  "c9_max_loops_greedy": 12,
+  "c9_max_loops_sampled": 124,
+  "c9_n_greedy": 704,
+  "c9_n_sampled": 7040
+ },
+ "training_only_opponents": {
+  "kick": {
+   "in_measured_cells": false,
+   "name": "baseline-kick-v1",
+   "never_h7": true,
+   "source_sha256": "af09133aa40ce38bd20417199db1e0f715a357448e59ba153ba03c71234963a0",
+   "stratum": "train-only",
+   "training_share": "20 percent (26.67 percent while the snapshot pool is empty)"
+  }
+ }
+}

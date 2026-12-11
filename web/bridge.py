@@ -332,6 +332,13 @@ class WebGame:
     # --- one frame ----------------------------------------------------------
     def tick(self) -> dict:
         ep = self.episode
+        if ep.outcome()["status"] == "terminal":
+            # RC4-THROW-r1: the duel is over; the rules are frozen. Keep drawing (the throw
+            # finishes, the loser falls) until the epilogue ends. No input, no AI, no ep.tick().
+            self.released = []
+            ep.epilogue_tick()
+            self.display_tick += 1
+            return self.payload()
         self.released = []                           # T23-fix1: human seats released this tick (server trace)
         for seat in SEATS:                           # A then B, as play.py
             if seat in self.humans:
@@ -375,6 +382,9 @@ class WebGame:
 
     def _outcome(self, seat: str) -> dict:
         o = self.episode.outcome()             # only status and reason leave the bridge
+        if o["status"] == "terminal" and not self.episode.epilogue_done:
+            # RC4-THROW-r1 (#290.4): no victory text until the death animation has played.
+            return {"status": "ongoing", "reason": None, "result": None}
         reason = o["reason"]
         result = None
         if reason is not None:

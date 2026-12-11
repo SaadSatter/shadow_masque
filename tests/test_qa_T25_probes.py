@@ -172,7 +172,7 @@ def test_rematch_in_a_private_room_is_one_press():
             await r.ticks(3)
             m = r.made["AAAA"]
             m.episode._duel.terminal = "won:B"
-            await r.ticks(3)
+            await r.ticks(3 + 10)           # RC4-THROW-r1: the end shows after the 10-tick epilogue (was 3)
             assert m.state == "ended"
             await wa.send(json.dumps({"type": "rematch"}))
             await asyncio.sleep(0.1)

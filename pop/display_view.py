@@ -82,12 +82,33 @@ def _on_screen(view: DisplayView, *cells: object) -> bool:
     return any(view.contains(c) for c in cells)
 
 
-def _motion(m: dict | None, view: DisplayView) -> dict | None:
+def _motion(m: dict | None, view: DisplayView, ahead: int = 0) -> dict | None:
+    """`ahead`: post-terminal display ticks (RC4-THROW-r1): a move in progress keeps playing
+    to its last frame; the rule engine is frozen and never runs these frames."""
     if m is None:
         return None
-    return {"effect": m["effect"], "frame": m["frame"], "frames": m["frames"],
-            "to": _local(view, m["to"]), "to_posture": m["posture"],
-            "to_facing": "right" if m["facing"] > 0 else "left"}
+    out = {"effect": m["effect"], "frame": min(m["frames"], m["frame"] + ahead),
+           "frames": m["frames"],
+           "to": _local(view, m["to"]), "to_posture": m["posture"],
+           "to_facing": "right" if m["facing"] > 0 else "left"}
+    if m.get("flip"):
+        # RC4-DK: a dive kick is drawn from where the flip it replaced had got to. The same
+        # cells a viewer saw the flip cross; display only, never in observe().
+        f = m["flip"]
+        out["flip"] = {"from": _local(view, f["take_off"]), "to": _local(view, f["to"]),
+                       "frame": f["frame"], "frames": f["frames"]}
+    return out
+
+
+IMPACT_TICKS = 2                    # a sword that met a body stays drawn there this long
+
+
+def _death_age(duel: Duel, seat: str) -> int | None:
+    """Display ticks since this rival died (frozen engine time plus the epilogue)."""
+    at = duel.died_at.get(seat)
+    if at is None or duel.epilogue == 0:        # play-time records keep their old keys (PT-1R gate)
+        return None
+    return duel.frames + duel.epilogue - at
 
 
 def display_observation(duel: Duel, seat: str) -> dict:
@@ -99,7 +120,10 @@ def display_observation(duel: Duel, seat: str) -> dict:
     obs["minutes_left"] = max(0, (duel.time_limit - duel.frames) // (TICKS_PER_SECOND * 60))
     obs["me"] = {**obs["kid"], "stance": me.stance, "armed": me.armed,
                  "disguised": me.disguised, "knocked_down_frames": me.knocked_down,
-                 "motion": _motion(duel.motion(seat), view), "traps_left": duel.traps_left[seat]}
+                 "motion": _motion(duel.motion(seat), view, duel.epilogue),
+                 "traps_left": duel.traps_left[seat]}
+    if (age := _death_age(duel, seat)) is not None:
+        obs["me"]["death_age"] = age
     figures = []
     for other, r in duel.rivals.items():
         if other == seat:
@@ -108,7 +132,7 @@ def display_observation(duel: Duel, seat: str) -> dict:
         if not _on_screen(view, r.kid.cell, None if m is None else m["to"]):
             continue
         at = view.at(r.kid.cell)
-        motion = _motion(m, view)
+        motion = _motion(m, view, duel.epilogue)
         # R-V18/R-V25: a disguised rival's moves outside a guard's repertoire are masked.
         if (r.disguised and motion is not None
                 and (motion["effect"], motion["frames"]) not in GUARD_MOTIONS
@@ -118,7 +142,8 @@ def display_observation(duel: Duel, seat: str) -> dict:
                         "row": at[0], "col": at[1],
                         "facing": "right" if r.kid.facing > 0 else "left",
                         "posture": "knocked_down" if r.knocked_down else r.kid.posture,
-                        "stance": r.stance, "armed": r.armed, "motion": motion})
+                        "stance": r.stance, "armed": r.armed, "motion": motion,
+                        **({"death_age": a} if (a := _death_age(duel, other)) is not None else {})})
     for g in duel.guards.values():
         gm = g.motion()
         if not _on_screen(view, g.cell, None if gm is None else gm["to"]):
@@ -136,7 +161,13 @@ def display_observation(duel: Duel, seat: str) -> dict:
         [{"row": at[0], "col": at[1], "flying": False}
          for c in duel.swords if view.contains(c) and (at := view.at(c)) is not None]
         + [{"row": at[0], "col": at[1], "flying": True}
-           for f in duel.flying if view.contains(f["cell"]) and (at := view.at(f["cell"]))],
+           for f in duel.flying if view.contains(f["cell"]) and (at := view.at(f["cell"]))]
+        # RC4-THROW-r1: the sword is seen reaching the body it hit (the engine consumed it on
+        # that tick), so the heart loss and the death pose coincide with a drawn impact.
+        + [{"row": at[0], "col": at[1], "flying": True}
+           for i in duel.impacts
+           if 0 <= duel.frames + duel.epilogue - i["frame"] < IMPACT_TICKS
+           and view.contains(i["cell"]) and (at := view.at(i["cell"])) is not None],
         key=lambda s: (s["row"], s["col"], s["flying"]))
     obs["my_traps"] = sorted(
         ({"row": at[0], "col": at[1], "kind": kinds[seat]}

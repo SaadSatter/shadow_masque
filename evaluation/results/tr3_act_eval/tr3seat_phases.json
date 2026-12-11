@@ -1,0 +1,27 @@
+{
+ "presses": {
+  "flipped|late": 99,
+  "flipped|early": 2
+ },
+ "n_kick_sent": 101,
+ "illegal": 0,
+ "kick_without_legal": 0,
+ "games": 384,
+ "policy_errors": 0,
+ "substituted": 12,
+ "frames": {
+  "flipped|8/8": 10,
+  "flipped|12/12": 87,
+  "flipped|2/8": 2,
+  "flipped|10/12": 2
+ },
+ "meter": {
+  "kick_attempts": 101,
+  "kick_knockdowns": 6,
+  "kick_guard_knockdowns": 26,
+  "disarms_by_kick": 0,
+  "disarms_other": 0,
+  "damage_after_kick": 0
+ },
+ "throws": 4
+}

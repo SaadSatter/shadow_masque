@@ -33,6 +33,7 @@ SPIKE_AWARE = ("baseline-4-spk1", "baseline-disguise-spk1", "baseline-weapon-spk
 PROTECTED_AWARE = ("baseline-weapon-spk2",)    # PT-7 p1 (#273); not in SPECIALISTS or SPIKE_AWARE
 HOLD_AWARE = ("baseline-weapon-spk3",)         # PT-7 p1 r2 (#276); spk2 plus a hold-back after a rise
 LUNGE_AWARE = ("baseline-weapon-spk4",)        # SPK4 (#282); spk3 plus a lunge at a risen guard
+LURK_AWARE = ("baseline-lurk-spk1",)           # LURK-SPK1 (#281): TR-3 training opponent; not in SPIKE_AWARE
 SPECIALISTS = ("baseline-disguise", "baseline-weapon")          # dev and validation only (E1-D3)
 SPECIALIST_SOURCES = {"baseline-disguise": "agents/disguise_baseline.py",
                       "baseline-weapon": "agents/weapon_baseline.py"}
@@ -116,11 +117,16 @@ def make_scripted(name: str = "versus-baseline"):
         ctrl = FACTORIES[name]()
         ctrl.version, ctrl.bot_module = VERSION, "agents.lunge_aware"
         return ctrl
+    if name in LURK_AWARE:
+        from agents.lurk_spike_aware import FACTORIES, VERSION
+        ctrl = FACTORIES[name]()
+        ctrl.version, ctrl.bot_module = VERSION, "agents.lurk_spike_aware"
+        return ctrl
     if name == H7_OPPONENT:
         from agents.versus_baseline import make_baseline
         return make_baseline(name)
     raise ValueError(f"unknown scripted opponent {name!r}; known: "
-                     f"{(H7_OPPONENT, *SPECIALISTS, *SPIKE_AWARE, *PROTECTED_AWARE, *HOLD_AWARE, *LUNGE_AWARE)}")
+                     f"{(H7_OPPONENT, *SPECIALISTS, *SPIKE_AWARE, *PROTECTED_AWARE, *HOLD_AWARE, *LUNGE_AWARE, *LURK_AWARE)}")
 
 
 def build_noisy(inner, seed: int):

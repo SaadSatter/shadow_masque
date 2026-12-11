@@ -69,9 +69,12 @@ STANCE_FRAMES = 2                     # R-V03
 LUNGE_WINDUP, LUNGE_ACTIVE, LUNGE_RECOVERY = 2, 2, 4          # R-V04
 INVULNERABLE_FRAMES = 12              # R-V06
 THROW_SPEED = 2                       # R-V08, cells per frame
-THROW_FRAMES, THROW_RELEASE = 8, 3    # implementation choice: the blade leaves on frame 3
+# RC4-THROW-r1 (Saad #289, #290.4): the blade leaves on frame 4, drawn at strip index 4, the
+# forward swing (assets/generated/rival/throw.png; render/versus_view.py draws index = frame).
+THROW_FRAMES, THROW_RELEASE = 8, 4
 THROW_RECOVERY = THROW_FRAMES - THROW_RELEASE
 PICKUP_FRAMES = 6                     # R-V09
+MAX_FLIP_CELLS = 4                    # a running flip's flight (R-V22, P.RUN_JUMP_SPAN)
 KICK_FRAMES = 4                       # implementation choice: active on its last 2 frames (R-V10)
 SWEEP_FRAMES = 6                      # R-V11; active on frames 3-4 (implementation choice)
 KNOCKDOWN_FRAMES = 10                 # R-V10, R-V11
@@ -108,6 +111,16 @@ GUARD_MOTIONS = frozenset({
     ("lunge", LUNGE_WINDUP + LUNGE_ACTIVE + LUNGE_RECOVERY)})
 
 
+def flip_progress(frame: int, frames: int) -> float:
+    """How far along its line (0 to 1) a flip's drawn body is after `frame` of `frames` move
+    frames. The same ease as the picture (render/anim.py standing jump: airborne from 20% of
+    the clip to 85%; render/versus_view.pose pads a running flip's clip by a quarter), so the
+    cell a dive kick starts from is where the body is drawn (RC4-DK, R-V10)."""
+    lead = frames // 4 if frames == P.RUN_JUMP_FLIGHT else 0
+    t = (frame + lead) / (frames + lead)
+    return min(1.0, max(0.0, (t - 0.2) / 0.65))
+
+
 class Rival(Game):
     """One rival's body in a duel: the inherited movement macros, acting on the
     duel's shared world. Never constructed outside a Duel."""
@@ -130,6 +143,7 @@ class Rival(Game):
         self.plan: dict | None = None
         self.plan_from = 0                 # move frame the current plan started at
         self._hop_flip = False             # a hop being turned into a flip (R-V22)
+        self._kick_from: dict | None = None   # the flip a KICK replaces (RC4-DK, R-V10)
         self.intro = None
         # Swordplay state (VERSUS_SPEC 3).
         self.sword = "sheathed"            # "drawn", "sheathed" or "none" (disarmed / thrown)
@@ -403,12 +417,51 @@ class Rival(Game):
                 self.sword, self.stance, self.stance_change = "none", None, None
             yield from self._frames(1)
 
+    def _kick_path(self, src: dict) -> list[Cell]:
+        """The cells the flip being replaced would have crossed: take-off first, its planned
+        landing last. Just the take-off cell if the plan does not end on this line."""
+        path = [src["take_off"]]
+        for i in range(1, MAX_FLIP_CELLS + 1):
+            cell = self.geom.offset(src["take_off"], 0, self.kid.facing * i)
+            if not isinstance(cell, tuple):
+                break
+            path.append(cell)
+            if cell == src["to"]:
+                return path
+        return path[:1]
+
+    def _kick_start(self, src: dict | None) -> tuple[Cell, list[Cell]]:
+        """R-V10 (RC4-DK, #289): where a dive kick starts, and the flip's cells from there to
+        its planned landing. The start is the cell the flip's drawn body has reached (never
+        a wall, a barred gate or a body, so a flip over the target resumes behind it)."""
+        if src is None:
+            return self.kid.cell, [self.kid.cell]
+        path = self._kick_path(src)
+        reached = int(flip_progress(src["frame"], src["frames"]) * (len(path) - 1) + 0.5)
+        s = 0
+        for i in range(1, reached + 1):
+            if Game.blocks(self, path[i]):
+                break                                       # a wall or a barred gate stops the flight
+            if not self.blocks(path[i]):
+                s = i
+        return path[s], path[s:]
+
     def _kick(self):                                        # R-V10
-        land = self.ahead()
+        src, self._kick_from = self._kick_from, None
+        start, path = self._kick_start(src)
+        if start != self.kid.cell:
+            self._set_pos(start)                            # in the air: nothing triggers here
+        # One cell on from the start, never past the flip's own landing; the start itself if
+        # that cell is blocked or in another room (the old rule's checks, from the new start).
+        land = path[1] if len(path) > 1 else (self.ahead() if src is None else start)
         if (not isinstance(land, tuple) or land[0] != self.kid.room or self.blocks(land)):
             land = self.kid.cell
         self._result["effect"] = "kicked"
         self._plan("dive_kick", KICK_FRAMES, land)
+        if src is not None:
+            # Display only (pop/display_view.py): the flip this kick replaced, so the picture
+            # can start the kick from the flip's last drawn pose. Never in an observation.
+            self.plan["flip"] = dict(src)
         self.attack = {"kind": "kick", "height": "high", "phase": "windup",
                        "resolved": False, "land": land}
         try:
@@ -506,6 +559,25 @@ class Duel:
         self.rigs: dict[Cell, dict[str, str]] = {}
         self.traps_left: dict[str, int] = {seat: TRAPS_PER_RIVAL for seat in SEATS}
         self.sprung: set[Cell] = set()
+        # RC4-THROW-r1, DISPLAY ONLY (R-V-RC4-EP): none of this is in snapshot() or observe().
+        self.epilogue = 0                       # post-terminal display ticks played
+        self.impacts: list[dict] = []           # {"cell", "frame"}: where a thrown sword met a body
+        self.died_at: dict[str, int] = {}       # seat -> frame its rival died
+
+    # Display ticks after `terminal`: the thrower finishes the throw (<= THROW_RECOVERY),
+    # the loser plays the whole death strip (7 frames) and holds one more tick.
+    EPILOGUE_TICKS = 10
+
+    def epilogue_tick(self) -> None:
+        """One display-only frame after `terminal`. It advances a counter and nothing else:
+        no rule runs, `frames`, hearts, `terminal`, the snapshot and every observation stay
+        as they were. The display reads the counter (pop/display_view.py)."""
+        if self.terminal is not None and self.epilogue < self.EPILOGUE_TICKS:
+            self.epilogue += 1
+
+    @property
+    def epilogue_done(self) -> bool:
+        return self.terminal is not None and self.epilogue >= self.EPILOGUE_TICKS
 
     # --- queries ------------------------------------------------------
     def standing_at(self, cell: Cell, other_than: str) -> bool:
@@ -864,6 +936,9 @@ class Duel:
         gen = self._moves[seat]
         if gen is not None and self.pending[seat] == "KICK" and self.airborne_jump(seat):
             self.pending[seat] = None        # R-V10: the kick replaces the rest of the jump
+            m = self.motion(seat)
+            r._kick_from = {"take_off": r.kid.cell, "to": m["to"], "frame": m["frame"],
+                            "frames": m["frames"]}
             self.cancel(seat)
             if self._start(seat, "KICK", "kick"):
                 return
@@ -1097,6 +1172,7 @@ class Duel:
             if seat == sword["owner"] or not r.alive or r.kid.cell != sword["cell"]:
                 continue
             # R-V12 (PT-7 p1, #248, #259): a downed body is protected, the sword is harmless.
+            self.impacts.append({"cell": sword["cell"], "frame": self.frames})
             if not r.knocked_down and not (
                     r.armed and r.stance == sword["height"] and r.kid.facing == -sword["dir"]):
                 self._hit(r, sword["dir"], "died:thrown_sword")
@@ -1105,6 +1181,7 @@ class Duel:
             return True
         g = self.guard_at(sword["cell"])
         if g is not None:
+            self.impacts.append({"cell": sword["cell"], "frame": self.frames})
             if not g.knocked_down and not (
                     g.armed and g.stance == sword["height"] and g.facing == -sword["dir"]):
                 self._hit_guard(g, sword["dir"])
@@ -1269,6 +1346,8 @@ class Duel:
 
     def _check_end(self) -> None:
         dead = [seat for seat, r in self.rivals.items() if r.kid.posture == "dead"]
+        for seat in dead:
+            self.died_at.setdefault(seat, self.frames)      # display only: the death animation clock
         if len(dead) == 2:
             self.terminal = "draw:both_died"
         elif len(dead) == 1:
@@ -1464,6 +1543,15 @@ class VersusEpisode:
                 "invalid_inputs": dict(self.invalid),
                 "stale_inputs": dict(self._duel.stale),
                 "replaced_inputs": dict(self._duel.replaced)}
+
+    def epilogue_tick(self) -> None:
+        """RC4-THROW-r1: one display-only frame after the end (Duel.epilogue_tick). A runner or
+        front end calls it until `epilogue_done`; seats never do. No effect on outcome()."""
+        self._duel.epilogue_tick()
+
+    @property
+    def epilogue_done(self) -> bool:
+        return self._duel.epilogue_done
 
     def release(self, seat: str) -> None:
         """T23, decision #93: a key-driven (human) seat has no key held this tick, so

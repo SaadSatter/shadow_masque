@@ -169,6 +169,8 @@ def recorded(tmp_path_factory):
     g = WebGame(seed=1, rival=RandomRival(1))
     while g.episode.outcome()["status"] != "terminal":
         terminal = g.tick()
+    while not g.episode.epilogue_done:     # RC4-THROW-r1 (#289): the end text shows after the epilogue
+        terminal = g.tick()
     return {"manifest": manifest, "ai": ai, "local": local, "terminal": terminal}
 
 

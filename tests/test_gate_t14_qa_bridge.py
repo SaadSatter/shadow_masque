@@ -130,6 +130,8 @@ def test_keys_after_the_duel_ends_change_nothing():
     g = WebGame(seed=1, rival=RandomRival(1))
     while g.episode.outcome()["status"] != "terminal":
         g.tick()
+    while not g.episode.epilogue_done:   # RC4-THROW-r1 (#289): outcome is shown after the epilogue (was at once)
+        g.tick()
     before = json.dumps(g.payload(), sort_keys=True)
     inputs = dict(g.episode.outcome()["inputs"])
     g.press({"d": True, "f": True, "w": True})

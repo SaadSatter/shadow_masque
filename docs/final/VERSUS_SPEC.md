@@ -113,7 +113,7 @@ Frames are engine frames (12 per second). All numbers *proposed*.
 | R-V07 | Disarm: if the defender's stance change lands **into** the attacker's height during the attacker's windup, the attacker's sword is knocked away and lands 1–2 cells behind them | Window = the 2 windup frames. A knocked-down defender cannot disarm (PT-7 p1, #273) |
 | R-V08 | Sword throw: the sword flies along the thrower's row and hits the first rival or guard (1 heart); a defender in the thrower's stance deflects it; it lands where it stops. The thrower is unarmed | 2 cells per frame; PT-4 (#249): flies on into a linked room and stops at the first rival or guard, wall, closed gate or the end of the level (R-V49; `Duel._fly_swords`). A throw from the last column starts in the next room |
 | R-V09 | Unarmed: cannot lunge, throw or block; can kick and sweep; picks a sword up with DOWN on its cell | Pickup 6 frames |
-| R-V10 | Dive kick: during a jump's airborne frames, `KICK` drops diagonally forward. Blocked by a high stance; a hit knocks the target down (no heart lost) and disarms a drawn rival 1 time in 4 (PT-7 p1: one `randrange(4) == 0` roll, order cancel, roll, drop sword, knockdown) | Lands 1 cell ahead; knockdown 10 frames |
+| R-V10 | Dive kick: during a jump's airborne frames, `KICK` drops diagonally forward. Blocked by a high stance; a hit knocks the target down (no heart lost) and disarms a drawn rival 1 time in 4 (PT-7 p1: one `randrange(4) == 0` roll, order cancel, roll, drop sword, knockdown) | RC4-DK: starts where the flip has got to, lands 1 cell ahead of that start (never past the flip's landing); hits the cell beyond the landing; knockdown 10 frames. See RULE_SOURCE_MAP R-V10 |
 | R-V11 | Sweep: hits the cell ahead from a crouch. Avoided by a low stance or by being airborne; a hit knocks down (no heart); same 1-in-4 disarm roll of a drawn rival as R-V10 (PT-7 p1) | 6 frames; knockdown 10 frames |
 | R-V12 | Knocked down: cannot act. PT-7 p1: a knocked-down rival or guard is **protected**: no damage, push or re-knockdown; a lunge on it is spent; a thrown sword is harmless; hazards (spikes, falls, crush, traps) still act. No disarm while down: a queued stance change does not disarm the attacker (R-V07) | Counter 10; protection covers 9 contact frames after the knockdown frame |
 
@@ -240,7 +240,7 @@ implementation chose the values below; each is a constant and can change.
 | --- | --- |
 | R-V00 timing | A move's arrival is applied at the start of the next frame (the inherited macros place the kid after their last frame); same for both rivals and guards |
 | Sheathe | 3 frames, like drawing |
-| Throw | 8 frames; the blade leaves on frame 3; a sword and a body swapping cells meet |
+| Throw | 8 frames; the blade leaves on frame 4 (RC4-THROW-r1, #289), drawn at strip index 4, the forward swing; a sword and a body swapping cells meet |
 | Dive kick | 4 frames, active on the last 2; lands 1 cell ahead of where the jump is |
 | Sweep | Active on frames 3-4 of 6 |
 | Guards | Chase at run pace (4 frames per cell); cannot be disarmed; a kick or sweep knocks a guard down for 10 frames instead of taking a heart; patrol starts at the end its post faces from |

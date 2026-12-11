@@ -39,7 +39,10 @@ def _drive(seed, seat, frames=900):
 
 
 @pytest.mark.parametrize("seat", ["A", "B"])
-@pytest.mark.parametrize("seed", [0, 3])
+# RC4-DK-r1 (#290.2): seed 0 -> 1. Under the new dive kick, seed 0's random game ends at frame 107
+# (A kicks at the end of a flip whose landing cell is spikes, and dies: R-V10 plus R-V-PT6a),
+# 18 observations instead of 42, and seat B never leaves one window. The camera is unchanged.
+@pytest.mark.parametrize("seed", [1, 3])
 def test_encoder_depends_only_on_the_seats_own_observation_history_on_a_scrolling_game(seed, seat):
     hist = _drive(seed, seat)
     origins = {(o["view"]["left"], o["view"]["top"]) for o, _ in hist}
