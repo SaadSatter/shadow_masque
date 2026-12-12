@@ -15,7 +15,7 @@ verdict: n/a
 
 # TR3-DEFAULT: tech-lead report
 
-Status: partial. The code and the new tests are done and green. Criterion 3 forces a stop: 58 existing tests pin TR-2 as
+Status: partial (update after #314: test edits applied and the suite is green; criterion 4 item 3 of #311 awaits a design choice, see "Update after #314"). The code and the new tests are done and green. Criterion 3 forces a stop: 58 existing tests pin TR-2 as
 the default and I did not edit any of them (Saad approves). The full suite on this branch therefore fails in exactly
 those tests. The classification Saad asked for (#308) and the exact proposed edits are below, and I verified the edits
 in a scratch copy outside the repository.
@@ -271,3 +271,26 @@ Orchestrator: Saad to approve or reject the class (a)/(b) edits (#308). Then QA 
 
 ## Student decision required
 Approve the test edits listed above (or Option B). Nothing else.
+
+
+## Update after #314 (appended; the text above is the 1c28441 report)
+Commit c2a55fe9b2f3a3a0e2ced266f3d59e8cdc402d3a applies exactly the approved edits: the two `tests/conftest.py` fixtures
+(`rival_pins`, `tr2_rival`) and the class (a)/(b) edits listed above, in the 14 files listed, nothing else.
+
+Full suite, clean committed tree, the 3 previously hanging tests included, nothing deselected:
+```
+uv run --extra online --extra train --extra play pytest -q -p no:cacheprovider -rf
+4651 passed, 72 skipped, 49 xfailed, 11 warnings in 1122.91s (0:18:42)
+```
+(An earlier run with the edits uncommitted showed 3 failures in `test_eval_suite.py` and `test_qa_T08_probes.py`: the ledger tests refuse a dirty
+tree. They pass on the committed tree, as the line above shows.)
+
+### #311 item 3: a TR-3 inference error as a labelled fallback in all three entry points: NOT done, needs a design choice
+Today: `PolicyMacroTR3.choose` (`agents/rl/tr3.py`) catches the error, counts `errors`, and returns WAIT. Pygame (`ModeRival`) and the
+server then log it as `"source": "fallback", "reason": "policy_error"` (tested). The versus runner only labels exceptions out of
+`decide`, timeouts, malformed or illegal answers, so there the error looks like a normal controller answer; only
+`controller.policy_errors()` counts it. I did not change anything, because every way to make the runner label it changes behaviour:
+- Option A: re-raise in `PolicyMacroTR3.choose`. Labels everywhere. But `agents/rl/tr3.py` is a frozen, hashed file (PROTOCOL_MANIFEST) and the ML Agent's, the evaluated TR-3 would change, and pygame/server would drop from "WAIT submitted" to "no input". Not recommended.
+- Option B: in `sm_playtest._tr3_rival` (not frozen) wrap the controller: after `decide`, if `pm.errors` went up, raise. The runner then records `source: fallback, fallback_reason: error, input: WAIT` (the runner's own fallback input is WAIT). Pygame and server would then submit no input instead of WAIT for that decision and write two log entries for it (`controller_failed_no_input` and `policy_error`) unless `ModeRival` is also adjusted (it lives in `agents/modes.py`, frozen). Only the shipped entry points use this controller, so the frozen evaluations are untouched.
+- Option C: keep as is and have the runner-side evidence read `policy_errors()` (counted, WAIT submitted, but not a `source: fallback` trace record). No behaviour change; does not meet the #311 wording.
+Recommendation: B, if Saad accepts "no input" instead of WAIT on that one decision in pygame and the server and the double log line. Say which option and I will implement it with the label asserted in all three forced-failure tests.
