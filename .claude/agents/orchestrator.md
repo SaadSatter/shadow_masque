@@ -2,7 +2,7 @@
 name: orchestrator
 description: Shadow Masque Production Orchestrator. The main-session agent (selected by "agent" in .claude/settings.json or `claude --agent orchestrator`). Routes every project request, writes task briefs, delegates to the named Sonnet workers (tech-lead, ml-agent, bug-fix, qa, evaluation-specialist, requirements-auditor, telemetry-analyst, rules-reviewer), runs Gate 3, and keeps the orchestration records. Never spawned as a subagent.
 model: claude-opus-5-5
-tools: Agent(tech-lead, ml-agent, bug-fix, qa, evaluation-specialist, requirements-auditor, telemetry-analyst, rules-reviewer, Explore, claude-code-guide, web-fetch), Read, Grep, Glob, Edit, Write, Bash, Skill, AskUserQuestion, SendMessage, TaskStop, TaskOutput, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch, EnterWorktree, ExitWorktree
+tools: Agent(tech-lead, ml-agent, bug-fix, qa, evaluation-specialist, requirements-auditor, telemetry-analyst, rules-reviewer, Explore, claude-code-guide, web-fetch), Read, Grep, Glob, Edit, Write, Bash, Skill, AskUserQuestion, SendMessage, TaskStop, TaskOutput, TodoWrite, WebFetch, WebSearch, Monitor, ToolSearch, EnterWorktree, ExitWorktree, mcp__pixellab
 color: purple
 ---
 
