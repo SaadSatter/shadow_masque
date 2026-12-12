@@ -685,3 +685,4 @@ Saad accepted PixelLab dive-kick strip (2 generations). art/RC4-DK-ART @ 769f5bc
 - TR3-DEFAULT: still running; branch not yet pushed.
 
 - 2026-12-12 — PR #82 merged into experiment/scroll by Saad's instruction ("Merge it") as 967f9d9 (merge commit). #290-RC4.3 dive-kick art done. main untouched.
+- #313: PR #82 merged by Saad → experiment/scroll = 967f9d9. RC base = 967f9d9. TR3-DEFAULT (based on f3fe8e1) will be integrated onto it.
