@@ -305,3 +305,15 @@ Effect per entry point, each asserted and each followed by a match that runs to 
 - Versus runner: the error is a runner record `"source": "fallback"`, `"fallback_reason": "error"`, `"input": "WAIT"`, counted in `seats.B.errors` (equal to `policy_errors()`); later decisions are `"source": "controller"` again; the run ends normally.
 - Pygame seat and online server seat (`ModeRival`): the seat submits NO input for that one decision (instead of WAIT), and that decision is logged twice, both `"source": "fallback"`: `controller_failed_no_input` and `policy_error`. So 6 injected errors give 12 log entries (asserted). The server writes the same two reasons into `trace()["fallbacks"]`, which no client receives.
 Side effects to know (Saad accepted them in #315): the one-decision no-input instead of WAIT, and the double log line; the controller's macro state for that decision is not advanced. Timeouts are unchanged.
+
+### Consequence of #315 that needs one more existing-test edit (not made: Saad approves existing-test edits)
+`tests/test_t22_server.py::test_a_policy_error_in_an_online_ai_room_is_logged_as_a_fallback_not_sent` asserts the room's fallback
+reasons are exactly `{"policy_error"}`. With option B the same decision also logs `controller_failed_no_input` (the documented double log).
+Proposed edit, one line (verified in the scratch copy, `12 passed` for that file):
+```
+-    assert fb and {f["reason"] for f in fb} == {"policy_error"}
++    assert fb and {f["reason"] for f in fb} == {"policy_error", "controller_failed_no_input"}
+```
+Until it is approved, the full suite shows exactly that one failure and nothing else (line in the final message).
+Also: I removed a timing-dependent assertion from my own runner test (after a stalled call the seat is "busy" for a real-time
+interval, so "later decisions recover" is not deterministic); the recovery assertion stays for the error path, which is.

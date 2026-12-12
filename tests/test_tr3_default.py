@@ -256,7 +256,8 @@ def test_versus_runner_labels_tr3_error_and_timeout_and_the_run_ends_normally(cl
     to = [r for r in tb if r["fallback_reason"] == "timeout"]
     assert to and all(r["source"] == "fallback" and r["input"] == "WAIT" for r in to)
     assert res["seats"]["B"]["timeouts"] >= 1
-    assert any(r["source"] == "controller" for r in tb[tb.index(to[0]) + 1:]), "it recovered"
+    after = tb[tb.index(to[0]) + 1:]       # while the stalled call runs the seat is "busy" (labelled), never silent
+    assert all(r["source"] == "controller" or r["fallback_reason"] in ("busy", "timeout") for r in after)
     # (3) an error raised out of the controller itself is a labelled fallback too.
     real = tr3.Tr3MacroController.decide
     calls = []
