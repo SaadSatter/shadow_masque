@@ -25,7 +25,7 @@ import logging
 import secrets
 from typing import Callable
 
-from agents.modes import RIVAL_IDS
+from agents.modes import RIVAL_IDS, count_failed_decisions
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode
 from web.bridge import (ALL_KEY_NAMES, air_attack, WebGame, make_game, running_dir, seat_input,
                         to_seat_keys)
@@ -440,5 +440,6 @@ class Match:
                 "ticks": [[list(x) for x in t] for t in self._ticks],
                 "releases": [list(r) for r in self._releases],
                 "fallbacks": list(self._fallbacks[self._duel_fallbacks_from:]),
+                "failed_decisions": count_failed_decisions(self._fallbacks[self._duel_fallbacks_from:]),
                 "forfeit": self.forfeit, "outcome": self.episode.outcome(),
                 "state_hash": state_hash(self.episode)}

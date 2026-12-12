@@ -195,6 +195,10 @@ def _rival_class():
             return label(self.mode_id)
 
         @property
+        def failed_decisions(self) -> int:
+            return count_failed_decisions(self.fallback_log)
+
+        @property
         def policy_errors(self) -> int:
             f = getattr(self.controller, "policy_errors", None)
             return f() if callable(f) else 0
@@ -242,6 +246,14 @@ def _rival_class():
             return out
 
     return ModeRival
+
+
+def count_failed_decisions(entries, match=None) -> int:
+    """Unique failed decisions in a fallback log. A decision is (match, seat, call or frame): the
+    two diagnostic reasons of one failure (controller_failed_no_input + policy_error) share it,
+    failures of other seats or matches never merge (FB-COUNT-c1, #317)."""
+    return len({(e.get("match", match), e.get("seat"), e.get("call", e.get("frame")))
+                for e in entries})
 
 
 def make_seat_rival(mode_id: str, weights=None, sha256: str | None = None):
