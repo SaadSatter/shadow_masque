@@ -33,7 +33,7 @@ Saad should check these first:
 | G4-DOCS | ACCEPT | n/a | PASS with notes a475061 | F1 dangling links, F3 "6 passed"→5, F4 ONLINE_PLAY "same Wi-Fi", F5 "7 of 9" wording, `[depends on …]` markers: resolve on RC |
 | G4-KIT (+c1) | ACCEPT after c1 | n/a | PASS 5cd1d12 | 8-link grouping inferred; consent sentence wording (#126 frozen) |
 | Cloudflare default + CF-c1 | ACCEPT (2402 passed) | n/a | PASS with notes 943ddb5 | N2: in-process `main()` calls at `test_t22_server:144` and `test_qa_T22_probes:135` lack `--lan` (existing-test edit, needs approval) |
-| TR3-DEFAULT | ACCEPT WITH NOTES fe6d197 (4651 passed, 0 failed) | **PENDING** (running) | **PENDING** | F1 → FB-COUNT-c1; N1 rename approved #318; N2 → RC browser smoke |
+| TR3-DEFAULT | ACCEPT WITH NOTES fe6d197 (4651 passed, 0 failed) | PASS-with-notes 7914c82 | PASS with notes (closed) | F1 → FB-COUNT-c1; N1 rename approved #318; N2 → RC browser smoke |
 | FB-COUNT-c1 | **PENDING** | **PENDING** (fallback reporting change) | **PENDING** | running (Bug Fix) |
 | RC4-DK-ART (Saad's session) | ACCEPT | n/a | PASS 2293cc2 | that session's verify_models, its REVIEW_LOG row and its session record were not done |
 
@@ -43,7 +43,7 @@ Dive-kick timing test (`test_pt_dk_qa.py::test_desktop_window_dive_kick_with_was
 
 ## 3. Branch integration order (on `experiment/scroll` 967f9d9)
 
-1. `task/TR3-DEFAULT` 0de32d6, then `gate/TR3-DEFAULT-qa` fe6d197 (QA tests).
+1. `task/TR3-DEFAULT` 0de32d6, then `gate/TR3-DEFAULT-qa` fe6d197 and `gate/TR3-DEFAULT-eval` 7914c82 (gate tests).
 2. `fix/FB-COUNT-c1` (after its QA). Then:
    - remove the strict-xfail markers from QA's two tests, keeping the assertions (#318);
    - make the N1 rename, name only (#318).
@@ -73,7 +73,7 @@ Still open:
 - The duplicate session record (`evidence/session-cb3e2471` vs record 26) is not reconciled.
 
 Resolved since the audit:
-- TR-3 default: implemented, Gate 2 pending.
+- TR-3 default: implemented, all three gates passed with notes (not merged).
 - Dive-kick art merged (#313).
 
 ## 5. Proposed accepted defects (Saad decides)
