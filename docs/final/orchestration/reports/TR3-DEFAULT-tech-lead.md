@@ -317,3 +317,34 @@ Proposed edit, one line (verified in the scratch copy, `12 passed` for that file
 Until it is approved, the full suite shows exactly that one failure and nothing else (line in the final message).
 Also: I removed a timing-dependent assertion from my own runner test (after a stalled call the seat is "busy" for a real-time
 interval, so "later decisions recover" is not deterministic); the recovery assertion stays for the error path, which is.
+
+## Update after #316
+Edit made, exactly as approved: `tests/test_t22_server.py::test_a_policy_error_in_an_online_ai_room_is_logged_as_a_fallback_not_sent`
+now asserts `{f["reason"] for f in fb} == {"policy_error", "controller_failed_no_input"}`. No other test edit in this step.
+
+### (a) Two reasons, one failed decision: one fallback executed, two diagnostic log lines
+Probe (`/private/tmp/claude-501/s/341045733625/scratchpad/probe.py`: one injected TR-3 inference error, default install, seed 0/4):
+```
+ModeRival: policy_errors 1 | fallbacks counter 1 | fallback_log entries 2
+ log: [(49, 'controller_failed_no_input'), (49, 'policy_error')]
+ decisions with no input (None) at the failing call: [48]
+Runner: seats.B fallbacks 1 errors 1 | trace fallback records 1
+Server: trace fallbacks ['controller_failed_no_input', 'policy_error'] | bridge label counter (rival.inner.fallbacks) 1
+```
+Both lines carry the same `call` (49): they are two views of one decision. The fallback itself is executed once: `agents/modes.py:221-225`
+(`except Exception: self.fallbacks += 1; return None`) returns "no input" a single time and the tick is skipped once (the probe shows exactly one `None`
+at the failing call). The second line comes from `agents/modes.py:236-241`, which compares the controller's own `policy_errors` counter (`agents/modes.py:197-200`,
+set in `agents/rl/tr3.py` `PolicyMacroTR3.choose`, `self.errors += 1`) with its last seen value and appends a `policy_error` entry. The server does the same from
+`server/match.py:351-371` (it reads `rival.slow`, `inner.fallbacks`, `inner.policy_errors` as three separate counters and logs each increase).
+
+### (b) Counters that count one failure as two
+Per-counter, each counts it once (`fallbacks` 1, `policy_errors` 1, runner `seats.B.fallbacks` 1 / `errors` 1). Anything that counts LOG ENTRIES counts two:
+- `play.py:413-414` prints `len(rival.fallback_log)` as "N fallback(s) to no input": 2 for one failure (pygame exit message).
+- `server/__main__.py:67-68` prints `len(trace['fallbacks'])` per duel: 2 for one failure (server log line).
+- `trace()["fallbacks"]` in `server/match.py:442` (the per-duel server trace) holds 2 entries per failure.
+Not double counted: `web/bridge.py:202` label uses `self.fallbacks` only (1); `pop/versus_runner.py:351-354` summaries (1); every `evaluation/*` and `tools/eval` figure sums `res["seats"][s]["fallbacks"]` (runner counter, 1) and uses controllers built by the evaluation harnesses, not `sm_playtest._tr3_rival`, so frozen evaluations are unaffected. Reported, not fixed (no brief).
+
+### TR-2 still selectable and historical tests unchanged
+`SM_RIVAL=tr2` -> `install()` returns `tr2`, `verify_shipped()` starts `254690a8`, controller `ppo-254690a8`; `build.py --rival tr2` manifest `weights_sha256` starts `254690a8`
+(output of the two commands above; also `tests/test_tr3_default.py::test_tr2_stays_selectable_and_byte_identical`, `::test_tr2_can_be_selected_after_the_default_was_installed`, `::test_the_tr2_web_build_stays_selectable`, `::test_each_archive_runs_its_own_rival_alone[tr2]`).
+The TR-2 identity and parity tests (`test_int_i_pin`, `test_eval_int_i_parity`, `test_qa_int_i_probes`, `test_t22_tr2_parity`, `test_TR3_ACT_vocab`, `test_pt6b_spike_aware`) carry only the approved fixture argument or `pytestmark` (#314); their assertions are unchanged and they pass in the full run below.
