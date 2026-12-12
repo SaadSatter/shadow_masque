@@ -4,6 +4,25 @@ Dated 2026-11-26 (task T10b); **refreshed 2026-11-28 (task T35, decisions #139 a
 
 Sources (refresh of 2026-11-28): `orchestration/REVIEW_LOG.md` and the `DECISIONS-*` files on `main` at 577a6bf (decisions to #140), the reports named in each row, and GitHub (`gh`, read-only) for PRs and CI runs. `orchestration/STATUS.md` was not updated after 2026-11-24 in places (for example it still says gameplay on `main` is unchanged since 721b3e6, but `main` has PR #11 and PR #12), so where it disagrees, REVIEW_LOG and the DECISIONS files are used. The 2026-11-26 version of this file used `main` d54e334 and decisions to #118; that state is superseded row by row below. A report link points to a file on `main`; a task whose report is only on its own `task/*` or `gate/*` branch says so. "Decision" cells point to [`DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md), [`DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (to #102) and `DECISIONS-2026-11-26.md` (#103 and later; on `main`). Gates: G1 QA, G2 Evaluation Specialist (AI, boundary, evaluation changes), G3 orchestrator. Only the orchestrator closes a task.
 
+## Update 2026-12-12 (G4-DOCS): rivals and release rows
+
+Dated 2026-12-12 (decisions #305, #306, #308). The task rows below are the 2026-11-28 list, kept as history; these rows carry the work since. State words are the repository's, with the evidence named; an item is "done" only where a commit or a decision says so. Task `T38` (the human trap key, #170) is closed history and is not a rival task; the rows that replace the old "AI rival" wording are the TR-3 rows here.
+
+| Task | What | State | Gates | Decisions | Evidence |
+| --- | --- | --- | --- | --- | --- |
+| TR-2 | Scrolling-line rival, scroll-run-3 weights (`254690a8...`) | merged into `experiment/scroll` (INT-I, #213 to #217, #225); the immutable policy fallback since #300 | per the INT-I reports | #213 to #217, #225, #300 | [`RL_POLICY.md`](RL_POLICY.md) |
+| TR3-ACT, TR3-D6, TR3-FINAL | TR-3 vocabulary (+`THROW`, +`KICK`), training wiring, frozen protocol and final freeze | closed through the freeze; TR-3 trained once (seed 0, 1,722 updates), launch approved (#296) | per each task's briefs and reports | #290 to #296 | reports `TR3-*` in [`orchestration/reports/`](orchestration/reports/) |
+| TR3-EVAL | Evaluation of TR-3 on the frozen protocol | **REJECT**: C1 failed (146 against 148), C5 failed (186 against 71), 7 of 9 met; TR-3-FT no meaningful improvement | Gate 2 | #299, #300 | `gate/TR3-EVAL` f511ea5 (report `TR3-EVAL.md`; not on scroll) |
+| TR-3 selection | TR-3 chosen by documented, student-directed exception; finalized as the AI trained rival after the remote smoke test | recorded; never "passed" | Saad | #300, #302, #303 | decisions file |
+| P02-TR3-BUILD | Opt-in TR-3 playtest build (`SM_RIVAL=tr3`) | merged into `experiment/scroll` (PR #81, f3fe8e1) | QA and Gate 2 briefs exist; see the task reports | #301, #303 | [`orchestration/reports/P02-TR3-BUILD.md`](orchestration/reports/P02-TR3-BUILD.md) |
+| P02 | External playtest, 2026-12-11 (TR-3 build) | Saad's record written 2026-12-12; no release-blocking defects; Student decision "retain TR-3" | Saad | #307 | [`orchestration/PLAYTEST-P02-2026-12-11.md`](orchestration/PLAYTEST-P02-2026-12-11.md) (on `main`) |
+| TR3-DEFAULT | TR-3 the default rival (TR-2 selectable) | in progress on `task/TR3-DEFAULT` (parallel task); the docs mark dependent sentences `[depends on TR3-DEFAULT]` | QA, Gate 2, Gate 3 to come | #306 | [brief](orchestration/tasks/TR3-DEFAULT.md) |
+| G4-AUDIT-2 | Fresh G4 compliance audit | received (audit/G4-AUDIT-2 @ 9a3bbaf) | none | #304 | [`orchestration/reports/G4-AUDIT-2-auditor.md`](orchestration/reports/G4-AUDIT-2-auditor.md) |
+| G4-DOCS | Final GDD and Configuration, one fallback taxonomy, release alignment plan, README launch and replay block, agent-config.json refresh | done on `release/G4-docs`; awaits QA | QA to come | #305, #306, #308 | `orchestration/reports/G4-DOCS-tech-lead.md`, [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) |
+| G4 release | Merge scroll into `main`, official push, gold tag, release archive | **not started; every step is Saad's approval** (#305) | none yet | #305, #306 | [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) |
+
+The risk register note of this date is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) ("Risk Register update, 2026-12-12 (G4)"); ratings are not re-scored (Saad owns them).
+
 ## Tasks
 
 Test evidence: the last full-suite lines in REVIEW_LOG are `2360 passed, 11 skipped, 5 xfailed` (T23 Gate 1 worker line, 2026-11-26), the official-repository game suite `2373 passed, 14 skipped, 5 xfailed` (T03 QA, 2026-11-27) and the official fast subset `574 passed, 8 skipped, 1 xfailed` (T31 QA). Development CI: see the Risk Register note of 2026-11-28 for run ids. Tests per task are named in each report. Task numbers T01 to T35 are listed once each (T03-fix1 as its own row); T12 was never created.

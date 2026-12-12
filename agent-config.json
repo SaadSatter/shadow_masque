@@ -1,10 +1,10 @@
 {
   "schema_version": "course-1",
-  "updated": "2026-11-24",
-  "status_note": "Manifest for Shadow Masque's in-game AI rival and its production agent team. As of 2026-11-24 the PPO rival code (agents/rl, tools/rl), the macro layer and the versus runner are on branch orch/preview, and the evaluation suite (evaluation/, tools/eval) is on orch/wip-T08 (untested, unreviewed). None of them is on main yet. Since INT-I the playable rival is TR-2 (scroll-run-3, SHA-256 254690a8...6ebab, agents/rl/policy.py RIVAL_*); the run-1 weights (SHA-256 80e4a110...ba4c) stay as the legacy SHIPPED_* pair. Entries say where each artifact lives.",
+  "updated": "2026-12-12",
+  "status_note": "Manifest for Shadow Masque's in-game AI rival and its production agent team, refreshed 2026-12-12 (task G4-DOCS) for the G4 build on experiment/scroll f3fe8e1. The AI trained rival is TR-3 (rival_weights/tr3-run-1.json, SHA-256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab; decision #306 makes it the default, pending task TR3-DEFAULT: on f3fe8e1 the default is still TR-2 and TR-3 is opt-in with SM_RIVAL=tr3). TR-3 failed frozen criteria C1 and C5 (7 of 9 met) and ships by Saad's documented exception (#300); it is never described as passed. TR-2 (agents/rl/weights/ppo-scroll-run-3.json, SHA-256 254690a8...6ebab) is the immutable policy fallback; the legacy ppo-run-1 weights (SHA-256 80e4a110...ba4c) are history and encoder-invalid on the scrolling line. No H7 result, no live-model trial.",
   "purpose": "Drive one rival seat in a two-rival stealth duel: choose bounded macro-actions from that seat's own partial observation, compared against a scripted pathfinding baseline on the same interface.",
   "tools_available": [
-    "macro-actions only: BLEND, DISGUISE, WAIT, FOLLOW, STRIKE, FLEE, CLIMB, SEARCH, RIG_TRAP (decision #23; RIG_TRAP masked until traps are integrated)",
+    "macro-actions only: BLEND, DISGUISE, WAIT, FOLLOW, STRIKE, FLEE, CLIMB, SEARCH, RIG_TRAP (decision #23; RIG_TRAP is always masked for the AI, #43, #191) plus THROW and KICK for TR-3 only (decision #291, CQ-1; TR-2 keeps its 9 slots)",
     "the seat's own legal-action list, used as the action mask"
   ],
   "prohibited_actions": [
@@ -16,15 +16,15 @@
   ],
   "memory_policy": "Per-seat, per-duel encoder history only (last macro and its state, rooms seen, per-figure tells matched by place; capped counters, no clock). Reset with each duel. Nothing persists between duels or between seats.",
   "context_sources": [
-    "pop/observation.py: observe(seat), one seat's view (main)",
-    "pop/interface.py: legal_actions(seat) (main)",
-    "agents/rl/encoder.py: Encoder, 251 features (orch/preview)"
+    "pop/observation.py: observe(seat), one seat's view",
+    "pop/interface.py: legal_actions(seat)",
+    "agents/rl/encoder.py: Encoder, 251 features (TR-2); agents/rl/tr3.py: EncoderTR3, 263 features (TR-3)"
   ],
   "model_choice": {
-    "default_mode": "scripted baseline until a trained policy passes Gate 2 (agents/versus_baseline.py, orch/preview)",
+    "default_mode": "AI Model (trained) = TR-3 after TR3-DEFAULT (decision #306); the scripted baseline (agents/versus_baseline.py) is a selectable mode and the manual rollback rival (#217), never substituted automatically",
     "in_game_model": "Small PPO policy we train ourselves (decision #3, 2026-11-23): actor-critic MLP 2x64 tanh, masked softmax; pure-Python stdlib inference, argmax over allowed macros",
-    "weights": "plain JSON 'sm-ppo-mlp-1', loaded only with its recorded SHA-256 (agents/rl/policy.py:load_net). Playable rival: TR-2 weights, SHA-256 254690a8...6ebab (RIVAL_*, greedy, RIG_TRAP masked); legacy run-1 weights SHA-256 80e4a110...ba4c (SHIPPED_*, encoder-invalid on the scrolling line)",
-    "training": "tools/rl/train.py, numpy, fixed seeds; full run needs Saad's approval",
+    "weights": "plain JSON 'sm-ppo-mlp-1', loaded only with its recorded SHA-256 (agents/rl/policy.py:load_net; agents/rl/tr3.py:load_net_tr3). TR-3: rival_weights/tr3-run-1.json, SHA-256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab, MLP 263-64-64-11, greedy. TR-2 (fallback): SHA-256 254690a8...6ebab (RIVAL_*), MLP 251-64-64-9, RIG_TRAP masked. Legacy run-1: SHA-256 80e4a110...ba4c (SHIPPED_*)",
+    "training": "tools/rl/train.py and tools/rl/train_tr3.py, numpy, fixed seeds; any full run needs Saad's approval. TR-3: one run, seed 0, 5,100 s cap, 2 workers, 1,722 updates, 2,486,210 steps, 0 policy errors (decision #296)",
     "legacy_llm_player": "agents/model_player.py with Claude Haiku 4.5 via POP_MODEL (midterm rival; not the G2/G3 rival). Paid calls capped under $1 total, smoke only (decision #8)",
     "development_assistants": "Claude Code: Production Orchestrator on claude-opus-5-5 (main session) and named workers on claude-sonnet-5-5; see agent_team"
   },
@@ -39,14 +39,14 @@
     "weights file tampered or mismatched (SHA-256 refusal)",
     "no way down a floor in the macro vocabulary (GATE-T05-eval; T05-fix1 WIP)"
   ],
-  "evaluation_cases": "Deterministic tests: tests/test_rl_encoder.py, tests/test_rl_policy.py, tests/test_rl_train.py, tests/test_versus_runner.py, leak tests (orch/preview). Scenario suite D1, B2, I3, F5 (tuning) and H6 (held-out, frozen) with Saad's success definitions (decision #9): evaluation/ and tools/eval/run_versus_suite.py (orch/wip-T08, unreviewed).",
+  "evaluation_cases": "Deterministic tests: tests/test_rl_encoder.py, tests/test_rl_policy.py, tests/test_rl_train.py, tests/test_versus_runner.py, tests/test_TR3_WIRE.py, tests/test_p02_tr3_build.py, leak tests (tests/test_leakage.py, tests/test_t28_leaks.py). Scenario suite D1, B2, I3, F5 (tuning) and H6 (held-out, frozen), decision #9; TR-3 frozen protocol evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json (SHA-256 c4a0034ea0b767cf91fc80b95a6ad6f35ed301d42d8b10ee9f9dc3508eb73a76): 8,448 games, 0 aborted, 0 policy errors, 0 fallbacks, verdict REJECT (C1 146 of 148, C5 186 time-ups against 71; 7 of 9), report on gate/TR3-EVAL f511ea5. External playtest P02 (2026-12-11) is Saad's own record (docs/final/orchestration/PLAYTEST-P02-2026-12-11.md).",
   "logging_policy": "Per-run results JSON with commit, controller names and versions, weights hash, seat, outcome, termination, success flag, metrics, invalid/stale/fallback/busy counts, latency and trace paths. Two-seat traces replay to the same final snapshot. Provider, token and cost fields are N/A for the PPO rival. No player data or credentials.",
   "human_override_points": [
     "human takes either seat at any time (same engine.step)",
     "choose the scripted baseline as the rival",
     "quit or rematch with the same seed"
   ],
-  "test_command": "uv run pytest -q",
+  "test_command": "uv run --frozen --extra online --extra train --extra play pytest -q",
   "ci_workflow_path": ".github/workflows/ci.yml",
   "native_artifact": ".claude/skills/evaluate-rival/SKILL.md (executable evaluation extension); agents/rl/policy.py:make_rl_rival (callable rival interface, orch/preview)",
   "limits": {
@@ -55,16 +55,20 @@
     "decision_every_frames": 6,
     "macro_every_decisions": 4,
     "controller_timeout_seconds": 5,
+    "online_ai_budget_seconds": 0.04,
+    "legacy_runner_call_timeout_seconds": 20,
+    "retries": 0,
     "live_spend_cap_usd": 1.0,
     "training_seconds_default": 5100
   },
-  "fallback": "Inference error or runner failure gives a labelled WAIT ('source': 'fallback'), counted per seat; a run over its fallback limit is reported as aborted, never dropped.",
+  "fallback": "Runtime fallback (taxonomy row 3 in docs/final/CONFIGURATION.md): a controller error, illegal answer or late answer is a labelled fallback ('source': 'fallback'): the evaluation runner substitutes WAIT after 5.0 s (pop/versus_runner.py:48-50), the game seat and the online server (0.04 s, server/rival.py:18) submit no input and log it; a run over its fallback limit is reported as aborted, never dropped. A missing or wrong weights file refuses to start (no quiet switch). TR-2 is the immutable policy fallback (#300) and the scripted baseline a selectable rollback mode; both are chosen by an operator, never switched on inside a duel. G4 demonstration: the four-test command in docs/final/CONFIGURATION.md.",
   "limitations": [
-    "Playable rival is TR-2 (SHA-256 254690a8...6ebab), single seed, last weights, no human has played it and H7 has not run; the legacy run-1 weights (SHA-256 80e4a110...ba4c) were shipped before and T09 did not show the improvement over the baseline at the pre-registered bar.",
-    "Policy chooses when to act; the target is fixed to the nearest figure that is not downed.",
-    "Only two tuning starts: expect over-fitting.",
-    "In the static web build the full state lives in the browser, so devtools can read hidden state; acceptable for human vs AI, not for online human vs human.",
-    "Most rival and evaluation code is on orch/preview or WIP branches, not main."
+    "TR-3 failed frozen criteria C1 (146 wins against 148) and C5 (186 time-up draws against a cap of 71); shipped by Saad's documented exception (#300), never described as passed. Time-ups and avoidance are a known weakness (Saad's P02 triage: accept with monitoring).",
+    "No held-out (H7) result for TR-2 or TR-3; all 64 evaluation starts are training starts; no live-model trial; browser (Pyodide) latency unmeasured; online two-machine duel not exercised.",
+    "Humans see an 11 x 3 viewport and the opponent's hearts; the AI sees a 3 x 10 window with figure sight of 4 columns and 1 row (R-V43, R-V47, R-V48).",
+    "Policy chooses when to act; the target is fixed to the nearest figure that is not downed. The rival never rigs traps.",
+    "One external player's record (P02) exists; further playtest evidence is pending (external playtest evidence). Dive-kick art is pending (Saad's art session).",
+    "In the static web build the full state lives in the browser, so devtools can read hidden state; acceptable for human vs AI, not for online human vs human."
   ],
   "agent_team": [
     {

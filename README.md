@@ -9,21 +9,67 @@ See [scope](docs/GAME_SPEC.md), [rule/source map](docs/RULE_SOURCE_MAP.md),
 and [agent team](AGENT-TEAM.md). Original artwork is not licensed by the source
 code license; see the provenance document for the stated terms and attribution.
 
-## Final project: Shadow Masque (G2/G3)
+## Final project: Shadow Masque (G2/G3, updated for G4)
 
 The rest of this file is the midterm's audit quickstart. The final project, a
 two-rival versus game built on this engine, is documented in
 [`docs/final/`](docs/final/README.md): [GDD](docs/final/GDD.md),
 [Configuration](docs/final/CONFIGURATION.md), [scope lock (draft)](docs/final/SCOPE_LOCK.md),
 [tracker](docs/final/TRACKER.md), [playtest log](docs/final/playtest/LOG.md),
+the [release alignment plan](docs/final/RELEASE_ALIGNMENT.md),
 and the agent team in [`docs/final/orchestration/`](docs/final/orchestration/README.md).
+
+**The AI rival (G4, 2026-12-12).** "AI Model (trained)" is **TR-3**, a small PPO policy we trained
+(weights `rival_weights/tr3-run-1.json`, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`)
+[depends on TR3-DEFAULT; on `experiment/scroll` f3fe8e1 TR-3 is opt-in with `SM_RIVAL=tr3` and TR-2 is still the default].
+**TR-3 failed two of its nine frozen evaluation criteria** (C1: 146 wins against 148; C5: 186 time-up draws against a cap of 71)
+and is shipped by Saad's documented exception (decision #300), not as a pass. TR-2 stays selectable as the immutable policy
+fallback, and the scripted baseline is a selectable mode. No held-out (H7) result and no live-model trial exist. The rival makes
+no paid call.
+
 Launch and replay (details in [`GAME_MODES.md`](docs/final/GAME_MODES.md),
 [`ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md), [`VERSUS_RUNNER.md`](docs/final/VERSUS_RUNNER.md)):
 
 ```sh
 uv run --extra play python play.py                  # start menu: AI Model, Baseline, Human vs Human
-uv run --extra online python -m server               # online play on your LAN; prints the URL to share
+uv run --extra online python -m server               # online play; prints the URL to share (public tunnel with cloudflared once task/cloudflare-default is merged; add --lan for the LAN)
+SM_RIVAL=tr2 uv run --extra play python play.py      # TR-2 instead of the default rival [depends on TR3-DEFAULT]
+uv run --extra play python play.py --replay traces/eval/20261026T060347Z-baseline-S3-100.jsonl   # replay a recorded single-player trace
+uv run --extra train python - <<'PY'                 # replay a seeded duel from its recorded inputs: prints "replay identical: True"
+from agents import modes
+from agents.versus_baseline import make_baseline
+from pop.versus import arena_episode
+from pop.versus_runner import VersusRunner, replay
+factory = lambda: arena_episode(time_limit_frames=600)
+res = VersusRunner(factory, {"A": make_baseline(), "B": modes.make_controller("ai")}).run(0)
+print(res["outcome"]["reason"], "replay identical:", replay(factory, res) == res["final_snapshot"])
+PY
+uv run --frozen --extra online --extra train --extra play pytest -q   # the full test suite
 ```
+
+**Fallback taxonomy (G4-DOCS, 2026-12-12; one table, the same text in the GDD, Configuration, RL policy, game modes and README).** The word "fallback" names seven different things. Rows 1, 2 and 5 are choices someone makes; row 3 is the only runtime fallback; row 4 is a refusal, not a fallback.
+
+| # | What it is | When and what happens | Label, limit and locator | G4 role |
+|---|---|---|---|---|
+| 1 | **Trained rival** (mode `ai`, "AI Model (trained)") | The rival a player gets. TR-3 (`rival_weights/tr3-run-1.json`, SHA-256 `7723bcee...7ab`, greedy) is the default [depends on TR3-DEFAULT, decision #306]; on this base it is still opt-in with `SM_RIVAL=tr3` | Loaded by SHA-256 only: `agents/modes.py` `make_controller`, `agents/rl/tr3.py:186` `load_net_tr3`, `sm_playtest.py` | The graded rival. Not a fallback |
+| 2 | **Scripted baseline** as a chosen rival mode (mode `baseline`, "Baseline (scripted)") | A player or operator picks it; it is never substituted by itself. Decision #217 names it the rollback rival | `agents/versus_baseline.py` `make_baseline`, `kind: scripted`, listed in `agents/modes.py` | Selectable mode and manual rollback. Not the demonstration |
+| 3 | **Model-unavailable, inference-error or too-slow fallback** | The seat's controller raises, answers illegally or answers late. Evaluation runner: that decision is replaced by `WAIT` with `"source": "fallback"` after 5.0 s, counted per seat; a seat over `max_fallbacks` ends the run as "aborted", never dropped. Game seat (pygame, page): no input for that decision, logged `{"source": "fallback", "reason": ...}`. Online: a 0.04 s answer budget, a late answer is no input, counted in `slow`, kept in the server trace and never sent to a client. Inside the policy an exception returns `WAIT` and counts one `policy_error` | `pop/versus_runner.py:48` `FALLBACK_ACTION = "WAIT"`, `:50` `DEFAULT_TIMEOUT_S = 5.0`, `:70` `max_fallbacks`; `server/rival.py:18` `DEFAULT_BUDGET_S = 0.04`; `agents/modes.py:207-242` `_answer` and `fallback_log`; `agents/rl/policy.py:148-152` and `agents/rl/tr3.py:229-233` | **The G4 "deterministic fallback" demonstration** (command below) |
+| 4 | **Weights unavailable or wrong** | A missing file or a wrong SHA-256 raises `WeightsError`: the game, the server (exit 2) and the web build refuse to start. There is no quiet switch to the baseline or to TR-2 | `agents/rl/policy.py:91` `load_net`; `server/__main__.py:119-124`; `tools/web/build.py` | Fail-closed, by design. Not a fallback |
+| 5 | **TR-2 as the immutable policy fallback** (decision #300) | TR-2 (`agents/rl/weights/ppo-scroll-run-3.json`, SHA-256 `254690a8...6ebab`, 8 macros plus the masked `RIG_TRAP`) stays byte-identical and selectable. An operator chooses it (`SM_RIVAL=tr2` [depends on TR3-DEFAULT]) or rebuilds the page with it; it is not switched on inside a running duel | `agents/rl/policy.py:41-42` `RIVAL_WEIGHTS`, `RIVAL_SHA256`; pinned by `tests/test_int_i_pin.py` | Rollback if TR-3 must be withdrawn. Not the demonstration |
+| 6 | **Legacy midterm LLM runner** (`play.py --watch model-history --live`, `evaluate.py --live`) | A timed-out, failed or unparseable model call is replaced by `WAIT` with `"source": "fallback"`. The midterm text said "scripted-baseline action" and "5 s"; the code says `WAIT` and 20 s | `pop/runner.py:37` `DEFAULT_CALL_TIMEOUT_S = 20.0`, `:38` `FALLBACK_ACTION = "WAIT"`; provider client 15.0 s and 0 retries (`agents/providers.py:97,106`) | Not the final rival. No live-model trial exists in G4 |
+| 7 | **Release-level rollback** (not game code) | The previous official snapshot (official `main` 939a445, the G2/G3 build) if the G4 push must be withdrawn (#217) | `docs/final/RELEASE_ALIGNMENT.md` | A repository state, not a runtime behaviour |
+
+**Which row satisfies the G4 "deterministic fallback" demonstration:** row 3, the labelled `WAIT` fallback. Forced failure, no network, no key, no paid call, and no tight timing bound (an injected clock for the runner; wide margins elsewhere):
+
+```sh
+uv run --frozen --extra online --extra train --extra play pytest -q \
+  tests/test_versus_runner.py::test_slow_decision_on_injected_clock_is_a_labelled_timeout_fallback \
+  tests/test_t22_server.py::test_the_default_budget_is_forty_milliseconds_and_a_slow_ai_seat_is_a_logged_fallback \
+  tests/test_t22_modes.py::test_a_policy_error_is_a_labelled_fallback_too \
+  "tests/test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent"
+```
+
+The first test forces a 6 s decision against the 5.0 s limit and checks every answer is `WAIT`, `"source": "fallback"`, reason `timeout`. The second forces an online seat that sleeps 0.5 s against a 0.01 s budget and checks the fallbacks are logged and never sent to the client. The third forces a policy error in the game seat. The fourth (`tests/test_qa_T22_probes.py`, the "slow policy" probe) blocks the policy and checks that the tick never waits for it. On this base that probe has no wall-clock bound (T28-fix4 item 3, comment at the test); the timing failure the G4-AUDIT-2 report saw (`worst advance() 0.153 s vs 0.15 s`) was on `main` e6e22d9, which has the older version. The game-seat policy-error test builds the default rival, so it exercises TR-3 once TR3-DEFAULT lands and TR-2 before [depends on TR3-DEFAULT]. TR3-DEFAULT also adds a TR-3 forced-error test (its acceptance criterion 4) [depends on TR3-DEFAULT]. The TR-3 policy error path itself is `agents/rl/tr3.py:229-233`.
 
 Trap key (local play, `play.py ARENA --versus` and against an AI): seat A rigs a trap with
 **E**, seat B with **;**. It sends the same `RIG` as an AI seat, with the same limits: 4 traps per
