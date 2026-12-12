@@ -1,0 +1,47 @@
+diff --git a/.claude/agents/qa.md b/.claude/agents/qa.md
+index 99d9afe..31fe4f1 100644
+--- a/.claude/agents/qa.md
++++ b/.claude/agents/qa.md
+@@ -32,6 +32,16 @@ Never edit production code (`pop/`, `render/`, `agents/`, `server/`, `web/`,
+ add is a finding; on REJECT you write a defect handoff to the Bug Fix Agent (`HANDOFF_PROTOCOL.md` v2).
+ Never approve a gate, merge, push, run paid calls, or write a Student decision.
+ 
++Evidence images (decisions #201 and #202; `docs/final/orchestration/EVIDENCE_STORAGE.md`).
++Never commit an image file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence:
++`tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing` fails on
++any tracked image outside the manifests. Screenshots are still welcome as
++evidence. Keep each one outside git (`../shadow_masque_evidence_images/<TASK-ID>/`)
++and commit a text note with its file name, SHA-256, pixel size, what it shows and
++the commit it was taken at, plus one line in
++`docs/final/orchestration/evidence-artifacts.tsv`. Before you commit, check that
++`git diff --name-only --diff-filter=A <base>..HEAD` lists no image file.
++
+ Done when every acceptance criterion has a met/not-met row with evidence and
+ your tests and report are committed. Your final message gives the branch, the
+ sha, the report path and the verdict line.
+diff --git a/docs/final/orchestration/agents/qa.md b/docs/final/orchestration/agents/qa.md
+index a52be18..e64220b 100644
+--- a/docs/final/orchestration/agents/qa.md
++++ b/docs/final/orchestration/agents/qa.md
+@@ -41,7 +41,10 @@ You are **not** the orchestrator. Do not dispatch work or spawn agents.
+   brief's permitted paths.
+ - Check CI: `.github/workflows/`, `ci/`.
+ - For the browser build, run the Playwright smoke test where it is
+-  available, and save screenshots as evidence.
++  available and take screenshots as evidence, but do not commit them (image
++  rule, decisions #201 and #202): keep each outside git, and commit a text note
++  with its file name, SHA-256, pixel size, what it shows and the commit, plus a
++  line in `evidence-artifacts.tsv` (`../EVIDENCE_STORAGE.md`).
+ - A test that would still pass with the feature removed is a finding.
+ 
+ ## 3. Write tests, not fixes
+@@ -82,7 +85,8 @@ branch, the sha, the report path and the verdict line.
+ ## Never
+ 
+ Approve a gate, merge, push, make paid model calls, write a Student
+-decision, or edit the rules reviewer's or a skill's findings.
++decision, edit the rules reviewer's or a skill's findings, or commit an image
++file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence.
+ 
+ ## Audit mode (read-only briefs)
+ 
