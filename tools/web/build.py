@@ -71,9 +71,10 @@ def versions() -> dict:
     return v
 
 
-def python_files(rival: str = "tr2") -> list[tuple[str, bytes]]:
-    """`rival` "tr3" (P02-TR3-BUILD, #300) swaps the TR-2 weights for TR-3's, adds agents/rl/tr3.py and
-    sm_playtest.py and the `rival.json` marker it reads. The default build is unchanged."""
+def python_files(rival: str = "tr3") -> list[tuple[str, bytes]]:
+    """`rival` "tr3" (the default, TR3-DEFAULT #306; P02-TR3-BUILD #300) swaps the TR-2 weights for TR-3's,
+    adds agents/rl/tr3.py and sm_playtest.py and the `rival.json` marker it reads. "tr2" is the previous
+    build, byte for byte: TR-2 weights, no sm_playtest.py, no marker."""
     files = [(f"pop/{p.name}", p.read_bytes()) for p in sorted((ROOT / "pop").glob("*.py"))]
     files += [(f"render/{n}", (ROOT / "render" / n).read_bytes()) for n in RENDER_MODULES]
     files += [(f"web/{n}", (WEB / n).read_bytes()) for n in WEB_MODULES]
@@ -137,7 +138,7 @@ def build_hash(file_hashes: dict[str, str]) -> str:
 def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
     """`rival` None follows `SM_RIVAL` (so the online server's page bundles the rival its rooms use)."""
     import os
-    rival = rival or os.environ.get("SM_RIVAL") or "tr2"
+    rival = rival or os.environ.get("SM_RIVAL") or "tr3"
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -152,13 +153,24 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
         p = out / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
+    import sm_playtest
     if rival == "tr3":                              # check the pin the page will load
-        import sm_playtest
+        from agents.rl.policy import WeightsError
         weights_sha = hashlib.sha256(Path(sm_playtest.TR3_WEIGHTS).read_bytes()).hexdigest()
         if weights_sha != sm_playtest.TR3_SHA256:
-            raise SystemExit(f"TR-3 weights hash mismatch: {weights_sha}")
+            raise WeightsError(f"TR-3 weights hash mismatch: file {weights_sha}, expected {sm_playtest.TR3_SHA256}")
     else:
-        weights_sha = modes.verify_shipped()       # refuses to build around a wrong file
+        # TR-2 build: `verify_shipped` checks the process's rival pin. If this process already installed the
+        # TR-3 default (play.py, server, `import web`), look at TR-2's pin for this check, then put it back.
+        from agents.rl import policy
+        flipped = policy.RIVAL_SHA256 == sm_playtest.TR3_SHA256
+        saved = (policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256)
+        if flipped:
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = sm_playtest.TR2_WEIGHTS, sm_playtest.TR2_SHA256
+        try:
+            weights_sha = modes.verify_shipped()   # refuses to build around a wrong file
+        finally:
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = saved
     sheets = sorted(n[len("art/"):-len(".png")] for n, _ in files if n.startswith("art/"))
     hashes = {n: hashlib.sha256(d).hexdigest() for n, d in sorted(files)}
     manifest = {
@@ -176,8 +188,8 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--rival", choices=("tr2", "tr3"), default="tr2",
-                    help="the AI rival bundled in game.zip (tr3: P02 playtest build, #300)")
+    ap.add_argument("--rival", choices=("tr2", "tr3"), default="tr3",
+                    help="the AI rival bundled in game.zip (default tr3, decision #306; tr2 is the previous rival)")
     args = ap.parse_args(argv)
     m = build(args.out, args.rival)
     for name, digest in m["files"].items():

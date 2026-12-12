@@ -1,10 +1,11 @@
-"""P02-TR3-BUILD (decision #300): choose TR-3 as the playable AI rival for the external playtest.
+"""Choose the playable AI rival. TR-3 is the default (TR3-DEFAULT, decision #306; P02-TR3-BUILD, #300, added the switch).
 
-TR-2 (`agents.rl.policy.RIVAL_*`) stays the default and byte-identical. TR-3 is opt-in:
+TR-2 (`agents.rl.policy.RIVAL_*`) stays byte-identical and selectable:
 
-* local (play.py, the online server): set `SM_RIVAL=tr3`;
-* hosted page: `python tools/web/build.py --rival tr3` puts this module, the TR-3 weights and a
-  `rival.json` marker in game.zip, and `web/__init__.py` calls `install()` when the page imports the bridge.
+* local (play.py, the online server): TR-3 unless `SM_RIVAL=tr2` (scripted baseline: pick that mode in the menu);
+* hosted page: `python tools/web/build.py` bundles TR-3 (this module, the weights and a `rival.json` marker);
+  `--rival tr2` ships neither this module nor a marker, so the page keeps the untouched TR-2 pin.
+  `web/__init__.py` calls `install()` when the page imports the bridge.
 
 Why a separate module: the frozen evaluation protocol hashes every `agents/*.py`, `agents/rl/*.py` and
 `pop/*.py` file (evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json). Editing `agents/modes.py` would
@@ -27,16 +28,21 @@ TR3_WEIGHTS = HERE / "rival_weights" / "tr3-run-1.json"
 TR3_SHA256 = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"
 MARKER = HERE / "rival.json"
 CHOICES = ("tr2", "tr3")
+DEFAULT = "tr3"                                           # decision #306
+
+TR2_WEIGHTS = HERE / "agents" / "rl" / "weights" / "ppo-scroll-run-3.json"       # agents/rl/policy.py RIVAL_*, unchanged
+TR2_SHA256 = "254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab"
 
 _NET_CACHE: dict = {}
+_ORIG_RL_RIVAL = None                       # `agents.modes._rl_rival` before the first TR-3 rebinding
 
 
 def active_rival() -> str:
-    """"tr2" (default) or "tr3": `SM_RIVAL`, else the build's `rival.json`. Anything else is an error,
+    """"tr3" (default) or "tr2": `SM_RIVAL`, else the build's `rival.json`. Anything else is an error,
     so a typo can never quietly give the other rival."""
     want = os.environ.get("SM_RIVAL")
     if want is None:
-        want = json.loads(MARKER.read_text()).get("rival") if MARKER.is_file() else "tr2"
+        want = json.loads(MARKER.read_text()).get("rival") if MARKER.is_file() else DEFAULT
     if want not in CHOICES:
         from agents.rl.policy import WeightsError
         raise WeightsError(f"unknown rival {want!r}: expected one of {', '.join(CHOICES)}")
@@ -62,15 +68,23 @@ def _tr3_rival(policy, path, sha256):
 
 
 def install() -> str:
-    """Apply the selection in this process; returns "tr2" or "tr3". Idempotent. With "tr2" nothing is
-    touched. With "tr3" the playable-rival pin (`policy.RIVAL_WEIGHTS`, `RIVAL_SHA256`) names the TR-3
-    file and hash, so `modes.verify_shipped`, `modes.verify_rival` and `modes.make_controller("ai")`
-    check and load TR-3 by hash, and the controller is the TR-3 one."""
+    """Apply the selection in this process; returns "tr2" or "tr3". Idempotent. With "tr3" (the default)
+    the playable-rival pin (`policy.RIVAL_WEIGHTS`, `RIVAL_SHA256`) names the TR-3 file and hash, so
+    `modes.verify_shipped`, `modes.verify_rival` and `modes.make_controller("ai")` check and load TR-3 by
+    hash, and the controller is the TR-3 one. With "tr2" nothing is touched, except that a pin an earlier
+    `install()` moved to TR-3 goes back to TR-2's (so `SM_RIVAL=tr2` works after the page import's default)."""
+    global _ORIG_RL_RIVAL
     which = active_rival()
+    from agents import modes
+    from agents.rl import policy
     if which == "tr3":
-        from agents import modes
-        from agents.rl import policy
+        if _ORIG_RL_RIVAL is None and modes._rl_rival is not _tr3_rival:
+            _ORIG_RL_RIVAL = modes._rl_rival
         policy.RIVAL_WEIGHTS = TR3_WEIGHTS
         policy.RIVAL_SHA256 = TR3_SHA256
         modes._rl_rival = _tr3_rival
+    elif _ORIG_RL_RIVAL is not None and policy.RIVAL_SHA256 == TR3_SHA256:
+        policy.RIVAL_WEIGHTS = TR2_WEIGHTS
+        policy.RIVAL_SHA256 = TR2_SHA256
+        modes._rl_rival = _ORIG_RL_RIVAL
     return which
