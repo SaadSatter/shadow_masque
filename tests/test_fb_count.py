@@ -1,5 +1,5 @@
 """FB-COUNT-c1 (#317): one failed decision is one fallback, however many diagnostic reasons it carries."""
-from agents.modes import count_failed_decisions
+from web.fallback_count import count_failed_decisions
 
 
 def e(call, reason, seat="B", **kw):
@@ -53,5 +53,5 @@ def test_modes_rival_one_injected_error_is_one_decision():
     rival = modes._rival_class()(Boom(), "ai")
     rival(None, ("WAIT",))
     assert len(rival.fallback_log) == 2
-    assert rival.failed_decisions == 1
+    assert count_failed_decisions(rival.fallback_log) == 1
     assert rival.fallbacks == 1

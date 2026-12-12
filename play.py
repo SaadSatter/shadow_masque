@@ -39,6 +39,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from agents import modes
+from web.fallback_count import count_failed_decisions
 from pop import levels
 from pop.interface import PLAYER_ID, SITUATION_DEFAULT, Episode
 from pop.situations import SITUATIONS
@@ -411,7 +412,7 @@ def versus_main(args, rival=None) -> int:
         rec.close(time.monotonic())
     pygame.quit()
     if rival is not None and rival.fallback_log:
-        print(f"AI seat B: {modes.count_failed_decisions(rival.fallback_log)} fallback(s) to no input (source: fallback)")
+        print(f"AI seat B: {count_failed_decisions(rival.fallback_log)} fallback(s) to no input (source: fallback)")
     return 0
 
 
