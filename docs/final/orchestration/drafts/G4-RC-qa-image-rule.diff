@@ -7,9 +7,9 @@ index 99d9afe..31fe4f1 100644
  Never approve a gate, merge, push, run paid calls, or write a Student decision.
  
 +Evidence images (decisions #201 and #202; `docs/final/orchestration/EVIDENCE_STORAGE.md`).
-+Never commit an image file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence:
++Never commit an image file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`) as evidence:
 +`tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing` fails on
-+any tracked image outside the manifests. Screenshots are still welcome as
++any tracked .png/.pal/.dat/.bmp/.gif outside the manifests (`EVIDENCE_STORAGE.md` also bars .jpg). Screenshots are still welcome as
 +evidence. Keep each one outside git (`../shadow_masque_evidence_images/<TASK-ID>/`)
 +and commit a text note with its file name, SHA-256, pixel size, what it shows and
 +the commit it was taken at, plus one line in
@@ -41,7 +41,7 @@ index a52be18..e64220b 100644
  Approve a gate, merge, push, make paid model calls, write a Student
 -decision, or edit the rules reviewer's or a skill's findings.
 +decision, edit the rules reviewer's or a skill's findings, or commit an image
-+file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence.
++file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`) as evidence.
  
  ## Audit mode (read-only briefs)
  

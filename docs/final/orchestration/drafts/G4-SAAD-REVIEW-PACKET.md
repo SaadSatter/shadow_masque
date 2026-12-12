@@ -139,8 +139,8 @@ procedure in `docs/final/orchestration/agents/bug-fix.md` and HANDOFF_PROTOCOL v
 - T43-c1: QA REJECT 91aaa92 -> Bug Fix a518c71 -> QA ec1267c ACCEPT WITH NOTES (section 3 of
   this packet). I recorded in decision #194 that this was "a genuine example of the friction
   that motivated the Bug Fix Agent."
-- Other repair cycles after 2 December: T43-c2 and T44-c2 (8077c4a, image files removed
-  from git, #201), CI-T-c1 (927c02a, Linux-portable golden digests, QA d1eb4a8), PT-1-c1
+- Other repair cycles after 2 December: T43-c2 and T44-c2 (cddd4db and 43fbab1 remove the
+  tracked images, #201), CI-T-c1 (927c02a, Linux-portable golden digests, QA d1eb4a8), PT-1-c1
   (after Gate 3 failed at 909645e, QA fb32de5), PT-DK (five fix cycles; the two-cycle rule
   stopped the line once and it passed after fix5, REVIEW_LOG 2026-12-06), RC4-THROW c1
   (461ee94) and c2 (98274fd; c2 repaired a defect, QA-THROW-FIX-1, that c1's own change
@@ -268,7 +268,7 @@ One per handoff, in the course's "Student decision" section. Each cites a decisi
 
 **On H1 (`tech` -> `qa`, 2026-12-02), for `agent-team/handoffs/2026-12-02-tech-to-qa-T43.md`:**
 
-> I accept this handoff as the start of the T43 chain. The Tech Lead built the disguise-specialist rival I asked for under ARCH-2 and reported its own gap honestly: the hosted build did not ship the new module and the file that lists it was outside the task. I did not read the 122-line report myself at the time [INFERRED — confirm; no record found either way]. What I rely on is that QA reproduced that same gap in one command. I do not accept the claim that the specialist "takes a uniform early": the Tech Lead's own report says it has no speed edge and QA found it slower on one start. I wanted strategic diversity for PPO training, not a stronger baseline, and I recorded that standard in decision #194.
+> I accept this handoff as the start of the T43 chain. The Tech Lead built the disguise-specialist rival I asked for under ARCH-2 and reported its own gap honestly: the hosted build did not ship the new module and the file that lists it was outside the task. I did not read the 122-line report myself at the time [INFERRED — confirm; no record found either way]. What I rely on is that QA reproduced that same gap in one command. [INFERRED — confirm: this stance is not recorded; #194 asks for diversity and does not reject the claim] I do not accept the claim that the specialist takes a uniform early: the Tech Lead's own report says it has no speed edge and QA found it slower on one start. I wanted strategic diversity for PPO training, not a stronger baseline, and I recorded that standard in decision #194.
 
 **On H2 (QA -> Bug Fix, 2026-12-02), for the companion table (not the validator):**
 
@@ -276,7 +276,7 @@ One per handoff, in the course's "Student decision" section. Each cites a decisi
 
 **On H3 (Bug Fix -> QA, 2026-12-02):**
 
-> I accept the repair on QA's re-check, not on the Bug Fix report alone. The repair is three changed lines plus a regression test; the report did not prove its four reported test failures were not its own, and I note that QA, not the Bug Fix Agent, showed they were not (three pass at both commits, one is a time bound that fails under machine load). I accepted the closure of T43 as reported in decision #202. I did not read the Bug Fix report [INFERRED — confirm; no record found].
+> I accept the repair on QA's re-check, not on the Bug Fix report alone. The repair is a small change (one name added to the shipped-module list in build.py; the diff is +3/-1) plus a regression test [INFERRED — confirm the wording]; the report did not prove its four reported test failures were not its own, and I note that QA, not the Bug Fix Agent, showed they were not (three pass at both commits, one is a time bound that fails under machine load). I accepted the closure of T43 as reported in decision #202. I did not read the Bug Fix report [INFERRED — confirm; no record found].
 
 **On the QA re-check (H4, 2026-12-03):**
 
@@ -293,7 +293,7 @@ These four paragraphs are drafts. The statements of what Saad did not read are [
 ### 4.1 Trigger, evidence and what was found
 
 - Trigger: `reports/GATE3-screenshots-defects.md` (`HO-GATE3-screenshots-orchestrator`, orchestrator -> bug-fix) committed in 76b18b8 (2026-12-03 03:17:28 -0500, main), with decision #201 ("Bug Fix removes PNGs (Recommended)": delete both PNGs from git on the T43 and T44 lines, record SHA-256 and a text description, keep images outside git; test unchanged). Full suite at 89b43cb: 1 failed, 2901 passed; the failing test was `tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing`, because QA had committed `evidence/T43/browser-baseline-disguise.png` (3286e3e) and `evidence/T44/browser-baseline-weapon.png` (d984ab2).
-- Repair of the artefacts: `fix/T43-c2` 8077c4a and the T44 line (QA ACCEPT 7032d8f, REVIEW_LOG 2026-12-03). Not of the instructions.
+- Repair of the artefacts: `fix/T43-c2` cddd4db and `fix/T44-c2` 43fbab1 (QA ACCEPT 7032d8f, REVIEW_LOG 2026-12-03). Not of the instructions.
 - Decision #202 (same day): "I do not want a categorical ban on screenshot evidence." The orchestrator then wrote `EVIDENCE_STORAGE.md`: images are welcome as evidence but are kept outside git. The auditor's draft in `G4-PKG-r1` section 5 said "Never commit image files" and "Do not commit the screenshots", which is consistent, but its sentence "instead" could be read as a ban on screenshots. The text below keeps screenshots welcome and says only that they are not tracked. [INFERRED — confirm this is your reading of #201 plus #202.]
 - Why this is a legitimate "handoff-driven revision": the handoff came from a different agent (the orchestrator at Gate 3, not the QA agent that made the mistake), after both agents existed, with one cause and one change. The auditor's limits on the alternatives stand: R-A (A1-QA REJECT 5a6abcc -> ed3b40e, be2f34a) was addressed to the orchestrator, written three minutes after the agents' first commit, and changed eight findings across several files; R-B (SMOKE-01, 3bb36f5 -> 2a76b0d) changed identity hygiene, not judgement, and predates the official role files. Per #218: "Do R-C, cite R-A/R-B."
 
@@ -318,9 +318,9 @@ diff --git a/.claude/agents/qa.md b/.claude/agents/qa.md
  Never approve a gate, merge, push, run paid calls, or write a Student decision.
  
 +Evidence images (decisions #201 and #202; `docs/final/orchestration/EVIDENCE_STORAGE.md`).
-+Never commit an image file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence:
++Never commit an image file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`) as evidence:
 +`tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing` fails on
-+any tracked image outside the manifests. Screenshots are still welcome as
++any tracked .png/.pal/.dat/.bmp/.gif outside the manifests (`EVIDENCE_STORAGE.md` also bars .jpg). Screenshots are still welcome as
 +evidence. Keep each one outside git (`../shadow_masque_evidence_images/<TASK-ID>/`)
 +and commit a text note with its file name, SHA-256, pixel size, what it shows and
 +the commit it was taken at, plus one line in
@@ -351,7 +351,7 @@ diff --git a/docs/final/orchestration/agents/qa.md b/docs/final/orchestration/ag
  Approve a gate, merge, push, make paid model calls, write a Student
 -decision, or edit the rules reviewer's or a skill's findings.
 +decision, edit the rules reviewer's or a skill's findings, or commit an image
-+file (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`) as evidence.
++file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`) as evidence.
  
  ## Audit mode (read-only briefs)
 ```
@@ -365,7 +365,7 @@ Official `agent-team/roles/qa.md`, Instructions, line 135 (the boundary sentence
 +++ b/agent-team/roles/qa.md
 @@ -135 +135 @@
 -For a browser game, write and run Playwright tests that play the core loop and save screenshots as evidence. For any other game, a scripted episode runs through the player interface the way a player would, and its transcript is the evidence.
-+For a browser game, write and run Playwright tests that play the core loop and take screenshots as evidence, but do not commit the screenshots: our repository's image rule fails any tracked image outside the manifests (`.png`, `.pal`, `.dat`, `.bmp`, `.gif`), so keep each screenshot outside git and commit a text note with its file name, SHA-256, pixel size, what it showed and the commit it was taken at. For any other game, a scripted episode runs through the player interface the way a player would, and its transcript is the evidence.
++For a browser game, write and run Playwright tests that play the core loop and take screenshots as evidence, but do not commit the screenshots: our repository's image rule fails any tracked image outside the manifests (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`), so keep each screenshot outside git and commit a text note with its file name, SHA-256, pixel size, what it showed and the commit it was taken at. For any other game, a scripted episode runs through the player interface the way a player would, and its transcript is the evidence.
 ```
 
 ### 4.4 R-C rationale (first person, for the revision commit message and the course record)
@@ -485,7 +485,7 @@ Each is a defect or weakness I knew of at release time. "Consequence" is my draf
 
 | Item | Evidence | Decision | Consequence for a player or grader [INFERRED — confirm] |
 | --- | --- | --- | --- |
-| TR-3 rarely finds a lurker and times out against it | TR3-EVAL: C5 186 time-ups of 704 (cap 71); lurk cells 114; TR3-FT-RESULT-EVAL 180 | #300 ("time-ups are a significant known weakness, esp. vs lurk") | some duels end in `draw:time_up` with no fight; the player is not told why |
+| TR-3 rarely finds a lurker and times out against it | TR3-EVAL: C5 186 time-ups of 704 (cap 71); lurk cells 114; TR3-FT-RESULT-EVAL 180 | #300 (recorded summary, row #300: time-ups are a significant known weakness, esp. vs lurk) | some duels end in `draw:time_up` with no fight; the player is not told why |
 | Avoidance-oriented rival behaviour | P02, `PLAYTEST-P02-2026-12-11.md` section 5 | #307: "Accept with monitoring"; his section 6: "excessive avoidance could negatively affect match pacing. This remains a balance risk to monitor alongside the existing evaluation results." | pacing risk; no change made |
 | TR-2's spike weakness (policy walks into spikes) | #264 item 2 | "Accept and disclose the weakness. Do not add hardcoded movement restrictions, change the observation contract or retrain at this stage." | the AI can die on spikes; this is disclosed, not fixed |
 | Humans see more than the AI | #241, #242, #245 | accepted and disclosed | human-versus-AI results are not symmetric |
@@ -506,7 +506,7 @@ Facts, from `gate/TR3-EVAL` f511ea5 (`reports/TR3-EVAL.md`, `evaluation/results/
 | C5 time-up draws, greedy, 704 games | <= 71 | **186** | 36 | FAIL |
 | C2, C3, C4, C6, C7, C8, C9 | as frozen | pass | | PASS |
 
-Your decision, quoted: #300: "Select Option 2: TR-3 as the intended shipping policy through an explicitly documented exception, subject to external playtest acceptance." Integrity conditions in the same row: "Preserve all nine original thresholds"; record TR-3 and TR-3-FT as failed evaluations (7 of 9 passed); "no retroactive threshold change, never describe TR-3 as passed; document as an explicit student-directed exception". #302: "Play test works and I approve, we can finalize this as our AI trained rival". #303: playtests as a safeguard, TR-3 final unless P02/P03 show "significant non-engagement or another substantive weakness under #235". #306: TR-3 default, TR-2 stays fallback ("new manifest hash, QA and Gate 2"). #307: P02 did not trigger the safeguard.
+Your decision, as recorded. Quoted from you in row #300: "Select Option 2: TR-3 as the intended shipping policy through an explicitly documented exception, subject to external playtest acceptance." Integrity conditions in the same row (recorded summary, row #300, not your quoted words except the first): "Preserve all nine original thresholds"; record TR-3 and TR-3-FT as failed evaluations (7 of 9 passed); no retroactive threshold change, never describe TR-3 as passed; document as an explicit student-directed exception. #302: "Play test works and I approve, we can finalize this as our AI trained rival". #303: playtests as a safeguard, TR-3 final unless P02/P03 show significant non-engagement or another substantive weakness under #235 (recorded summary, row #303). #306: TR-3 default, TR-2 stays fallback ("new manifest hash, QA and Gate 2"). #307: P02 did not trigger the safeguard.
 
 Draft statement for the GDD, CONFIGURATION, README and recording (first person):
 
@@ -536,7 +536,7 @@ For LOG section 2 (build) the record does not give the full commit, weights hash
 
 Distinct external players across G2 to G4: P01 (2026-11-27, XGJT) and P02 (2026-12-11), if you confirm P02 was external under the protocol (PROTOCOL section 1: not you, not on the project, not an agent). He is "a friend of the developer", which the protocol does not exclude by itself [INFERRED — confirm]. P03: no record found of a session.
 
-What the course asks for that this file does not give: "triage findings and verify fixes" (FINAL_REQUIREMENTS line 62). His record says no fix was requested, so there is no verified fix from P02 to log in LOG section 8, and the "revised-encounter external test with a finding linked to a change" line (`G4-AUDIT-2` row 6) is not met by P02 alone; the RC4/RC5 playtests are yours, not external. Say so in LOG section 7 and 8 as "no change" and do not manufacture a link. LOG section 6 interpretation: his record's sections 4 and 6 are the text; copy them unchanged with the date.
+What the course asks for that this file does not give: "triage findings and verify fixes" (FINAL_REQUIREMENTS line 62). His record says no fix was requested, so there is no verified fix from P02 to log in LOG section 8, and the revised-encounter external test with a finding linked to a fix (`G4-AUDIT-2` row 6, line 156) is not met by P02 alone; the RC4/RC5 playtests are yours, not external. Say so in LOG section 7 and 8 as "no change" and do not manufacture a link. LOG section 6 interpretation: his record's sections 4 and 6 are the text; copy them unchanged with the date.
 
 ### 6.5 Gold approval request
 
@@ -562,7 +562,7 @@ Draft request wording: "I ask Saad to approve Gold only if every row marked requ
 
 Hold Gold, and do not tag or submit, if any of these is true on the commit you would name:
 
-1. The graded build is not one named commit that is on `main` (or whatever route you approve) with the full suite run clean on it in a clean worktree, real result line copied (not "clean in the main checkout": local git-ignored playtest traces made the main checkout fail 50 tests on 2026-12-12, STATUS).
+1. The graded build is not one named commit that is on `main` (or whatever route you approve) with the full suite run clean on it in a clean worktree, real result line copied (not a clean main checkout: local git-ignored playtest traces made the main checkout fail 50 tests on 2026-12-12, STATUS).
 2. The default rival is stated two ways anywhere in the docs, or TR3-DEFAULT has not passed QA and Gate 2.
 3. Any document, the README or the recording says TR-3 "passed" its criteria, or hides the C1 and C5 failures.
 4. The Gate 2 verdict on the graded build is REJECT, or any hidden-information, seat-isolation or determinism test fails.
