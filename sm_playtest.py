@@ -64,7 +64,29 @@ def _tr3_rival(policy, path, sha256):
                                   decision_every=6, macro_every=1)
     ctrl.policy_macro = pm
     ctrl.policy_errors = lambda: pm.errors
+    _surface_policy_errors(ctrl, pm)
     return ctrl
+
+
+class PolicyInferenceError(RuntimeError):
+    """The TR-3 policy caught an inference error of its own and answered WAIT (agents/rl/tr3.py)."""
+
+
+def _surface_policy_errors(ctrl, pm) -> None:
+    """TR3-DEFAULT (#315, option B). `PolicyMacroTR3.choose` swallows an inference error, counts it and answers a
+    plain WAIT, which the versus runner records as an ordinary controller answer. Raise after the policy has
+    counted one, so every entry point labels it a fallback: the runner records `source: fallback, reason: error,
+    input: WAIT`; `ModeRival` (pygame, server) submits no input for that one decision and logs it twice
+    (`controller_failed_no_input`, `policy_error`). The frozen `agents/rl/tr3.py` is not touched."""
+    decide = ctrl.decide
+
+    def guarded(obs, legal):
+        before = pm.errors
+        action = decide(obs, legal)
+        if pm.errors > before:
+            raise PolicyInferenceError("TR-3 inference error (counted by the policy)")
+        return action
+    ctrl.decide = guarded
 
 
 def install() -> str:

@@ -180,10 +180,12 @@ def test_pygame_ai_seat_recovers_from_a_tr3_inference_error(clean, monkeypatch):
         n += 1
         assert n <= 3700
     assert f.calls > 16, "the rival kept deciding after the fault"
-    assert r.policy_errors == 6 and len(r.fallback_log) == 6
-    assert all(e["source"] == "fallback" and e["reason"] == "policy_error" and e["seat"] == "B"
-               for e in r.fallback_log)
-    assert "WAIT" in acts
+    # #315 (option B): an inference error makes the controller raise, so the seat submits no input for that one
+    # decision and the log carries two labelled entries for it (the controller failure and the policy error).
+    assert r.policy_errors == 6 and len(r.fallback_log) == 12
+    assert all(e["source"] == "fallback" and e["seat"] == "B" for e in r.fallback_log)
+    assert [sum(e["reason"] == k for e in r.fallback_log) for k in
+            ("policy_error", "controller_failed_no_input")] == [6, 6]
     assert ep.outcome()["status"] != "ongoing" and ep.outcome()["frames"] <= 3600
     assert r.controller.policy_macro.picks, "it chose macros again after the fault"
 
@@ -218,7 +220,7 @@ def test_online_server_ai_seat_labels_a_tr3_error_and_a_timeout_and_the_match_en
             break
     tr = m.trace()
     reasons = {e["reason"] for e in tr["fallbacks"]}
-    assert {"policy_error", "slow_answer_replaced_by_wait"} <= reasons
+    assert {"policy_error", "controller_failed_no_input", "slow_answer_replaced_by_wait"} <= reasons
     assert all(e["source"] == "fallback" and e["seat"] == "B" for e in tr["fallbacks"])
     assert m.state == "ended" and tr["outcome"]["status"] != "ongoing"
     assert f.calls > 31
@@ -236,7 +238,7 @@ def test_versus_runner_labels_tr3_error_and_timeout_and_the_run_ends_normally(cl
 
         def decide(self, obs, legal):
             return "WAIT"
-    # (1) a TR-3 inference error: the policy answers WAIT itself and counts it.
+    # (1) a TR-3 inference error: the policy counts it and the controller raises, so the runner labels it (#315).
     f = _inject(monkeypatch, err=range(5, 9), slow=(40,), delay=0.4)
     b = modes.make_controller("ai")
     runner = VersusRunner(lambda: arena_episode(0), {"A": Idle(), "B": b},
@@ -244,9 +246,12 @@ def test_versus_runner_labels_tr3_error_and_timeout_and_the_run_ends_normally(cl
     res = runner.run(0)
     assert res["status"] != "aborted" and not res["status"].startswith("aborted")
     assert res["outcome"]["status"] != "ongoing" and res["frames"] <= 3600
-    assert b.policy_errors() >= 1 and f.calls > 9            # counted (the policy answers WAIT itself), then it went on
+    assert b.policy_errors() >= 1 and f.calls > 9            # counted, then it went on
     tb = res["traces"]["B"]
-    assert any(r["input"] == "WAIT" for r in tb)
+    er1 = [r for r in tb if r["fallback_reason"] == "error"]
+    assert len(er1) == b.policy_errors() == res["seats"]["B"]["errors"]
+    assert all(r["source"] == "fallback" and r["input"] == "WAIT" for r in er1)
+    assert any(r["source"] == "controller" for r in tb[tb.index(er1[-1]) + 1:]), "it recovered"
     # (2) a timeout: labelled fallback, WAIT submitted, later calls busy-or-fine, never a crash.
     to = [r for r in tb if r["fallback_reason"] == "timeout"]
     assert to and all(r["source"] == "fallback" and r["input"] == "WAIT" for r in to)

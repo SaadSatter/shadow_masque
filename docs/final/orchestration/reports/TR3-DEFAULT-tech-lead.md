@@ -294,3 +294,14 @@ server then log it as `"source": "fallback", "reason": "policy_error"` (tested).
 - Option B: in `sm_playtest._tr3_rival` (not frozen) wrap the controller: after `decide`, if `pm.errors` went up, raise. The runner then records `source: fallback, fallback_reason: error, input: WAIT` (the runner's own fallback input is WAIT). Pygame and server would then submit no input instead of WAIT for that decision and write two log entries for it (`controller_failed_no_input` and `policy_error`) unless `ModeRival` is also adjusted (it lives in `agents/modes.py`, frozen). Only the shipped entry points use this controller, so the frozen evaluations are untouched.
 - Option C: keep as is and have the runner-side evidence read `policy_errors()` (counted, WAIT submitted, but not a `source: fallback` trace record). No behaviour change; does not meet the #311 wording.
 Recommendation: B, if Saad accepts "no input" instead of WAIT on that one decision in pygame and the server and the double log line. Say which option and I will implement it with the label asserted in all three forced-failure tests.
+
+## Update after #315 (option B implemented)
+Failing tests first: the three forced-failure tests were changed to assert the labels and failed against the old code
+(`3 failed`), then passed with the change (`tests/test_tr3_default.py`: `14 passed`).
+
+Change: `sm_playtest._tr3_rival` wraps the TR-3 controller's `decide` (`_surface_policy_errors`): after the policy counts
+an inference error it raises `PolicyInferenceError`. `agents/rl/tr3.py` and every other frozen or hashed file are untouched.
+Effect per entry point, each asserted and each followed by a match that runs to a normal outcome:
+- Versus runner: the error is a runner record `"source": "fallback"`, `"fallback_reason": "error"`, `"input": "WAIT"`, counted in `seats.B.errors` (equal to `policy_errors()`); later decisions are `"source": "controller"` again; the run ends normally.
+- Pygame seat and online server seat (`ModeRival`): the seat submits NO input for that one decision (instead of WAIT), and that decision is logged twice, both `"source": "fallback"`: `controller_failed_no_input` and `policy_error`. So 6 injected errors give 12 log entries (asserted). The server writes the same two reasons into `trace()["fallbacks"]`, which no client receives.
+Side effects to know (Saad accepted them in #315): the one-decision no-input instead of WAIT, and the double log line; the controller's macro state for that decision is not advanced. Timeouts are unchanged.
