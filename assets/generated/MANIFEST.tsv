@@ -26,7 +26,7 @@ rival/block.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animatio
 rival/climb.png	hand-built in tools/build_generated_art.py from the rival rotation + PixelLab animation climb-skel	2984	a5fe25e862866f763de5b977e89d8509e4e87d77296219e64466746a565f17e3
 rival/crouch.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation crouch	1553	60ec7c37748346eaebc04870e195b5e9f7dc9a3e40c9d37fe09cb649cc3d5285
 rival/death.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation death	3072	0b1616300038af19eddf5b5a3f4c893433071ca9e7fb14be29d5af6e7fa7e658
-rival/dive_kick.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation dive-kick	2962	b52a24fb9bede68b48f654bbdd1ae159af01a1f779fec9ffb83db25891ed8ad7
+rival/dive_kick.png	tools/art/rc4_dk_compose.py	1774	232436203fbf3a085cebc8a519cfebdafb9fe4efa30d838a687ea78b4eb7c2c0
 rival/drink.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation drink	1591	270bd30e5f4ce0fa76d205f44ba15302e02af87f4ce0d78720cc29570e5d1b38
 rival/hit.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation hit	2466	d9073eb19a89a9d1e677d3fd54bb0f96413a040c96531e4dffd84a7dbab8b60c
 rival/jump.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation jump	2798	59a324c6672000880fb1c8add8600addcd9bf87b229ee8c00733223d7cc299bc
@@ -44,6 +44,6 @@ rival/strike.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animati
 rival/sweep.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation sweep	2958	15dd5cef6f95adfa040064adaab9d12f90722c9fb8bbbeaa370a26695a705a86
 rival/take.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation take-uniform	2377	dcfcddf12f8159535cff5db47cf1603a642b85e69ebf082583de305ef9873617
 rival/throw.png	PixelLab character 200624a1-3d6e-4098-b4a6-781eb38a7312 animation sword-throw	4084	b91495adef76d51acf82f7bea4c9fc92d9cf1ffbb9bfd9656c7a9dd9b29410a1
-sprites.json	tools/build_generated_art.py	5389	9eb15f6942f45301b85d3e5e63ab6715a6e338158f2e2a3ba9aa9b97d822e9c8
+sprites.json	tools/build_generated_art.py	5389	32cbda10c4d42d5cc869f39a03eb7f50f9ec4dd31b892c4da228a17ad830a32b
 tiles/platform.json	PixelLab sidescroller tileset b723a004-aac5-4b9e-8a71-c3742a4a53a7 (pro) (corner table)	1584	8efd59115d1c884c51a60c42d45c8ee21a564ae0113b6eaaf44296ef7d371f5e
 tiles/platform.png	PixelLab sidescroller tileset b723a004-aac5-4b9e-8a71-c3742a4a53a7 (pro)	8125	7b77d0cf6e9594d54d985e9cd394cdaf180b8b6731c7dafa0fc2c791f45007e4
