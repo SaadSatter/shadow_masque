@@ -664,3 +664,9 @@ Worktree ../sm-play-rc4-tr3 @ e7a3145 (detached; no rival.json found). Server: `
 
 ## TR-3 finalized (2026-12-11, #302, #303)
 Saad smoke-tested the remote build and approved TR-3 as the AI trained rival. PR #81 merged into experiment/scroll as f3fe8e1 (merge commit; parents 1d2583d + e7a3145; tree identical to the reviewed e7a3145; TR-3 weights sha verified). TR-2 stays the default without SM_RIVAL and remains the immutable fallback. Safeguard: P02 (12-11) and P03 (12-12) can still return the policy to Saad under #235. main untouched. Playtest server on 8791 plus the tunnel are still running from ../sm-play-rc4-tr3.
+
+## G4 Gold preparation (2026-12-12)
+- Saad: fresh audit, Cloudflare default to main, session evidence, then the G4 Gold preparation package (drafts first). Hard limits restated: no merge to main of gameplay, official push, gold tag, production deploy, paid calls or final Student decisions without Saad.
+- Session evidence 22–28 committed to main (6535002); scan 0 findings.
+- Cloudflare default: task/cloudflare-default 70ed1e2; local full suite 50 failed/2403 passed (local git-ignored playtest traces); clean-worktree verification running before merge.
+- Running: G4-AUDIT-2 (requirements-auditor, brief e6e22d9, scope extended per Saad: GDF reader, official repo, matrix PASS/PARTIAL/MISSING/UNVERIFIED); G4-DRAFTS (tech-lead, brief 4f55349, branch release/G4-gold). Next: docs package + recording script on release/G4-gold after both reports, then QA.
