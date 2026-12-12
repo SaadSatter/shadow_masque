@@ -22,7 +22,7 @@ Launch and replay (details in [`GAME_MODES.md`](docs/final/GAME_MODES.md),
 
 ```sh
 uv run --extra play python play.py                  # start menu: AI Model, Baseline, Human vs Human
-uv run --extra online python -m server               # online play on your LAN; prints the URL to share
+uv run --extra online python -m server               # public online play via Cloudflare Tunnel; prints the URL to share
 ```
 
 Art and rights: [`docs/ASSET_PROVENANCE.md`](docs/ASSET_PROVENANCE.md) and
