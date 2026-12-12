@@ -8,7 +8,7 @@
 <style>
   body { background: #0d0e12; color: #d8d4c8; font: 14px/1.4 system-ui, sans-serif; margin: 0; padding: 16px; }
   h1 { font-size: 20px; margin: 0 0 8px; }
-  #game canvas { image-rendering: pixelated; }
+  #game canvas { image-rendering: pixelated; max-width: 100%; height: auto !important; }
   #status, #hud, #outcome, #rival { margin: 4px 0; }
   #status[data-state="paused"], #status[data-state="error"] { color: #e08040; }
   /* Decision #96: the loading / connecting screen fills the window and centres its text, so a

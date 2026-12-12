@@ -191,6 +191,7 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
+    from render.arena_camera import ArenaCamera, VIEW_W, VIEW_H
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -200,7 +201,10 @@ def versus_main(args, rival=None) -> int:
     rec = (new_recorder(args, ep, shown_seats, getattr(args, "mode", None) or "human")
            if args.playtest else None)
     pygame.init()
-    scale = max(1, args.scale)
+    display = pygame.display.Info()
+    width = len(shown_seats) * draw.SCREEN_W + (len(shown_seats) - 1) * 4
+    scale = max(1, min(args.scale, display.current_w // width,
+                       display.current_h // (draw.SCREEN_H + 8)))
     gap = 4 * scale
     panel_w, panel_h = draw.SCREEN_W * scale, draw.SCREEN_H * scale
     info_h = 22 * scale // 3
@@ -278,18 +282,13 @@ def versus_main(args, rival=None) -> int:
             pygame.draw.line(s, (220, 231, 236), (x - 7, y), (x + 6, y))
             pygame.draw.line(s, (69, 78, 106), (x - 8, y - 1), (x - 8, y + 1))
 
-    running = True
-    while running:
-        for e in pygame.event.get():
-            if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
-                running = False
-            elif e.type == pygame.KEYDOWN and e.key == pygame.K_r:
-                if args.playtest:
-                    rec = restart_recorder(args, ep, rec)
-                else:
-                    ep.reset(args.seed)
-                if rival is not None:
-                    rival.reset(args.seed)             # one press restarts against an AI (#41)
+    cameras = {seat: ArenaCamera() for seat in shown_seats}
+    terrain = {seat: {} for seat in shown_seats}
+    pictures = {}
+    crop = pygame.Surface((VIEW_W, VIEW_H))
+
+    def step():
+        nonlocal tick
         pressed = pygame.key.get_pressed()
         mods = pygame.key.get_mods()
         logged_before = len(ep.log)
@@ -317,11 +316,15 @@ def versus_main(args, rival=None) -> int:
         if rec is not None:
             record_tick(rec, ep, logged_before)
 
-        window.fill((0, 0, 0))
-        for i, seat in enumerate(shown_seats):
+        tick += 1
+        for seat in shown_seats:
             obs = ep.observe(seat)
-            panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
-            renderer.draw_room(panel, obs, tick)
+            cameras[seat].observe(obs)
+            # Save the terrain before drawing bodies, weapons and private meters.
+            stone = pygame.Surface((draw.SCREEN_W, draw.ROOM_H))
+            renderer.draw_room(stone, obs, tick)
+            terrain[seat][obs["room"]] = stone
+            panel = stone.copy()
             draw_swords(panel, obs["swords"])
             for j, fig in enumerate(obs["figures"]):
                 if fig["kind"] == "rival":
@@ -334,6 +337,43 @@ def versus_main(args, rival=None) -> int:
                 draw_actor(panel, obs["me"], obs["room"], colours[seat], "me", caches[seat])
             for entry in obs["suspicion"]:
                 draw_meter(panel, entry)
+            pictures[seat] = obs, panel
+
+    elapsed = 1 / FPS
+    running = True
+    while running:
+        for e in pygame.event.get():
+            if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
+                running = False
+            elif e.type == pygame.KEYDOWN and e.key == pygame.K_r:
+                cameras = {seat: ArenaCamera() for seat in shown_seats}
+                terrain = {seat: {} for seat in shown_seats}
+                elapsed = 1 / FPS
+                if args.playtest:
+                    rec = restart_recorder(args, ep, rec)
+                else:
+                    ep.reset(args.seed)
+                if rival is not None:
+                    rival.reset(args.seed)             # one press restarts against an AI (#41)
+        dt = 1 / FPS if frames_left is not None else clock.tick(60) * args.speed / 1000
+        elapsed = 1 / FPS if frames_left is not None else min(elapsed + dt, 3 / FPS)
+        while elapsed >= 1 / FPS:
+            step()
+            elapsed -= 1 / FPS
+        window.fill((0, 0, 0))
+        for i, seat in enumerate(shown_seats):
+            obs, live = pictures[seat]
+            cam = cameras[seat]
+            cam.advance(dt)
+            cx, cy = map(round, cam.position)
+            crop.fill((0, 0, 0))
+            for room, stone in terrain[seat].items():
+                ox, oy = cam.origins[room]
+                crop.blit(stone, (ox - cx, oy - cy))
+            ox, oy = cam.origins[obs["room"]]
+            crop.blit(live, (ox - cx, oy - cy))
+            panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
+            panel.blit(pygame.transform.scale(crop, (draw.SCREEN_W, draw.ROOM_H)), (0, 0))
             renderer.draw_hud(panel, obs)
             x = i * (panel_w + gap)
             window.blit(pygame.transform.scale(panel, (panel_w, panel_h)), (x, 0))
@@ -349,14 +389,11 @@ def versus_main(args, rival=None) -> int:
             msg = font.render(f"{out['reason']}{vs}   R to restart, Esc to quit", True, (240, 220, 120))
             window.blit(msg, (panel_w - msg.get_width() // 2, panel_h + 2))
         pygame.display.flip()
-        tick += 1
         if frames_left is not None:
             frames_left -= 1
             if frames_left <= 0:
                 pygame.image.save(window, args.screenshot)
                 break
-            continue
-        clock.tick(FPS * args.speed)
     if rec is not None:
         rec.close(time.monotonic())
     pygame.quit()

@@ -51,7 +51,15 @@ function run(label, search, payloads) {
       });
     }
     const textures = {};
+    function renderTexture() {
+      return {
+        setOrigin() {return this;}, setDisplaySize() {return this;}, setPosition() {return this;},
+        clear() {return this;}, destroy() {},
+        draw(entries) { if (!Array.isArray(entries)) fail("missing draw list"); return this; },
+      };
+    }
     const scene = {
+      make: {renderTexture},
       load: { image(key, url) { calls.loaded.push(key); check(label, "load.image", [key, url]); } },
       textures: { get(sheet) {
         if (!calls.loaded.includes(sheet)) fail(`${label}: texture ${sheet} drawn but never loaded`);
@@ -59,6 +67,7 @@ function run(label, search, payloads) {
         return { has: (k) => frames.has(k), add: (k, ...r) => { check(label, "tex.add", r); frames.add(k); } };
       } },
       add: {
+        renderTexture,
         image(x, y, key) { const o = {}; o.self = chainWith(o, "img"); o.key = key; return o.self; },
         rectangle() { const o = {}; o.self = chainWith(o, "rect"); return o.self; },
         line() { const o = {}; o.self = chainWith(o, "line"); return o.self; },
@@ -103,6 +112,7 @@ function run(label, search, payloads) {
     sandbox.window = { location: { search }, addEventListener: (n, f) => { (listeners[n] = listeners[n] || []).push(f); },
                        SM_CONFIG: { pyodideUrl: "x/" } };
     sandbox.window.window = sandbox.window;
+    vm.runInNewContext(fs.readFileSync(webDir + "/draw.js", "utf8"), sandbox);
     vm.runInNewContext(fs.readFileSync(webDir + "/main.js", "utf8"), sandbox);
   });
 }
