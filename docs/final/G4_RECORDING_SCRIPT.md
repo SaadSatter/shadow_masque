@@ -1,0 +1,52 @@
+# G4 recording script and shot list (draft for Saad)
+
+**Status: DRAFT (task G4-KIT, 2026-12-12; decisions #305, #311).** Saad records and speaks; nothing here is in his
+voice except where marked "say", and every "say" line is a proposal he rewrites. Deadline: Monday 2026-12-14 23:59 ET
+(#215). Length: **4:45** planned inside the 3 to 5 minutes the course asks for; the running total is in the last column.
+No link is invented: `<LINK: ..., unverified>` marks something to fill from the real place before recording.
+
+**Do not say** that TR-3 "passed". It failed C1 (146 wins of 256, threshold 148) and C5 (186 time-up draws of 704, cap 71)
+and ships by Saad's documented exception, #300 (thresholds unchanged). Do not claim a paid live run, H7 evidence, an
+unseen-start result or a hosted-page latency figure: none exists.
+
+## Before recording
+
+| # | Do | Why |
+| --- | --- | --- |
+| 1 | Record on one named commit `<SHA>` in a clean worktree, with the weights check printed: `SM_RIVAL=tr3 uv run --frozen python -c "from agents import modes; print(modes.verify_shipped())"` equal to `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (drop `SM_RIVAL=tr3` once TR3-DEFAULT is merged) [depends on TR3-DEFAULT] | The video must be the Gold candidate (`RELEASE_ALIGNMENT.md` build-identity check) |
+| 2 | Open the windows below in this order, 1920x1080, font large enough to read from a phone | Each shot names its window |
+| 3 | Pre-run the fallback command once, so the first run is cached, and keep the result line | No network, no key |
+| 4 | Hide the browser bookmarks, tabs and any other repository; close other worktrees | Privacy; one build on screen |
+| 5 | Do a dry run against a timer; trim by cutting shot 5 detail first, shot 6 second | Stay under 5:00 |
+
+Windows: **W1** the game (pygame window or the hosted page). **W2** terminal in the repository root. **W3** an editor
+or file viewer on the repository. **W4** the browser on GitHub (the Actions run, the official repository).
+
+## Shot list
+
+| # | Time | Window | Show and say | Command or file | Length | Total |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 0:00 | W3 title card (README top) | "Shadow Masque: two princes, one dungeon, a trained AI rival. This is the Gold candidate, commit `<SHA>`." | `README.md` | 0:15 | 0:15 |
+| 2 | 0:15 | W2 then W1 | **Gameplay, start to end, against TR-3.** One full duel from the menu to the result: the arena, the opponent-hearts HUD, a flip and a dive kick, a throw, a disguise or trap if it comes up naturally, the result screen. Keep the cut to about 1:30 of real play; do not edit out the rival's waiting or a time-up if one happens (it is a known weakness, say so) | `SM_RIVAL=tr3 uv run --frozen --extra play python play.py --mode ai` (after TR3-DEFAULT: `uv run --frozen --extra play python play.py --mode ai`) [depends on TR3-DEFAULT]; pick "AI Model (trained)" if a menu shows | 1:45 | 2:00 |
+| 3 | 2:00 | W2 | **Forced fallback, row 3 of the taxonomy.** Say: "If the model is unavailable, errors, or answers late, the seat gets WAIT, labelled `source: fallback`, never a silent switch." Run the command, let the result line show, point at the four test names | the command in `README.md` "Which row satisfies the G4 deterministic fallback demonstration", reproduced here: `uv run --frozen --extra online --extra train --extra play pytest -q tests/test_versus_runner.py::test_slow_decision_on_injected_clock_is_a_labelled_timeout_fallback tests/test_t22_server.py::test_the_default_budget_is_forty_milliseconds_and_a_slow_ai_seat_is_a_logged_fallback tests/test_t22_modes.py::test_a_policy_error_is_a_labelled_fallback_too "tests/test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent"` | 0:25 | 2:25 |
+| 4 | 2:25 | W3 | **P02, from Saad's own record.** Show the file; read only his own lines (what he saw, what he wrote). Do not add a reading of it. "P02 played this on December 11 with the TR-3 build; the record is mine, written before any interpretation." | `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (exists after merge; on `main`); the log `docs/final/playtest/LOG.md`; the verification protocol `docs/final/playtest/VERIFICATION_PROTOCOL_G4.md` if a second session has been run, otherwise say it is the planned check and not yet done | 0:25 | 2:50 |
+| 5 | 2:50 | W3 | **Three-role chain: T43 and R-C.** Tech Lead to QA to Bug Fix: QA rejected the hosted archive for missing a module, Bug Fix repaired exactly that, QA verified by building and loading it. Then the QA instruction revision R-C (screenshots kept out of git) if Saad has approved it by then; if not, say it is drafted and awaiting approval | `docs/final/orchestration/reports/T43-tech-lead.md`, `T43-qa.md`, `T43-c1-bug-fix.md`, `T43-c1-qa.md` (commits da00e71, 91aaa92, a518c71, ec1267c per `drafts/G4-SAAD-REVIEW-PACKET.md` section 3); `docs/final/orchestration/drafts/G4-RC-qa-image-rule.diff` and `agent-team/coverage-map.md` in the official repository `<LINK: official coverage map, unverified>` | 0:35 | 3:25 |
+| 6 | 3:25 | W4 then W2 | **CI and evaluation, including the TR-3 REJECT and the exception.** CI: the dev workflow runs the whole suite on Python 3.11 and 3.12; show the green run `<LINK: CI run on the gold commit, unverified>` and the last line of a local full run `<paste the real line here after it has been run on the gold commit>`. Evaluation: show the criteria table, C1 146 against 148 and C5 186 against 71, 7 of 9 passed, "never described as passed". Say Saad's #300 exception in his own words | `.github/workflows/ci.yml`; `docs/final/orchestration/reports/TR3-EVAL.md` and `evaluation/results/TR3-EVAL/criteria_values.json` (branch `gate/TR3-EVAL`, f511ea5; on the release branch only after it is merged); `docs/final/orchestration/DECISION-292-TR3-2026-12-09.md`, `DECISION-293-TR3-FREEZE-2026-12-10.md`; the GDD "Changes since the last gate" block | 0:50 | 4:15 |
+| 7 | 4:15 | W3 | **Accepted defects.** Read the list from the Final GDD limitations and the packet table: TR-3 time-ups against a lurker; avoidance-oriented behaviour (P02, "accept with monitoring"); humans see more than the AI; TR-2's spike weakness; no H7, no paid live run, browser latency unmeasured; dive-kick art pending (Saad's art session) | `docs/final/GDD.md` limitations; `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md` section 6.2 (the "Consequence" column is a draft until Saad confirms it) | 0:20 | 4:35 |
+| 8 | 4:35 | W3 | **Gold request and Hold criteria.** "I ask for Gold on this one commit, and I will hold if any of these is true": read the three or four holds that matter (graded build not one named commit with a clean full-suite line; default rival described two ways; TR-3 called passed anywhere; Gate 2 REJECT or a seat-isolation or determinism failure). Close with the commit and the release tag `<LINK: tag, unverified>` | `drafts/G4-SAAD-REVIEW-PACKET.md` sections 6.5 and 6.6 (Saad's final wording replaces the draft) | 0:10 | 4:45 |
+
+## Rules for the recording
+
+- Everything shown is real: a real run, a real file. If a command fails on the day, show the failure and say so; do
+  not splice a passing run from another take. Any retake is labelled in the description.
+- Do not show keys, tokens, the other worktrees, or the private course repository's contents beyond what the post links.
+- Original DOS assets are not shown or described beyond "the game runs without them (`--placeholder`)".
+- If shot 5's R-C revision is not committed by the day, the chain (T43) is still a complete three-role, two-handoff chain
+  on its own; R-C is the handoff-driven revision and must be shown only as it stands.
+- The recording is Saad's. The submission (the video link and the discussion post) is Saad's act, not an agent's.
+
+## After recording (Saad)
+
+Upload, set the viewing permission so the grader can open it without Saad's login, and paste the link in the
+discussion post (`docs/final/G4_DISCUSSION_POST.md`) at the placeholder `<LINK: G4 recording, unverified>`. Open the link
+in a private window to check it plays.
