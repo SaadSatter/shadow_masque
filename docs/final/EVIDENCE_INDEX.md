@@ -30,6 +30,8 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 | --- | --- | --- | --- | --- |
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |
 | 2026-11-28 | `session-evidence` | S21 (`c612c020`) | `docs/agent-sessions/21-orchestrator-g23-submission.md` | Records the orchestrator's own session |
+| 2026-12-03 to 12-05 | `session-evidence` | S26 (`cb3e2471`) | `docs/agent-sessions/26-orchestrator-ml-series-tr1.md` | Loaded in an orchestrator session (extractor) |
+| 2026-12-12 | `session-evidence` | orchestrator session `a7855e97` (not yet recorded) | `docs/agent-sessions/23-…` to `28-…` | Procedure read by name and applied to sessions 23–28 |
 | 2026-11-25 | `session-evidence` | S20 (`a45fface`) | `docs/agent-sessions/20-orchestrator-gameplay-telemetry.md` | Records the orchestrator's own session |
 | 2026-11-23 | `session-evidence` | S13 (`f4d83b8a`) | `docs/agent-sessions/13-flip-audit-review-fixes.md` | Records its own session (audit, review, then fixes) |
 | 2026-11-18 | `game-rules-audit` | [S13](../agent-sessions/13-flip-audit-review-fixes.md) (`f4d83b8a`) | [`docs/audits/AUDIT-2026-11-18-flip-r-v22.md`](../audits/AUDIT-2026-11-18-flip-r-v22.md) (flip, commits `8c2d9bd`, `05fe136`) | Yes: run in a session other than the one that built the flip |
@@ -41,3 +43,18 @@ A subagent spawned by the implementing session is not an independent review.
 ## Art candidate download — 2026-11-16
 
 [Session 11](../agent-sessions/11-free-dungeon-art-download.md) records SakPix free-demo acquisition and renderer fit constraints. Not integrated; redistribution unresolved; OQ-8 remains open. The session-evidence skill was read and applied in this Codex session; this is not an independent rules audit.
+
+## Public online launcher — 2026-12-01
+
+[Session 22](../agent-sessions/22-cloudflare-online-default.md) records the default
+Cloudflare Tunnel launcher, public HTTP/WebSocket checks and test results.
+`session-evidence` was invoked in this implementation session; no independent review.
+
+## Orchestrator sessions — 2026-11-26 to 2026-12-11
+
+Sessions [23](../agent-sessions/23-orchestrator-t23-followup.md) to
+[28](../agent-sessions/28-orchestrator-rc4-tr3.md) record the Production
+Orchestrator sessions from T23 through the TR-3 finalization (PR #81). Commits
+are listed by time window from `git log`; overlapping sessions are marked. Worker
+gate reports are on their `gate/*` branches; none of these records is an
+independent review.
