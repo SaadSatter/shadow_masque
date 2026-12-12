@@ -7,7 +7,8 @@ import pytest
 from agents import modes
 from agents.rl import policy
 
-pytestmark = pytest.mark.skipif(not policy.RIVAL_WEIGHTS.is_file(), reason="TR-2 file absent")
+pytestmark = [pytest.mark.skipif(not policy.RIVAL_WEIGHTS.is_file(), reason="TR-2 file absent"),
+              pytest.mark.usefixtures("tr2_rival")]      # TR3-DEFAULT (#306)
 
 
 def _runner(seed, frames, both):

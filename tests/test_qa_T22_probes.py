@@ -51,11 +51,13 @@ def ticks(m, now, n):
 
 
 @pytest.fixture()
-def tampered(tmp_path, monkeypatch):
+def tampered(rival_pins, tmp_path, monkeypatch):
     """The shipped weights with one byte appended: same JSON, different SHA-256."""
     bad = tmp_path / "ppo-tampered.json"
     bad.write_bytes(Path(policy.SHIPPED_WEIGHTS).read_bytes() + b"\n")
     monkeypatch.setattr(policy, "RIVAL_WEIGHTS", bad)
+    import sm_playtest
+    monkeypatch.setattr(sm_playtest, "TR3_WEIGHTS", bad)      # the default entry points install this one
     return bad
 
 
@@ -236,9 +238,9 @@ def test_pygame_ai_decision_is_synchronous_so_a_slow_policy_blocks_the_frame():
 
 
 # --- the web bundle and ?play= ---------------------------------------------------------------
-def test_bundle_ships_weights_with_the_right_hash_and_one_mode_list(tmp_path):
+def test_bundle_ships_weights_with_the_right_hash_and_one_mode_list(tmp_path, tr2_rival):
     from tools.web import build
-    man = build.build(tmp_path / "site")
+    man = build.build(tmp_path / "site", rival="tr2")
     assert man["weights_sha256"] == policy.RIVAL_SHA256
     assert man["modes"] == modes.manifest_modes()
     assert json.loads((tmp_path / "site/manifest.json").read_text())["modes"] == modes.manifest_modes()

@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import pytest
 
+pytestmark = pytest.mark.usefixtures("tr2_rival")      # TR3-DEFAULT (#306): these pin TR-2
+
 from agents import modes
 from agents.rl import policy
 from agents.versus_baseline import make_baseline

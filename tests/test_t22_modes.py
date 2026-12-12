@@ -39,7 +39,7 @@ def test_pop_never_imports_the_mode_list():
 
 
 # --- the shipped weights, by hash ----------------------------------------------------------
-def test_ai_mode_loads_the_shipped_weights_by_hash():
+def test_ai_mode_loads_the_shipped_weights_by_hash(tr2_rival):
     c = modes.make_controller("ai")
     assert c.kind == "policy" and c.name == f"ppo-{policy.RIVAL_SHA256[:8]}"
     assert hashlib.sha256(Path(policy.RIVAL_WEIGHTS).read_bytes()).hexdigest() == policy.RIVAL_SHA256
@@ -195,10 +195,10 @@ def test_the_bridge_ai_duel_is_reproducible_and_the_payload_has_only_the_human_s
 def dist(tmp_path_factory):
     from tools.web import build
     out = tmp_path_factory.mktemp("t22-dist")
-    return out, build.build(out)
+    return out, build.build(out, rival="tr2")
 
 
-def test_the_bundle_holds_the_weights_with_the_right_hash_and_the_stdlib_policy(dist):
+def test_the_bundle_holds_the_weights_with_the_right_hash_and_the_stdlib_policy(dist, tr2_rival):
     out, manifest = dist
     z = zipfile.ZipFile(out / "game.zip")
     names = set(z.namelist())
