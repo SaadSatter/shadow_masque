@@ -348,3 +348,11 @@ Not double counted: `web/bridge.py:202` label uses `self.fallbacks` only (1); `p
 `SM_RIVAL=tr2` -> `install()` returns `tr2`, `verify_shipped()` starts `254690a8`, controller `ppo-254690a8`; `build.py --rival tr2` manifest `weights_sha256` starts `254690a8`
 (output of the two commands above; also `tests/test_tr3_default.py::test_tr2_stays_selectable_and_byte_identical`, `::test_tr2_can_be_selected_after_the_default_was_installed`, `::test_the_tr2_web_build_stays_selectable`, `::test_each_archive_runs_its_own_rival_alone[tr2]`).
 The TR-2 identity and parity tests (`test_int_i_pin`, `test_eval_int_i_parity`, `test_qa_int_i_probes`, `test_t22_tr2_parity`, `test_TR3_ACT_vocab`, `test_pt6b_spike_aware`) carry only the approved fixture argument or `pytestmark` (#314); their assertions are unchanged and they pass in the full run below.
+
+### Full suite, fresh worktree, clean committed tree
+Fresh detached worktree at b2df93fb8c4d7495e39bcd88b9f15c6f5db83706 (`git status` empty, new `.venv`):
+```
+uv run --extra online --extra train --extra play pytest -q -p no:cacheprovider -rf
+4651 passed, 72 skipped, 49 xfailed, 11 warnings in 1121.00s (0:18:41)
+```
+This commit and the one after it differ from b2df93f only in this report.
