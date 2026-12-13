@@ -18,7 +18,7 @@ verdict: ACCEPT WITH NOTES
 | 3 | Out of scope untouched | met | `git diff 0de32d6 740d365` over agents/ pop/ evaluation/ tools/ web/bridge.py is empty (agents/modes.py byte-identical). Changed: play.py, server/__main__.py, server/match.py, new web/fallback_count.py, new tests/test_fb_count.py. No existing test edited (only an A in tests/). Weights/TR-2/TR-3 policies untouched. |
 | 3b | Helper location / import boundary | met, note | `web/fallback_count.py` has no imports beyond `__future__`; subprocess check shows importing it plus `server.match` loads no pygame. `play.py` and `server/` importing from `web/` matches existing layering (server already imports web.bridge). Note: web/ is part of the hosted build tree; the module is tiny and tools/web/build.py was not checked for whether it ships it (harmless either way). |
 | 4 | Already-correct consumers still 1 per failure | met | `ModeRival.fallbacks` / bridge label count: 1 for the injected error (test). Evaluation code untouched and reads per-seat `fallbacks` counters, not log lengths (grep of evaluate.py, evaluation/*). |
-| 5 | Full suite, fresh clean worktree, extras online/train/play | see line below | |
+| 5 | Full suite, fresh clean worktree of my commit d276fa7 (adds only my test and report), extras online, train, play | met | `4666 passed, 72 skipped, 49 xfailed, 11 warnings in 948.38s (0:15:48)` (4658 + my 8 tests) |
 
 ## Findings
 - N1 (note, minor): the TR3-DEFAULT QA F1 tests (fe6d197) assert `len(log)==1` and remain failing by design; the orchestrator should treat F1 as resolved by the unique count, not by changing the log. Not a defect in the fix.
