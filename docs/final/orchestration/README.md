@@ -15,7 +15,8 @@ instructions. The task briefs from that period name sandbox paths
 (`/home/claude/sm/...`); they are historical records.
 
 These are **orchestration** files, not course `team` role files. See
-`COURSE_ROLE_MAP.md` for how they relate to the formal course roles.
+`COURSE_ROLE_MAP.md` for the course coverage categories and
+`AGENT_IDENTITY_POLICY.md` for identity rules.
 
 ## The agents
 
@@ -23,6 +24,8 @@ These are **orchestration** files, not course `team` role files. See
 | --- | --- | --- | --- | --- |
 | Production Orchestrator | main session | `claude-opus-5-5` | `.claude/agents/orchestrator.md` | `agents/orchestrator.md` |
 | `tech-lead` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/tech-lead.md` | `agents/tech-lead.md` |
+| `ml-agent` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/ml-agent.md` | `agents/ml-agent.md` |
+| `bug-fix` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/bug-fix.md` | `agents/bug-fix.md` |
 | `qa` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/qa.md` | `agents/qa.md` |
 | `evaluation-specialist` | worker, own worktree | `claude-sonnet-5-5` | `.claude/agents/evaluation-specialist.md` | `agents/evaluation-specialist.md` |
 | `requirements-auditor` | worker, own worktree, read-only | `claude-sonnet-5-5` | `.claude/agents/requirements-auditor.md` | `agents/requirements-auditor.md` |
@@ -105,7 +108,7 @@ settings (`availableModels`), and `.claude/settings.local.json`. On
 | --- | --- |
 | `agents/<role>.md` | The procedure for each role (orchestrator and the four workers) |
 | `HANDOFF_PROTOCOL.md` | How work passes between agents as committed files; report fields; the chain |
-| `COURSE_ROLE_MAP.md` | Native agents mapped to the course's formal production roles (G2/G3, G4) |
+| `COURSE_ROLE_MAP.md` | Native agents mapped to course coverage categories (G2/G3, G4) |
 | `tasks/<TASK-ID>.md` | One brief per delegated task, committed to `main` before dispatch |
 | `tasks/_EXEC_COMMON.md` | Shared setup for execution tasks (local worktrees, branches, trailer, test command) |
 | `reports/<TASK-ID>-<role>.md` | A worker's report = its handoff, written and committed by the worker on its branch |
@@ -127,7 +130,7 @@ brief @ main ─► tech-lead ─► [Gate 1: qa] ─► [Gate 2: evaluation-spe
                    ▲          reads the         reads QA's report;             reads every report,
                    │          tech-lead report  only for AI / boundary /       re-runs the tests,
                    │                            baseline / training / eval     checks the chain
-                   └──── <ID>-fix<n> brief (at most 2, then escalate to Saad) ◄── any REJECT
+                   └──── <ID>-fix<n> brief (at most 2, then escalate to Saad) ◄── any REJECT *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 ```
 
 1. **Implement.** The Tech Lead works on `task/<ID>` in its own worktree,
@@ -144,7 +147,7 @@ brief @ main ─► tech-lead ─► [Gate 1: qa] ─► [Gate 2: evaluation-spe
    branches, re-runs the tests on the integrated commit, checks every
    acceptance criterion and the chain, and only then marks the task closed
    in `REVIEW_LOG.md`, `STATUS.md` and the checklist.
-5. **Corrective work.** A `REJECT` becomes `<ID>-fix<n>`, and all the gates
+5. **Corrective work.** A `REJECT` becomes `<ID>-fix<n>`, and all the gates *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
    run again. After two rejected fixes the orchestrator escalates to Saad.
 
 A gate is not skipped because the change looks small. Documentation-only

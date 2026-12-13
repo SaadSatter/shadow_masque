@@ -40,7 +40,7 @@ evaluation-specialist ───────────────────�
 orchestrator ──────────────────────────────────────────────► Saad
 ```
 
-A `REJECT` at any gate goes back to the orchestrator, which writes
+A `REJECT` at any gate goes back to the orchestrator, which writes *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 `tasks/<ID>-fix<n>.md` for the Tech Lead. The fix then runs the whole chain
 again. After two rejected fixes the orchestrator escalates to Saad.
 
@@ -101,3 +101,17 @@ A course handoff (`agent-team/handoffs/YYYY-MM-DD-<from>-to-<to>.md`, from
 internal handoff to become one. Until `agent-team/` exists, drafts live in
 `handoff-drafts/`. Saad writes every **Student decision** himself. See
 `COURSE_ROLE_MAP.md`.
+
+## v2 (ARCH-2, decisions #187–#192, from 2026-12-02)
+
+**Routes.** Feature: orchestrator → `tech-lead` (`task/<ID>`) → `qa`. ML: orchestrator → `ml-agent` (`ml/<ID>`) → `qa` → `evaluation-specialist` where training or claims are affected. QA ACCEPT → orchestrator (Gate 2 if required, Gate 3, integration) → the accepted commit goes back to the originating agent as its next base. QA REJECT → `bug-fix` (`fix/<ID>-c<n>`) → `qa`; at most two cycles, then the orchestrator escalates.
+
+**States.** `BRIEFED → IN_PROGRESS → SUBMITTED → IN_QA → QA_ACCEPT → [IN_EVAL → EVAL_ACCEPT] → GATE3 → INTEGRATED → RETURNED_TO_ORIGIN`; `IN_QA → QA_REJECT → IN_REPAIR(c1|c2) → SUBMITTED → IN_QA`; `IN_REPAIR(c3)` or a Bug Fix escalation → `ESCALATED`; any → `BLOCKED_ON_SAAD`. Each transition is a committed, pushed file; the task's GitHub issue gets a comment with the commit.
+
+**Header (every report and handoff).** `task_id`, `handoff_id`, `from`, `to`, `source_branch`, `source_commit`, `consumed: <path>@<sha>` (explicit acknowledgement; "none" only for a first implementation from a brief), `scope`, `acceptance_criteria`, `tests_and_evidence` (real result lines), `findings_and_limitations`, `verdict`, `next_action`, `student_decision_required` (yes/no; agents never write the decision).
+
+**QA defect handoff** (`reports/<ID>-qa-defects.md`, committed with the failing or strict-xfail tests): reviewed commit; per defect: id, severity, reproduction steps, failing test id, expected vs actual, suspected files (advisory), decision-reserved area touched (yes/no).
+
+**GitHub.** One issue per task (labels `feature`, `ml`, `defect`, `eval`, `blocked-on-saad`) linking the brief; one draft PR per task into its integration line, linking reports and fix cycles; marked ready at Gate 3; Saad merges anything into `main`. Never force-push or delete.
+
+**Concurrency (#190).** At most three writers, disjoint write sets; one full suite at a time; none during training unless coordinated; targeted tests when load allows. Dependent work waits for the accepted repair commit.

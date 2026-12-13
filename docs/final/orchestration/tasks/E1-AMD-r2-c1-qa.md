@@ -1,0 +1,2 @@
+# E1-AMD-r2-c1-qa: Gate 1 on CRLF repair (qa; #235, #236)
+Branch `gate/E1-AMD-r2-c1-qa` from `fix/E1-AMD-r2-c1` e0f1b44. Consume `reports/E1-AMD-r2-c1-bug-fix.md` @ e0f1b44. Verify bytes-mode read and regex; only the CRLF xfail marker removed; nothing else changed. Saad #236 accepted the QA-2 residual: document it in your report as accepted (numstat only; pure insertion before sealed lines undetected; run_h7 append-only); your blame helper test may stay as synthetic evidence. Never open evaluation/heldout/** contents. Targeted tests. Report `reports/E1-AMD-r2-c1-qa.md`.

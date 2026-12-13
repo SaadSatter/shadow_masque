@@ -1,0 +1,3 @@
+# TR-XR-c1 Gate 1 re-check (qa)
+
+Consume `reports/TR-XR-c1-bug-fix.md@b03534c` (branch `fix/TR-XR-c1`) and `reports/TR-XR-qa.md@890aeea`. Branch `gate/TR-XR-c1-qa` from b03534c. Verify F2 (`verify` replays the full replay set in-process, two fresh processes and policy-free; `report` refuses sampled arms without a matching, complete `replay-full.json`), F1 (rows carry weights SHA; resume refuses mismatches; remove your strict xfail marker), N2 (`run` refuses a gate with `--max-frames` < 3600). Probe for ways to read sampled rows without full verification. Bounded smoke < 10 min; no full experiment, no training, no H7. Targeted tests only. Report `reports/TR-XR-c1-qa.md` (v2 header).

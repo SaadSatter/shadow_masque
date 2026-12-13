@@ -1,0 +1,4 @@
+# TR-XR-c2 Gate 1 re-check (qa)
+
+Consume `reports/TR-XR-c2-bug-fix.md@0301796` (branch `fix/TR-XR-c2`), `reports/TR-XR-eval.md@1ee4769`, `reports/TR-XR-c1-qa.md@6179260`. Branch `gate/TR-XR-c2-qa` from 0301796.
+Verify F4 (incomplete tables never yield an outcome row; `verify` fails incomplete tables) and F3 (recorded outcomes of replayed rows checked). Remove your two F3 strict-xfail markers in `tests/test_TRXR_c1_qa.py`. Orchestrator ruling: `tests/test_TRXR_c1.py` was created inside this unmerged TR-XR line, so it is not a protected existing test; update the last two assertions of `test_verify_passes_and_report_requires_it` to a complete planned table (as in `tests/test_TRXR_c2.py` `small`), keeping its intent, and record the change. Leave the Evaluation Specialist's marker in `tests/test_TRXR_eval.py` for its re-check. Run the bounded smoke (<10 min). No full experiment, no training, no H7. Targeted only. Report `reports/TR-XR-c2-qa.md` (v2 header).

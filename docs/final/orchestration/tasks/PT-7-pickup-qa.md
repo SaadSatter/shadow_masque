@@ -1,0 +1,5 @@
+# PT-7-pickup-qa — Gate 1 on pickup breaks disguise (QA)
+Consume: reports/PT-7-pickup-tech-lead.md on task/PT-7-pickup @ 16b85ff (work da43b68). Decision #277, R-V21.
+Verify: `_pickup` clears disguise exactly like DRAW (timing, both seats, what the other seat sees per R-V21 sight rules); roll still applies to a drawn disguised rival; no other engine change; changed assertions documented; VERSUS_REPIN re-pin with history.
+Environment: the implementer ran the suite with anaconda python3, not `uv run --all-extras pytest -q`; its 1 failure (`test_gate_t14_qa_bridge.py::test_human_on_seat_b_uses_seat_b_keys_only`) also failed at base in that environment, whereas QA2 found 0 failures at dab7c21 with uv. Run the full suite once with `uv run --all-extras pytest -q` on a clean tree, and run that test at dab7c21 and at the candidate in the same uv environment. Report counts separated.
+Gate 2 applies (disguise state is hidden information). Commit reports/PT-7-pickup-qa.md on gate/PT-7-pickup-qa with consumed line; push.

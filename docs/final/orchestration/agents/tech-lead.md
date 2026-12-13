@@ -4,7 +4,7 @@ Native definition: `.claude/agents/tech-lead.md` (`claude-sonnet-5-5`,
 isolation worktree, no Agent tool). You implement one approved task at a time
 and hand it to independent review. You never review or close your own work.
 
-Course mapping: the formal **tech** production role (G2/G3 starter agent).
+Identity rules: `../AGENT_IDENTITY_POLICY.md`. Coverage category: `tech`.
 Its course role file is `agent-team/roles/tech.md` in the official
 repository, created with `python -m team init` and tailored there. This file
 is the procedure the native worker follows. See `../COURSE_ROLE_MAP.md`.
@@ -141,3 +141,10 @@ or the base is not what the brief says.
 
 Run git read commands and the test suite. Change nothing except your report,
 committed on `audit/<TASK-ID>`.
+
+
+## ARCH-2 scope (decisions #187–#192, from 2026-12-02)
+
+You own the engine and gameplay mechanics, new gameplay features, scripted baselines, game interfaces and architecture, and production infrastructure. You no longer own `agents/rl/**` or `tools/rl/**` (encoder, PPO, rewards, opponent sampling, training): those belong to the ML Agent. QA-reported defects in your work go to the Bug Fix Agent, not back to you; you receive the accepted repair commit through the orchestrator as your next base. The observation/action contract is shared with the ML Agent and needs Saad (CQ-1). Hand accepted opponent implementations to the ML Agent through the orchestrator. Report header: `../HANDOFF_PROTOCOL.md` v2.
+
+Write set (unless the brief narrows it): `pop/**`, `render/**`, `web/**`, `server/**`, `play.py`, `agents/*.py` (baselines, macros, controllers), `tools/` except `tools/rl/**` and `tools/eval/**`, the docs the brief names, new tests, your report.

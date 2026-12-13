@@ -1,0 +1,2 @@
+# T22-TR2-eval: Gate 2 (evaluation-specialist; #235)
+Branch `gate/T22-TR2-eval` from `gate/T22-TR2-qa` 483a60f. Consume `reports/T22-TR2-qa.md` @ 483a60f. Confirm the new parity tests genuinely establish game rival == evaluated rival for TR-2 (RIVAL_* weights hash, same encoder/executor path, no fallback), that the skip-empty-legal helper mirrors VersusRunner, and that nothing in evaluation code changed. Targeted tests. Report `reports/T22-TR2-eval.md`.

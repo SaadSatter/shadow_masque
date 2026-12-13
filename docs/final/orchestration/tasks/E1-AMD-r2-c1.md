@@ -1,0 +1,2 @@
+# E1-AMD-r2-c1: QA-1 CRLF repair (bug-fix; #235)
+Branch `fix/E1-AMD-r2-c1` from `gate/E1-AMD-r2-qa` 4affe52. Defect: `reports/E1-AMD-r2-qa.md` @ 4affe52 QA-1 — `frozen_commit_exempt` (tests/test_e1_i_docs.py:79-95) reads git output with text=True, so `<sha>\r\n` is exempt. Repair: read bytes and require exactly 40 lowercase hex plus at most one trailing LF; make QA's strict xfail pass (remove the marker only). Change nothing else; QA-2 residual is awaiting Saad. Targeted tests. Report `reports/E1-AMD-r2-c1-bug-fix.md`.

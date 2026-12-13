@@ -1,0 +1,5 @@
+# TR3-PROPOSAL — retraining proposal for the revised rules (ML Agent, proposal only)
+Decision #279 ("Plan retraining"). Inputs: reports PT-6-eval (gate/PT-6-eval @ 2c11867), PT-7-p1-eval (gate/PT-7-p1-eval @ 09f444a), PT-6b-TR2-impact; experiment/scroll @ 8babd41.
+Constraints: no training, no smoke training runs beyond what is needed to estimate cost (none without approval), no H7, no heldout, no --live. Observation contract and macro vocabulary unchanged unless proposed separately as a CQ-1 change for Saad. TR-2 weights and pipeline preserved (new policy is a new versioned artifact).
+Propose: (1) what to train on (final rules incl. PT-7 part 2 guard combat, or now and fine-tune later); warm start from TR-2 vs from scratch; (2) opponents (spk1/spk3 bots, self-play mix); (3) reward/curriculum changes, if any, and why; (4) wall-clock and compute estimate from past run logs on this machine; (5) risk to the G4 date (one week) and a fallback (ship TR-2 with disclosure); (6) evaluation plan (dev starts only; H7 amendment per #274 untouched); (7) decisions for Saad.
+Commit reports/TR3-PROPOSAL.md on ml/TR3-PROPOSAL with consumed line; push.

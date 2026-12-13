@@ -1,0 +1,2 @@
+# PT-DK-qa5: verify DK-6 repair (qa; #257)
+Branch `gate/PT-DK-qa5` from fix/PT-DK-c5 fa82dcf (code 23312f3). Consume `reports/PT-DK-fix5.md` @ fa82dcf. Verify play.py has a real executable air_attack call and behaviour is unchanged (latch semantics); the approved test change (#257) checks executable calls via ast at all three sites and cannot be satisfied by a comment; remove your DK-6 strict xfail. Re-check #255 items briefly. Full suite with extras on a clean committed tree. Report `reports/PT-DK-qa5.md`.

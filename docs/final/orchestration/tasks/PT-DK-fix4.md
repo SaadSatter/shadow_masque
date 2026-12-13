@@ -1,0 +1,2 @@
+# PT-DK-fix4: DK-5 and DK-6 (bug-fix; #256; authorised third corrective cycle)
+Branch fix/PT-DK on top of 4ec8484. Defect handoff `reports/PT-DK-qa3-defects.md` @ b274ca2. Only: DK-5 — server/match.py `_note_refused` logs latch-suppressed attacks as refused so test_t20_qa_refused_mirror passes; DK-6 — keep a visible `air_attack(` use in play.py. No test edits; no other change. Run test_t20_qa_refused_mirror, the PT-DK files (incl. QA's from b274ca2) and server/bridge/play tests with extras. Report `reports/PT-DK-fix4.md`.

@@ -1,0 +1,6 @@
+# E1-I-T2: approved test updates and second-claim token rules (tech-lead → qa → evaluation-specialist → Gate 3; #203 item 2)
+
+Consume `reports/E1-I-c2-qa.md@8ac4e43` (branch `gate/E1-I-c2-qa`) and #203. Branch `task/E1-I-T2` from 8ac4e43.
+1. **Authorised existing-test edits (only these):** rename `tests/test_t41_fix2_run_h7.py::test_a_different_policy_may_still_run` to say a different policy is refused after the sealed evaluation is consumed, and assert that refusal; retarget `tests/test_t41_fix5.py::test_explicit_frozen_commit_file_is_used` to a synthetic non-sealed `--h7` fixture keeping its purpose (an explicit frozen file replaces the default). No other existing test changes.
+2. **Second-claim authorisation (code; no claim authorised now):** the token must name the exact candidate weights SHA-256 and the sealed artifact SHA-256, reference a recorded decision id, be single-use and consumed atomically (claim line and token consumption written together; a reused token is refused), and leave the original claim and result in the ledger. Failing tests first, synthetic files only.
+Never open `evaluation/heldout/H7*` or the ledger; never run run_h7 on H7; aa2c0dd artifacts byte-identical. Targeted tests only. Report `reports/E1-I-T2-tech-lead.md` (v2 header).

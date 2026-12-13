@@ -1,0 +1,6 @@
+# TR3-D6-r2 — finish the TR-3 wiring per #286 (ML Agent)
+Base: ml/TR3-D6 @ b4ba9a0 (consume your report there). Read #286.
+1. Snapshot integrity gate before a snapshot enters the self-play pool: loads, expected architecture/shapes, all parameters finite, policy outputs valid (finite logits, probabilities sum to 1 over legal actions on a fixed probe set). No competence threshold. An invalid snapshot is logged explicitly (log key + counter in config/log) and is not admitted; the draw falls back via the documented redistribution rule, never a silent substitute opponent. Failing tests first.
+2. Update the four training-lock tests (3 in tests/test_lurk_spk1_bot.py, 1 in tests/test_pt7_p2_guard_hearts.py) under #264.6: keep their intent (TR-2 pipeline/weights/encoder/ppo unchanged; locked files byte-identical) by re-basing to the approved wiring and asserting the change is limited to the approved files. Document old → new per assertion.
+3. Prove TR-2 config behaviour unchanged: same opponent draw sequence and same first-update rollout hash with a TR-2 mix before vs after the change.
+Do not touch tests/test_lurk_spk1_qa.py (QA is diagnosing). No training, H7, heldout or --live. Targeted tests + one full suite. Commit report reports/TR3-D6-r2-ml-agent.md with consumed line; push.

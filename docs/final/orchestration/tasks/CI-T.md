@@ -1,0 +1,3 @@
+# CI-T: development CI full-suite timeout (tech-lead → qa → Gate 3; #215 item 2)
+
+handoff_id: HO-CI-T · Branch `task/CI-T` from `experiment/scroll` 8e35b97. Problem (INT-P report, cea49cb): `.github/workflows/ci.yml` pytest jobs have `timeout-minutes: 10`; the suite now takes ~14–17 min locally; PR #43–#46 jobs were cancelled. Not related to the course team-tool tests. Fix minimally (e.g. raise the timeout with margin, and/or split jobs) without skipping or weakening tests; keep the installed extras consistent with what tests need (note t38 needs pygame). Verify by pushing the branch and opening a draft PR to experiment/scroll so CI runs; report run ids and durations. Report `reports/CI-T-tech-lead.md` (v2); commit, push. No merge.

@@ -1,0 +1,3 @@
+# DOCS-PT9-qa2 — re-check r3 (QA)
+Consume: reports/DOCS-PT9-tech-lead.md on task/DOCS-PT9 @ 143b3b3 (r3 section) and your reports/DOCS-PT9-qa.md @ 73fe41a.
+Verify 11cdfb3..143b3b3 touches only GDD.md and the report; every dated decision row in GDD.md byte-identical to 25f7f06; the attributed note sits under the decision table and does not alter Saad's words; the remaining changed row (Section 5 "Guards" feature row) is descriptive, not a decision row, and accurate to the engine. Targeted docs/help tests plus full suite once on a clean tree. Commit reports/DOCS-PT9-qa2.md on gate/DOCS-PT9-qa2; push.

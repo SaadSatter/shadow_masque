@@ -1,0 +1,6 @@
+# FREEZE-TR3-fix — VersusRunner monkeypatch clash (Bug Fix)
+Defect: reports/FREEZE-TR3-qa.md on gate/FREEZE-TR3-qa @ c621b0c (F1). evaluation/pt6_eval.py:60 and evaluation/tr3_criteria.py:183 each replace evaluation.tr2_eval.VersusRunner at import; last import wins; the other capture stays empty (KeyError 'snap').
+Fix: make both captures stack — each module subclasses whatever T.VersusRunner is at import time, with a guard against double wrapping on reload — so both capture dicts fill regardless of import order. Touch only those two modules. No change to game logic, the engine, tr2_eval.py, thresholds, starts, seeds or game counts. Remove the xfail marker from tests/test_FREEZE_TR3_qa.py (QA's regression test); add a test that both import orders fill both captures.
+Prove results unchanged: same final-state hashes for a fixed sample of games, before and after, in both import orders.
+Base gate/FREEZE-TR3-qa @ c621b0c, branch fix/FREEZE-TR3. Full suite once on a clean tree (expect 0 failed). Commit reports/FREEZE-TR3-fix-bug-fix.md with consumed line; push.
+Note: this changes evaluation code hashes in the frozen manifest; the Evaluation Specialist re-freezes afterwards (pre-training, results must be identical).

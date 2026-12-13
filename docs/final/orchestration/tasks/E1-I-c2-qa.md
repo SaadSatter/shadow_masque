@@ -1,0 +1,4 @@
+# E1-I-c2 Gate 1 re-check (qa)
+
+Consume `reports/E1-I-c2-bug-fix.md@0223355` (branch `fix/E1-I-c2`) and `reports/E1-I-c1-qa.md@856dc76`. Branch `gate/E1-I-c2-qa` from 0223355. Verify QA-F1 and QA-F2 are closed (path-, hash- and manifest-hash-based detection; real frozen check always applies to the sealed set; unrelated synthetic files stay unguarded). Remove your two strict xfail markers in `tests/test_e1_i_c1_qa.py` if they pass. Probe for any remaining bypass with tmp stand-ins only.
+**Flag for Saad, do not edit:** existing `tests/test_t41_fix5.py::test_explicit_frozen_commit_file_is_used` now fails because it asserts the QA-F1 behaviour on the default sealed `--h7`; state whether retargeting it to a non-sealed stand-in preserves its original intent. `test_a_different_policy_may_still_run` likewise untouched. Never open `evaluation/heldout/H7*` or the ledger; never run run_h7 on H7. Targeted tests only. Report `reports/E1-I-c2-qa.md` (v2 header).

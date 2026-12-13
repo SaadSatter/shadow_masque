@@ -1,0 +1,3 @@
+# M4-FA-c2 Gate 1 re-check (qa)
+
+Consume `reports/M4-FA-c2-bug-fix.md@ccee76a` (branch `fix/M4-FA-c2`; the worker's chat handback was empty, so the report file is the sole handoff) and `reports/M4-FA-eval.md@41c21fc`. Branch `gate/M4-FA-c2-qa` from ccee76a. Verify EVAL-M4FA-1 fixed (tiny temperatures 1e-320, 5e-324 → labelled per-seat WAIT fallback or refused at construction; never a silent pick), normal temperatures unaffected, greedy golden unchanged, only `agents/rl/sampling.py` plus tests/report changed. Run the regression test yourself (the worker's result line is unreported). No training, no H7. Targeted tests only. Report `reports/M4-FA-c2-qa.md` (v2 header).

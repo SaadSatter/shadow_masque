@@ -1,0 +1,2 @@
+# TR-2-V-qa: Gate 1 for TR-2-V (qa)
+Branch `gate/TR-2-V-qa` from `ml/TR-2-V` 330bc43. Consume `reports/TR-2-V-ml-agent.md` @ 330bc43. Recompute the six criteria rows, the self-play/stalemate/regression counts (tools/rl/analysis/tr2v_figures.py and independently), the evidence-inventory hashes (spot-check ≥10 incl. weights and 20 snapshots), and the H7 freeze facts. Never open evaluation/heldout/** or H6/H7 data. Targeted tests only (another QA runs the full suite). Report `reports/TR-2-V-qa.md`; tests only `tests/test_qa_tr2v_*.py`.

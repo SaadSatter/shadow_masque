@@ -1,0 +1,2 @@
+# CI-T-c1-qa: Gate 1 re-check (qa)
+Branch `gate/CI-T-c1-qa` from `fix/CI-T-c1` (tip). Consume `reports/CI-T-c1-bug-fix.md` there and your own `reports/CI-T-qa-defects.md` @ 658699f. Verify only the approved tests changed (#217) plus the helper; discrete fields stay exact; tolerance justified; reproduce on macOS and Docker linux/amd64 (3.12, and 3.11 if time). Push nothing; the orchestrator triggers CI. Targeted tests only. Report `reports/CI-T-c1-qa.md`.

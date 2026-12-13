@@ -1,0 +1,3 @@
+# DOCS-PT9-r3 — restore a Saad decision row (Tech Lead)
+Consume: reports/DOCS-PT9-qa.md on gate/DOCS-PT9-qa @ 73fe41a (note N1). Decision #285 (preserve Saad's decision wording; commentary separate, attributed).
+Base task/DOCS-PT9 @ 11cdfb3. In docs/final/GDD.md restore the "Disguise and guards (2026-11-17, OQ-2, OQ-5)" row byte-identical to 25f7f06. Put the PT-7 p2 amendment as a separate attributed line directly under that table (same style as the OQ-5 note), and move the existing OQ-5 note next to it (QA N2). No other change. Prove: every decision row in GDD.md that existed at 25f7f06 is byte-identical (script/diff in report). Run tests/test_docs_pt9_sync.py and tests/test_pt9_help_panel.py. Commit, update report, push to task/DOCS-PT9.

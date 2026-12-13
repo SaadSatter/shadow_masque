@@ -1,0 +1,2 @@
+# INSTR-1-c1-qa: Gate 1 re-check (qa)
+Branch `gate/INSTR-1-c1-qa` from `fix/INSTR-1-c1` 6097f56; merge in your own test file from gate/INSTR-1-qa 7b1cf6f. Consume `reports/INSTR-1-c1-bug-fix.md` @ 6097f56 and `reports/INSTR-1-auditor.md` @ cc8b025. Verify N1 exact quote, N3 list + date, lines 3-5 contradiction resolved per the auditor; nothing else changed (`git diff --name-only 42cfce7 6097f56`). Run the four targeted test files. Report `reports/INSTR-1-c1-qa.md`.

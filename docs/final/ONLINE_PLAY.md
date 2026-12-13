@@ -5,17 +5,32 @@ Two people on two computers on the same Wi-Fi play one arena duel. Decisions:
 extra), #38 (pause 15 s, then forfeit), #41 (a Rematch button in the game's
 style), #25 (rematch keeps the seed). The server holds the only `GameState`.
 
+## Default: public play through Cloudflare Tunnel
+
+Install `cloudflared` once (`brew install cloudflared` on macOS), then run:
+
+```sh
+uv run --extra online python -m server
+```
+
+The command starts the authoritative game server on localhost and opens a temporary
+Cloudflare Tunnel. Share the HTTPS `trycloudflare.com` URL printed by cloudflared.
+All three modes and multiplayer room codes use that URL. Keep the Mac awake and
+connected; Ctrl-C stops both processes. Each restart creates a new URL. If the
+tunnel exits, the command stops rather than leaving an apparently public server.
+No Cloudflare account is needed. Missing cloudflared produces installation guidance.
+
 ## Run it on a LAN
 
 On the host machine (Saad's Mac):
 
 ```sh
-uv run --extra online python -m server            # two humans
-uv run --extra online python -m server --rival baseline   # you alone vs the scripted baseline on seat B
-uv run --extra online python -m server --rival ai         # you alone vs the trained AI Model on seat B
+uv run --extra online python -m server --lan      # two humans
+uv run --extra online python -m server --lan --rival baseline   # you alone vs the scripted baseline on seat B
+uv run --extra online python -m server --lan --rival ai         # you alone vs the trained AI Model on seat B
 ```
 
-Options: `--host` (default `0.0.0.0`), `--port` (default 8765), `--seed`
+Options: `--lan` (skip the tunnel), `--host` (default `127.0.0.1`, or `0.0.0.0` with `--lan`), `--port` (default 8765), `--seed`
 (default 0; the seed is never sent to a client), `--rival baseline`,
 `--rival ai` (the shipped PPO rival; the server checks its weights by hash at start and
 refuses to start on a wrong file), `--neutral` (label the AI seat just "Rival"), `--trace-dir` (default

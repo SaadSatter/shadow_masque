@@ -1,0 +1,2 @@
+# PT-DK-fix: dive-kick input mapping (bug-fix; #252, #253)
+Branch `fix/PT-DK` from gate/PT-DK-qa 6727d01. Defect handoff `reports/PT-DK-qa-defects.md` @ 6727d01 (DK-1, DK-1b). Saad #253: one shared helper at play.py, web/bridge.py, server/match.py — in the air, when "KICK" is legal, LUNGE/THROW/SWEEP map to KICK; ground unchanged; hint "in the air, F kicks". DK-2 (hop) is NOT changed. No pop/ change. Make the DK-1/DK-1b strict xfails pass; do not weaken tests. Targeted tests plus any test touching the three input sites. Report `reports/PT-DK-fix.md`.

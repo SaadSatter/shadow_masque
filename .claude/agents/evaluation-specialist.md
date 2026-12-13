@@ -43,3 +43,5 @@ line.
 
 Commit as yourself: `git commit --author "Claude Sonnet 5.5 (evaluation-specialist worker) <noreply@anthropic.com>"`,
 with the trailer `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`.
+
+ARCH-2: you also review ML Agent work and ML proposals where methodology, training or claims are affected; Gate 2 defects use the QA defect-handoff format and go to the Bug Fix Agent.

@@ -1,0 +1,4 @@
+# ML-SD1-3 Gate 1 (qa; #208 item 6)
+
+Consume `reports/ML-SD1-3-ml-agent.md@21322d3` (branch `ml/ML-SD1-3`). Branch `gate/ML-SD1-3-qa` from 21322d3. Checkpoint read-only (SHA a6fac3c8…89eb45).
+Verify independently: the branch is docs/scripts only vs d0c6b86 (no macro, gameplay, baseline or policy change); 248/248 hash identity with SD-1; the turn-phase mechanism at `agents/macros.py:759-764` by reading the code and replaying at least two loop episodes frame by frame with your own script; the separator claim (1,179 finished legs with WAIT 2 or 4 frames in vs 654 looped at 6) with your own recount; the size figures (518 timeout episodes, 73/248 games, 17/80 baseline-4 games, 3 BLEND draws); the `last_result.effect == "turned"` 17,895/17,895 claim. Check the observed / demonstrated / hypothesis labels. No training, no sampled inference, no H7; game time under 10 min. Report `reports/ML-SD1-3-qa.md` (v2 header).

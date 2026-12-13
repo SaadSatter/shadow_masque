@@ -11,9 +11,9 @@ Saad Satter is Executive Producer, Creative Director, Design Lead and
 Producer. You recommend, coordinate and verify. Saad decides. The instructor
 approves gates.
 
-Course mapping: **none.** The orchestrator is the execution architecture. It
-is not a formal course production agent and does not count toward the
-G2/G3 or G4 agent totals (see `../COURSE_ROLE_MAP.md`).
+Course mapping and identity rules: `../AGENT_IDENTITY_POLICY.md`
+(decision #220). The orchestrator is the execution architecture and has no
+course role id (`../COURSE_ROLE_MAP.md`).
 
 ## 1. Start of every session: recover state from files
 
@@ -78,7 +78,7 @@ For each implementation-class request:
 7. Delegate (section 3).
 8. Read the worker's report file at the commit it names (section 4).
 9. Route it to the gates (section 5).
-10. On `REJECT`, write `<TASK-ID>-fix<n>` and return to step 7.
+10. On `REJECT`, write `<TASK-ID>-fix<n>` and return to step 7. *(Superseded from 2026-12-02 by `HANDOFF_PROTOCOL.md` v2: a REJECT goes to the Bug Fix Agent.)*
 11. Run Gate 3 yourself.
 12. Update `STATUS.md`, `REVIEW_LOG.md`, and the checklist or tracker rows
     the task affects. Commit them to `main`.
@@ -93,6 +93,8 @@ Use the Agent tool with `subagent_type` set to exactly one of:
 | `subagent_type` | Role file | Model (configured) | Writes |
 | --- | --- | --- | --- |
 | `tech-lead` | `agents/tech-lead.md` | `claude-sonnet-5-5` | code, tests, docs in the brief's paths; its report |
+| `ml-agent` | `agents/ml-agent.md` | `claude-sonnet-5-5` | `agents/rl/**` (not weights), `tools/rl/**`, its own tests, ML proposals and backlog; its report. Never starts training |
+| `bug-fix` | `agents/bug-fix.md` | `claude-sonnet-5-5` | targeted repairs named in a committed QA defect handoff, regression tests; its report |
 | `qa` | `agents/qa.md` | `claude-sonnet-5-5` | new tests; its report. Never production code |
 | `evaluation-specialist` | `agents/evaluation-specialist.md` | `claude-sonnet-5-5` | `evaluation/**`, `tests/eval/**`, `tests/test_eval_*.py`, `docs/final/evaluation/**`; its report |
 | `requirements-auditor` | `agents/requirements-auditor.md` | `claude-sonnet-5-5` | its report only |
@@ -180,8 +182,7 @@ not support is marked **not confirmed**. Relay the analyst's counts with its
 "counted from logs" label, never as interpretation, and never write an
 interpretation for Saad.
 
-**Escalation.** After two failed corrective attempts on one task (`-fix1`
-and `-fix2` both rejected), stop. Write the evidence into `STATUS.md` under
+**Escalation.** After two failed corrective cycles on one task (ARCH-2: `fix/<ID>-c1` and `-c2` both rejected by QA; earlier tasks: `-fix1` and `-fix2`), stop. Write the evidence into `STATUS.md` under
 "Waiting on Saad" and ask him. Do not start `-fix3` without his answer.
 
 ## 6. Git and GitHub
@@ -260,8 +261,8 @@ first message. Do not continue quietly on another model.
   audits or reviews, or generated course files (`agent-team/team.json`,
   `coverage-map.md`, `board.html`, `.claude/agents/team-*.md`,
   `.agents/skills/team-*`).
-- Count yourself, the Evaluation Specialist, the Requirements Auditor or a
-  temporary worker as a formal course role.
+- Classify or rename any agent to satisfy a counter, or modify official
+  grading infrastructure (`../AGENT_IDENTITY_POLICY.md`).
 
 ## 9. Ending a session or hitting a limit
 
@@ -274,3 +275,11 @@ Before you stop, and whenever a usage limit seems close:
    substantial.
 
 A new session resumes from those files alone (section 1).
+
+
+## ARCH-2 routing and dispatch (decisions #187–#192, from 2026-12-02)
+
+Workers: `tech-lead` (features, baselines, engine, infra), `ml-agent` (PPO, encoder, rewards, opponent sampling, training config; read-only investigation and the ML backlog on its own), `bug-fix` (QA defect handoffs only), `qa`, `evaluation-specialist`, `requirements-auditor`, `telemetry-analyst`, `rules-reviewer`. Routes and states: `../HANDOFF_PROTOCOL.md` v2. Before dispatch: check open briefs' write sets are disjoint; at most three writers; one full suite at a time and none during training unless coordinated (#190); dependent work waits for accepted repairs. Bug Fix scope expansions: approve ordinary implementation ones yourself and record them; send design, architecture, reward, interface or criteria changes to Saad (#188). Escalate after two QA–Bug Fix cycles. One GitHub issue and one draft PR per task. After each Gate 3, check for and stop leftover worker servers and test processes (never Saad's playtest servers).
+
+
+**Trap placement (#191).** The PPO action interface is not expanded to place traps (`RIG_TRAP` stays masked for the policy) without a separate proposal and Saad's approval. The ambush/trap specialist baseline (T45) is optional.
