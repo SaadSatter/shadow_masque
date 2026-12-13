@@ -1,9 +1,74 @@
 # Shadow Masque — Configuration Document
 
-**Version:** Initial (G1), 2026-11-15; "Changes since the last gate" added 2026-11-24 and refreshed 2026-11-26 (task T10b)
+**Version:** Initial (G1), 2026-11-15; "Changes since the last gate" added 2026-11-24, refreshed 2026-11-26 (task T10b) and 2026-12-12 (G2/G3 to G4, task G4-DOCS)
 **Owner:** Saad Satter, as Tech Lead; approved as Creative Director
 **Gate approver:** instructor
 **Drafted by:** the implementation agent (Claude Code). Saad reviews and owns every decision in this file.
+
+## Changes since the last gate (G2/G3 → G4) — 2026-12-12
+
+Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **It supersedes every earlier entry in this file wherever they differ**; the 2026-11-26 and 2026-11-24 entries and the G1 text (Part A, A1 to A9) are kept as history, with a dated correction marker where a value was wrong against the code. Every value below was checked against the code on `origin/experiment/scroll` f3fe8e1 with a file and line locator; where a value is a decision rather than code, the decision number says so. Markers are as in the GDD: `[depends on TR3-DEFAULT]` (default rival becomes TR-3, decision #306, branch `task/TR3-DEFAULT`), `[depends on cloudflare-default]` (`task/cloudflare-default` 70ed1e2), `PENDING (external playtest evidence)`, `PENDING (Saad's art session)`. The game-design changes are in [`GDD.md`](GDD.md) (same date).
+
+### G4 configuration of the in-game agent
+
+| Item | Value | Locator or source | Status |
+|---|---|---|---|
+| Configuration version | This document: G1 2026-11-15, G2/G3 2026-11-26, **G4 2026-12-12**. Engine `GAME_VERSION = "0.1.0"`. Machine-readable manifest: [`agent-config.json`](../../agent-config.json) (schema `course-1`, refreshed 2026-12-12) | `pop/__init__.py:3`; `agent-config.json` | Implemented |
+| In-game rival (default) | TR-3: `rival_weights/tr3-run-1.json`, 446,687 bytes, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`, format `sm-ppo-mlp-1`, MLP 263-64-64-11 (263 features, 11 macro slots), greedy argmax over allowed macros, pure-Python inference, no model id and no provider | `agents/rl/tr3.py` (`MACRO_SLOTS_TR3`, `N_FEATURES_TR3`, `load_net_tr3` at line 186); `sm_playtest.py` (`TR3_WEIGHTS`, `TR3_SHA256`) | Default after TR3-DEFAULT [depends on TR3-DEFAULT]; on f3fe8e1 opt-in with `SM_RIVAL=tr3` or `tools/web/build.py --rival tr3` |
+| Policy fallback rival | TR-2: `agents/rl/weights/ppo-scroll-run-3.json`, 428,208 bytes, SHA-256 `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab`, MLP 251-64-64-9, greedy, `RIG_TRAP` masked. Byte-identical, never edited (decision #300) | `agents/rl/policy.py:41-42` (`RIVAL_WEIGHTS`, `RIVAL_SHA256`); `tests/test_int_i_pin.py` | Implemented; default on f3fe8e1, selectable after TR3-DEFAULT [depends on TR3-DEFAULT] |
+| Vocabulary | TR-2: `BLEND, DISGUISE, WAIT, FOLLOW, STRIKE, FLEE, CLIMB, SEARCH` plus `RIG_TRAP` (always masked for the AI, #43, #191). **TR-3 adds `THROW` and `KICK`** (CQ-1, decision #291), appended as slots 9 and 10 so every TR-2 index is unchanged. `THROW` is offered only when the engine lists it for an armed, standing seat; `KICK` only on a decision whose legal list contains it (the macro first sends a flip, R-V22, R-V10) | `agents/rl/tr3.py:1-30`, `agents/macros.py`, [`MACROS.md`](MACROS.md) | Implemented; Saad approved (#291) |
+| Legacy LLM player (midterm rival) | Provider `anthropic` (default) or `vertex`. Model: `POP_MODEL`, default **`claude-haiku-4-5`**. `max_tokens` 400; provider client timeout 15.0 s; `max_retries=0` (the SDK's own retries are off, every request is one counted call); credentials only from `ANTHROPIC_API_KEY` or Vertex ADC in the environment. An OpenAI adapter is **not implemented** (the G1 text and A3 said it was) | `agents/providers.py:17` `DEFAULT_MODEL`, `:97` `AnthropicProvider`, `:106` `max_retries=0`, `:154-163` `make_provider` | Implemented; not the rival; not used in G4 |
+| Decision cadence | A decision every 6 frames (0.5 s at 12 fps); a new macro at most every 4 decisions (`MACRO_EVERY = 4`). The 4-decision value was waiting on Saad in 2026-11 and is shipped as built | `pop/versus_runner.py` (`DEFAULT_DECISION_EVERY = 6`), `agents/rl/policy.py` (`MACRO_EVERY`) | Implemented |
+| Timeouts | Evaluation (versus) runner: **5.0 s** per decision. Online AI seat: **0.04 s** answer budget (decision #45). pygame and hosted-page AI seats: synchronous, no budget. Legacy midterm runner: **20.0 s** per model call (`Limits.call_timeout_s`); the provider client has its own 15.0 s | `pop/versus_runner.py:50`; `server/rival.py:18`; `pop/runner.py:37`; `agents/providers.py:97` | Implemented |
+| Retries | **0** everywhere. A failed or late call goes straight to the fallback, and the legacy provider client is built with `max_retries=0` | `agents/providers.py:106` | Implemented |
+| Duel limits | 3,600 frames = 5 minutes at 12 fps; a time-up is a draw (#5). The legacy runner's call and action limits are per situation | `pop/versus_runner.py`; `pop/runner.py:Limits` | Implemented |
+| Spending | The rival makes **no provider call**: tokens and cost are N/A and the cost of the shipped rival is $0. Paid model calls need `--live` and Saad's approval, capped under $1 total, smoke only (#8). **No `--live` call has been made since the midterm** (its one recorded run, `traces/live/20261026T180142Z`, cost $0.009185 for 4 calls, mean 3.0 s, max 3.5 s). No training, evaluation or playtest in G4 made a paid call. The cap is a decision, not a code limit | #8; `evaluate.py` (`--live`), `play.py` (`--live`) | Decision in force |
+| Fallback | See the taxonomy table below: seven different things share the word. The runtime fallback is the labelled `WAIT` | taxonomy below | Implemented |
+| Information boundary | A seat receives copies of its own observation and legal-action list only. Never given: the `GameState`, the other seat's observation, a disguised rival's identity, trap ownership, other rooms, guard scripts or guard hearts, the RNG seed, the repository, the evaluator. Online, the server holds the only `GameState` and sends each client its own seat's view; the opponent's hearts are display-only and are not in the observation or the encoder. Humans see an 11 x 3 viewport; the AI sees a 3 x 10 window with figure sight of 4 columns and 1 row | `pop/observation.py`, `pop/interface.py`; `tests/test_leakage.py`, `tests/test_t28_leaks.py`, `tests/test_TR3_WIRE.py`; R-V43, R-V47, R-V48 | Implemented; leak tests recorded |
+| Evaluation and its limits | TR-3 on the frozen protocol (`evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json`, SHA-256 `c4a0034ea0b767cf91fc80b95a6ad6f35ed301d42d8b10ee9f9dc3508eb73a76`): 8,448 games, 0 aborted, 0 policy errors, 0 fallbacks; verdict REJECT, 7 of 9 criteria, **C1 failed (146 wins against 148) and C5 failed (186 time-ups against 71)**. TR-3 shipped by a **documented exception** (#300, finalized #302, #303): thresholds unchanged, never described as passed. No H7. No live-model trial. Browser latency unmeasured. All evaluation starts are training starts | report `TR3-EVAL` on `gate/TR3-EVAL` f511ea5 (not on scroll); decisions #300, #302 | Recorded |
+| External playtest | P02 (2026-12-11) is Saad's own record, [`orchestration/PLAYTEST-P02-2026-12-11.md`](orchestration/PLAYTEST-P02-2026-12-11.md), cited and not interpreted here. Anything further: **PENDING (external playtest evidence)** | #301, #307 | Recorded; more PENDING |
+| Dive-kick art | **PENDING (Saad's art session)**: the approved 4-frame, 48 x 48 art is not delivered; the kick works with the existing frames | #290, #304; [`RC4_DK_ART_SPEC.md`](RC4_DK_ART_SPEC.md) | Pending |
+
+### G4 artifact locations, commands and CI paths
+
+| Artifact | Path or command |
+|---|---|
+| Player interface (five operations) | `pop/interface.py`; observation `pop/observation.py`; versus runner `pop/versus_runner.py`; seats `pop/seats.py`; legacy runner `pop/runner.py` |
+| Rival: controllers and mode list | `agents/modes.py` (the one list of modes), `agents/rl/policy.py` (TR-2 and the loader), `agents/rl/tr3.py` (TR-3), `agents/versus_baseline.py` (baseline), `agents/macros.py`; rival selection `sm_playtest.py` |
+| Weights | TR-3 `rival_weights/tr3-run-1.json`; TR-2 `agents/rl/weights/ppo-scroll-run-3.json`; legacy ppo-run-1 `agents/rl/weights/ppo-run-1.json` (encoder-invalid on the scrolling line) |
+| Play locally | `uv run --extra play python play.py` (menu: AI Model, Baseline, Human vs Human); replay `uv run --extra play python play.py --replay <trace.jsonl>` |
+| Online server | `uv run --extra online python -m server` (public tunnel [depends on cloudflare-default]; on f3fe8e1 it serves the LAN); `--lan` keeps LAN play; `--rival ai` makes the default room vs the AI |
+| Hosted page | `python3 tools/web/build.py [--rival tr3]` writes `web/dist/` and prints every file's SHA-256 and the `manifest.json` `build` hash; Pyodide 0.27.7, Phaser 3.88.2, Playwright 1.49.1 (`web/versions.json`); Pages publishes `main` (`.github/workflows/pages.yml`) |
+| Full test suite | `uv run --frozen --extra online --extra train --extra play pytest -q` (no network, no keys, no original level files; extras are `play` pygame, `train` numpy, `online` websockets, `model` anthropic) |
+| Fallback demonstration | the four-test command in the taxonomy table below |
+| Development CI | `.github/workflows/ci.yml` (Python 3.11 and 3.12, `timeout-minutes: 45`, `uv sync --frozen --extra train --extra online --extra play`, then `pytest -q`); `.github/workflows/web-smoke.yml` (Playwright smoke); `.github/workflows/pages.yml` |
+| Course CI copy | `ci/midterm-saadsatter.yml` (`uv sync --frozen`, `pytest -q`); the official repository runs its own "Final" workflow |
+
+**Fallback taxonomy (G4-DOCS, 2026-12-12; one table, the same text in the GDD, Configuration, RL policy, game modes and README).** The word "fallback" names seven different things. Rows 1, 2 and 5 are choices someone makes; row 3 is the only runtime fallback; row 4 is a refusal, not a fallback.
+
+| # | What it is | When and what happens | Label, limit and locator | G4 role |
+|---|---|---|---|---|
+| 1 | **Trained rival** (mode `ai`, "AI Model (trained)") | The rival a player gets. TR-3 (`rival_weights/tr3-run-1.json`, SHA-256 `7723bcee...7ab`, greedy) is the default [depends on TR3-DEFAULT, decision #306]; on this base it is still opt-in with `SM_RIVAL=tr3` | Loaded by SHA-256 only: `agents/modes.py` `make_controller`, `agents/rl/tr3.py:186` `load_net_tr3`, `sm_playtest.py` | The graded rival. Not a fallback |
+| 2 | **Scripted baseline** as a chosen rival mode (mode `baseline`, "Baseline (scripted)") | A player or operator picks it; it is never substituted by itself. Decision #217 names it the rollback rival | `agents/versus_baseline.py` `make_baseline`, `kind: scripted`, listed in `agents/modes.py` | Selectable mode and manual rollback. Not the demonstration |
+| 3 | **Model-unavailable, inference-error or too-slow fallback** | The seat's controller raises, answers illegally or answers late. Evaluation runner: that decision is replaced by `WAIT` with `"source": "fallback"` after 5.0 s, counted per seat; a seat over `max_fallbacks` ends the run as "aborted", never dropped. Game seat (pygame, page): no input for that decision, logged `{"source": "fallback", "reason": ...}`. Online: a 0.04 s answer budget, a late answer is no input, counted in `slow`, kept in the server trace and never sent to a client. Inside the policy an exception returns `WAIT` and counts one `policy_error` | `pop/versus_runner.py:48` `FALLBACK_ACTION = "WAIT"`, `:50` `DEFAULT_TIMEOUT_S = 5.0`, `:70` `max_fallbacks`; `server/rival.py:18` `DEFAULT_BUDGET_S = 0.04`; `agents/modes.py:207-242` `_answer` and `fallback_log`; `agents/rl/policy.py:148-152` and `agents/rl/tr3.py:229-233` | **The G4 "deterministic fallback" demonstration** (command below) |
+| 4 | **Weights unavailable or wrong** | A missing file or a wrong SHA-256 raises `WeightsError`: the game, the server (exit 2) and the web build refuse to start. There is no quiet switch to the baseline or to TR-2 | `agents/rl/policy.py:91` `load_net`; `server/__main__.py:119-124`; `tools/web/build.py` | Fail-closed, by design. Not a fallback |
+| 5 | **TR-2 as the immutable policy fallback** (decision #300) | TR-2 (`agents/rl/weights/ppo-scroll-run-3.json`, SHA-256 `254690a8...6ebab`, 8 macros plus the masked `RIG_TRAP`) stays byte-identical and selectable. An operator chooses it (`SM_RIVAL=tr2` [depends on TR3-DEFAULT]) or rebuilds the page with it; it is not switched on inside a running duel | `agents/rl/policy.py:41-42` `RIVAL_WEIGHTS`, `RIVAL_SHA256`; pinned by `tests/test_int_i_pin.py` | Rollback if TR-3 must be withdrawn. Not the demonstration |
+| 6 | **Legacy midterm LLM runner** (`play.py --watch model-history --live`, `evaluate.py --live`) | A timed-out, failed or unparseable model call is replaced by `WAIT` with `"source": "fallback"`. The midterm text said "scripted-baseline action" and "5 s"; the code says `WAIT` and 20 s | `pop/runner.py:37` `DEFAULT_CALL_TIMEOUT_S = 20.0`, `:38` `FALLBACK_ACTION = "WAIT"`; provider client 15.0 s and 0 retries (`agents/providers.py:97,106`) | Not the final rival. No live-model trial exists in G4 |
+| 7 | **Release-level rollback** (not game code) | The previous official snapshot (official `main` 939a445, the G2/G3 build) if the G4 push must be withdrawn (#217) | `docs/final/RELEASE_ALIGNMENT.md` | A repository state, not a runtime behaviour |
+
+**Which row satisfies the G4 "deterministic fallback" demonstration:** row 3, the labelled `WAIT` fallback. Forced failure, no network, no key, no paid call, and no tight timing bound (an injected clock for the runner; wide margins elsewhere):
+
+```sh
+uv run --frozen --extra online --extra train --extra play pytest -q \
+  tests/test_versus_runner.py::test_slow_decision_on_injected_clock_is_a_labelled_timeout_fallback \
+  tests/test_t22_server.py::test_the_default_budget_is_forty_milliseconds_and_a_slow_ai_seat_is_a_logged_fallback \
+  tests/test_t22_modes.py::test_a_policy_error_is_a_labelled_fallback_too \
+  "tests/test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent"
+```
+
+The first test forces a 6 s decision against the 5.0 s limit and checks every answer is `WAIT`, `"source": "fallback"`, reason `timeout`. The second forces an online seat that sleeps 0.5 s against a 0.01 s budget and checks the fallbacks are logged and never sent to the client. The third forces a policy error in the game seat. The fourth (`tests/test_qa_T22_probes.py`, the "slow policy" probe) blocks the policy and checks that the tick never waits for it. On this base that probe has no wall-clock bound (T28-fix4 item 3, comment at the test); the timing failure the G4-AUDIT-2 report saw (`worst advance() 0.153 s vs 0.15 s`) was on `main` e6e22d9, which has the older version. The game-seat policy-error test builds the default rival, so it exercises TR-3 once TR3-DEFAULT lands and TR-2 before [depends on TR3-DEFAULT]. TR3-DEFAULT also adds a TR-3 forced-error test (its acceptance criterion 4) [depends on TR3-DEFAULT]. The TR-3 policy error path itself is `agents/rl/tr3.py:229-233`.
+
+---
 
 ## Changes since the last gate (G1 → G2/G3, as of 2026-11-26)
 
@@ -132,21 +197,21 @@ The midterm already enforces "players never get the engine": agents receive copi
 
 | Setting | Value | Label |
 |---|---|---|
-| Provider | Anthropic by default; OpenAI and Vertex adapters exist | Implemented (`agents/providers.py`) |
+| Provider | Anthropic by default; a Vertex adapter exists. *Corrected 2026-12-12: the G1 text said "OpenAI and Vertex adapters exist"; `make_provider` implements `anthropic` and `vertex` only and says an OpenAI adapter is not implemented* | Implemented (`agents/providers.py:154-163`) |
 | Model | `POP_MODEL` environment variable; default Claude Haiku 4.5 | Implemented |
-| Credentials | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / Vertex ADC from the environment only; never committed or logged | Implemented |
+| Credentials | `ANTHROPIC_API_KEY` or Vertex ADC from the environment only; never committed or logged (`agents/providers.py:50` `check_credentials`) | Implemented |
 | Prompt / system instructions | `agents/model_player.py`, to be extended for versus play | Implemented (single player); Planned (versus) |
 | Output | One action from the legal list, parsed and validated | Implemented |
 
 ### A4. Limits, timeout, retry, spending
 
-*[Superseded 2026-11-23, decisions #3, #5, #8, #24: cadence, call counts and the $5 budget are replaced; see A0. The 5 s timeout is unchanged.]*
+*[Superseded 2026-11-23, decisions #3, #5, #8, #24: cadence, call counts and the $5 budget are replaced; see A0. Corrected 2026-12-12: the "5 s timeout is unchanged" statement was wrong for the legacy runner; see the row below.]*
 
 | Limit | Value | Basis |
 |---|---|---|
 | Decision cadence | 1 call per ~4 s of game time per AI seat | Design estimate (CQ-3) |
-| Call timeout | 5 s | Measured mean latency 3.0 s, max 3.5 s (run `traces/live/20261026T180142Z`) |
-| Retries | 0; a failed call goes straight to fallback | Keeps the duel moving |
+| Call timeout | **20.0 s** in the legacy runner (`pop/runner.py:37`); 15.0 s in the provider client (`agents/providers.py:97`); 5.0 s only in the versus runner (`pop/versus_runner.py:50`). *Corrected 2026-12-12: the G1 row said 5 s for the model call; the code never used 5 s for it* | Measured mean latency 3.0 s, max 3.5 s (run `traces/live/20261026T180142Z`) |
+| Retries | 0; a failed call goes straight to fallback (checked 2026-12-12: `max_retries=0`, `agents/providers.py:106`) | Keeps the duel moving |
 | Calls per duel | ≤ 100 per AI seat | 300 s ÷ 4 s = 75, plus margin |
 | Cost per duel | ≤ $0.25 per AI seat (estimate: $0.17) | $0.009185 for 4 calls in the same run ≈ $0.0023 per call |
 | Live budget before G2 | $5 total | Decision requested at G1 |
@@ -155,11 +220,11 @@ These are estimates from a single-player run. Versus prompts will be larger. The
 
 ### A5. Failure modes and fallback
 
-*[Fallback now a labelled `WAIT`, decision #24; see A0.]*
+*[Fallback now a labelled `WAIT`, decision #24; see A0 and the 2026-12-12 fallback taxonomy at the top of this file, which separates seven meanings of "fallback".]*
 
 | Failure | Handling | Label |
 |---|---|---|
-| Timeout or provider error | Scripted-baseline action, logged with `"source": "fallback"` | Implemented (midterm runner) |
+| Timeout or provider error | `WAIT`, logged with `"source": "fallback"`. *Corrected 2026-12-12: the G1 row said "scripted-baseline action"; the runner substitutes `WAIT` (`pop/runner.py:38`, `:154-155`) and never a baseline action* | Implemented (midterm runner) |
 | Unparseable reply | Same fallback; counted as a failed call | Implemented |
 | Illegal action | Refused, counted, no state change | Implemented |
 | Leaks: acting on hidden information | Cannot happen by design (the agent never receives it); leak tests check the observation | Planned tests |

@@ -83,6 +83,20 @@ Dated notes that supersede the 2026-11-24 table above where they differ. Ratings
 | Spending | Unchanged: under $1 total, smoke only; no paid call is needed by the PPO rival | #8 |
 | IP / Concept | Unchanged | #12 |
 
+## Risk Register update, 2026-12-12 (G4)
+
+Dated note (task G4-DOCS, decisions #305, #308). It supersedes the 2026-11-28 table where they differ; the history above is kept. **Ratings are not re-scored here; Saad owns them.** Every rating text below is "Not re-scored" or "Proposed: for Saad's approval". Sources are the DECISIONS files, `orchestration/reports/G4-AUDIT-2-auditor.md` (audit/G4-AUDIT-2 @ 9a3bbaf) and `RELEASE_ALIGNMENT.md`.
+
+| Risk row | What changed | Source | Rating |
+|---|---|---|---|
+| Technology (AI rival strength and pacing) | TR-3 is the AI trained rival, shipped by a documented exception. It failed frozen criteria C1 (146 wins against 148) and C5 (186 time-ups against a cap of 71); 7 of 9 criteria met; no threshold was changed and it is never called passed. Time-ups and avoidance are the known weakness. Saad's P02 triage: avoidance "Accept with monitoring"; excessive avoidance could hurt match pacing | #300, #302, #307; `gate/TR3-EVAL` f511ea5; `PLAYTEST-P02-2026-12-11.md` | Proposed: for Saad's approval (owner of the rating) |
+| Technology (evaluation evidence) | No H7 held-out result for TR-2 or TR-3; every evaluation start is a training start; no live-model trial exists; browser latency is unmeasured | #300; G4-AUDIT-2 section 7 | Not re-scored |
+| Genre / Mechanics, Business / Audience (external playtest) | A second external player, P02, played on 2026-12-11: Saad's record states no reproducible software defects and no new release-blocking defect, and he recommends keeping TR-3. One external player is not a generalisation; further sessions are **PENDING (external playtest evidence)** | `PLAYTEST-P02-2026-12-11.md` (Saad's record, #307) | Not re-scored |
+| Timeline / Release | The graded build (scroll f3fe8e1 plus TR3-DEFAULT) is on neither dev `main` nor the official repository; the official `game/` is the G2/G3 snapshot; Pages builds `main`. The G4 recording is due Mon 2026-12-14 23:59. Mitigation: `RELEASE_ALIGNMENT.md` (13 steps, owners and approvals named) | #215, #306; G4-AUDIT-2 section 1 | Proposed: for Saad's approval |
+| Technology (CI) | Development CI runs the full suite on Python 3.11 and 3.12 with a 45-minute limit; the official repository runs a fast subset within the course runner's 10-minute limit; official CI has not run G4 content. Two wall-clock tests failed under load on `main` in the audit run, and the slow-policy probe was not stable there; on scroll the probe carries no wall-clock bound | G4-AUDIT-2 section 6; `ci.yml` | Not re-scored |
+| Art | The dive-kick art (4 frames, 48 x 48) is not delivered; the kick runs with the existing frames. **PENDING (Saad's art session)** | #290, #304 | Not re-scored |
+| Process | `STATUS.md` was last refreshed on 2026-12-03 in places; REVIEW_LOG and the DECISIONS files are the source of truth. Session-evidence records for 2026-12-04 to 2026-12-12 are incomplete on this branch | G4-AUDIT-2 section 5 and the session-evidence note | Not re-scored |
+
 ## Risk Register update, 2026-11-28
 
 Dated note (task T35, decision #139). It supersedes the 2026-11-26 table where they differ. The G1 history above and below is kept. Ratings are not re-scored here; Saad owns them. Any new rating is written as "Proposed — for Saad's approval". Sources are REVIEW_LOG and the DECISIONS files on `main` (577a6bf), and GitHub read with `gh` on 2026-11-28.

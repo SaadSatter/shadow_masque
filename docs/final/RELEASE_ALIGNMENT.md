@@ -1,0 +1,107 @@
+# Release alignment plan (G4)
+
+Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
+
+**Purpose.** Today five places claim to be "the game" and none of them is the build Saad approved
+(G4-AUDIT-2 section 5.8 and section 7). This plan makes all five name **one commit**:
+
+| Place | State on 2026-12-12 (observed, read-only) | Must become |
+| --- | --- | --- |
+| Official repo `columbia-university-ai-games/final-saadsatter`, `game/` | G2/G3 snapshot of dev `main` a1d6e64; head 939a445 (2026-12-05, the professor's tool PR); 0 tags, 0 releases | A byte copy of the gold commit |
+| Gold tag and release | none in either repository | One annotated tag on the gold commit, with a release note |
+| Pages and browser build | `pages.yml` builds `main` on every push, so the page is whatever `main` holds: the G2/G3 build | The page built from the gold commit |
+| Release archive | none | `game.zip`, a source archive and `SHA256SUMS`, attached to the release |
+| README and local instructions | scroll README names TR-2 as default; the P02 build report says a page built without `--rival tr3` plays TR-2 | Instructions that run the gold commit's rival |
+
+**What "one commit" means here.** A file cannot name the commit that contains it, so identity lives in four values
+that are printed together in the release note and checked against each other:
+
+1. `D`: the gold commit SHA on dev `main` (the merge commit that carries scroll, TR3-DEFAULT and the G4 docs).
+2. The web **build hash**: `manifest.json` `build`, computed from every web file's SHA-256 by `tools/web/build.py`.
+   The build is reproducible: two builds of f3fe8e1 in this task gave the same `manifest.json` (SHA-256
+   `84aa0888e5ee6d9677f5814345f3f9f666a2dcd8947d174dd0f16210fbd97d0e`, build `7352927a`) and the same `game.zip`
+   (SHA-256 `49727bb604bfa19c06cae0249e965576ebf3d967832ae70bbe8c948377ca836c`). Those are f3fe8e1 with TR-2 as
+   the default and **will change** when TR3-DEFAULT lands; they are an example of the check, not the release values.
+3. The `game.zip` SHA-256.
+4. The weights SHA-256 the build loads: `manifest.json` `weights_sha256`. For the gold build it must equal the TR-3
+   hash `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` [depends on TR3-DEFAULT].
+
+Owner key: **A** = an agent does it (named); **S** = Saad does it. Steps marked **APPROVAL** need Saad's explicit approval
+under decision #305 ("Not without explicit approval: merge to main, official push, gold tag, production deploy, paid
+evaluation, declaring Gold approved, converting drafts into Student decisions"). Nothing below is done yet.
+
+## Steps
+
+| # | Step | Owner | Approval | Done when |
+| --- | --- | --- | --- | --- |
+| 1 | TR3-DEFAULT on `task/TR3-DEFAULT`: TR-3 the default for `play.py`, `python -m server --rival ai` and `tools/web/build.py`; TR-2 selectable; forced-error test; new manifest hash recorded | A: tech-lead, then QA, Evaluation Specialist (Gate 2), orchestrator (Gate 3) | none to build; Saad accepts at Gate 3 | Gate 3 closed; the report lists the tests that still pin TR-2 as default (existing-test edits need Saad) |
+| 2 | Merge TR3-DEFAULT and the G4-DOCS branch `release/G4-docs` into `experiment/scroll` | S merges; A prepares the PRs | **APPROVAL: merge** | `git rev-parse origin/experiment/scroll` is the new tip `T` |
+| 3 | Marker sweep: remove every `[depends on TR3-DEFAULT]` and `[depends on cloudflare-default]` marker from the docs and README once the dependency is on the branch, and make each sentence plain | A: tech-lead | none (docs only) | `git grep -n "depends on TR3-DEFAULT\|depends on cloudflare-default" -- README.md docs/final agent-config.json` prints nothing |
+| 4 | Land the Cloudflare default (`task/cloudflare-default` 70ed1e2: `python -m server` opens a public tunnel, `--lan` keeps LAN). Decision #304 says it is merged to `main`; in this worktree `git branch -a --contains 70ed1e2` lists only `task/cloudflare-default`, so this plan treats it as **not merged** until `git branch -r --contains 70ed1e2` shows `origin/main`. Its README and `ONLINE_PLAY.md` edits overlap the G4-DOCS README launch block; resolve in the merge | S (merge) / A (conflict resolution) | **APPROVAL: merge** | `git merge-base --is-ancestor 70ed1e2 <T>` exits 0 |
+| 5 | Open the PR `experiment/scroll` into dev `main` (decision #306 route). Scroll is **not** a descendant of `main` (`git merge-base --is-ancestor f3fe8e1 main` is false) and `main` has orchestration records, session records and the ARCH-2 agent files that scroll lacks, so expect conflicts in docs; resolve with a merge commit, never a squash, and keep both sides' records | A: orchestrator prepares; S merges | **APPROVAL: merge** | dev CI (`ci.yml`, Python 3.11 and 3.12, full suite) is green on the PR head; `D` = the merge commit on `main` |
+| 6 | **Pages deploys by itself on that push** (`.github/workflows/pages.yml`: push to `main`, then `tools/web/build.py`, then `actions/deploy-pages`). So step 5 is also the production deploy. Saad approves both together, or says to hold the merge until the recording has been taken from a local build | S | **APPROVAL: production deploy** (same act as step 5) | the Pages run for `D` is green; record its run id |
+| 7 | Build-identity check (below) on `D`: local build, the Pages `manifest.json` and the release note agree | A: tech-lead or QA | none | the check prints `ALIGNED` |
+| 8 | Release archive prepared locally: `game.zip`, `shadow-masque-<tag>-source.tar.gz` (`git archive`), `SHA256SUMS`, and a release note with `D`, build hash, `game.zip` SHA-256, weights SHA-256, the full-suite result line, the fallback demonstration command and result, the accepted defects (time-ups, humans' wider view, no H7, no live-model trial, unmeasured browser latency, dive-kick art pending) and the TR-3 C1/C5 exception sentence | A: orchestrator | none to prepare | files exist; hashes recomputed twice are equal |
+| 9 | Annotated gold tag on `D` (name chosen by Saad) and the GitHub release with those assets | S | **APPROVAL: gold tag, publish** | `git rev-parse <tag>^{commit}` equals `D`; `gh release view <tag>` lists the assets |
+| 10 | Scratch-clone dry run of the official repo: copy `D` into `game/` of a scratch clone, run `python -m team validate` and `render`, run the official fast CI subset locally | A: tech-lead and auditor | none (scratch only) | validate and render report no error (the G4 team-tool checks are warnings until 2026-12-16 and errors from 2026-12-17, #215) |
+| 11 | The one approved official push: PR into `final-saadsatter` `main` with `game/` equal to `D`, keeping the official template (#104); then the same tag on the official repo (the Gold milestone says to preserve the approved tag) | S | **APPROVAL: official push, official tag** | `gh api repos/columbia-university-ai-games/final-saadsatter/commits/main --jq .sha` is the pushed commit; official "Final" workflow (`.github/workflows/final.yml`) green; record the run id |
+| 12 | Official identity check (below) | A: QA | none | prints `ALIGNED` for the official copy |
+| 13 | Gate decisions issue #1 in the official repository: post or confirm the Gold decision text; recording and Braintrust replies | S | **APPROVAL: declaring Gold approved** | issue comment id recorded |
+
+If step 11 is not done, the fallback is the existing official snapshot 939a445 (G2/G3), not a mix: do not push part of the
+G4 build. To undo step 5 after the deploy, revert the merge commit on `main` (the next Pages run redeploys the previous
+build) or re-run the workflow from the previous good SHA with `workflow_dispatch`.
+
+## Build-identity check
+
+Run from a clean checkout of `D` (or of the tag), with the release note's values in `EXPECT_*`:
+
+```sh
+set -eu
+EXPECT_COMMIT=<D>                                   # from the release note
+EXPECT_WEIGHTS=7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+test "$(git rev-parse HEAD)" = "$EXPECT_COMMIT"
+test -z "$(git status --porcelain)"                 # a clean tree
+OUT=$(mktemp -d)
+uv run --frozen python tools/web/build.py --out "$OUT" > "$OUT.log"
+python3 - "$OUT" "$EXPECT_WEIGHTS" <<'PY'
+import hashlib, json, sys
+out, want = sys.argv[1], sys.argv[2]
+m = json.load(open(out + "/manifest.json"))
+zip_sha = hashlib.sha256(open(out + "/game.zip", "rb").read()).hexdigest()
+print("build", m["build"], "game.zip", zip_sha, "weights", m["weights_sha256"])
+assert m["weights_sha256"] == want, "the page loads a different rival"
+PY
+# the hosted page serves the same build (use the URL the Pages run printed):
+curl -fsS "$PAGES_URL/manifest.json" | python3 -c 'import json,sys; print("hosted build", json.load(sys.stdin)["build"])'
+# the rival the page offers is the one the local game loads:
+uv run --frozen python -c "from agents import modes; print('local weights', modes.verify_shipped())"
+echo ALIGNED   # only reached if every line above succeeded and the printed values equal the release note
+```
+
+The three printed build values (local build hash, hosted build hash, release-note build hash) must be equal, the two
+`game.zip` hashes (local and release asset) must be equal, and both weights values must equal `EXPECT_WEIGHTS`.
+For the official copy (step 12) run the same block inside the official clone's `game/`, after:
+
+```sh
+diff -rq --exclude=.git --exclude=.venv --exclude=__pycache__ <dev checkout at the tag> <official clone>/game
+```
+
+which must print nothing, or only the differences the release note lists (the official template's own files live
+outside `game/`).
+
+## Instructions that must name the same build
+
+After step 9, `README.md` (launch and replay block), `docs/final/GAME_MODES.md`, `docs/final/ONLINE_PLAY.md` and the
+official root README must send the reader to the tag and the release note for the build identity, and must not hard-code a
+commit SHA of their own tree. Their launch lines are the ones already in the root README: `play.py` (menu), `python -m
+server` (online), `tools/web/build.py` (page). After TR3-DEFAULT none of them needs `SM_RIVAL` or `--rival` to get
+the gold rival [depends on TR3-DEFAULT].
+
+## Open facts this plan cannot settle
+
+- Whether `shadowmasque.com` (the `CNAME` file) serves the Pages site is unverified (G4-AUDIT-2); the identity check
+  takes the URL from the Pages run, not from the CNAME.
+- Whether `task/cloudflare-default` is on `main` (step 4).
+- Browser (Pyodide) latency and a two-machine online duel are unmeasured; the release note says so.
+- The course schedule and any grader-side requirement not in the repository.
