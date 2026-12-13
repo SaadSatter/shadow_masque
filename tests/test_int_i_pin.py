@@ -34,7 +34,7 @@ def test_the_tr2_file_is_a_byte_copy_with_the_recorded_hash():
     assert _sha(p) == TR2_SHA
 
 
-def test_the_rival_pair_is_tr2_and_the_shipped_pair_is_untouched():
+def test_the_rival_pair_is_tr2_and_the_shipped_pair_is_untouched(tr2_rival):
     assert policy.RIVAL_SHA256 == TR2_SHA
     assert Path(policy.RIVAL_WEIGHTS) == ROOT / "agents" / "rl" / "weights" / "ppo-scroll-run-3.json"
     assert policy.SHIPPED_SHA256 == RUN1_SHA
@@ -42,7 +42,7 @@ def test_the_rival_pair_is_tr2_and_the_shipped_pair_is_untouched():
     assert _sha(policy.SHIPPED_WEIGHTS) == RUN1_SHA            # ppo-run-1 file unchanged
 
 
-def test_tr2_loads_without_a_warning_and_is_encoder_valid():
+def test_tr2_loads_without_a_warning_and_is_encoder_valid(tr2_rival):
     with warnings.catch_warnings():
         warnings.simplefilter("error")
         net = policy.load_net(policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256)
@@ -57,7 +57,7 @@ def test_encoder_and_macro_executor_are_the_evaluated_bytes():
 
 
 # --- the mode layer --------------------------------------------------------------------------
-def test_the_ai_mode_defaults_to_tr2_greedy_with_rig_trap_masked():
+def test_the_ai_mode_defaults_to_tr2_greedy_with_rig_trap_masked(tr2_rival):
     c = modes.make_controller("ai")
     assert c.kind == "policy" and c.name == f"ppo-{TR2_SHA[:8]}"
     assert c.policy_macro.sampler is None                        # greedy only (#191)
@@ -90,39 +90,41 @@ def test_a_tampered_file_is_refused_by_the_mode_layer(monkeypatch, tmp_path):
 
 
 # --- the three front ends --------------------------------------------------------------------
-def test_pygame_refuses_a_wrong_hash(monkeypatch, capsys, tmp_path):
+def test_pygame_refuses_a_wrong_hash(rival_pins, monkeypatch, capsys, tmp_path):
     pytest.importorskip("pygame")
     import play
-    monkeypatch.setattr(policy, "RIVAL_SHA256", "0" * 64)
+    import sm_playtest
+    monkeypatch.setattr(sm_playtest, "TR3_SHA256", "0" * 64)
     rc = play.main(["--mode", "ai", "--scale", "1", "--screenshot", str(tmp_path / "x.png")])
     assert rc == 2 and "hash" in capsys.readouterr().err
     assert not (tmp_path / "x.png").exists()
 
 
-def test_the_server_refuses_a_wrong_hash_before_it_starts(monkeypatch):
-    monkeypatch.setattr(policy, "RIVAL_SHA256", "1" * 64)
+def test_the_server_refuses_a_wrong_hash_before_it_starts(rival_pins, monkeypatch):
+    import sm_playtest
+    monkeypatch.setattr(sm_playtest, "TR3_SHA256", "1" * 64)
     from server.__main__ import main
     with pytest.raises(SystemExit) as e:
         main(["--rival", "ai", "--port", "0"])
     assert e.value.code == 2
 
 
-def test_the_web_build_ships_tr2_only_and_refuses_a_wrong_hash(monkeypatch, tmp_path):
+def test_the_web_build_ships_tr2_only_and_refuses_a_wrong_hash(monkeypatch, tmp_path, tr2_rival):
     from tools.web import build
     assert "weights/ppo-scroll-run-3.json" in build.RL_FILES
     assert "weights/ppo-run-1.json" not in build.RL_FILES
-    names = {n for n, _ in build.python_files()}
+    names = {n for n, _ in build.python_files("tr2")}
     assert "agents/rl/weights/ppo-scroll-run-3.json" in names
     assert "agents/rl/weights/ppo-run-1.json" not in names
     monkeypatch.setattr(policy, "RIVAL_SHA256", "2" * 64)
     with pytest.raises(policy.WeightsError):
-        build.build(tmp_path / "dist")
+        build.build(tmp_path / "dist", rival="tr2")
 
 
-def test_the_web_build_manifest_names_the_tr2_hash(tmp_path):
+def test_the_web_build_manifest_names_the_tr2_hash(tmp_path, tr2_rival):
     import zipfile
     from tools.web import build
-    m = build.build(tmp_path / "dist")
+    m = build.build(tmp_path / "dist", rival="tr2")
     assert m["weights_sha256"] == TR2_SHA
     z = zipfile.ZipFile(tmp_path / "dist" / "game.zip")
     assert hashlib.sha256(z.read("agents/rl/weights/ppo-scroll-run-3.json")).hexdigest() == TR2_SHA
@@ -166,7 +168,7 @@ def _game():
     return ep, inputs, b
 
 
-def test_game_path_matches_runner_path_for_the_tr2_rival():
+def test_game_path_matches_runner_path_for_the_tr2_rival(tr2_rival):
     from pop.versus_runner import snapshot
     res = _runner()
     ep, game_b, b = _game()

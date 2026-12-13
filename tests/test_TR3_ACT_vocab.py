@@ -42,7 +42,7 @@ def test_tr2_files_are_byte_identical(path):
     assert hashlib.sha256((ROOT / path).read_bytes()).hexdigest() == PINNED[path]
 
 
-def test_tr2_vocabulary_and_locked_weights_still_load():
+def test_tr2_vocabulary_and_locked_weights_still_load(tr2_rival):
     assert E1.MACRO_SLOTS == ("BLEND", "DISGUISE", "WAIT", "FOLLOW", "STRIKE", "FLEE", "CLIMB", "SEARCH",
                               "RIG_TRAP") and E1.N_FEATURES == 251
     net = P1.load_net(P1.RIVAL_WEIGHTS, P1.RIVAL_SHA256)
@@ -281,7 +281,7 @@ def write_net(tmp_path, n_in, slots, bias_slot=None):
     return p, hashlib.sha256(p.read_bytes()).hexdigest()
 
 
-def test_loader_matches_vocabulary_and_refuses_the_other_one(tmp_path):
+def test_loader_matches_vocabulary_and_refuses_the_other_one(tmp_path, tr2_rival):
     t = tr3()
     p3, h3 = write_net(tmp_path, len(t.FEATURE_NAMES_TR3), t.MACRO_SLOTS_TR3)
     assert t.load_net_tr3(p3, h3).sizes[-1] == 11

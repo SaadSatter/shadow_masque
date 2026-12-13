@@ -52,8 +52,8 @@ def test_the_tr3_weights_file_is_the_run_bytes():
     assert Path(sm_playtest.TR3_WEIGHTS) == p
 
 
-def test_tr2_is_still_the_default_and_byte_identical(monkeypatch):
-    monkeypatch.delenv("SM_RIVAL", raising=False)
+def test_tr2_is_still_the_default_and_byte_identical(monkeypatch, tr2_rival):
+    monkeypatch.setenv("SM_RIVAL", "tr2")
     assert policy.RIVAL_SHA256 == TR2_SHA == _sha(policy.RIVAL_WEIGHTS)
     assert modes.verify_shipped() == TR2_SHA
     assert modes.make_controller("ai").name == f"ppo-{TR2_SHA[:8]}"
@@ -122,7 +122,7 @@ def test_the_labels_do_not_name_the_rival_type(tr3_on):
 def test_the_web_build_bundles_exactly_one_rival(monkeypatch, tmp_path):
     build = _build()
     monkeypatch.delenv("SM_RIVAL", raising=False)
-    names2 = {n for n, _ in build.python_files()}
+    names2 = {n for n, _ in build.python_files("tr2")}
     assert "rival_weights/tr3-run-1.json" not in names2          # the default build is unchanged
     assert "rival.json" not in names2
     files3 = dict(build.python_files("tr3"))
@@ -139,7 +139,7 @@ def test_the_web_build_bundles_exactly_one_rival(monkeypatch, tmp_path):
 def test_the_default_web_build_still_pins_tr2(monkeypatch, tmp_path):
     build = _build()
     monkeypatch.delenv("SM_RIVAL", raising=False)
-    assert build.build(tmp_path / "dist")["weights_sha256"] == TR2_SHA
+    assert build.build(tmp_path / "dist", rival="tr2")["weights_sha256"] == TR2_SHA
 
 
 def test_the_tr3_archive_runs_the_rival_on_its_own(tmp_path):

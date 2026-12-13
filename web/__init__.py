@@ -5,4 +5,4 @@ try:                                    # only a `--rival tr3` build ships this 
 except ImportError:
     pass
 else:
-    sm_playtest.install()               # a no-op unless the build's rival.json (or SM_RIVAL) says tr3
+    sm_playtest.install()               # a no-op if the build (rival.json or SM_RIVAL) says tr2

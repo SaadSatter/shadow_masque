@@ -607,7 +607,7 @@ def start_watch(kind: str, situation: str, seed: int, provider: str, model: str 
 
 # --- window ------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
-    import sm_playtest                      # P02 (#300): SM_RIVAL=tr3 picks the TR-3 rival; default TR-2
+    import sm_playtest                      # TR3-DEFAULT (#306): TR-3 unless SM_RIVAL=tr2
     sm_playtest.install()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("situation", nargs="?", default=None,

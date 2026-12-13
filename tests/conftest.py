@@ -167,3 +167,21 @@ def pytest_collection_modifyitems(config, items):
         marker = _pre_pt7_marker(item.nodeid)
         if marker:
             item.add_marker(marker)
+
+
+@pytest.fixture
+def rival_pins(monkeypatch):
+    """TR3-DEFAULT (#306): `sm_playtest.install()` (run by `play.main`, `server.__main__.main` and `import web`)
+    rebinds three names for the process; this restores them after the test."""
+    from agents import modes
+    from agents.rl import policy
+    for obj, name in ((policy, "RIVAL_WEIGHTS"), (policy, "RIVAL_SHA256"), (modes, "_rl_rival")):
+        monkeypatch.setattr(obj, name, getattr(obj, name))
+
+
+@pytest.fixture
+def tr2_rival(rival_pins, monkeypatch):
+    """Select TR-2 for one test (`SM_RIVAL=tr2`)."""
+    import sm_playtest
+    monkeypatch.setenv("SM_RIVAL", "tr2")
+    sm_playtest.install()

@@ -294,7 +294,7 @@ def test_cache_does_not_serve_one_path_for_another(weights_copy, tmp_path):
         modes.make_controller("ai", weights=tmp_path / "missing.json")
 
 
-def test_same_content_other_path_is_checked_again(weights_copy, tmp_path, monkeypatch):
+def test_same_content_other_path_is_checked_again(tr2_rival, weights_copy, tmp_path, monkeypatch):
     calls = []
     real = policy.load_net
     monkeypatch.setattr(policy, "load_net", lambda p, s: (calls.append(str(p)), real(p, s))[1])

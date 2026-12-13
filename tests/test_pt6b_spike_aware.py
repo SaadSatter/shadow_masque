@@ -142,7 +142,7 @@ def test_tr2_planner_outputs_are_identical_to_the_historical_planner():
     assert planner_digest() == HISTORICAL_PLANNER_DIGEST
 
 
-def test_tr2_still_runs_the_stock_executor_and_view():
+def test_tr2_still_runs_the_stock_executor_and_view(tr2_rival):
     ctrl = modes.make_controller("ai")
     assert type(ctrl.executor) is MacroExecutor
     ex = ctrl.executor

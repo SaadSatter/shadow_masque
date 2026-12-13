@@ -113,7 +113,7 @@ def test_the_hosted_page_logs_fallbacks_to_the_console_never_the_other_seat():
 
 
 # --- EVAL-T22-3 ---------------------------------------------------------------------------
-def test_the_network_is_loaded_and_hash_checked_once_per_process(monkeypatch):
+def test_the_network_is_loaded_and_hash_checked_once_per_process(tr2_rival, monkeypatch):
     calls = []
     real = policy.load_net
 

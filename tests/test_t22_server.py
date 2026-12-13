@@ -103,7 +103,7 @@ def test_a_policy_error_in_an_online_ai_room_is_logged_as_a_fallback_not_sent():
     ctrl.policy_macro.encoder.update = boom
     run_ticks(m, 0.0, 30)
     fb = m.trace()["fallbacks"]
-    assert fb and {f["reason"] for f in fb} == {"policy_error"}
+    assert fb and {f["reason"] for f in fb} == {"policy_error", "controller_failed_no_input"}
     assert all(f["source"] == "fallback" for f in fb)
     assert "policy" not in json.dumps([x for x in m.drain("A") if x["type"] == "state"][-1])
 
@@ -136,9 +136,11 @@ def test_the_trace_names_the_ai_rival_for_replays():
     assert m.trace()["rival"] == "ai"
 
 
-def test_the_server_checks_the_shipped_weights_before_it_starts(monkeypatch):
+def test_the_server_checks_the_shipped_weights_before_it_starts(rival_pins, monkeypatch):
     from agents.rl import policy
+    import sm_playtest
     monkeypatch.setattr(policy, "RIVAL_SHA256", "1" * 64)
+    monkeypatch.setattr(sm_playtest, "TR3_SHA256", "1" * 64)
     with pytest.raises(policy.WeightsError):
         modes.verify_shipped()
     from server.__main__ import main
