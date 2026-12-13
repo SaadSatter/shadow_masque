@@ -142,3 +142,22 @@ What changed: report only.
 How to check it: rerun the commands in "Tests run"; the smoke needs internet for the CDN.
 What I am unsure about: whether Saad wants F1 fixed in the draft before he posts (a Tech Lead wording change, no gate needed beyond a re-read). If F1 and F2 are fixed, rerun only the allowlist check on the new head.
 Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
+
+# Round 2 (amendment 1, 2026-12-13)
+
+Reviewed: dev PR #85 `docs/G4-PUB` d776de861a285ee54b517b38d79108e4bfc63623 (against amendment brief on `main` 597d2f7); official PR #8 `docs/g4-final` 657250ce3d2be761ce560d1649a380ca71006dc7. Verdict for round 2: **ACCEPT WITH NOTES** (no open defect; CI still pending).
+
+| Item | Met? | Evidence |
+| --- | --- | --- |
+| F1: 6.6 verbatim | Yes | The section "Hold conditions (packet section 6.6, quoted verbatim)" holds the packet text from `### 6.6` through the "(Removed from r1 ...)" line; after stripping the `> ` quote prefix, `diff` against `git show gold:...PACKET.md \| sed -n '/^### 6.6/,/^---/p'` is empty. The intro and holds 1 and 2 are now in full. "As written" and "byte-unchanged" are gone; the text now says "verbatim from the packet at `gold` and is not edited here", which my diff supports. |
+| F2: category 1 title | Yes | Post item 1 is `**Recording.**`; the 3-to-5-minute note and the one `<LINK: ...>` placeholder are on the next line. |
+| REQUIREMENTS_CHECKLIST:43,44 | Yes | Both G4 rows now read "superseded 2026-12-13: see the status banner above ..." with the current status (build met; recording is Saad's and not made; harness partial; Playtest Log updated with P02). |
+| EVIDENCE_INDEX:8 | Yes | Line now says "Updated 2026-11-16 ... (G1 snapshot; superseded for G4 by the dated status paragraph below, 2026-12-13)". |
+| CI-policy line accurate | Yes | Present in `README.md:97` and `TRACKER.md:24`. Checked live: dev `main` `protected` false, 0 rulesets, `branches/main/protection` 404; official ruleset `protect-main` (id 27810164, enforcement active) has rules `["deletion","non_fast_forward"]` only. The line says it is documented manual policy, not technical enforcement. (I checked with read-only `gh api`; the official repo's required-status-check absence follows from the rule list.) |
+| Allowlist, own script | Yes, 0 violations | dev head vs merge base with main: 23 files, 0; dev head vs `gold`: 39 files, 0; official head vs f5c2cc0: 42 files, 0. Changes since my round 1 (771e13f to d776de8, dev): `README.md`, `EVIDENCE_INDEX.md`, discussion post, Gold request, `REQUIREMENTS_CHECKLIST.md`, `TRACKER.md`, `evidence-artifacts.tsv`, the Tech Lead report and three briefs (G4-MATRIX-2, G4-PUB-qa, G4-PUB), all allowlisted. Official since a6431ad: root `README.md` plus the same set under `game/` plus `game/README.md`; nothing else. |
+| Dev tree = official `game/` | Yes | `git archive` of the dev head against `git archive` of official head `game/`: `diff -rq` empty (so the Tech Lead's copy of its report into `game/docs/final/orchestration/reports/` is identical and is allowlisted: `game/docs/final/**/*.md`). Note this makes the earlier statement "the G4-PUB report is not copied into official `game/`" obsolete; harmless. |
+| Build hashes | Yes | Builds of the dev head and of official `game/`: `diff -rq` against my `gold` build empty; manifest `8b66ca0867be8b6300bd0637654b4a0c9948e235526680ae127a202405265fe7`, `game.zip` `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67`. |
+| validate / render | Yes | Throwaway clone, push disabled, at 657250c: `agents=3 origin_notes=1`, exit 0; `render` exit 0; `git status --porcelain` empty afterwards. |
+| CI | Not finished | PR #85: `smoke` pass (40 s); pytest 3.11 and 3.12 pending (run 49162404166). PR #8: "Agent team and your tests" pending (run 49162421580). Not a pass; re-read before merging. |
+
+New findings: none. Open notes unchanged from round 1: N1 (CI pending), N4 (official `main` links show older text until PR #8 merges). The frozen tags and release assets were not re-queried in round 2 (nothing in the amendment touches them).
