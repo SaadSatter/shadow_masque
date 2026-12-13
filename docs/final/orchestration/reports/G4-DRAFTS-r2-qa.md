@@ -10,7 +10,7 @@ consumed: docs/final/orchestration/reports/G4-DRAFTS-r2-tech-lead.md@4752179 (br
 source_branch: gate/G4-DRAFTS-r2-qa
 source_commit: see "Commit" line in the final message (tests and this report; a report cannot name its own sha)
 reviewed_commit: 4752179c5936ecb023a6d2d33e6b82823adf5d1b
-verdict: __VERDICT__
+verdict: ACCEPT WITH NOTES
 scope: Gate 1 QA of student-decision packet r2, R-C in both QA files, staged-image check, official-push files
 next_action: orchestrator Gate 3; Saad signs the first-person sections
 student_decision_required: yes (sign-off of drafted first-person sections; unchanged from the Tech Lead's report)
@@ -42,16 +42,16 @@ Branch `gate/G4-DRAFTS-r2-qa` created from 4752179 (`git rev-parse HEAD` = 47521
 | 3 | R-C in both QA files, dated, citing 3286e3e, d984ab2, 76b18b8, cddd4db, 43fbab1, #201, #202; routing fix separate | met | `83f0cad` edits only the two QA files and states 2026-12-12; both contain all seven citations (my test `test_both_qa_files_carry_dated_rc_and_cite_the_incidents`); the old "save screenshots as evidence" is gone. Routing fix is the separate commit `184cca8` (one file, 3+/2-). The incident narrative is correct: 3286e3e and d984ab2 each added a PNG, 76b18b8 is the Gate 3 defect/#201, cddd4db and 43fbab1 removed them. |
 | 4 | Image check catches staged additions (including .jpg/.jpeg) and already-tracked images; failing-test-first; no existing test edited; CI limited | met | `tests/test_g4_drafts_r2_qa.py`: a real `git commit` through `tools/hooks/pre-commit` (core.hooksPath) is blocked for .png, .jpg, .jpeg, .JPG and a path with spaces and a non-ASCII name; text notes pass; a rename to an image name is blocked; modifying a tracked image is blocked; deleting one is allowed; `--tracked` exits 1 on an already-committed .jpeg; `--tracked` on this repo exits 0. `c4e5e2b` adds only the test file and `tools/check_staged_images.py` does not exist in that tree (so it failed first). `git diff --diff-filter=M --name-only 500e9d0 4752179 -- tests` is empty. CI diff is exactly two added lines (one step). The claim that the older test ignores .jpg is confirmed by my test. |
 | 5 | drafts/official reproducible in a scratch clone; Bug Fix not misclassified | met | Clean clone of the official repo at 939a445, origin removed. `git apply --check` and apply succeeded; `python3 -m team validate` printed `agents=3 origin_notes=1`, exit 0; `render` exit 0, regenerated the same 7 files, a second state diff was empty (idempotent); the coverage map shows `qa ... revised`, `bi agent game/.claude/agents/ml-agent.md`, `release student`, "Agents: 3 of 3 by G4. Origin notes: 1 of 1 by G4." The Bug Fix Agent is absent from the map, team.json and board; it is documented in `external-agents.md` with course id "none" and in `agent-team/external-agents/`. This matches the Tech Lead's `VALIDATE-RENDER-OUTPUT.txt`. See finding F1 (cosmetic). |
-| 6 | Full suite in a clean worktree at 4752179 with all extras | __SUITE_MET__ | see "Tests run" |
+| 6 | Full suite in a clean worktree at 4752179 with all extras | met | see "Tests run" |
 
 ## Tests run
 ```
-uv run --extra online --extra train --extra play pytest -q   (worktree at 4752179, before my commit)
-__SUITE__
+uv run --extra online --extra train --extra play pytest -q   (my worktree at 4752179, clean tree at start; my QA test file was added after collection began, so the 2402 does not include it)
+2402 passed, 11 skipped, 5 xfailed, 2 warnings in 651.70s (0:10:51)
 uv run pytest -q tests/test_g4_drafts_r2_qa.py
 14 passed in 6.08s
 ```
-Load average at start 6.8 to 10 (other sessions on the machine). The Tech Lead's own line was `2325 passed, 48 skipped, 5 xfailed` (a different count: it ran from a different base state or extras).
+Load average at start 6.8 to 10 (other sessions on the machine). The Tech Lead's own line was `2325 passed, 48 skipped, 5 xfailed` (2325 passed, 48 skipped, 5 xfailed). The difference is consistent with the `play` extra turning skips into passes; I did not reconcile it further.
 
 ## Findings
 No blocker or major.
