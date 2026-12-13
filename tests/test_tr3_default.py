@@ -80,7 +80,7 @@ def test_a_bad_selector_fails_clearly(clean, monkeypatch):
 def test_the_server_entry_point_loads_tr3_by_default(clean, monkeypatch):
     import server.__main__ as sm
     monkeypatch.setattr(sm, "serve_forever", lambda args: _noop())
-    sm.main(["--rival", "ai", "--port", "0"])
+    sm.main(["--rival", "ai", "--port", "0", "--lan"])
     assert policy.RIVAL_SHA256 == TR3_SHA and modes.verify_shipped() == TR3_SHA
 
 
