@@ -32,3 +32,13 @@ Decision #337. Saad reviews both drafts. Nothing is posted, and no agent posts a
 - Work on branch `docs/G4-FINAL-DRAFTS` from dev origin/main, in your own worktree. Do not touch the main checkout's working tree.
 - Commit and push `docs/final/orchestration/reports/G4-FINAL-DRAFTS-tech-lead.md`, with every link and the `gh api` check you ran for each.
 - Do not merge, open a PR, or post anything.
+
+## Amendment 1 (decision #338, last change)
+On `docs/G4-FINAL-DRAFTS`:
+1. **`G4_DISCUSSION_POST.md`:** remove the verification-session placeholder everywhere. That means item 8, the "Link state" paragraph, and checklist row 1, which becomes the recording placeholder only.
+   - In item 8, keep the protocol link. Then state plainly that no external verification session was run, that P03 was not held, and that the fixes listed were verified only by internal QA reports. Keep the PT-DK, PT-6 and RC4-THROW links.
+   - Keep the explicit disclosures of unmet requirements: no held-out evaluation, no repeated live runs, the TR-3 REJECT, and no external fix verification.
+   - The recording link stays the only placeholder.
+2. **`G4_GOLD_REQUEST_DRAFT.md`:** under "Verification record", add the dev CI run on the Gold commit itself: https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543, push event on `eb997e6`, Python 3.11 and 3.12, each 4745 passed, 72 skipped, 49 xfailed.
+   - Update open point 1 to say this run exists. The decision stays Saad's.
+3. Change nothing else. Push, add an addendum to your report, and do not post anything.
