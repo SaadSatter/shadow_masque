@@ -1,6 +1,6 @@
 # Shadow Masque: scope lock for G2/G3
 
-**Approved by Saad on 2026-11-27 (decision #127).** Written 2026-11-26 by the tech-lead worker (task T10b) from Saad's recorded decisions. Every line cites the decision it comes from. Nothing here is a new decision. Saad approves, edits or rejects it; until he does, it is a proposal. Decision files: [`DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md), [`DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (to #102), `DECISIONS-2026-11-26.md` (#103 and later, on `main`).
+**Approved by Saad on 2026-11-27 (decision #127).** Written 2026-11-26 by the tech-lead worker (task T10b) from Saad's recorded decisions. Every line cites the decision it comes from. Nothing here is a new decision. Saad approves, edits or rejects it; until he does, it is a proposal. **Status 2026-12-13: he approved it on 2026-11-27 (decision #127) and amended it in #137, so it is no longer a proposal; the sentence above is the original wording, kept unchanged.** Decision files: [`DECISIONS-2026-11-23.md`](orchestration/DECISIONS-2026-11-23.md), [`DECISIONS-2026-11-24.md`](orchestration/DECISIONS-2026-11-24.md) (to #102), `DECISIONS-2026-11-26.md` (#103 and later, on `main`).
 
 `Approved by Saad: 2026-11-27 (decision #127, recorded in DECISIONS-2026-11-26.md)`
 

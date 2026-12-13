@@ -25,7 +25,7 @@ The session tests one named build. Record **all** of these; if any differs from 
 | # | Check | How | Record |
 | --- | --- | --- | --- |
 | 1 | Commit | `git rev-parse HEAD` in the checkout that serves the build; `git status --porcelain` prints nothing | full sha: `<SHA>` |
-| 2 | Release candidate or tag the facilitator was told to use | from the release note | `<LINK: release note, unverified>` |
+| 2 | Release candidate or tag the facilitator was told to use | from the release note | https://github.com/SaadSatter/shadow_masque/releases/tag/gold |
 | 3 | Rival weights | run `uv run --frozen python -c "import sm_playtest; print(sm_playtest.install()); from agents import modes; print(modes.verify_shipped())"` and compare with the TR-3 SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (TR-2 is `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab`). The call to `sm_playtest.install()` is what reads `SM_RIVAL`; `modes.verify_shipped()` alone ignores it and prints the TR-2 hash. The first printed line must be `tr3`. With no `SM_RIVAL` the default is TR-3 (`sm_playtest.py:31`); `SM_RIVAL=tr2` prints `tr2` and the TR-2 hash. Fallback evidence in any session or release record cites `trace["failed_decisions"]`, the authoritative count of failed decisions; `trace["fallbacks"]` is the raw diagnostic event list (about 2 entries per failed TR-3 decision) and is never counted as failures (decision #321) | printed value, equal or not |
 | 4 | Hosted page build | `manifest.json` of the page: `build` and `weights_sha256` (`tools/web/build.py` writes both). Compare with the local build | `build` `<HASH>`, weights `<HASH>` |
 | 5 | Full procedure | the "Build-identity check" block in `docs/final/RELEASE_ALIGNMENT.md` ends with `ALIGNED` | yes / no |
@@ -41,7 +41,7 @@ uv run --frozen --extra play python play.py --mode ai --playtest
 uv run --frozen --extra online python -m server --rival ai --playtest --neutral
 ```
 
-Hosted page (`<LINK: hosted build URL, unverified>`) is the other option; record the URL and the `manifest.json` build.
+Hosted page (https://saadsatter.github.io/shadow_masque/) is the other option; record the URL and the `manifest.json` build.
 Do **not** assume a round file is written; use consent option (a) unless the facilitator has seen a file saved
 (`CONSENT.md`, "Logging rule").
 

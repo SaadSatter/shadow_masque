@@ -14,7 +14,7 @@ code license; see the provenance document for the stated terms and attribution.
 The rest of this file is the midterm's audit quickstart. The final project, a
 two-rival versus game built on this engine, is documented in
 [`docs/final/`](docs/final/README.md): [GDD](docs/final/GDD.md),
-[Configuration](docs/final/CONFIGURATION.md), [scope lock (draft)](docs/final/SCOPE_LOCK.md),
+[Configuration](docs/final/CONFIGURATION.md), [scope lock (approved 2026-11-27, #127)](docs/final/SCOPE_LOCK.md),
 [tracker](docs/final/TRACKER.md), [playtest log](docs/final/playtest/LOG.md),
 the [release alignment plan](docs/final/RELEASE_ALIGNMENT.md),
 and the agent team in [`docs/final/orchestration/`](docs/final/orchestration/README.md).
@@ -23,8 +23,8 @@ and the agent team in [`docs/final/orchestration/`](docs/final/orchestration/REA
 (weights `rival_weights/tr3-run-1.json`, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`)
 (the default since decision #306: `sm_playtest.py:31` `DEFAULT = "tr3"`; `SM_RIVAL=tr2` selects TR-2).
 **TR-3 failed two of its nine frozen evaluation criteria** (C1: 146 wins against 148; C5: 186 time-up draws against a cap of 71)
-and is shipped by Saad's documented exception (decision #300), not as a pass. TR-2 stays selectable as the immutable policy
-fallback, and the scripted baseline is a selectable mode. No held-out (H7) result and no live-model trial exist. The rival makes
+and is shipped by Saad's documented exception (decision #300), not as a pass. TR-2 stays selectable as the immutable alternative policy
+(the deterministic failed-decision fallback is the labelled `WAIT`, not TR-2), and the scripted baseline is a selectable mode. No held-out (H7) result and no live-model trial exist. The rival makes
 no paid call.
 
 Play the released browser build: <https://saadsatter.github.io/shadow_masque/>
@@ -86,7 +86,17 @@ Persia* is Ubisoft's franchise; the reference source's README grants no rights i
 
 ## G4 deliverables (links)
 
-Every artifact the G4 gate asks for, with one link each. Every file named here is on `release/G4-RC` (the TR-3 evaluation report and results came in unchanged from `gate/TR3-EVAL` f511ea5). Nothing here says Gold is approved; the build is the Gold *candidate* until Saad approves it.
+Every artifact the G4 gate asks for, with one link each. Nothing here says Gold is approved; the build is the Gold *candidate* until the instructor decides. The TR-3 evaluation report and results came in unchanged from `gate/TR3-EVAL` f511ea5.
+
+**How the repositories, tags and the deployed build relate (proposed wording, decision #341).**
+
+- **Development `gold`** (tag on `eb997e601fb676e5cc77caccb87e4e5129586c1c`, in this repository) is the frozen Gold candidate: the exact build whose `game.zip`, `SHA256SUMS` and source archive are on the development release. The tag never moves.
+- **Official `gold`** (tag on `f5c2cc064372c4e64ae502b97bb06498396e8bf8`, in the course repository) is the same build copied into the official repository's `game/` folder. It never moves.
+- **Official `main`** is what the course grades (the assignment grades the last push to official `main` before the deadline). It holds the same runtime code, assets, weights, evaluation results and release archives as `gold`, plus later **documentation-only** corrections to the GDD, Configuration Document, Playtest Log, tracker, Risk Register, README and agent files. It is therefore not byte-identical to `gold`; it differs only in the documentation files listed in [`docs/final/G4_DOC_ALLOWLIST.md`](docs/final/G4_DOC_ALLOWLIST.md) and [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md).
+- **The deployed build** at https://saadsatter.github.io/shadow_masque/ is the web build of the Gold commit (build `140aa513`, same `game.zip` and weights as the release). The Pages workflow rebuilds from `main` on each push, but documentation-only commits leave the build manifest and `game.zip` unchanged (checked in `docs/final/RELEASE_ALIGNMENT.md`), so the build hash stays `140aa513`.
+- **CI before merge.** Development `main` has no branch protection or rulesets; official `main` has one ruleset with only `deletion` and `non_fast_forward`. Passing CI before a merge is a documented manual policy, not technically enforced in either repository.
+
+Links to documentation in this table name files on `main`, which carry the corrections; links to the build, `game.zip` and the release name the frozen `gold` tag.
 
 | Deliverable | Where |
 | --- | --- |
@@ -94,19 +104,19 @@ Every artifact the G4 gate asks for, with one link each. Every file named here i
 | Release plan, build-identity check, rollback | [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md) |
 | Deterministic fallback (taxonomy and the one command) | the table above in this README; also [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md), [`docs/final/GAME_MODES.md`](docs/final/GAME_MODES.md) |
 | Launch, online play and replay | the quick-start block above; [`docs/final/ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md); [`docs/final/WEB_BUILD.md`](docs/final/WEB_BUILD.md) |
-| AI rival (TR-3; alternative policy TR-2) and its evaluation | [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md); TR-3 evaluation report [`TR3-EVAL.md`](docs/final/orchestration/reports/TR3-EVAL.md) (verdict REJECT) and results [`evaluation/results/TR3-EVAL/`](evaluation/results/TR3-EVAL/); the exception, [`DECISION-292`](docs/final/orchestration/DECISION-292-TR3-2026-12-09.md) and [`DECISION-293`](docs/final/orchestration/DECISION-293-TR3-FREEZE-2026-12-10.md) (both are on `release/G4-RC`) |
-| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/web-smoke.yml`](.github/workflows/web-smoke.yml); the run on the Gold commit `<LINK: CI run, unverified>` |
+| AI rival (TR-3; alternative policy TR-2) and its evaluation | [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md); TR-3 evaluation report [`TR3-EVAL.md`](docs/final/orchestration/reports/TR3-EVAL.md) (verdict REJECT) and results [`evaluation/results/TR3-EVAL/`](evaluation/results/TR3-EVAL/); the exception, [`DECISION-292`](docs/final/orchestration/DECISION-292-TR3-2026-12-09.md) and [`DECISION-293`](docs/final/orchestration/DECISION-293-TR3-FREEZE-2026-12-10.md) (both are in tag `gold`) |
+| CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/web-smoke.yml`](.github/workflows/web-smoke.yml); the run on the Gold commit: https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543 (push on eb997e6, Python 3.11 and 3.12, each 4745 passed, 72 skipped, 49 xfailed) |
 | Playtest log, protocol, consent, questionnaire | [`docs/final/playtest/LOG.md`](docs/final/playtest/LOG.md), [`PROTOCOL.md`](docs/final/playtest/PROTOCOL.md), [`CONSENT.md`](docs/final/playtest/CONSENT.md), [`QUESTIONNAIRE.md`](docs/final/playtest/QUESTIONNAIRE.md) |
-| G4 verification protocol (template, not yet run) | [`docs/final/playtest/VERIFICATION_PROTOCOL_G4.md`](docs/final/playtest/VERIFICATION_PROTOCOL_G4.md) |
-| P02 release playtest record (Saad's own) | `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (on `release/G4-RC`) |
+| G4 verification protocol (a template that was not run; no external verification session was held) | [`docs/final/playtest/VERIFICATION_PROTOCOL_G4.md`](docs/final/playtest/VERIFICATION_PROTOCOL_G4.md) |
+| P02 release playtest record (Saad's own), the P02 section of the log, and the launch record | [`docs/final/orchestration/PLAYTEST-P02-2026-12-11.md`](docs/final/orchestration/PLAYTEST-P02-2026-12-11.md); [`docs/final/playtest/LOG.md`](docs/final/playtest/LOG.md) section 11; [`docs/final/playtest/P02-LAUNCH-RECORD.md`](docs/final/playtest/P02-LAUNCH-RECORD.md) |
 | Tracker, project plan, risk register | [`docs/final/TRACKER.md`](docs/final/TRACKER.md), [`docs/final/PROJECT_PLAN.md`](docs/final/PROJECT_PLAN.md) |
-| Production agents, coverage map, origin notes, handoff chain, R-C draft | [`AGENT-TEAM.md`](AGENT-TEAM.md); drafts in `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md`; the T43 chain in [`docs/final/orchestration/reports/`](docs/final/orchestration/reports/) (`T43-*.md`) |
+| Production agents, coverage map, origin notes, handoff chain, R-C revision | [`AGENT-TEAM.md`](AGENT-TEAM.md); the signed review packet (#324, #325) `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md`; R-C applied 2026-12-12 in commits [83f0cad](https://github.com/SaadSatter/shadow_masque/commit/83f0cad) and [8a38361](https://github.com/SaadSatter/shadow_masque/commit/8a38361); the T43 chain in [`docs/final/orchestration/reports/`](docs/final/orchestration/reports/) (`T43-*.md`) |
 | Recording script and shot list | [`docs/final/G4_RECORDING_SCRIPT.md`](docs/final/G4_RECORDING_SCRIPT.md) |
 | Discussion post draft (the eight links) | [`docs/final/G4_DISCUSSION_POST.md`](docs/final/G4_DISCUSSION_POST.md) |
 | Accepted defects and limits | the "Known limitations" parts of the dated G4 block in [`docs/final/GDD.md`](docs/final/GDD.md) |
 | Rule source map | [`docs/RULE_SOURCE_MAP.md`](docs/RULE_SOURCE_MAP.md) |
 | Art and rights | [`docs/ASSET_PROVENANCE.md`](docs/ASSET_PROVENANCE.md), [`docs/final/ART_PROVENANCE.md`](docs/final/ART_PROVENANCE.md) |
-| Gold tag, `game.zip`, `SHA256SUMS`, release note | `<LINK: GitHub release, unverified>`; created only after Saad's approval (`RELEASE_ALIGNMENT.md` steps 8 and 9) |
+| Gold tag, `game.zip`, `SHA256SUMS`, release note | https://github.com/SaadSatter/shadow_masque/releases/tag/gold (official tag `gold`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold; the official repository has the tag, no release object); outcome in `RELEASE_ALIGNMENT.md` "Outcome 2026-12-13" |
 | Official repository and the Gate decisions issue | https://github.com/columbia-university-ai-games/final-saadsatter and its issue #1 |
 
 ## Week 7 Pair Audit — 8-Minute Quickstart

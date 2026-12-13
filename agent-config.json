@@ -1,7 +1,7 @@
 {
   "schema_version": "course-1",
   "updated": "2026-12-12",
-  "status_note": "Manifest for Shadow Masque's in-game AI rival and its production agent team, refreshed 2026-12-12 (task G4-DOCS) for the G4 release candidate release/G4-RC (built on experiment/scroll 967f9d9). The AI trained rival is TR-3 (rival_weights/tr3-run-1.json, SHA-256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab; the default since decision #306: sm_playtest.py:31 DEFAULT = tr3; SM_RIVAL=tr2 selects TR-2). TR-3 failed frozen criteria C1 and C5 (7 of the 9 numbered criteria C1 to C9 met) and ships by Saad's documented exception (#300); it is never described as passed. TR-2 (agents/rl/weights/ppo-scroll-run-3.json, SHA-256 254690a8...6ebab) is the immutable, selectable alternative policy (TR-2); the legacy ppo-run-1 weights (SHA-256 80e4a110...ba4c) are history and encoder-invalid on the scrolling line. No H7 result, no live-model trial.",
+  "status_note": "Manifest for Shadow Masque's in-game AI rival and its production agent team, refreshed 2026-12-12 (task G4-DOCS) for the G4 release candidate release/G4-RC (built on experiment/scroll 967f9d9); it shipped as tag gold (eb997e6) and this file's description strings were corrected after Gold on 2026-12-13 (G4-FINAL-FIX, #339). The AI trained rival is TR-3 (rival_weights/tr3-run-1.json, SHA-256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab; the default since decision #306: sm_playtest.py:31 DEFAULT = tr3; SM_RIVAL=tr2 selects TR-2). TR-3 failed frozen criteria C1 and C5 (7 of the 9 numbered criteria C1 to C9 met) and ships by Saad's documented exception (#300); it is never described as passed. TR-2 (agents/rl/weights/ppo-scroll-run-3.json, SHA-256 254690a8...6ebab) is the immutable, selectable alternative policy (TR-2); the legacy ppo-run-1 weights (SHA-256 80e4a110...ba4c) are history and encoder-invalid on the scrolling line. No H7 result, no live-model trial.",
   "purpose": "Drive one rival seat in a two-rival stealth duel: choose bounded macro-actions from that seat's own partial observation, compared against a scripted pathfinding baseline on the same interface.",
   "tools_available": [
     "macro-actions only: BLEND, DISGUISE, WAIT, FOLLOW, STRIKE, FLEE, CLIMB, SEARCH, RIG_TRAP (decision #23; RIG_TRAP is always masked for the AI, #43, #191) plus THROW and KICK for TR-3 only (decision #291, CQ-1; TR-2 keeps its 9 slots)",
@@ -21,7 +21,7 @@
     "agents/rl/encoder.py: Encoder, 251 features (TR-2); agents/rl/tr3.py: EncoderTR3, 263 features (TR-3)"
   ],
   "model_choice": {
-    "default_mode": "AI Model (trained) = TR-3 (default, decision #306; SM_RIVAL=tr2 selects TR-2); the scripted baseline (agents/versus_baseline.py) is a selectable mode and the manual rollback rival (#217), never substituted automatically",
+    "default_mode": "AI Model (trained) = TR-3 (default, decision #306; SM_RIVAL=tr2 selects TR-2); the scripted baseline (agents/versus_baseline.py) is a selectable mode and a manual rollback option (#217), never substituted automatically; the failed-decision fallback is the labelled WAIT",
     "in_game_model": "Small PPO policy we train ourselves (decision #3, 2026-11-23): actor-critic MLP 2x64 tanh, masked softmax; pure-Python stdlib inference, argmax over allowed macros",
     "weights": "plain JSON 'sm-ppo-mlp-1', loaded only with its recorded SHA-256 (agents/rl/policy.py:load_net; agents/rl/tr3.py:load_net_tr3). TR-3: rival_weights/tr3-run-1.json, SHA-256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab, MLP 263-64-64-11, greedy. TR-2 (alternative policy): SHA-256 254690a8...6ebab (RIVAL_*), MLP 251-64-64-9, RIG_TRAP masked. Legacy run-1: SHA-256 80e4a110...ba4c (SHIPPED_*)",
     "training": "tools/rl/train.py and tools/rl/train_tr3.py, numpy, fixed seeds; any full run needs Saad's approval. TR-3: one run, seed 0, 5,100 s cap, 2 workers, 1,722 updates, 2,486,210 steps, 0 policy errors (decision #296)",
@@ -35,9 +35,10 @@
     "over-fitting to the two tuning starts",
     "held-out contamination",
     "inference error or timeout (labelled WAIT fallback)",
+    "TR-3 avoidance and time-up draws (criterion C5 failed; Saad's P02 triage: accept with monitoring)",
     "stale macro after the state changed (re-validated each decision)",
     "weights file tampered or mismatched (SHA-256 refusal)",
-    "no way down a floor in the macro vocabulary (GATE-T05-eval; T05-fix1 WIP)"
+    "no way down a floor in the macro vocabulary (GATE-T05-eval; closed in T05-fix1)"
   ],
   "evaluation_cases": "Deterministic tests: tests/test_rl_encoder.py, tests/test_rl_policy.py, tests/test_rl_train.py, tests/test_versus_runner.py, tests/test_TR3_WIRE.py, tests/test_p02_tr3_build.py, leak tests (tests/test_leakage.py, tests/test_t28_leaks.py). Scenario suite D1, B2, I3, F5 (tuning) and H6 (held-out, frozen), decision #9; TR-3 frozen protocol evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json (SHA-256 c4a0034ea0b767cf91fc80b95a6ad6f35ed301d42d8b10ee9f9dc3508eb73a76): 8,448 games, 0 aborted, 0 policy errors, 0 fallbacks, verdict REJECT (C1 146 of 148, C5 186 time-ups against 71; 7 of the 9 numbered criteria C1 to C9), report docs/final/orchestration/reports/TR3-EVAL.md (from gate/TR3-EVAL f511ea5). External playtest P02 (2026-12-11) is Saad's own record (docs/final/orchestration/PLAYTEST-P02-2026-12-11.md).",
   "logging_policy": "Per-run results JSON with commit, controller names and versions, weights hash, seat, outcome, termination, success flag, metrics, invalid/stale/fallback/busy counts, latency and trace paths. Two-seat traces replay to the same final snapshot. Provider, token and cost fields are N/A for the PPO rival. No player data or credentials.",
@@ -48,7 +49,7 @@
   ],
   "test_command": "uv run --frozen --extra online --extra train --extra play pytest -q",
   "ci_workflow_path": ".github/workflows/ci.yml",
-  "native_artifact": ".claude/skills/evaluate-rival/SKILL.md (executable evaluation extension); agents/rl/policy.py:make_rl_rival (callable rival interface, orch/preview)",
+  "native_artifact": ".claude/skills/evaluate-rival/SKILL.md (executable evaluation extension); agents/rl/policy.py:make_rl_rival (callable rival interface, on main)",
   "limits": {
     "duel_frames": 3600,
     "duel_minutes": 5,
@@ -61,13 +62,13 @@
     "live_spend_cap_usd": 1.0,
     "training_seconds_default": 5100
   },
-  "fallback": "Runtime fallback (taxonomy row 3 in docs/final/CONFIGURATION.md): a controller error, illegal answer or late answer is a labelled fallback ('source': 'fallback'): the evaluation runner substitutes WAIT after 5.0 s (pop/versus_runner.py:48-50), the game seat and the online server (0.04 s, server/rival.py:18) submit no input and log it; a run over its fallback limit is reported as aborted, never dropped. A missing or wrong weights file refuses to start (no quiet switch). TR-2 is the immutable, selectable alternative policy (#300; WAIT is the deterministic failed-decision fallback) and the scripted baseline a selectable rollback mode; both are chosen by an operator, never switched on inside a duel. G4 demonstration: the four-test command in docs/final/CONFIGURATION.md.",
+  "fallback": "Runtime fallback (taxonomy row 3 in docs/final/CONFIGURATION.md): a controller error, illegal answer or late answer is a labelled fallback ('source': 'fallback'): the evaluation runner substitutes WAIT after 5.0 s (pop/versus_runner.py:48-50), the game seat and the online server (0.04 s, server/rival.py:18) submit no input and log it; a run over its fallback limit is reported as aborted, never dropped. A missing or wrong weights file refuses to start (no quiet switch). TR-2 is the immutable, selectable alternative policy (#300; WAIT is the deterministic failed-decision fallback) and the scripted baseline a selectable rollback mode; both are chosen by an operator, never switched on inside a duel. G4 demonstration: the seven-test command (`8 passed`) in docs/final/CONFIGURATION.md.",
   "limitations": [
     "TR-3 failed frozen criteria C1 (146 wins against 148) and C5 (186 time-up draws against a cap of 71); shipped by Saad's documented exception (#300), never described as passed. Time-ups and avoidance are a known weakness (Saad's P02 triage: accept with monitoring).",
     "No held-out (H7) result for TR-2 or TR-3; all 64 evaluation starts are training starts; no live-model trial; browser (Pyodide) latency unmeasured; online two-machine duel not exercised.",
     "Humans see an 11 x 3 viewport and the opponent's hearts; the AI sees a 3 x 10 window with figure sight of 4 columns and 1 row (R-V43, R-V47, R-V48).",
     "Policy chooses when to act; the target is fixed to the nearest figure that is not downed. The rival never rigs traps.",
-    "One external player's record (P02) exists; further playtest evidence is pending (external playtest evidence). Dive-kick art is pending (Saad's art session).",
+    "One external player's record (P02) exists; further playtest evidence is pending (external playtest evidence).",
     "In the static web build the full state lives in the browser, so devtools can read hidden state; acceptable for human vs AI, not for online human vs human."
   ],
   "agent_team": [
@@ -81,6 +82,28 @@
       "outputs": "task briefs, REVIEW_LOG rows, STATUS, integration branches",
       "handoff": "brief committed to main -> tech-lead",
       "human_approval": "Saad decides design, merges, pushes, spending and every Student decision."
+    },
+    {
+      "role": "ML Agent (course role: bi, nominal; origin note 2026-12-12)",
+      "native_artifact": ".claude/agents/ml-agent.md",
+      "procedure": "docs/final/orchestration/agents/ml-agent.md",
+      "model": "claude-sonnet-5-5",
+      "purpose": "Implement approved PPO work: observation encoding, rewards, exploration, opponent sampling, training configuration, learning-curve analysis.",
+      "tools_and_permissions": "Read, Grep, Glob, Edit, Write, Bash in its own worktree on ml/<ID>; the brief's write paths only; no Agent tool. Never starts a training run, never reads or runs held-out (H6/H7) sets, never claims performance, never changes the observation or action contract.",
+      "outputs": "commits on ml/<ID>; reports/<ID>-ml-agent.md",
+      "handoff": "its committed report -> qa",
+      "human_approval": "Saad approves every training run and every change to the observation, action, reward values or weights."
+    },
+    {
+      "role": "Bug Fix Agent (kept outside the course tool's count; origin note 2026-12-12)",
+      "native_artifact": ".claude/agents/bug-fix.md",
+      "procedure": "docs/final/orchestration/agents/bug-fix.md",
+      "model": "claude-sonnet-5-5",
+      "purpose": "Corrective maintenance: reproduce a defect named in a committed QA handoff, find the root cause, make the targeted repair with regression coverage.",
+      "tools_and_permissions": "Read, Grep, Glob, Edit, Write, Bash in its own worktree; only with a committed QA defect handoff naming the reviewed commit, reproduction steps, failing tests and expected behaviour; no Agent tool. Never adds features, weakens tests or approves its own repair.",
+      "outputs": "repair commits; reports/<ID>-bug-fix.md",
+      "handoff": "its committed report -> qa",
+      "human_approval": "Cannot approve its own repair; Saad decides on accepted defects."
     },
     {
       "role": "Tech Lead (course role: tech)",
@@ -144,7 +167,7 @@
     }
   ],
   "playing_agent_interface": {
-    "native_artifact": "pop/interface.py (two-seat), pop/seats.py and pop/versus_runner.py (orch/preview)",
+    "native_artifact": "pop/interface.py (two-seat), pop/seats.py and pop/versus_runner.py (on main)",
     "operations": {
       "seat": ["observe(seat)", "legal_actions(seat)", "step(seat, action) via the runner"],
       "runner": ["reset(seed)", "outcome()"]
@@ -152,6 +175,6 @@
     "sees": "copies of its own seat's observation and legal-action list only",
     "never_sees": ["the GameState", "the other seat's observation", "disguise identity", "trap ownership", "other rooms", "the RNG seed", "repository files", "the evaluator"],
     "limits": {"duel_frames": 3600},
-    "evaluation_cases": "tests/test_leakage.py, tests/test_versus.py, tests/test_versus_runner.py (orch/preview)"
+    "evaluation_cases": "tests/test_leakage.py, tests/test_versus.py, tests/test_versus_runner.py (on main)"
   }
 }

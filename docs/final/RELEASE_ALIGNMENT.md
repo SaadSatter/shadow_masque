@@ -11,7 +11,7 @@ Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). Deadline: G4 record
 | Gold tag and release | none in either repository | One annotated tag on the gold commit, with a release note |
 | Pages and browser build | `pages.yml` builds `main` on every push, so the page is whatever `main` holds: the G2/G3 build | The page built from the gold commit |
 | Release archive | none | `game.zip`, a source archive and `SHA256SUMS`, attached to the release |
-| README and local instructions | scroll README names TR-2 as default; the P02 build report says a page built without `--rival tr3` plays TR-2 | Instructions that run the gold commit's rival |
+| README and local instructions | scroll README names TR-2 as default (observed 2026-12-12, before TR3-DEFAULT); the P02 build report says a page built without `--rival tr3` plays TR-2 | Instructions that run the gold commit's rival |
 
 **What "one commit" means here.** A file cannot name the commit that contains it, so identity lives in four values
 that are printed together in the release note and checked against each other:
@@ -28,7 +28,7 @@ that are printed together in the release note and checked against each other:
 
 Owner key: **A** = an agent does it (named); **S** = Saad does it. Steps marked **APPROVAL** need Saad's explicit approval
 under decision #305 ("Not without explicit approval: merge to main, official push, gold tag, production deploy, paid
-evaluation, declaring Gold approved, converting drafts into Student decisions"). Nothing below is done yet.
+evaluation, declaring Gold approved, converting drafts into Student decisions"). Nothing below was done yet on 2026-12-12; see "Outcome 2026-12-13" at the end of this file for what happened to each step.
 
 ## Steps
 
@@ -41,7 +41,7 @@ evaluation, declaring Gold approved, converting drafts into Student decisions").
 | 5 | Open the PR `experiment/scroll` into dev `main` (decision #306 route). Scroll is **not** a descendant of `main` (`git merge-base --is-ancestor f3fe8e1 main` is false) and `main` has orchestration records, session records and the ARCH-2 agent files that scroll lacks, so expect conflicts in docs; resolve with a merge commit, never a squash, and keep both sides' records | A: orchestrator prepares; S merges | **APPROVAL: merge** | dev CI (`ci.yml`, Python 3.11 and 3.12, full suite) is green on the PR head; `D` = the merge commit on `main` |
 | 6 | **Pages deploys by itself on that push** (`.github/workflows/pages.yml`: push to `main`, then `tools/web/build.py`, then `actions/deploy-pages`). So step 5 is also the production deploy. Saad approves both together, or says to hold the merge until the recording has been taken from a local build | S | **APPROVAL: production deploy** (same act as step 5) | the Pages run for `D` is green; record its run id |
 | 7 | Build-identity check (below) on `D`: local build, the Pages `manifest.json` and the release note agree | A: tech-lead or QA | none | the check prints `ALIGNED` |
-| 8 | Release archive prepared locally: `game.zip`, `shadow-masque-<tag>-source.tar.gz` (`git archive`), `SHA256SUMS`, and a release note with `D`, build hash, `game.zip` SHA-256, weights SHA-256, the full-suite result line, the fallback demonstration command and result, the accepted defects (time-ups, humans' wider view, no H7, no live-model trial, unmeasured browser latency, dive-kick art pending) and the TR-3 C1/C5 exception sentence | A: orchestrator | none to prepare | files exist; hashes recomputed twice are equal |
+| 8 | Release archive prepared locally: `game.zip`, `shadow-masque-<tag>-source.tar.gz` (`git archive`), `SHA256SUMS`, and a release note with `D`, build hash, `game.zip` SHA-256, weights SHA-256, the full-suite result line, the fallback demonstration command and result, the accepted defects (time-ups, humans' wider view, no H7, no live-model trial, unmeasured browser latency) and the TR-3 C1/C5 exception sentence | A: orchestrator | none to prepare | files exist; hashes recomputed twice are equal |
 | 9 | Annotated gold tag on `D` (name chosen by Saad) and the GitHub release with those assets | S | **APPROVAL: gold tag, publish** | `git rev-parse <tag>^{commit}` equals `D`; `gh release view <tag>` lists the assets |
 | 10 | Scratch-clone dry run of the official repo: copy `D` into `game/` of a scratch clone, run `python -m team validate` and `render`, run the official fast CI subset locally | A: tech-lead and auditor | none (scratch only) | validate and render report no error (the G4 team-tool checks are warnings until 2026-12-16 and errors from 2026-12-17, #215) |
 | 11 | The one approved official push: PR into `final-saadsatter` `main` with `game/` equal to `D`, keeping the official template (#104); then the same tag on the official repo (the Gold milestone says to preserve the approved tag) | S | **APPROVAL: official push, official tag** | `gh api repos/columbia-university-ai-games/final-saadsatter/commits/main --jq .sha` is the pushed commit; official "Final" workflow (`.github/workflows/final.yml`) green; record the run id |
@@ -127,3 +127,67 @@ The local game loads the same rival: `uv run --frozen python -c "import sm_playt
 `modes.verify_shipped()` after it prints the TR-3 hash. **`modes.verify_shipped()` alone, without `install()`, prints the TR-2 hash**
 (the pin is moved by `install()`); the identity-check block above now calls `install()` first. These values are for the RC; the Gold values
 are those of the commit `D` that Saad merges. Rebuild and compare on `D`.
+
+*Added 2026-12-13 (G4-FINAL-FIX):* the RC values above equal the Gold values, verified on 2026-12-13 against the release assets (`game.zip` SHA-256 `c5e16318...ba67`) and the live manifest (`build` `140aa513`, `weights_sha256` `7723bcee...f0de7ab`), as recorded in the G4-FINAL-AUDIT report (read-only checks). The framing "for the RC" is historical.
+
+## Outcome 2026-12-13 (added by G4-FINAL-FIX, decision #339)
+
+The plan above is kept as written. This table records what happened to each step, from the decisions and the audit's live read-only checks. Both `gold` tags are frozen (#338).
+
+| Step | Outcome | Evidence |
+| --- | --- | --- |
+| 5 and 6: merge the release candidate into dev `main` | Done. PR #83 merged as 58b2561 (head b162b76), CI run 49090498296, 3.11 and 3.12 each 4745 passed, 72 skipped, 49 xfailed; Pages run 49092236830 success. Hosting correction #333 (no custom domain; page at https://saadsatter.github.io/shadow_masque/). PR #84 merged as eb997e6 | #332, #333, #334 |
+| 7: build-identity check | ALIGNED (dev: STATUS.md at 57876c5; official copy: `gate/G4-OFFICIAL-ID-qa` c2c3490, report `G4-OFFICIAL-ID-qa.md`, verdict ACCEPT; neither file is inside tag `gold`). Live manifest `build` `140aa513`, weights `7723bcee...f0de7ab` | #334 (identity result accepted), #338 |
+| 8 and 9: release archive and dev tag | Done. Annotated tag `gold` (object 579cd8f) on eb997e6; release with `game.zip` (SHA-256 `c5e16318...ba67`), `SHA256SUMS`, `shadow-masque-gold-source.tar.gz`; CI push run 49094967543 on eb997e6 (same result line) | #335 |
+| 10: dry run | Done: preliminary official dry run accepted at 9a14172 (#336); final official dry-run results accepted in #337 | #336, #337 |
+| 11: official push | Done. Official PR #7 merged as f5c2cc0 (merge commit); CI runs 49096167836 (PR) and 49096658737 (push), all steps success including the agent-team validate and render steps; official tag `gold` (object 02f224a); no GitHub release object | #337 |
+| 12: official identity check | ALIGNED | `gate/G4-OFFICIAL-ID-qa` c2c3490 |
+| 13: Gold request and post | Not done. Saad's act: the Gold request and the discussion post are drafts, not posted; the recording is not made | #338 |
+
+## Identity of the frozen Gold build, of later documentation-only commits, and of the documentation differences (added by G4-PUB, decisions #340 and #341)
+
+Three separate facts. The original identity check above is **unchanged**; it was not weakened or edited. After this change `game/` and the tree are **not**
+byte-identical to `gold`: the documentation files listed in `G4_DOC_ALLOWLIST.md` differ.
+
+**(a) Exact identity of the frozen Gold build.** Run the "Build-identity check" above, unchanged, from a clean checkout of tag `gold`
+(`eb997e601fb676e5cc77caccb87e4e5129586c1c`) with `EXPECT_COMMIT` set to that sha. Observed 2026-12-13 (G4-PUB, read-only; local build, Pages manifest and
+weights compared):
+
+```
+build 140aa513 game.zip c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67 weights 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+hosted build 140aa513
+local weights 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+ALIGNED
+```
+
+The check runs only at `gold`: its first assertion is `git rev-parse HEAD` equal to the `gold` sha, so on any later commit it stops by design.
+
+**(b) Runtime and artifact equivalence of later documentation-only commits.** For a later commit `<main>` (the head of `main`, or of a documentation branch):
+
+```sh
+git diff --name-only gold <main>        # every path must match docs/final/G4_DOC_ALLOWLIST.md
+# then build both and compare:
+uv run --frozen python tools/web/build.py --out /tmp/out-gold   # in a clean checkout of gold
+uv run --frozen python tools/web/build.py --out /tmp/out-main   # in a clean checkout of <main>
+diff -rq /tmp/out-gold /tmp/out-main    # prints nothing
+shasum -a 256 /tmp/out-gold/manifest.json /tmp/out-main/manifest.json /tmp/out-gold/game.zip /tmp/out-main/game.zip
+```
+
+Observed on the G4-PUB documentation branch (2026-12-13): every path from `git diff --name-only gold <head>` matched the allowlist (36 files at the time of the check;
+the per-file result is in `orchestration/reports/G4-PUB-tech-lead.md`), the two builds produced identical directories (`diff -rq` empty, 77 files), `manifest.json` SHA-256
+`8b66ca0867be8b6300bd0637654b4a0c9948e235526680ae127a202405265fe7` (`build` `140aa513`) and `game.zip` SHA-256
+`c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` in both. This shows that the web build, its weights and the release archive are unchanged. It does not show
+that the repository tree equals `gold`.
+
+**(c) Documentation differences from `gold` to `main`.**
+
+```sh
+git diff --name-status gold <main>
+git diff --stat gold <main>
+```
+
+Summary: the differences are Markdown documentation under `docs/final/` (the GDD, Configuration, Project plan, Tracker, Scope lock, Requirements checklist, Evidence index, WEB_BUILD,
+GAME_MODES, this file, the discussion post, Gold-request draft and recording script, the Playtest Log version 1.1 with the P02 section, the verification protocol, and orchestration
+records, decisions, task briefs and reports), the root `README.md`, descriptive strings and two added agent entries in `agent-config.json`, and one record index
+`docs/final/orchestration/evidence-artifacts.tsv`. Nothing under `pop/`, `agents/`, `render/`, `server/`, `web/`, `tools/`, `tests/`, `evaluation/`, `assets/`, `rival_weights/`,
+`.github/` or the lock files differs. The official repository's `game/` follows the same rule: it differs from `gold` only in the allowlisted documentation files copied from this branch.

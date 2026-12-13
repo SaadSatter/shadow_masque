@@ -5,7 +5,9 @@ to evidence that exists **now**. Session numbers such as `S10` refer to
 `docs/agent-sessions/10-*.md`. Only existing evidence is listed; anything
 planned is marked *planned*.
 
-Updated 2026-11-16, branch `final/g1-shadow-masque`.
+Updated 2026-11-16, branch `final/g1-shadow-masque` (G1 snapshot; superseded for G4 by the dated status paragraph below, 2026-12-13).
+
+**Status 2026-12-13 (G4-FINAL-FIX):** this index is the G1 snapshot and is not rewritten. G4 evidence: the deliverables table in [`../../README.md`](../../README.md) ("G4 deliverables"); release facts in [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) "Outcome 2026-12-13"; playtests in [`playtest/LOG.md`](playtest/LOG.md) v1.1; the engine decision was not separately recorded and the build kept the Python engine, Pygame frontend and Pyodide web build.
 
 | Deliverable | Evidence that exists | Sessions | Missing |
 | --- | --- | --- | --- |
@@ -22,7 +24,7 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 | Arena (OQ-4) | `pop/arena.py`; `tests/test_arena.py`; full reachability `tools/check_arena.py` (run 2026-11-16: every row of all six rooms from both starts) | S12 | Two-seat starts and guard routes (*planned*, CQ-1) |
 | Two-seat engine, swordplay, guards, disguise (VERSUS_SPEC stages 1-4) | `pop/versus.py`, `pop/guards.py`; tests `tests/test_versus.py`, `test_swordplay.py`, `test_guards.py`, `test_disguise.py`; rule map R-V00 to R-V23; flip (R-V22) and step-in-and-settle (R-V23): `tests/test_flip.py`, `tests/test_flip_review.py`; branch `final/versus-engine` | S13 (flip audit, review, fixes); builder sessions not yet recorded | Independent review of stages 1-4 (*planned*, separate session); the flip's audit and review are done (table below), and a re-review of the fixes is *planned* |
 | Checkpoint: model call, isolation, timeout | — | — | *planned* |
-| First playable, playtest log, scope lock | — | — | *planned* |
+| First playable, playtest log, scope lock | *(G1 row; now exist)* [`playtest/LOG.md`](playtest/LOG.md), [`SCOPE_LOCK.md`](SCOPE_LOCK.md), the G2/G3 and G4 builds | — | none for these three |
 
 ## Skill and reviewer invocations for the final project
 

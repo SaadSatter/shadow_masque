@@ -1,4 +1,4 @@
-# Shadow Masque — final project (G1 Concept; G2/G3 updates dated 2026-11-26)
+# Shadow Masque — final project (G1 Concept; G2/G3 updates dated 2026-11-26; G4 Gold 2026-12-13, see the root README)
 
 Working title: *Shadow Masque*. A two-player versus game built on this repository's Prince of Persia–style engine (the midterm).
 
@@ -28,7 +28,7 @@ Working title: *Shadow Masque*. A two-player versus game built on this repositor
 |---|---|
 | [`REQUIREMENTS_CHECKLIST.md`](REQUIREMENTS_CHECKLIST.md) | Gate deliverables, status, decisions in force |
 | [`EVIDENCE_INDEX.md`](EVIDENCE_INDEX.md) | Where each deliverable's evidence lives |
-| [`ENGINE_DECISION.md`](ENGINE_DECISION.md) | Python/Pygame vs Godot (recommendation, pending Saad) |
+| [`ENGINE_DECISION.md`](ENGINE_DECISION.md) | Python/Pygame vs Godot (the 2026-11-16 recommendation; no separate Saad decision is recorded, and the build stayed on the Python engine) |
 | [`ART_PROVENANCE.md`](ART_PROVENANCE.md) | Where the generated art came from and on what terms (OQ-8) |
 
 Agent configuration: [`AGENTS.md`](../../AGENTS.md) (shared invariants, Claude and Codex), [`agent-config.json`](../../agent-config.json) (course manifest for the in-game rival and the agent team), [`orchestration/README.md`](orchestration/README.md) (the native orchestrator and named workers, file-based handoffs, review gates), `.claude/agents/rules-reviewer.md` and `.codex/agents/pop-rule-reviewer.toml` (independent reviewers), `.claude/skills/game-rules-audit/` and `.claude/skills/session-evidence/` (skills).

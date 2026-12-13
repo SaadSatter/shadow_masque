@@ -37,10 +37,10 @@ uv run --frozen --extra online --extra train --extra play pytest -q \
 
 The first test forces a 6 s decision against the 5.0 s limit and checks every answer is `WAIT`, `"source": "fallback"`, reason `timeout`. The second forces an online seat that sleeps 0.5 s against a 0.01 s budget and checks the fallbacks are logged and never sent to the client. The third forces a policy error in the game seat. The fourth (`tests/test_qa_T22_probes.py`, the "slow policy" probe) blocks the policy and checks that the tick never waits for it. On this base that probe has no wall-clock bound (T28-fix4 item 3, comment at the test); the timing failure the G4-AUDIT-2 report saw (`worst advance() 0.153 s vs 0.15 s`) was on `main` e6e22d9, which has the older version. The game-seat policy-error test builds the default rival, so it exercises TR-3 (`sm_playtest.py:31`). `tests/test_tr3_default.py` adds forced-failure tests for the TR-3 rival at the pygame seat, the online server seat and the versus runner. One failed decision is one counted fallback in every front end: `trace["fallbacks"]` lists diagnostic entries (about 2 per failed TR-3 decision: `controller_failed_no_input` and `policy_error`), and `trace["failed_decisions"]` is the count of failed decisions (`web/fallback_count.py`, `server/match.py`, `play.py:414-415`). The TR-3 policy error path itself is `agents/rl/tr3.py:229-233`.
 
-**Update 2026-12-05 (DOCS-TR2, #213 to #217, #225).** The current AI Model (trained) mode is TR-2
+**Superseded 2026-12-12 (marker added 2026-12-13): the default is TR-3 (#306); TR-2 is the selectable alternative policy; the fallback is `WAIT`. The 2026-12-05 block below is kept as history.** **Update 2026-12-05 (DOCS-TR2, #213 to #217, #225).** The current AI Model (trained) mode is TR-2
 (scroll-run-3, last weights, single seed), not ppo-run-1. ppo-run-1 is history below: it was the AI Model
 of the one-room builds (T22, T09) and is encoder-invalid on the scrolling line. The scripted baseline
-("Baseline (scripted)") remains the fallback rival (#217; steps in `orchestration/proposals/INT-I-rollback.md`):
+("Baseline (scripted)") remains a selectable rollback mode (#217; steps in `orchestration/proposals/INT-I-rollback.md`), never substituted automatically; the failed-decision fallback is the labelled `WAIT`:
 a wrong or missing TR-2 weights file stops the AI mode with an error and never switches to the baseline
 quietly. No H7 result exists for TR-2 and no human has played it, so nothing below is a strength claim.
 
