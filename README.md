@@ -81,8 +81,7 @@ Persia* is Ubisoft's franchise; the reference source's README grants no rights i
 
 ## G4 deliverables (links)
 
-Every artifact the G4 gate asks for, with one link each. Every file named here is on `release/G4-RC`, except the TR-3 evaluation report and results, which are on `gate/TR3-EVAL` f511ea5 and reach
-this tree only when that branch is merged. Nothing here says Gold is approved; the build is the Gold *candidate* until Saad approves it.
+Every artifact the G4 gate asks for, with one link each. Every file named here is on `release/G4-RC` (the TR-3 evaluation report and results came in unchanged from `gate/TR3-EVAL` f511ea5). Nothing here says Gold is approved; the build is the Gold *candidate* until Saad approves it.
 
 | Deliverable | Where |
 | --- | --- |
@@ -90,7 +89,7 @@ this tree only when that branch is merged. Nothing here says Gold is approved; t
 | Release plan, build-identity check, rollback | [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md) |
 | Deterministic fallback (taxonomy and the one command) | the table above in this README; also [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md), [`docs/final/GAME_MODES.md`](docs/final/GAME_MODES.md) |
 | Launch, online play and replay | the quick-start block above; [`docs/final/ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md); [`docs/final/WEB_BUILD.md`](docs/final/WEB_BUILD.md) |
-| AI rival (TR-3, fallback TR-2) and its evaluation | [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md); TR-3 evaluation report `docs/final/orchestration/reports/TR3-EVAL.md` and `evaluation/results/TR3-EVAL/` **[on branch `gate/TR3-EVAL` f511ea5; not on `release/G4-RC`]**; the exception, [`DECISION-292`](docs/final/orchestration/DECISION-292-TR3-2026-12-09.md) and [`DECISION-293`](docs/final/orchestration/DECISION-293-TR3-FREEZE-2026-12-10.md) (both are on `release/G4-RC`) |
+| AI rival (TR-3, fallback TR-2) and its evaluation | [`docs/final/RL_POLICY.md`](docs/final/RL_POLICY.md); TR-3 evaluation report [`TR3-EVAL.md`](docs/final/orchestration/reports/TR3-EVAL.md) (verdict REJECT) and results [`evaluation/results/TR3-EVAL/`](evaluation/results/TR3-EVAL/); the exception, [`DECISION-292`](docs/final/orchestration/DECISION-292-TR3-2026-12-09.md) and [`DECISION-293`](docs/final/orchestration/DECISION-293-TR3-FREEZE-2026-12-10.md) (both are on `release/G4-RC`) |
 | CI | [`.github/workflows/ci.yml`](.github/workflows/ci.yml), [`.github/workflows/web-smoke.yml`](.github/workflows/web-smoke.yml); the run on the Gold commit `<LINK: CI run, unverified>` |
 | Playtest log, protocol, consent, questionnaire | [`docs/final/playtest/LOG.md`](docs/final/playtest/LOG.md), [`PROTOCOL.md`](docs/final/playtest/PROTOCOL.md), [`CONSENT.md`](docs/final/playtest/CONSENT.md), [`QUESTIONNAIRE.md`](docs/final/playtest/QUESTIONNAIRE.md) |
 | G4 verification protocol (template, not yet run) | [`docs/final/playtest/VERIFICATION_PROTOCOL_G4.md`](docs/final/playtest/VERIFICATION_PROTOCOL_G4.md) |

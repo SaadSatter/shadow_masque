@@ -159,7 +159,7 @@ The server picks the trained rival **once per process**, not per room. `python -
 (a slow answer replaced by WAIT, or a failed controller) are counted in the
 server-side trace as `{"source": "fallback", "seat": "B", ...}` and
 summarised in the server log; they are never sent to the human's client.
-`trace["fallbacks"]` is the raw diagnostic event list (about 2 entries per failed TR-3 decision: `controller_failed_no_input`, then `policy_error`). `trace["failed_decisions"]` is the authoritative count of failed decisions, and the server's end-of-duel log line prints that count (decision #321; `server/__main__.py:68-70`). Cite `failed_decisions`, never `len(fallbacks)`.
+`trace["fallbacks"]` is the raw diagnostic event list (about 2 entries per failed TR-3 decision: `controller_failed_no_input`, then `policy_error`). `trace["failed_decisions"]` is the authoritative count of failed decisions, and the server's end-of-duel log line prints that count (decision #321; `server/__main__.py:68-70`). Cite `failed_decisions`, never `len(fallbacks)`. The hosted single-player page does the same for its own log: the browser console prints one warning per raw entry (about 2 per failed decision) and the page shows no count.
 Online play only logs these fallbacks (`"source": "fallback"`) and never aborts a
 live duel because of one (decision #49). Each duel's trace (including after a
 rematch) carries exactly its own fallbacks. `traces/online/` is git-ignored.
