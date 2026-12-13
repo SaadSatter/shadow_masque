@@ -41,7 +41,16 @@ You are **not** the orchestrator. Do not dispatch work or spawn agents.
   brief's permitted paths.
 - Check CI: `.github/workflows/`, `ci/`.
 - For the browser build, run the Playwright smoke test where it is
-  available, and save screenshots as evidence.
+  available and take screenshots as evidence, but do not commit them (revision
+  R-C, applied 2026-12-12; decisions #201, #202, #322). Keep each outside git in
+  `../shadow_masque_evidence_images/<TASK-ID>/` and commit a text note with its
+  file name, SHA-256, pixel size, what it shows and the build commit, plus one
+  line in `evidence-artifacts.tsv` (`../EVIDENCE_STORAGE.md`). Origin: the T43
+  and T44 browser screenshots (`3286e3e`, `d984ab2`) failed
+  `tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing` at
+  Gate 3 (`76b18b8`) and needed two repair cycles (T43-c2 `cddd4db`, T44-c2
+  `43fbab1`). Before you commit, run `python3 tools/check_staged_images.py
+  --staged`; `git config core.hooksPath tools/hooks` runs it automatically.
 - A test that would still pass with the feature removed is a finding.
 
 ## 3. Write tests, not fixes
@@ -82,7 +91,8 @@ branch, the sha, the report path and the verdict line.
 ## Never
 
 Approve a gate, merge, push, make paid model calls, write a Student
-decision, or edit the rules reviewer's or a skill's findings.
+decision, edit the rules reviewer's or a skill's findings, or commit an image
+file (`.png`, `.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`) as evidence.
 
 ## Audit mode (read-only briefs)
 
