@@ -1,26 +1,71 @@
-# G4-PUB — Tech Lead: final dev and official documentation PR branches (prepare only; LOCAL until the orchestrator pushes)
+# G4-PUB — Tech Lead: final documentation PRs, dev and official (controlled Option B)
 
-Authority: decisions #340 and #341 (`DECISION-340-G4-PUBLICATION-2026-12-13.md`, commit 9eeb512 on `orch/G4-FINAL-AUDIT`). Read that file first; it is binding.
-Handoffs to read first: `reports/G4-FINAL-FIX-tech-lead.md` @ 957b07d (`docs/G4-FINAL-FIX`) and `reports/G4-FINAL-FIX-qa.md` @ 595c9ab.
+Decision #341, with #340 and #339. Base the work on `docs/G4-FINAL-FIX` @ 957b07d (QA ACCEPT, `gate/G4-FINAL-FIX-qa` 595c9ab) and dev main @ c22dd4b.
 
-Hard limits: do not push, do not move or create tags, do not touch release assets, no training, no paid/live calls, no gameplay/runtime/asset/weights/evaluation-result change. Documentation only.
+**Frozen:**
+- dev tag `gold` (eb997e601fb676e5cc77caccb87e4e5129586c1c) and official tag `gold` (f5c2cc064372c4e64ae502b97bb06498396e8bf8);
+- the published release and its assets;
+- all runtime code, assets, weights and evaluation results.
 
-## A. Dev branch `docs/G4-PUB` (from `origin/main`)
-1. Merge `orch/G4-FINAL-AUDIT` (9eeb512) and `docs/G4-FINAL-FIX` (957b07d). Resolve conflicts in favour of the corrected text.
-2. **Discussion post draft**: reorganize into exactly the eight headings of #340 item 2, in that order and wording. Link corrected documents at official **main**; link the playable release and build at the frozen **gold** tags. Add a short paragraph explaining the distinction. Recording link stays the only placeholder.
-3. **Gold request draft**: replace the "Proposed hold-condition clarifications" section with the approved clarification, citing #341. Signed 6.6 text byte-unchanged.
-4. **T18 package** `docs/final/orchestration/drafts/T18-STUDENT-DECISION-PACKAGE.md`: the original handoff (path@sha), its evidence, a *proposed* Student decision marked "PROPOSED — not signed", and an analysis of whether T18 is required for G4 given the completed T43 chain (cite the rubric line "a routed chain of three roles" and the T43 handoff files). Sign nothing.
-5. **PPP drafts** `docs/final/orchestration/drafts/PPP-G4-WEEKS-DRAFT.md`: weekly progress reports for each G4 week not yet covered, built only from dated records (REVIEW_LOG, decisions, commits, CI runs). Every statement cites its record. Personal reflection fields left as "[Saad to write]". Invent nothing.
-6. **README wording proposal** (dev README and in the official root README): one section explaining official main vs official gold (f5c2cc0) vs dev gold (eb997e6) vs the deployed Pages build (game.zip c5e16318…), honest that official `game/` differs from gold in documentation only after this PR.
+**Never move a tag, merge, or force-push.** Pushing branches and opening the two PRs is authorized (#27, #28, #341). Merging is Saad's decision.
 
-## B. Official scratch clone (push URL disabled), branch `docs/g4-pub` from f889495 (`docs/g4-readme`, base official main f5c2cc0)
-1. Controlled Option B: sync the corrected documentation into official `game/` (GDD, CONFIGURATION, agent-config.json description strings only, LOG v1.1, tracker, Risk Register/PROJECT_PLAN, RELEASE_ALIGNMENT, other required deliverables corrected in A).
-2. Write `RELEASE_DOC_ALLOWLIST.md` (official repo root): the explicit list of every path permitted to differ from gold. Every changed path must be on it, and it must contain no runtime code, assets, weights, evaluation results or release archives.
-3. Three-tier verification, reported separately, without editing the existing identity check:
-   - **Exact identity**: tag `gold` → f5c2cc0 and dev `gold` → eb997e6 unchanged; original identity check run on the gold checkout still prints ALIGNED.
-   - **Runtime/artifact equivalence**: `git diff --name-only f5c2cc0..docs/g4-pub` ⊆ allowlist; every non-allowlisted file hash-identical to gold; the original check run on the new head reported honestly (if it no longer says ALIGNED because docs differ, say so; do not change the check).
-   - **Documentation differences**: diffstat gold..head per file.
-4. Apply the README section from A6. Run `python -m team validate` and `render`; report output.
+## 1. Allowlist (write it first)
+Create `docs/final/G4_DOC_ALLOWLIST.md` with:
+- **Allowed path patterns:**
+  - `docs/final/**/*.md`;
+  - `README.md`;
+  - `agent-config.json` (descriptive fields only);
+  - in the official repository, also the root `README.md` and `agent-team/**`, plus `game/` copies of the allowed dev paths.
+- **Explicitly forbidden** (list each): `pop/ agents/ render/ server/ web/ tools/ tests/ evaluation/ assets/ play.py sm_playtest.py .github/ pyproject.toml uv.lock` and any weights or `*.npz`/`*.json` under `agents/`. List anything else that is runtime or artifact.
+
+Then verify every changed path in both PRs against the list. Use a scratch script, not a committed one. Report the per-file result.
+
+## 2. Dev PR: `docs/G4-PUB` → dev `main`
+1. Branch from 957b07d and merge `origin/main` (c22dd4b) into it.
+2. **Discussion post:** reorganize `G4_DISCUSSION_POST.md` into exactly these eight categories, in this order, with these titles (Saad, #341):
+   1. Recording.
+   2. Official repository and gold tag, with README deliverable index.
+   3. Deployed browser link, how to play, and local release instructions.
+   4. Final GDD and Configuration Document, including the agent extension manifest and coverage map.
+   5. Handoffs, origin notes and the evidence-driven agent revision commit.
+   6. Evaluation harness and results, including CI and live evaluation records.
+   7. Updated Playtest Log, revised encounter, release triage and verification evidence.
+   8. Tracker, updated Risk Register and accepted defects.
+
+   Remove the "check against the announcement" note, because Saad gave the list.
+   - Link corrected documentation on **official `main`**.
+   - Link the playable release on the **frozen `gold` tag** and the dev release.
+   - Add one short paragraph explaining that difference.
+   - Category 6, live evaluation: state plainly that no live-model or paid evaluation was run.
+   - Category 7: no revised-encounter finding was linked to a change by an external player; P02 requested no change. No external fix verification; P03 not held.
+   - Keep every disclosure. The recording link stays the only placeholder.
+3. **Gold request draft:** replace the "proposed clarifications" section with a statement that decision #340 (quote it) clarifies holds 3 and 4. The signed 6.6 text stays byte-unchanged.
+4. **Identity, in `RELEASE_ALIGNMENT.md`:** add a section that states three separate facts:
+   - (a) the exact identity of the frozen Gold build: the original check is unchanged, and it prints ALIGNED at `gold`;
+   - (b) runtime and artifact equivalence of later documentation-only commits: `git diff --name-only gold <main>` touches only allowlisted paths, and the build manifest and game.zip are unchanged. Give the command;
+   - (c) the documentation differences from `gold` to `main`: the command and a summary.
+
+   Never claim that `game/` or the tree is byte-identical to `gold` after this change.
+5. **`README.md`:** propose concise wording on how official `main`, official `gold`, dev `gold` and the deployed build relate.
+6. Push and open the PR into dev `main`, with the allowlist result in the description and "merge needs Saad" stated.
+
+## 3. Official PR: `docs/g4-final` → official `main` (base f5c2cc0)
+1. Start from the scratch clone at `/private/tmp/claude-501/s/308183572737/scratchpad/official-fix` (f889495: root README, `agent-team/`), or a fresh clone with those changes. **Fix the push URL** for this one branch only, and push only that branch.
+2. Copy into `game/` only the allowlisted documentation files from the dev PR head, the ones that differ from `gold`. Nothing else in `game/` may change: verify with `git diff --name-only f5c2cc0 HEAD -- game` against the allowlist.
+3. Root `README.md`:
+   - the G4 deliverable index links corrected documentation on `main` and the playable build on `gold`;
+   - add the same relationship paragraph as the dev README;
+   - state that `game/` equals dev `gold` for all runtime and artifact files and differs only in the listed documentation files.
+4. Run `python -m team validate` and `render`, and report the output.
+5. Run the identity check in its three parts on the PR head. Part (a) is unchanged at official `gold`; parts (b) and (c) as above.
+6. Push the branch and open a PR into official `main`, citing #341, with the allowlist result and "merge needs Saad". Post no other comments.
 
 ## Output
-Report `docs/final/orchestration/reports/G4-PUB-tech-lead.md` committed locally on `docs/G4-PUB`: dev diffstat vs origin/main, official scratch path + SHA + diffstat, allowlist, the three verifications with raw command output, validator/render output, targeted test results (agent-config test; no full suite). Do not push.
+Commit and push `docs/final/orchestration/reports/G4-PUB-tech-lead.md` on `docs/G4-PUB` (it may live in the dev PR). It must include:
+- both PR URLs and head SHAs;
+- the allowlist verification for every file;
+- the diff summaries;
+- the validate and render output;
+- the identity outputs (a), (b) and (c).
+
+Do not run the full suite; CI on the PRs is the evidence. Do not touch the main checkout's working tree.
