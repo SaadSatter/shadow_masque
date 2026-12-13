@@ -239,3 +239,22 @@ What changed: documentation text and two PRs; no behaviour.
 How to check it: run `python3 allow.py` logic (or the three `git diff --name-only` commands above); build at `gold` and at each head and `diff -rq`; run `python -m team validate` and `render` on the official branch.
 What I am unsure about: whether to keep the named tsv in the allowlist; whether the category titles in the post should carry the full decision #340 wording (they do, in the post's bold titles).
 Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
+
+## Addendum 1 (amendment 1 of the brief at 597d2f7, after QA 9852b72 and audit b7b5cee)
+
+Applied on both branches, identical documentation in dev and official `game/` (the official copy now also holds this report, so `diff` of the dev tree and `game/` lists no allowlisted doc as different).
+
+| Item | Change |
+| --- | --- |
+| QA F1 | `G4_GOLD_REQUEST_DRAFT.md` quotes packet 6.6 verbatim (intro, holds 1 to 9, time paragraph and the "Removed from r1" line). Checked by script against `git show gold:...G4-SAAD-REVIEW-PACKET.md \| sed -n '/^### 6.6/,/^### 7/p'` (first 22 lines): equal. The "byte-unchanged" and "as written" labels are gone; the text states it is verbatim and gives the command. The #340 quote section stays |
+| QA F2 | Post category 1 is "**Recording.**"; the "3 to 5 minutes" note is on a separate line. Official root README row 1 matches |
+| Auditor contradictions | `REQUIREMENTS_CHECKLIST.md` rows 43 and 44 say "superseded 2026-12-13: see the status banner above" with the current status; `EVIDENCE_INDEX.md` line 8 is marked a G1 snapshot superseded by the dated status paragraph. History rows are otherwise kept |
+| CI policy line | One statement (dev `main` has no protection or rulesets; official `main` has one ruleset with only `deletion` and `non_fast_forward`; passing CI before merge is a documented manual policy, not technically enforced) in the README relationship section (dev and official root README) and in `TRACKER.md` |
+| Main moved | `origin/main` (orchestration records only, including the tsv line for QA's screenshot) merged into `docs/G4-PUB`; official `game/` refreshed from the new dev head |
+
+Re-run results:
+
+- Allowlist: dev `gold..HEAD` 39 files, 0 violations; dev vs `origin/main` 23 files, 0 violations; official PR vs f5c2cc0 and `game/` check re-run (see PR). No forbidden path.
+- Build: `tools/web/build.py` at the new dev head against `gold`: `diff -rq` empty (manifest `8b66ca08...5fe7`, `game.zip` `c5e16318...ba67`, build `140aa513`).
+- Official `python -m team validate`: `agents=3 origin_notes=1`, exit 0. `python -m team render`: exit 0, the same 7 files, no change outside the commit.
+- Both branches pushed without force. Head SHAs are in the handback message (a report cannot contain its own commit sha).
