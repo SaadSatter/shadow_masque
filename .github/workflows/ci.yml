@@ -31,5 +31,7 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install (lockfile; train extra for numpy, online extra for websockets)
         run: uv sync --frozen --extra train --extra online
+      - name: No image files tracked outside the manifests (evidence-image rule, #201/#202)
+        run: python3 tools/check_staged_images.py --tracked
       - name: Deterministic tests (no API keys, no original level files)
         run: uv run --frozen --extra train --extra online pytest -q

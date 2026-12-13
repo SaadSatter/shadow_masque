@@ -1,0 +1,4 @@
+#!/bin/sh
+# Install once per clone: git config core.hooksPath tools/hooks
+# Rejects staged image files before they are committed (decisions #201, #202, #322).
+exec python3 "$(git rev-parse --show-toplevel)/tools/check_staged_images.py" --staged
