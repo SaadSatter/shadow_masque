@@ -47,7 +47,10 @@ uv run --frozen --extra online --extra train --extra play pytest -q \
   tests/test_versus_runner.py::test_slow_decision_on_injected_clock_is_a_labelled_timeout_fallback \
   tests/test_t22_server.py::test_the_default_budget_is_forty_milliseconds_and_a_slow_ai_seat_is_a_logged_fallback \
   tests/test_t22_modes.py::test_a_policy_error_is_a_labelled_fallback_too \
-  "tests/test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent"
+  "tests/test_qa_T22_probes.py::test_server_ai_seat_gets_only_seat_b_and_a_slow_policy_is_a_logged_fallback_never_sent" \
+  tests/test_tr3_default.py::test_pygame_ai_seat_recovers_from_a_tr3_inference_error \
+  tests/test_qa_FB_COUNT_c1.py::test_f1_seat_rival_unique_failed_decisions_is_one \
+  tests/test_qa_FB_COUNT_c1.py::test_f1_server_trace_failed_decisions_is_one_and_log_keeps_both
 ```
 
 The first test forces a 6 s decision against the 5.0 s limit and checks every answer is `WAIT`, `"source": "fallback"`, reason `timeout`. The second forces an online seat that sleeps 0.5 s against a 0.01 s budget and checks the fallbacks are logged and never sent to the client. The third forces a policy error in the game seat. The fourth (`tests/test_qa_T22_probes.py`, the "slow policy" probe) blocks the policy and checks that the tick never waits for it. On this base that probe has no wall-clock bound (T28-fix4 item 3, comment at the test); the timing failure the G4-AUDIT-2 report saw (`worst advance() 0.153 s vs 0.15 s`) was on `main` e6e22d9, which has the older version. The game-seat policy-error test builds the default rival, so it exercises TR-3 (`sm_playtest.py:31`). `tests/test_tr3_default.py` adds forced-failure tests for the TR-3 rival at the pygame seat, the online server seat and the versus runner. One failed decision is one counted fallback in every front end: `trace["fallbacks"]` lists diagnostic entries (about 2 per failed TR-3 decision: `controller_failed_no_input` and `policy_error`), and `trace["failed_decisions"]` is the count of failed decisions (`web/fallback_count.py`, `server/match.py`, `play.py:414-415`). The TR-3 policy error path itself is `agents/rl/tr3.py:229-233`.

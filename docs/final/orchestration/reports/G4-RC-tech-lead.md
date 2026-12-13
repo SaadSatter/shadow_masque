@@ -207,3 +207,27 @@ Shot-3 command (the four README tests plus the three added), real result line: `
 5. `G4_DISCUSSION_POST.md`. R-C link placeholder "only if approved and committed" now "approved and applied in this release candidate as commit 83f0cad, #322, #324"; TR3-EVAL link placeholder notes the report is in this release candidate, not yet in the official repository; checklist 3 notes R-C is approved and applied. No T4 or TR-2 wording in that file. Link placeholders kept.
 
 Not verified: the shot timings on a real recording; README's own command text (four tests) was left as is.
+
+## Addendum 2: G4-RC-docs follow-up (decision #327; from f6f1203)
+
+Documentation only.
+
+1. `G4_RECORDING_SCRIPT.md` setup row 1: now says to run `unset SM_RIVAL` first, uses `env -u SM_RIVAL uv run --frozen python -c "..."`, and states the check must print `tr3` and `7723bcee...7ab` before recording. Shot 2 command is now `env -u SM_RIVAL uv run --frozen --extra play python play.py --mode ai`. (Before: no unset; commands ran with whatever SM_RIVAL the shell held.)
+2. Real output. `SM_RIVAL=tr2 env -u SM_RIVAL uv run --frozen python -c "import sm_playtest; print(sm_playtest.install()); from agents import modes; print(modes.verify_shipped())"`:
+```
+tr3
+7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+```
+   Contrast, same command with `SM_RIVAL=tr2` left in place (no `env -u`): `tr2` and `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab`. So an inherited variable does override the default, and `env -u` removes it.
+   Probe of `play.py --mode ai` (SDL dummy driver, `versus_main` replaced by a printer so no window or game loop starts; it calls the real `play.main(["--mode","ai","--placeholder"])`, which runs `sm_playtest.install()` then `modes.make_seat_rival`), started with `env -u SM_RIVAL`:
+```
+SM_RIVAL in env: None
+play.main -> versus_main called; mode: ai
+rival object: agents.modes.ModeRival
+controller: agents.rl.tr3.Tr3MacroController
+exit 0
+```
+   The AI seat's controller is the TR-3 controller (`agents/rl/tr3.py`), built by the hash-checked loader. The probe did not print the seat's weights hash; the hash is shown by the `verify_shipped()` check above. Probe script: scratchpad only, not committed.
+3. README fallback command now has the seven ids (the original four plus `tests/test_tr3_default.py::test_pygame_ai_seat_recovers_from_a_tr3_inference_error`, `tests/test_qa_FB_COUNT_c1.py::test_f1_seat_rival_unique_failed_decisions_is_one`, `tests/test_qa_FB_COUNT_c1.py::test_f1_server_trace_failed_decisions_is_one_and_log_keeps_both`). The same command block sits in the taxonomy section of GDD, CONFIGURATION, GAME_MODES and RL_POLICY, so I changed all five identically (md5 of the block equal across the five). The recording script's shot-3 note now says the README command is the same seven ids.
+
+Doc tests (same nine files as before): `132 passed, 3 skipped in 18.11s`.
