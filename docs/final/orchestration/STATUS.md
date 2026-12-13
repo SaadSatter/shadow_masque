@@ -696,3 +696,4 @@ Saad accepted PixelLab dive-kick strip (2 generations). art/RC4-DK-ART @ 769f5bc
 - 2026-12-13: hosting corrected (#333); ALIGNED at 57876c5; assets built locally (scratch, unpublished); docs PR #84 open. Pending Saad: PR #84 merge, Gold tag + GitHub release, official push/tag, Gold request.
 - 2026-12-13: gold tag + dev release published (G eb997e6). Final official dry run on gold running. Pending Saad: official push/tag, Gold request.
 - 2026-12-13 #337: official PR https://github.com/columbia-university-ai-games/final-saadsatter/pull/7 (release/g4-gold 5092a46, base 939a445) opened; awaiting official CI.
+- 2026-12-13: official PR #7 CI pass (run 49096167836); merged → M f5c2cc0 (tree ff9082f = dry-run tree). Official identity QA dispatched; tag pending its ALIGNED.
