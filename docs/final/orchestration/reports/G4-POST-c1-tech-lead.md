@@ -59,3 +59,6 @@ QA: review `git diff 5c1480f..docs/G4-POST-c1`.
 
 ## Student decision required
 none
+
+## Addendum: Amendment 1 (b89a758)
+Applied on the same branch, Markdown only. The V1 "Known limit" row in `VERIFICATION_PROTOCOL_G4.md` now says the dive-kick art was resolved by PR #82 (merged into experiment/scroll as 967f9d9, in the RC). Checklist row 3 in `G4_DISCUSSION_POST.md` no longer lists the dive-kick art wording ("two items" now). The protocol status header is unchanged. This closes the two minor findings above. Full suite still not run to green (numpy missing in this worktree).

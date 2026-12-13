@@ -70,6 +70,6 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 | --- | --- | --- |
 | 1 | Every `<LINK: ...>` replaced; each opened in a private window (a private Drive link must be shared to the grader) | |
 | 2 | The Gold commit sha, tag, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Build-identity check" printed `ALIGNED`) | |
-| 3 | The three items that need a choice are made: whether the Gold request is posted in the issue, the dive-kick art wording, and whether R-C is shown (it is approved and applied) | |
+| 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |
