@@ -94,8 +94,7 @@ Every artifact the G4 gate asks for, with one link each. Nothing here says Gold 
 - **Official `gold`** (tag on `f5c2cc064372c4e64ae502b97bb06498396e8bf8`, in the course repository) is the same build copied into the official repository's `game/` folder. It never moves.
 - **Official `main`** is what the course grades (the assignment grades the last push to official `main` before the deadline). It holds the same runtime code, assets, weights, evaluation results and release archives as `gold`, plus later **documentation-only** corrections to the GDD, Configuration Document, Playtest Log, tracker, Risk Register, README and agent files. It is therefore not byte-identical to `gold`; it differs only in the documentation files listed in [`docs/final/G4_DOC_ALLOWLIST.md`](docs/final/G4_DOC_ALLOWLIST.md) and [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md).
 - **The deployed build** at https://saadsatter.github.io/shadow_masque/ is the web build of the Gold commit (build `140aa513`, same `game.zip` and weights as the release). The Pages workflow rebuilds from `main` on each push, but documentation-only commits leave the build manifest and `game.zip` unchanged (checked in `docs/final/RELEASE_ALIGNMENT.md`), so the build hash stays `140aa513`.
-
-- **CI before merge.** development `main` has no branch protection or rulesets; official `main` has one ruleset with only `deletion` and `non_fast_forward`. Passing CI before a merge is a documented manual policy, not technically enforced in either repository.
+- **CI before merge.** Development `main` has no branch protection or rulesets; official `main` has one ruleset with only `deletion` and `non_fast_forward`. Passing CI before a merge is a documented manual policy, not technically enforced in either repository.
 
 Links to documentation in this table name files on `main`, which carry the corrections; links to the build, `game.zip` and the release name the frozen `gold` tag.
 
