@@ -27,7 +27,8 @@ development release, which the post links. Do not post until the placeholder is 
 > point at official `main`, and the build and release links point at the tag. The tag never moved; `docs/final/RELEASE_ALIGNMENT.md` ("Identity of the frozen Gold build, of later
 > documentation-only commits, and of the documentation differences") gives the three checks.
 >
-> 1. **Recording (3 to 5 minutes):** `<LINK: G4 recording, unverified; not yet recorded or uploaded>`
+> 1. **Recording.**
+>    3 to 5 minutes: `<LINK: G4 recording, unverified; not yet recorded or uploaded>`
 > 2. **Official repository and gold tag, with README deliverable index:** official repository https://github.com/columbia-university-ai-games/final-saadsatter ;
 >    root README with the "G4 deliverables" index (official `main`): https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/README.md ;
 >    official tag `gold` (a tag page; the official repository has no GitHub release object): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold ;

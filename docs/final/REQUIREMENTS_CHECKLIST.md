@@ -40,8 +40,8 @@ The gate table below was last refreshed on 2026-11-26 and is history; rows are n
 | G2+G3 | Sat 28 Nov | Update GDD and Configuration Document | in progress | Dated "Changes since the last gate" entries of 2026-11-26 cover decisions #31 to #118 (T10b, pending QA and Saad's merge); the 2026-11-24 entries are kept as history |
 | G2+G3 | Sat 28 Nov | Updated Risk Register | not started | Dated risk notes of 2026-11-26 are in [`PROJECT_PLAN.md`](PROJECT_PLAN.md); Saad owns the re-scoring |
 | G2+G3 | Mon 30 Nov | Three Braintrust replies | not started | Saad. Due Mon 30 Nov, 11:59 p.m. |
-| G4 | Sat 5 Dec | Gold build recording | not started | |
-| G4 | Mon 7 Dec | Final GDD and Configuration; Harness; Gold build; Playtest Log update | not started | |
+| G4 | Sat 5 Dec | Gold build recording | superseded 2026-12-13: see the status banner above (build met, tag `gold`; the recording is Saad's and is not made) | |
+| G4 | Mon 7 Dec | Final GDD and Configuration; Harness; Gold build; Playtest Log update | superseded 2026-12-13: see the status banner above (GDD and Configuration, Gold build met; harness partial; Playtest Log updated with P02) | |
 | G5 | Mon 14 Dec | Final game and AAR; Playtest Log; optional System Card Response | not started | |
 | Capstone | 17–23 Dec | Engineering & Design Retrospective, walkthrough, live presentation | not started | |
 

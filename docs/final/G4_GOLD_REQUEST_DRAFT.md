@@ -70,27 +70,32 @@ The packet states that disclosure of what is missing is part of the request. Fro
 - **Playtest log:** `LOG.md` at tag `gold`, in both repositories, has no P02 row. The P02 section (log version 1.1, from Saad's signed record and the launch record) is added by the documentation PRs of task G4-PUB (decision #341), which Saad has not yet merged; once merged it is on development and official `main`, not inside either frozen tag. P02's record is at the links in the discussion post (item 7).
 - **External players:** two distinct external players across G2 to G4 (P01, P02); P02 is a friend of the developer. Whether that suffices is Saad's call.
 
-## Hold conditions (packet section 6.6, as written; Saad decides which are holds)
+## Hold conditions (packet section 6.6, quoted verbatim)
 
-Hold Gold, and do not submit, if any of these is true on the commit named above.
+Quoted from `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md` at tag `gold`, the section from `### 6.6` up to the line before `---`. Check: `git show gold:docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md | sed -n '/^### 6.6/,/^### 7/p'`. The only differences from that output are the `> ` quote prefix and the omitted closing `---` and `## 7` lines.
 
-Technical release blockers:
-
-1. The graded build is not one named commit on the approved route with the full suite run clean on it in a clean worktree, real result line copied.
-2. The default rival is stated two ways anywhere in the docs.
-3. Any document, the README or the recording says TR-3 "passed" its criteria, or hides the C1 and C5 failures.
-4. The Gate 2 verdict on the graded build is REJECT, or any hidden-information, seat-isolation or determinism test fails.
-5. The forced TR-3 failure does not produce exactly one labelled fallback with recovery, or interfaces disagree on `failed_decisions`.
-6. A claim of paid live evidence, H7 evidence or an unseen-start result appears with no run on record.
-
-Assignment-evidence gaps:
-
-7. The origin notes, the T43 Student decisions and the R-C rationale were unsigned when drafted; #325 records the packet as fully signed (2026-12-13).
-8. Official `python -m team validate` or `render` reports an error (errors start 2026-12-17; warnings are mandatory G4 items under #215).
-9. No LOG record exists for the P02 session (build, consent, observations) before its interpretation.
-
-Time: after 2026-12-14 23:59 ET there is nothing to hold; before it, a hold means a documented date for resubmission. The deadline is not a
-reason to waive any item above (#322 item 13).
+> ### 6.6 Hold conditions (proposed; you decide which are holds)
+>
+> Hold Gold, and do not tag or submit, if any of these is true on the commit you would name.
+>
+> **Technical release blockers**
+>
+> 1. The graded build is not one named commit that is on the approved route with the full suite run clean on it in a clean worktree, real result line copied (not a clean `main` checkout: local git-ignored playtest traces made the main checkout fail 50 tests on 2026-12-12, STATUS).
+> 2. The default rival is stated two ways anywhere in the docs, or TR3-DEFAULT has not passed QA and Gate 2 (it has: #319).
+> 3. Any document, the README or the recording says TR-3 "passed" its criteria, or hides the C1 and C5 failures.
+> 4. The Gate 2 verdict on the graded build is REJECT, or any hidden-information, seat-isolation or determinism test fails.
+> 5. The forced TR-3 failure does not produce exactly one labelled fallback with recovery, or interfaces disagree on `failed_decisions`.
+> 6. A claim of paid live evidence, H7 evidence or an unseen-start result appears with no run on record.
+>
+> **Assignment-evidence gaps**
+>
+> 7. The origin notes, the T43 Student decisions and the R-C rationale were unsigned when drafted; #325 records the packet as fully signed (2026-12-13).
+> 8. Official `python -m team validate` or `render` reports an error (errors start 2026-12-17; warnings are mandatory G4 items under #215).
+> 9. No LOG record exists for the P02 session (build, consent, observations) before its interpretation.
+>
+> **Time.** After 2026-12-14 23:59 ET there is nothing to hold; before it, a hold means a documented date for resubmission. The deadline is not a reason to waive any item above (#322 item 13).
+>
+> (Removed from r1: the dive-kick art hold, resolved by #313; "R-C is applied with a backdated commit" is moot, R-C is applied and dated 2026-12-12.)
 
 ## Hold conditions 3 and 4: decision #340 (Saad, 2026-12-13)
 
@@ -100,7 +105,7 @@ Decision #340 (`docs/final/orchestration/DECISION-340-G4-PUBLICATION-2026-12-13.
 >
 > Preserve the original signed wording and record this clarification as a new dated decision.
 
-The signed section 6.6 text quoted above is **byte-unchanged**; the clarification is recorded here and in decision #340, dated 2026-12-13, not as an edit to 6.6. The
+The section 6.6 text quoted above is verbatim from the packet at `gold` and is not edited here; the clarification is recorded in this section and in decision #340, dated 2026-12-13. The
 TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. The disclosure of the P02 gap in the Playtest Log (hold 9) is the list item "Playtest log" in the section above, and it changes when the official documentation PR is merged.
 
 ## Saad's (agents do not write these)

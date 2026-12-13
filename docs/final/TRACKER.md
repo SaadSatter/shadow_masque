@@ -21,6 +21,8 @@ Dated 2026-12-12 (decisions #305, #306, #308). The task rows below are the 2026-
 | G4-DOCS | Final GDD and Configuration, one fallback taxonomy, release alignment plan, README launch and replay block, agent-config.json refresh | done; QA accepted; shipped in tag `gold` (correction 2026-12-13) | none open | #305, #306, #308 | `orchestration/reports/G4-DOCS-tech-lead.md`, [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) |
 | G4 release | Merge scroll into `main`, official push, gold tag, release archive | **Done 2026-12-13**: PR #83 (58b2561, CI run 49090498296), PR #84 (eb997e6), dev tag and release `gold` (CI run 49094967543), hosting correction #333 (Pages https://saadsatter.github.io/shadow_masque/, build `140aa513`), official PR #7 (f5c2cc0, CI runs 49096167836 and 49096658737), official tag `gold`; both tags frozen (#338). *Original 2026-12-12 state: not started; every step is Saad's approval (#305).* | none; the Gold request, post and recording are Saad's | #305, #306, #332 to #338 | [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) |
 
+**Merge policy and CI enforcement (checked 2026-12-13, read-only, G4-MATRIX-2): development `main` has no branch protection or rulesets; official `main` has one ruleset with only `deletion` and `non_fast_forward`. Passing CI before a merge is a documented manual policy, not technically enforced in either repository.**
+
 The risk register note of this date is in [`PROJECT_PLAN.md`](PROJECT_PLAN.md) ("Risk Register update, 2026-12-12 (G4)"); ratings are not re-scored (Saad owns them).
 
 ## Tasks

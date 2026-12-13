@@ -5,7 +5,7 @@ to evidence that exists **now**. Session numbers such as `S10` refer to
 `docs/agent-sessions/10-*.md`. Only existing evidence is listed; anything
 planned is marked *planned*.
 
-Updated 2026-11-16, branch `final/g1-shadow-masque`.
+Updated 2026-11-16, branch `final/g1-shadow-masque` (G1 snapshot; superseded for G4 by the dated status paragraph below, 2026-12-13).
 
 **Status 2026-12-13 (G4-FINAL-FIX):** this index is the G1 snapshot and is not rewritten. G4 evidence: the deliverables table in [`../../README.md`](../../README.md) ("G4 deliverables"); release facts in [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) "Outcome 2026-12-13"; playtests in [`playtest/LOG.md`](playtest/LOG.md) v1.1; the engine decision was not separately recorded and the build kept the Python engine, Pygame frontend and Pyodide web build.
 
