@@ -7,6 +7,13 @@
 - [Session 20 — Orchestrator: gameplay clean-up, room codes, playtest telemetry, telemetry analyst](20-orchestrator-gameplay-telemetry.md): tasks T18–T21 through the gates; decisions #52–#86 (this session's rows); PR #11 refresh.
 
 - [Session 21 — Orchestrator: G2/G3 readiness through submission](21-orchestrator-g23-submission.md): readiness audit, official-repository move, scope lock, playtest kit and telemetry, presentation deck, tracker/PPP/plan refresh; official `main` 089285c, Final run 46212980254 success.
+- [Session 22 — Codex: Cloudflare Tunnel as the online default](22-cloudflare-online-default.md)
+- [Session 23 — Orchestrator: T23 follow-up](23-orchestrator-t23-followup.md) (2026-11-26)
+- [Session 24 — Orchestrator: side-scroller T28 and ARCH-2 migration](24-orchestrator-scroll-arch2.md) (2026-11-30 to 12-03)
+- [Session 25 — Orchestrator: A2 allowlist fix and restart](25-orchestrator-a2-restart.md) (2026-12-03)
+- [Session 26 — Orchestrator: T43/T44, M1–M5, TR-1, CI-T](26-orchestrator-ml-series-tr1.md) (2026-12-03 to 12-05)
+- [Session 27 — Orchestrator: G4 workstreams, TOOL-X, playtest fixes, TR-3 finalized](27-orchestrator-g4-production-tr3.md) (2026-12-05 to 12-11)
+- [Session 28 — Orchestrator: RC4/RC5 triage, TR-3 freeze and training](28-orchestrator-rc4-tr3.md) (2026-12-09 to 12-11)
 
 ## Index of all committed session records (2026-11-26, task T10b)
 
