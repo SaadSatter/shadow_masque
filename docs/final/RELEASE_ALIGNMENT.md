@@ -143,3 +143,51 @@ The plan above is kept as written. This table records what happened to each step
 | 11: official push | Done. Official PR #7 merged as f5c2cc0 (merge commit); CI runs 49096167836 (PR) and 49096658737 (push), all steps success including the agent-team validate and render steps; official tag `gold` (object 02f224a); no GitHub release object | #337 |
 | 12: official identity check | ALIGNED | `gate/G4-OFFICIAL-ID-qa` c2c3490 |
 | 13: Gold request and post | Not done. Saad's act: the Gold request and the discussion post are drafts, not posted; the recording is not made | #338 |
+
+## Identity of the frozen Gold build, of later documentation-only commits, and of the documentation differences (added by G4-PUB, decisions #340 and #341)
+
+Three separate facts. The original identity check above is **unchanged**; it was not weakened or edited. After this change `game/` and the tree are **not**
+byte-identical to `gold`: the documentation files listed in `G4_DOC_ALLOWLIST.md` differ.
+
+**(a) Exact identity of the frozen Gold build.** Run the "Build-identity check" above, unchanged, from a clean checkout of tag `gold`
+(`eb997e601fb676e5cc77caccb87e4e5129586c1c`) with `EXPECT_COMMIT` set to that sha. Observed 2026-12-13 (G4-PUB, read-only; local build, Pages manifest and
+weights compared):
+
+```
+build 140aa513 game.zip c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67 weights 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+hosted build 140aa513
+local weights 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+ALIGNED
+```
+
+The check runs only at `gold`: its first assertion is `git rev-parse HEAD` equal to the `gold` sha, so on any later commit it stops by design.
+
+**(b) Runtime and artifact equivalence of later documentation-only commits.** For a later commit `<main>` (the head of `main`, or of a documentation branch):
+
+```sh
+git diff --name-only gold <main>        # every path must match docs/final/G4_DOC_ALLOWLIST.md
+# then build both and compare:
+uv run --frozen python tools/web/build.py --out /tmp/out-gold   # in a clean checkout of gold
+uv run --frozen python tools/web/build.py --out /tmp/out-main   # in a clean checkout of <main>
+diff -rq /tmp/out-gold /tmp/out-main    # prints nothing
+shasum -a 256 /tmp/out-gold/manifest.json /tmp/out-main/manifest.json /tmp/out-gold/game.zip /tmp/out-main/game.zip
+```
+
+Observed on the G4-PUB documentation branch (2026-12-13): every path from `git diff --name-only gold <head>` matched the allowlist (36 files at the time of the check;
+the per-file result is in `orchestration/reports/G4-PUB-tech-lead.md`), the two builds produced identical directories (`diff -rq` empty, 77 files), `manifest.json` SHA-256
+`8b66ca0867be8b6300bd0637654b4a0c9948e235526680ae127a202405265fe7` (`build` `140aa513`) and `game.zip` SHA-256
+`c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` in both. This shows that the web build, its weights and the release archive are unchanged. It does not show
+that the repository tree equals `gold`.
+
+**(c) Documentation differences from `gold` to `main`.**
+
+```sh
+git diff --name-status gold <main>
+git diff --stat gold <main>
+```
+
+Summary: the differences are Markdown documentation under `docs/final/` (the GDD, Configuration, Project plan, Tracker, Scope lock, Requirements checklist, Evidence index, WEB_BUILD,
+GAME_MODES, this file, the discussion post, Gold-request draft and recording script, the Playtest Log version 1.1 with the P02 section, the verification protocol, and orchestration
+records, decisions, task briefs and reports), the root `README.md`, descriptive strings and two added agent entries in `agent-config.json`, and one record index
+`docs/final/orchestration/evidence-artifacts.tsv`. Nothing under `pop/`, `agents/`, `render/`, `server/`, `web/`, `tools/`, `tests/`, `evaluation/`, `assets/`, `rival_weights/`,
+`.github/` or the lock files differs. The official repository's `game/` follows the same rule: it differs from `gold` only in the allowlisted documentation files copied from this branch.
