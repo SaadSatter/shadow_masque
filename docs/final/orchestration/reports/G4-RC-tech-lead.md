@@ -138,3 +138,35 @@ What changed: integration of five branch groups, doc resolution against the inte
 How to check it: `git log --first-parent release/G4-RC`; the commands in each verification item; `evidence/G4-RC/`.
 What I am unsure about: the remaining open items above.
 Touches the knowledge boundary or AI seat: no (no code change beyond what the integrated branches already carried; their Gate 2 results stand). Gate 2 does not apply to this task's own changes.
+
+## Addendum: decision #325, integration of release/G4-drafts-r3 (after the verified code commit)
+- Merged `release/G4-drafts-r3` 43ca738 `--no-ff`, unchanged. One conflict, `.github/workflows/ci.yml` (install step): kept this branch's `--extra play` install and added the drafts-r3 step `python3 tools/check_staged_images.py --tracked`; YAML parses; no behaviour change. No signed section was edited. The `.claude/agents/qa.md` and `docs/final/orchestration/agents/qa.md` files merged without conflict and are byte-identical to 43ca738.
+- `python3 tools/check_staged_images.py --tracked` exits 0 on the merged tree.
+- No full suite (QA runs it). Targeted run on the merged tree (head below): `tests/test_staged_image_check.py tests/test_g4_drafts_r2_qa.py tests/test_qa_CFc1_probes.py tests/test_TR3_WIRE.py tests/test_eval_default_rival_driver.py tests/test_agent_registration.py tests/test_orchestration_config.py tests/test_instr1_identity_policy_qa.py tests/test_frontend.py` gave `150 passed, 2 skipped, 2 warnings in 19.85s`.
+- `git diff --name-only 374d911 <head>` outside `docs/final/orchestration/evidence/`:
+```
+.claude/agents/qa.md
+.github/workflows/ci.yml
+docs/final/RELEASE_ALIGNMENT.md
+docs/final/orchestration/EVIDENCE_STORAGE.md
+docs/final/orchestration/agents/qa.md
+docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md
+docs/final/orchestration/drafts/PRODUCTION_AGENTS.md
+docs/final/orchestration/drafts/official/2026-12-1X-student-to-bi.md
+docs/final/orchestration/drafts/official/2026-12-1X-student-to-bug-fix.md
+docs/final/orchestration/drafts/official/VALIDATE-RENDER-OUTPUT.txt
+docs/final/orchestration/drafts/official/external-agents.md
+docs/final/orchestration/drafts/official/official-r2-from-939a445.patch
+docs/final/orchestration/drafts/official/other-roles-bi-release-lines.md
+docs/final/orchestration/evidence-artifacts.tsv
+docs/final/orchestration/reports/G4-DRAFTS-r2-qa.md
+docs/final/orchestration/reports/G4-DRAFTS-r2-tech-lead.md
+docs/final/orchestration/reports/G4-DRAFTS-r3-tech-lead.md
+docs/final/orchestration/reports/G4-RC-tech-lead.md
+docs/final/playtest/P02-LAUNCH-RECORD.md
+tests/test_g4_drafts_r2_qa.py
+tests/test_staged_image_check.py
+tools/check_staged_images.py
+tools/hooks/pre-commit
+```
+Non-doc files that changed since the verified code commit 374d911: `.github/workflows/ci.yml`, `.claude/agents/qa.md`, `tools/check_staged_images.py`, `tools/hooks/pre-commit`, `tests/test_g4_drafts_r2_qa.py`, `tests/test_staged_image_check.py`. All come from drafts-r3 (the ci.yml merge resolution aside). No `pop/`, `agents/`, `server/`, `web/`, `evaluation/` or weights file changed, so the browser smoke and web archive hashes need no re-run. The suite result on 374d911 no longer covers the new files; QA's clean full suite will.
