@@ -39,3 +39,18 @@ Authority: decision #339 (local commit 94162b4). Handoff to read first: `docs/fi
 ## Output
 - Report `docs/final/orchestration/reports/G4-FINAL-FIX-tech-lead.md`, committed LOCALLY on `docs/G4-FINAL-FIX`. It must contain every changed file:line with before and after, the evidence for each change, the issues not fixed and why, the remaining draft labels and placeholders with their reasons, and the official scratch clone's path, SHA and diffstat.
 - Do not run the full suite. Do not push.
+
+## Amendment 1 (after QA ed8418a, gate/G4-FINAL-FIX-qa)
+On `docs/G4-FINAL-FIX`, local only:
+- **F1:** in `WEB_BUILD.md:50-51,66`, the hosted `?play=ai` loads TR-3 (the default; `tools/web/build.py` `--rival tr3`; manifest weights 7723bcee…). Keep any TR-2 statement as dated history with a superseded marker.
+- **F2:** `GDD.md:241` gets the same correction.
+- **F3:** `G4_RECORDING_SCRIPT.md:33` gets the verified official coverage-map link at `gold`.
+- **F4:** the #339 row now quotes Saad's item 2 verbatim (local commit on `orch/G4-FINAL-AUDIT`). Make sure `LOG.md:7,133` quote it exactly as that row does.
+- **F5:**
+  - Revert the QUESTIONNAIRE and OBSERVATION_TEMPLATE relabels. #126 does not name those files, and the kit is frozen.
+  - Correct LOG section 11's "Sections 1 to 10 are unchanged" to match the revision table.
+- **F6:**
+  - "notes publishable": quote the consent line as recorded, without interpreting it.
+  - Packet status: cite #324 and #325 precisely.
+
+Change nothing else. Append an addendum to your report and commit locally. Never push.
