@@ -17,9 +17,8 @@ list; if the course announcement lists them differently, change the headings and
 and the official tag `gold` exists. Every official link below is pinned to the tag `gold` and was checked with
 `gh api repos/columbia-university-ai-games/final-saadsatter/contents/<path>?ref=gold` (read-only, 2026-12-13); the checks are listed in
 `orchestration/reports/G4-FINAL-DRAFTS-tech-lead.md`. The official identity check printed ALIGNED: official `game/` is byte-identical to the dev
-Gold-candidate commit. Two `<LINK: ...>` placeholders remain because their targets do not exist: the recording and the
-verification-session record (no verification session was run). The official tag has no GitHub release object; the downloadable files are on the
-development release, which the post links. Do not post until each placeholder is replaced or removed, and every link is opened in a private window.
+Gold-candidate commit. One `<LINK: ...>` placeholder remains because its target does not exist: the recording. The official tag has no GitHub release object; the downloadable files are on the
+development release, which the post links. Do not post until the placeholder is replaced, and every link is opened in a private window.
 
 ## Post text
 
@@ -71,9 +70,10 @@ development release, which the post links. Do not post until each placeholder is
 > 7. **Release instructions, deterministic fallback and replay:** https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/README.md: launch, replay and
 >    the fallback taxonomy with the one command that demonstrates it; release plan and build-identity check in
 >    https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/RELEASE_ALIGNMENT.md
-> 8. **Triage, accepted defects and verified fixes:** https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/playtest/VERIFICATION_PROTOCOL_G4.md and the session
->    record `<LINK: verification session record, unverified; no verification session was run, so there is none to link>`;
->    accepted defects: "Known limitations (G4)" in https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/GDD.md;
+> 8. **Triage, accepted defects and verified fixes:** https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/playtest/VERIFICATION_PROTOCOL_G4.md .
+>    No external verification session was run and P03 was not held; the fixes listed here were verified only by internal QA reports.
+>    No held-out evaluation and no repeated live runs were made, TR-3 was REJECTED (C1 and C5, item 5), and there is no external fix verification.
+>    accepted defects are in "Known limitations (G4)" in https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/GDD.md;
 >    fix evidence (QA reports): dive-kick input (PT-DK) https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/PT-DK-qa5.md,
 >    lethal spikes (PT-6) https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/PT-6-impl-qa.md,
 >    sword-throw timing (RC4-THROW) https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/RC4-THROW-fix2-qa.md
@@ -90,7 +90,7 @@ development release, which the post links. Do not post until each placeholder is
 
 | # | Check | Done |
 | --- | --- | --- |
-| 1 | Both `<LINK: ...>` placeholders (recording, verification session) replaced or removed; each opened in a private window (a private Drive link must be shared to the grader) | |
+| 1 | The one `<LINK: ...>` placeholder (the recording) replaced; each opened in a private window (a private Drive link must be shared to the grader) | |
 | 2 | The Gold-candidate commit sha, tag, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Build-identity check" printed `ALIGNED`) | |
 | 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |

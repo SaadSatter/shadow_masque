@@ -72,3 +72,8 @@ Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
 
 ## Student decision required
 Yes: Saad reviews both drafts and posts them himself.
+
+## Addendum 1 (decision #338, brief amendment at a3fea9d)
+- Post: verification-session placeholder removed from item 8, the Link state paragraph and checklist row 1. Item 8 keeps the protocol link and now says no external verification session was run, P03 was not held, fixes were verified only by internal QA reports, no held-out evaluation, no repeated live runs, TR-3 REJECT, no external fix verification. PT-DK, PT-6 and RC4-THROW links kept. The recording link is the only placeholder.
+- Request draft: added the dev CI run on `eb997e6` (push event, 3.11 and 3.12, each 4745 passed, 72 skipped, 49 xfailed): https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543. Check: `gh api repos/SaadSatter/shadow_masque/actions/runs/49094967543` returned conclusion success, head_sha eb997e601fb676e5cc77caccb87e4e5129586c1c, event push. The per-version counts are from the brief, not read from the logs. Open point 1 now says the run exists and the decision stays Saad's.
+- Nothing else changed; nothing posted.

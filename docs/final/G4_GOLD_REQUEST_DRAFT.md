@@ -40,7 +40,8 @@ Named for that exact commit (links only; no new claim):
 
 - Official tag `gold` (merge commit `f5c2cc064372c4e64ae502b97bb06498396e8bf8`): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold
 - Weight hash, TR-3 (the default rival): `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`.
-- Verification record: the two CI runs in the table above, the build-identity check in
+- Verification record: development CI on the Gold commit itself, push event on `eb997e6`, Python 3.11 and 3.12, each 4745 passed, 72 skipped, 49 xfailed:
+  https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543 ; the two CI runs in the table above, the build-identity check in
   https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/RELEASE_ALIGNMENT.md, and the integrated-release report
   https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/G4-RC-tech-lead.md
   (that report's verification ran on code commit `374d9111915f3552ceabe3966071fffc235840b7`, an earlier commit than the Gold candidate; see
@@ -91,9 +92,9 @@ reason to waive any item above (#322 item 13).
 ## Open points for Saad before posting
 
 1. **Which record names "that exact commit".** The integrated verification in the G4-RC report ran on `374d911`, not on the Gold commit
-   `eb997e6`. The Gold commit's own evidence in this draft is the development CI (PR #83), the official CI (PR #7) and the ALIGNED identity
-   check. Decide whether that is enough for "the verification record named for that exact commit", or add the record you want named. This draft
-   does not claim a clean-worktree full-suite run on `eb997e6` beyond those CI runs.
+   `eb997e6`. The Gold commit's own evidence in this draft is the development CI run on `eb997e6` itself (run 49094967543, push event), the
+   development CI on PR #83, the official CI (PR #7) and the ALIGNED identity check. Decide whether that is enough for "the verification record named for that exact commit", or add the record you want named. This draft
+   does not claim a clean-worktree full-suite run on `eb997e6` beyond those CI runs. The decision stays Saad's.
 2. Items 1 and 4 to 6 above are not re-verified by this draft. Tick them yourself or hold.
 3. Whether to post the request in issue #1 at all (the discussion-post checklist, item 3, asks the same question).
 4. Posted by you, before Monday 2026-12-14 23:59 ET (#215).
