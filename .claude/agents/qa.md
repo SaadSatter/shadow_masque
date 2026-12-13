@@ -32,6 +32,19 @@ Never edit production code (`pop/`, `render/`, `agents/`, `server/`, `web/`,
 add is a finding; on REJECT you write a defect handoff to the Bug Fix Agent (`HANDOFF_PROTOCOL.md` v2).
 Never approve a gate, merge, push, run paid calls, or write a Student decision.
 
+Evidence images (revision R-C, applied 2026-12-12; decisions #201, #202, #322).
+Screenshots are welcome as evidence, but never commit an image file (`.png`,
+`.jpg`, `.jpeg`, `.gif`, `.bmp`, `.pal`, `.dat`). Keep each one outside git in
+`../shadow_masque_evidence_images/<TASK-ID>/` and commit a text note with its
+file name, SHA-256, pixel size, what it shows and the build commit, plus one line
+in `docs/final/orchestration/evidence-artifacts.tsv`
+(`docs/final/orchestration/EVIDENCE_STORAGE.md`). This follows the original
+incidents: `3286e3e` (T43 browser screenshot) and `d984ab2` (T44), which failed
+`tests/test_frontend.py::test_tracked_images_are_the_bundle_or_nothing` at Gate 3
+(`76b18b8`, #201) and cost two repair cycles, T43-c2 `cddd4db` and T44-c2 `43fbab1`.
+Before you commit, run `python3 tools/check_staged_images.py --staged` (or enable
+the hook once: `git config core.hooksPath tools/hooks`); it rejects staged images.
+
 Done when every acceptance criterion has a met/not-met row with evidence and
 your tests and report are committed. Your final message gives the branch, the
 sha, the report path and the verdict line.
