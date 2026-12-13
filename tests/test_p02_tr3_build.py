@@ -52,7 +52,7 @@ def test_the_tr3_weights_file_is_the_run_bytes():
     assert Path(sm_playtest.TR3_WEIGHTS) == p
 
 
-def test_tr2_is_still_the_default_and_byte_identical(monkeypatch, tr2_rival):
+def test_tr2_selected_by_sm_rival_is_byte_identical(monkeypatch, tr2_rival):
     monkeypatch.setenv("SM_RIVAL", "tr2")
     assert policy.RIVAL_SHA256 == TR2_SHA == _sha(policy.RIVAL_WEIGHTS)
     assert modes.verify_shipped() == TR2_SHA

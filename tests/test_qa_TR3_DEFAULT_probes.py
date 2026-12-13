@@ -108,32 +108,8 @@ def test_guard_changes_nothing_without_errors(clean):
 
 
 # --- FINDING F1 (decision #316 condition): one failure is counted twice by log-entry counters -----------
-@pytest.mark.xfail(strict=True, reason="F1: len(fallback_log) counts one TR-3 failure twice (play.py:413, server/match.py:442)")
-def test_f1_log_entry_count_equals_failure_count_in_the_seat_rival(clean, monkeypatch):
-    from pop.versus import arena_episode
-    _one_error(monkeypatch)
-    ep = arena_episode(0)
-    ep.reset(0)
-    r = modes.make_seat_rival("ai")
-    r.reset(0)
-    for _ in range(120):
-        modes.step_ai_seat(ep, r, "B")
-        ep.tick()
-    assert len(r.fallback_log) == r.policy_errors == 1
-
-
-@pytest.mark.xfail(strict=True, reason="F1: server trace()['fallbacks'] holds 2 entries per failure (server/match.py:442)")
-def test_f1_server_trace_fallbacks_one_per_failure(clean, monkeypatch):
-    from server import modes as sm
-    from server.match import TICK_S
-    _one_error(monkeypatch)
-    m = sm.make_match("ai", seed=4)
-    m.join(None, 0.0)
-    t = 0.0
-    for _ in range(60):
-        t += TICK_S
-        m.advance(t)
-    assert len(m.trace()["fallbacks"]) == 1
+# The two strict-xfail F1 tests that stood here counted log entries (2 per failure). Removed in G4-RC per decision #320:
+# their scenarios are covered, must-pass, by tests/test_qa_FB_COUNT_c1.py (unique failed decisions).
 
 
 def test_f1_bridge_label_counts_once(clean, monkeypatch):
