@@ -1,6 +1,6 @@
-# G4-OFFICIAL-PATCH: summary of the official PR (dry run, nothing pushed)
+# G4-OFFICIAL-PATCH: summary of the official PR (dry run on gold, nothing pushed)
 
-Official base: columbia-university-ai-games/final-saadsatter main 939a445993ad9b93fbcf16fef6307cab676a013a. Dev source: origin/main ef58beca786d0608545be172bc70f05fbdacbcf3 (a docs-only merge will precede the Gold commit D; re-run this dry run on D). No game/ file contents are included.
+Official base: columbia-university-ai-games/final-saadsatter main 939a445993ad9b93fbcf16fef6307cab676a013a. Dev source: tag gold = eb997e601fb676e5cc77caccb87e4e5129586c1c. Proposed official commit (local scratch only, not pushed): 5092a463691126f72568ddc793dd984991b37752. No game/ file contents are included.
 
 ## Outside game/ (full stat)
 ```
@@ -19,15 +19,6 @@ Official base: columbia-university-ai-games/final-saadsatter main 939a445993ad9b
  12 files changed, 126 insertions(+), 22 deletions(-)
 ```
 
-## game/ (summary only)
-```
- 1215 files changed, 399992 insertions(+), 664 deletions(-)
-1089 A
-   1 D
- 125 M
-deleted: game/CNAME (dev removed it in 96512eb, #333)
-```
-
 ## File list outside game/
 ```
 M	.agents/skills/team-qa/SKILL.md
@@ -44,4 +35,13 @@ M	agent-team/roles/qa.md
 M	agent-team/team.json
 ```
 
-The full game/ file list is reproducible with: git diff --name-status 939a445 HEAD -- game (in the scratch clone).
+## game/ (summary only)
+```
+ 1216 files changed, 400074 insertions(+), 664 deletions(-)
+1090 A
+   1 D
+ 125 M
+deleted: game/CNAME (dev removed it in 96512eb, #333)
+```
+
+Reproduce the game/ list with: git diff --name-status 939a445 HEAD -- game in the scratch clone.
