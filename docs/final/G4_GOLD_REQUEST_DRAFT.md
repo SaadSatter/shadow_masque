@@ -19,7 +19,7 @@ drafting for his review.
 | Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold (`game.zip`, `SHA256SUMS`, source archive) |
 | Official repository merge commit | `f5c2cc064372c4e64ae502b97bb06498396e8bf8` (PR #7, https://github.com/columbia-university-ai-games/final-saadsatter/pull/7) |
 | Official tag | https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold (tag page; no official GitHub release object) |
-| Identity check | ALIGNED: official `game/` is byte-identical to the Gold candidate commit |
+| Identity check | ALIGNED at the official tag `gold`: official `game/` there is byte-identical to the Gold candidate commit. Official `main` after the documentation PR differs from `gold` only in allowlisted documentation files (`RELEASE_ALIGNMENT.md`, three-part identity section); runtime, assets, weights, results and the build are unchanged |
 | `game.zip` SHA-256 | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` |
 | Source archive SHA-256 | `0a50ce3cf6cb4946b8a7d6168784ec31fd721c44be7ebee3a8808670e0756cba` |
 | TR-3 rival weights SHA-256 | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` |
