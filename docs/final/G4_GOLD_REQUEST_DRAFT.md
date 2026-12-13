@@ -67,7 +67,7 @@ The packet states that disclosure of what is missing is part of the request. Fro
 - **Braintrust replies:** not recorded here. They are Saad's.
 - **G4 recording and G5 retrospective:** Saad's; the recording link is not yet available.
 - **P02 particulars:** the launch record gives the build commit (`e7a3145`), weights, seed and server build, but no telemetry file is tied to P02; questionnaire, round counts, consent option and session times are not recorded (`P02-LAUNCH-RECORD.md`, "Not recorded").
-- **Playtest log:** `LOG.md` at tag `gold`, in both repositories, has no P02 row. The P02 section (log version 1.1, from Saad's signed record and the launch record) is prepared on the local development branch `docs/G4-FINAL-FIX` and is not in either tag or in the official repository. P02's record is at the links in the discussion post (item 6).
+- **Playtest log:** `LOG.md` at tag `gold`, in both repositories, has no P02 row. The P02 section (log version 1.1, from Saad's signed record and the launch record) is added by the documentation PRs of task G4-PUB (decision #341), which Saad has not yet merged; once merged it is on development and official `main`, not inside either frozen tag. P02's record is at the links in the discussion post (item 7).
 - **External players:** two distinct external players across G2 to G4 (P01, P02); P02 is a friend of the developer. Whether that suffices is Saad's call.
 
 ## Hold conditions (packet section 6.6, as written; Saad decides which are holds)
@@ -92,21 +92,16 @@ Assignment-evidence gaps:
 Time: after 2026-12-14 23:59 ET there is nothing to hold; before it, a hold means a documented date for resubmission. The deadline is not a
 reason to waive any item above (#322 item 13).
 
-## Proposed hold-condition clarifications (for Saad's decision; his signed text above is unchanged)
+## Hold conditions 3 and 4: decision #340 (Saad, 2026-12-13)
 
-Source: G4-FINAL-AUDIT report, "Signed review packet and Gold request (check 6)". These are wording proposals only. None is applied to 6.6.
+Decision #340 (`docs/final/orchestration/DECISION-340-G4-PUBLICATION-2026-12-13.md`, section 3, Saad's own words) clarifies holds 3 and 4 above:
 
-| Hold | Fact at `gold` | Proposed clarification |
-| --- | --- | --- |
-| 1 | A named commit exists (`eb997e6`). Full suite on that exact commit: development CI push run 49094967543 (4745 passed, 72 skipped, 49 xfailed on 3.11 and 3.12). No local clean-worktree run exists on `eb997e6` itself. Chain of evidence: 374d911 (identity record) to 40f5560 (#327 local run, 4745 passed) to 02b58ac (RC) to b162b76 (PR #83 head) to eb997e6 (Gold) | "...with the full suite run clean on it, in CI on that commit or in a clean worktree, real result line copied." State the chain in the request. |
-| 2 | Current descriptions agree (TR-3 default, TR-2 selectable alternative policy, `WAIT` the fallback). Older dated entries say TR-2 | "...stated two ways in any current description (dated entries marked superseded are history)." The supersession markers are applied in G4-FINAL-FIX. |
-| 3 | Not triggered: no document calls TR-3 passed; C1 and C5 are stated | None. |
-| 4 | The TR3-EVAL Gate 2 verdict on the policy's frozen criteria is REJECT (disclosed, shipped by exception #300). Gate 2 on the integrated build (TR3-DEFAULT, G4-RC) passed with notes | "The Gate 2 verdict on the integrated build is REJECT, or any hidden-information, seat-isolation or determinism test fails. The disclosed TR3-EVAL REJECT of the TR-3 policy (C1 and C5), shipped under exception #300, is not a hold. A new or undisclosed release-blocking failure is a hold." |
-| 5 | Seven-test command, `8 passed` per the release note; FB-COUNT-c1 closed (#320, #321). Not re-run by the auditor | None. Saad ticks it. |
-| 6 | Not triggered | None. |
-| 7 | #324 and #325 record the packet as signed 2026-12-13 | "Met: signed 2026-12-13 (#324, #325)." |
-| 8 | Official CI "Validate your agent team" and "Render your agent team" steps succeeded on runs 49096167836 and 49096658737 | None. |
-| 9 | True at tag `gold`: the LOG has no P02 row. **Status after G4-FINAL-FIX:** P02 is in `LOG.md` v1.1 on the local branch `docs/G4-FINAL-FIX`; hold 9 is met only if that version is published (a later approved sync) or the request discloses the gap, as the "What is not done" list above now does | Do not edit 6.9. |
+> I approve the clarification that the previously disclosed TR3-EVAL REJECT under decision #300 is an accepted exception, not a new Hold condition. Any new or undisclosed release-blocking failure remains a Hold condition.
+>
+> Preserve the original signed wording and record this clarification as a new dated decision.
+
+The signed section 6.6 text quoted above is **byte-unchanged**; the clarification is recorded here and in decision #340, dated 2026-12-13, not as an edit to 6.6. The
+TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. The disclosure of the P02 gap in the Playtest Log (hold 9) is the list item "Playtest log" in the section above, and it changes when the official documentation PR is merged.
 
 ## Saad's (agents do not write these)
 

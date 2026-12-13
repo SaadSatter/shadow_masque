@@ -86,7 +86,16 @@ Persia* is Ubisoft's franchise; the reference source's README grants no rights i
 
 ## G4 deliverables (links)
 
-Every artifact the G4 gate asks for, with one link each. Every file named here is in tag `gold` (commit eb997e6; the TR-3 evaluation report and results came in unchanged from `gate/TR3-EVAL` f511ea5). Nothing here says Gold is approved; the build is the Gold *candidate* until the instructor decides. (Corrected 2026-12-13: the earlier text named the branch `release/G4-RC`, which shipped as tag `gold`.)
+Every artifact the G4 gate asks for, with one link each. Nothing here says Gold is approved; the build is the Gold *candidate* until the instructor decides. The TR-3 evaluation report and results came in unchanged from `gate/TR3-EVAL` f511ea5.
+
+**How the repositories, tags and the deployed build relate (proposed wording, decision #341).**
+
+- **Development `gold`** (tag on `eb997e601fb676e5cc77caccb87e4e5129586c1c`, in this repository) is the frozen Gold candidate: the exact build whose `game.zip`, `SHA256SUMS` and source archive are on the development release. The tag never moves.
+- **Official `gold`** (tag on `f5c2cc064372c4e64ae502b97bb06498396e8bf8`, in the course repository) is the same build copied into the official repository's `game/` folder. It never moves.
+- **Official `main`** is what the course grades. It holds the same runtime code, assets, weights, evaluation results and release archives as `gold`, plus later **documentation-only** corrections to the GDD, Configuration Document, Playtest Log, tracker, Risk Register, README and agent files. It is therefore not byte-identical to `gold`; it differs only in the documentation files listed in [`docs/final/G4_DOC_ALLOWLIST.md`](docs/final/G4_DOC_ALLOWLIST.md) and [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md).
+- **The deployed build** at https://saadsatter.github.io/shadow_masque/ is the web build of the Gold commit (build `140aa513`, same `game.zip` and weights as the release). Later documentation commits do not change it.
+
+Links to documentation in this table name files on `main`, which carry the corrections; links to the build, `game.zip` and the release name the frozen `gold` tag.
 
 | Deliverable | Where |
 | --- | --- |
