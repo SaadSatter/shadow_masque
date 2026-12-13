@@ -23,6 +23,10 @@ Official repository (`columbia-university-ai-games/final-saadsatter`), in additi
 | `agent-team/**` | hand-written course documentation (the tool's generated files are not edited) |
 | `game/<any allowed development path above>` | copies of documentation files only, and only those that differ from `gold` |
 
+## Approved non-documentation exception (decision #342)
+
+- `tests/test_TR3_WIRE.py`: one line only, adding `--abbrev=7` to the `git log` call in `test_the_engine_in_the_protocol_is_the_last_commit_that_changed_pop` (fix/G4-ABBREV-c1, 5aa0ab4). This is an approved test fix, not documentation. It changes no runtime code, weights, results or artifacts. It applies to the development repository only. The official `game/tests/` stays identical to `gold`.
+
 ## Explicitly forbidden
 
 No path under, or equal to, any of these may change in either PR:
