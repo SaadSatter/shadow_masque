@@ -61,3 +61,12 @@ Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
 
 ## Student decision required
 none
+
+## Addendum G4-URL-r2 (decision #334, brief docs/final/orchestration/tasks/G4-URL-r2.md@538fc7c)
+Work commit: 69a580efcb5636a0acf5773003cf0fac59ebe9a4 on docs/G4-URL. Markdown only; no tests run.
+Changed lines:
+- README.md: added before "Launch and replay": `Play the released browser build: <https://saadsatter.github.io/shadow_masque/>` plus a blank line.
+- docs/final/G4_RECORDING_SCRIPT.md (Windows line): W1 now reads "the game (pygame window, or the released browser build at https://saadsatter.github.io/shadow_masque/, the hosted page to demonstrate)".
+- docs/final/G4_DISCUSSION_POST.md: inside heading 2, added line "Deployed game (browser build): https://saadsatter.github.io/shadow_masque/". Eight headings unchanged.
+- docs/final/RELEASE_ALIGNMENT.md: the dated #333 note moved (text unchanged) from between the Open-facts bullets to after the last bullet; the blank line that followed the first bullet was removed so the bullets are contiguous.
+Nothing else changed; signed statements, TR-3 exception, disclosures and historical DNS references untouched.
