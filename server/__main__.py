@@ -65,7 +65,7 @@ async def serve_forever(args) -> None:
         (ai, baseline, human) is the creator's choice (T22); None is the server's `--rival`."""
         def write_trace(trace: dict) -> None:
             if trace["fallbacks"]:
-                print(f"Room {code}, AI seat B: {len(trace['fallbacks'])} fallback(s) this duel "
+                print(f"Room {code}, AI seat B: {trace['failed_decisions']} fallback(s) this duel "
                       f"(source: fallback), see the trace", flush=True)
             if trace_dir is None:
                 return
