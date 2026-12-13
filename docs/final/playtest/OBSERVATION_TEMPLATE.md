@@ -1,6 +1,6 @@
 # Observation sheet (template)
 
-**Status:** Approved by Saad 2026-11-27 (decision #126); frozen from this date (label corrected 2026-12-13, G4-FINAL-FIX; drafted in T11). Copy this file per session as
+**Status:** draft kit (T11). Copy this file per session as
 `sessions/<session id>-observation.md` (or use a printed copy and transcribe
 it unchanged). Never fill in this template itself.
 

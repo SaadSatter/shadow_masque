@@ -4,7 +4,7 @@
 > Evaluation Specialist subagent for task T11. Status: Approved by Saad 2026-11-27 (decision #126); frozen from this date — a change is a new version. Saad decides the
 > format, writes or approves the hypotheses, and writes every interpretation.
 > Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
-> Status 2026-12-13 (version 1.1, approved by Saad in decision #339: "Incorporate P02 into the consolidated Playtest Log ..."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
+> Status 2026-12-13 (version 1.1, approved by Saad in decision #339, Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
 
 This log is the course's playtest log (FINAL_REQUIREMENTS section 5,
 [R]: hypotheses, consent, anonymous observations before interpretation,
@@ -130,7 +130,7 @@ Written by: Saad · Date: 2026-11-27
 
 ## 11. Version 1.1 update (G4, 2026-12-13): session P02
 
-Added by the Tech Lead worker (task G4-FINAL-FIX) on Saad's approval in decision #339 ("Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record"). Sections 1 to 10 above are unchanged. Authorship: sections 11.1 and 11.2 facts are copied from the sources named; 11.3 to 11.6 are Saad's text, copied verbatim and unedited from `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (his record, pasted 2026-12-12 under decision #307; observations and interpretation signed 2026-12-13 under decision #324). No agent text is written in his voice here.
+Added by the Tech Lead worker (task G4-FINAL-FIX) on Saad's approval in decision #339 (Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."). Sections 1 to 10 above are unchanged except the edits listed in the version 1.1 row of section 10 (the header status line, the hypotheses label in section 1, one P02 row in section 3, and the new row in section 10). Authorship: sections 11.1 and 11.2 facts are copied from the sources named; 11.3 to 11.6 are Saad's text, copied verbatim and unedited from `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (his record, pasted 2026-12-12 under decision #307; observations and interpretation signed 2026-12-13 under decision #324). No agent text is written in his voice here.
 
 ### 11.1 Session and consent (Saad's record, section 1, verbatim)
 
@@ -141,7 +141,7 @@ Added by the Tech Lead worker (task G4-FINAL-FIX) on Saad's approval in decision
 - **Consent:** Participant consented to the documentation of anonymized playtest observations.
 - **Objective:** Evaluate combat learnability, environmental hazards, and the gameplay experience against the TR-3 rival.
 
-Session row, in the format of section 3: 2026-12-11 | G4 (post-Alpha release playtest) | single core-loop session against TR-3 (decision #301) | P02 | external: yes (a friend of the developer) | consent read (time, by role): not recorded; option (a) or (b): not recorded | recording: not recorded | notes publishable: anonymized observations only, per the consent line above | completed / stopped at: not recorded.
+Session row, in the format of section 3: 2026-12-11 | G4 (post-Alpha release playtest) | single core-loop session against TR-3 (decision #301) | P02 | external: yes (a friend of the developer) | consent read (time, by role): not recorded; option (a) or (b): not recorded | recording: not recorded | notes publishable: not recorded (the consent line as recorded: "Participant consented to the documentation of anonymized playtest observations.") | completed / stopped at: not recorded.
 
 ### 11.2 Build and configuration (verified launch facts; agent-prepared)
 

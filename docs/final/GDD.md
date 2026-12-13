@@ -238,7 +238,7 @@ The headless, deterministic engine in `pop/` is the base: fixed-step kinematics,
 | **Traps** *[Refined 2026-11-23, decision #22: see Changes]* | Two types planned; **only the loose floor is built**. **Loose floor** (rig a floor tile so it drops whoever steps on it next); **gate plate** (rig a plate to slam a gate) is not built. Traps hurt everyone, including the rival who set them; a sprung trap costs 1 heart. Each rival can set 4 traps. A rigged tile looks normal to everyone else. | OQ-6 closed by decision #22 (one-shot) |
 | **Online play** *[Deferred 2026-11-23 (#1); restored 2026-11-24 (#35 to #38), built in T13, T18, T25]* | One server holds the only `GameState` and steps it. Each browser sends its player's inputs and receives only its own seat's observation. An AI seat runs on the server and gets the same per-seat observation. | OQ-10 (closed for G2/G3, #36), OQ-11 (closed, #12), OQ-12 (open) |
 | **Disconnect** | The duel pauses for both players for 15 s; a reconnect resumes it, otherwise the disconnected seat loses (#38, #48) | OQ-13 closed |
-| **Modes** | AI Model (trained PPO, TR-2 since INT-I), Baseline (scripted) and Human vs Human, offered by pygame, the hosted page and the online server (#87 to #92); AI vs AI stays a test and watch tool | — |
+| **Modes** | AI Model (trained PPO; TR-3 is the default since #306, TR-2 selectable; TR-2 was the mode since INT-I, history), Baseline (scripted) and Human vs Human, offered by pygame, the hosted page and the online server (#87 to #92); AI vs AI stays a test and watch tool | — |
 
 ### 5.3 Win, loss and edge cases
 

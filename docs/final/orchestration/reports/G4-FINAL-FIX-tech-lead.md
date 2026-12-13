@@ -225,3 +225,18 @@ QA: verify branch `docs/G4-FINAL-FIX` (read this report and the diff 5f7564d..HE
 ## Student decision required
 
 Yes, Saad's own and not answered here: the T18 handoff Student decision, the weekly PPP for Nov 29 to Dec 13, the recording and Braintrust replies, whether to publish anything (#339), and the choices in the Gold request clarifications.
+
+## Addendum 1 (after QA ed8418a; brief amendment 1 at de0ae35)
+
+Applied exactly the amendment, locally, on `docs/G4-FINAL-FIX`. Nothing else changed; nothing pushed.
+
+| Finding | Change |
+| --- | --- |
+| F1 | `docs/final/WEB_BUILD.md` `?play=ai` row: now states TR-3 is the Gold build's hosted AI (default, `tools/web/build.py --rival tr3`, `manifest.json` `weights_sha256` `7723bcee...f0de7ab`; TR-2 only with `--rival tr2`), with the old TR-2 sentence kept under a "Superseded 2026-12-12 (#306)" marker. The `?mode=ai` row's "TR-2 since INT-I" is now "TR-3 is the default since #306; TR-2 ... history". Line 66 "No H7 result exists for TR-2" became "for TR-2 or TR-3" (accurate per the GDD). |
+| F2 | `GDD.md:241` Modes row: "TR-3 is the default since #306, TR-2 selectable; TR-2 was the mode since INT-I, history". |
+| F3 | `G4_RECORDING_SCRIPT.md:33`: the placeholder is now https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/agent-team/coverage-map.md (the link QA verified at `gold`). |
+| F4 | `playtest/LOG.md` header and section 11 now quote Saad's #339 item 2 exactly as the #339 row at de0ae35 does: "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification." |
+| F5 | `QUESTIONNAIRE.md` and `OBSERVATION_TEMPLATE.md` reverted to their 5f7564d content (relabels undone, no diff against the base). LOG section 11 no longer says "Sections 1 to 10 above are unchanged" without qualification: it now lists the edits recorded in the version 1.1 row (header status line, hypotheses label in section 1, one P02 row in section 3, new row in section 10). Note: the earlier report's table rows for those two files (I-32) are superseded by this revert; the LOG section 1 hypotheses label and `REQUIREMENTS_CHECKLIST` status corrections remain. |
+| F6 | LOG 11.1 session row: "notes publishable: not recorded" followed by the consent line quoted as recorded. Packet status line now reads "#324 signs T1 to T3 and the P02 observations and interpretation; #325 signs T4 and records the packet as fully signed." |
+
+No test was run (documentation only; `agent-config.json` not touched in this amendment).

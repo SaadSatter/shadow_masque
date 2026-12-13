@@ -1,6 +1,6 @@
 # Playtest questionnaire
 
-**Status:** Approved by Saad 2026-11-27 (decision #126); frozen from this date. (Label corrected 2026-12-13, G4-FINAL-FIX; the kit was drafted in T11. The questions are unchanged.)
+**Status:** draft kit (T11). Saad approves before the first session.
 Asked aloud by the facilitator, who writes the answers in the player's own
 words where possible. The player may skip any question. One copy per player
 per session; it carries the player code, never a name.
