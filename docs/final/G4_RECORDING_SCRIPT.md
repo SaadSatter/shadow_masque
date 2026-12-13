@@ -19,7 +19,7 @@ unseen-start result or a hosted-page latency figure: none exists.
 | 4 | Hide the browser bookmarks, tabs and any other repository; close other worktrees | Privacy; one build on screen |
 | 5 | Do a dry run against a timer; trim by cutting shot 5 detail first, shot 6 second | Stay under 5:00 |
 
-Windows: **W1** the game (pygame window or the hosted page). **W2** terminal in the repository root. **W3** an editor
+Windows: **W1** the game (pygame window, or the released browser build at https://saadsatter.github.io/shadow_masque/, the hosted page to demonstrate). **W2** terminal in the repository root. **W3** an editor
 or file viewer on the repository. **W4** the browser on GitHub (the Actions run, the official repository).
 
 ## Shot list
