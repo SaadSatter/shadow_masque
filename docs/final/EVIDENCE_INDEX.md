@@ -31,6 +31,7 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |
 | 2026-11-28 | `session-evidence` | S21 (`c612c020`) | `docs/agent-sessions/21-orchestrator-g23-submission.md` | Records the orchestrator's own session |
 | 2026-12-03 to 12-05 | `session-evidence` | S26 (`cb3e2471`) | `docs/agent-sessions/26-orchestrator-ml-series-tr1.md` | Loaded in an orchestrator session (extractor) |
+| 2026-12-12 | `session-evidence` | S29 (`861c56ec`) | `docs/agent-sessions/29-orchestrator-rc4-dk-art.md` | Records the orchestrator's own session |
 | 2026-12-12 | `session-evidence` | orchestrator session `a7855e97` (not yet recorded) | `docs/agent-sessions/23-…` to `28-…` | Procedure read by name and applied to sessions 23–28 |
 | 2026-11-25 | `session-evidence` | S20 (`a45fface`) | `docs/agent-sessions/20-orchestrator-gameplay-telemetry.md` | Records the orchestrator's own session |
 | 2026-11-23 | `session-evidence` | S13 (`f4d83b8a`) | `docs/agent-sessions/13-flip-audit-review-fixes.md` | Records its own session (audit, review, then fixes) |
@@ -57,4 +58,5 @@ Sessions [23](../agent-sessions/23-orchestrator-t23-followup.md) to
 Orchestrator sessions from T23 through the TR-3 finalization (PR #81). Commits
 are listed by time window from `git log`; overlapping sessions are marked. Worker
 gate reports are on their `gate/*` branches; none of these records is an
-independent review.
+independent review. Session [29](../agent-sessions/29-orchestrator-rc4-dk-art.md)
+records the RC4-DK-ART dive-kick art (PixelLab, QA, PR #82, 2026-12-12).

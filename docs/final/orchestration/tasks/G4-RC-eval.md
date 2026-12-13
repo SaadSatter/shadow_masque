@@ -1,0 +1,7 @@
+# G4-RC — Gate 2 Evaluation brief (Evaluation A driver and evaluation records)
+Under review: `release/G4-RC` @ 40f5560. Read first: `reports/G4-RC-tech-lead.md` @ 40f5560, section 2 and #323 update; decisions #312, #323. QA runs the full suite in parallel — do NOT run the full suite; targeted runs only.
+1. `tools/eval/run_default_rival_suite.py` + `tests/test_eval_default_rival_driver.py`: loads the shipped default (TR-3 7723bcee via `install()`) through the policy_factory hook, restores the patch, refuses held-out, changes no default, frozen result or threshold. Re-run it once (local, $0) and confirm the reported 72 rows / 0 aborted / 0 fallbacks / 72 replays 0 mismatches and terminations 21/21/30.
+2. Evaluation A labelling: both runs reported as regression and integrity evidence, not TR-3 strength; as-specified run disclosed as legacy ppo-run-1; disclosure block present; "72 rows, not 138" explained.
+3. TR3-EVAL f511ea5 files on the RC byte-identical to the source commit; REJECT and C1/C5 figures intact; no threshold or historical result changed anywhere (`git diff` over `evaluation/results`, `docs/final/evaluation`).
+4. Signed T4 sentence's figures match f511ea5 (`TR3-EVAL.md`): higher win rate, more wins vs weapon-specialist opponents, fewer spike deaths, fewer guard-sweep loops, more time-up draws.
+No paid calls, training, H7. Report `reports/G4-RC-eval.md` on `gate/G4-RC-eval` from 40f5560; verdict PASS / PASS-with-notes / FAIL. No merge, deploy, tag.

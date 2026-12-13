@@ -14,6 +14,7 @@
 - [Session 26 — Orchestrator: T43/T44, M1–M5, TR-1, CI-T](26-orchestrator-ml-series-tr1.md) (2026-12-03 to 12-05)
 - [Session 27 — Orchestrator: G4 workstreams, TOOL-X, playtest fixes, TR-3 finalized](27-orchestrator-g4-production-tr3.md) (2026-12-05 to 12-11)
 - [Session 28 — Orchestrator: RC4/RC5 triage, TR-3 freeze and training](28-orchestrator-rc4-tr3.md) (2026-12-09 to 12-11)
+- [Session 29 — Orchestrator: RC4-DK-ART dive-kick art, PR #82](29-orchestrator-rc4-dk-art.md) (2026-12-12)
 
 ## Index of all committed session records (2026-11-26, task T10b)
 
