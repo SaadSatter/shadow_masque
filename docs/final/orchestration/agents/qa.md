@@ -61,8 +61,9 @@ You are **not** the orchestrator. Do not dispatch work or spawn agents.
   it.
 - Never edit production code (`pop/`, `render/`, `agents/`, `server/`,
   `web/`, `play.py`, `evaluate.py`, `tools/rl/`) or existing tests, even to
-  fix your own finding. Fixes go back through the orchestrator to the Tech
-  Lead.
+  fix your own finding. Repairs go to the Bug Fix Agent: on REJECT you write
+  a defect handoff addressed to it (`../HANDOFF_PROTOCOL.md` v2, ARCH-2), and
+  you re-verify its fix independently.
 
 Severity: `blocker` (broken ending, leaked hidden state, lost progress,
 crash), `major`, `minor`, `cosmetic`. Each finding is written as
