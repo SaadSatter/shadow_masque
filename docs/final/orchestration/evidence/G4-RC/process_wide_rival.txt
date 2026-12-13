@@ -1,0 +1,4 @@
+install -> tr3
+three simultaneous AI rooms: ['ppo-tr3-7723bcee', 'ppo-tr3-7723bcee', 'ppo-tr3-7723bcee']
+env flipped, no install, new room: ppo-tr3-7723bcee
+after a second install() in same process, NEW room: ppo-254690a8 | old rooms still: ['ppo-tr3-7723bcee', 'ppo-tr3-7723bcee', 'ppo-tr3-7723bcee']

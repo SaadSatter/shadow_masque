@@ -21,10 +21,10 @@ that are printed together in the release note and checked against each other:
    The build is reproducible: two builds of f3fe8e1 in this task gave the same `manifest.json` (SHA-256
    `84aa0888e5ee6d9677f5814345f3f9f666a2dcd8947d174dd0f16210fbd97d0e`, build `7352927a`) and the same `game.zip`
    (SHA-256 `49727bb604bfa19c06cae0249e965576ebf3d967832ae70bbe8c948377ca836c`). Those are f3fe8e1 with TR-2 as
-   the default and **will change** when TR3-DEFAULT lands; they are an example of the check, not the release values.
+   the default (history, superseded by the `release/G4-RC` values in the section "G4-RC identity record" below).
 3. The `game.zip` SHA-256.
 4. The weights SHA-256 the build loads: `manifest.json` `weights_sha256`. For the gold build it must equal the TR-3
-   hash `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` [depends on TR3-DEFAULT].
+   hash `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (the default build, `tools/web/build.py:141,191`).
 
 Owner key: **A** = an agent does it (named); **S** = Saad does it. Steps marked **APPROVAL** need Saad's explicit approval
 under decision #305 ("Not without explicit approval: merge to main, official push, gold tag, production deploy, paid
@@ -36,7 +36,7 @@ evaluation, declaring Gold approved, converting drafts into Student decisions").
 | --- | --- | --- | --- | --- |
 | 1 | TR3-DEFAULT on `task/TR3-DEFAULT`: TR-3 the default for `play.py`, `python -m server --rival ai` and `tools/web/build.py`; TR-2 selectable; forced-error test; new manifest hash recorded | A: tech-lead, then QA, Evaluation Specialist (Gate 2), orchestrator (Gate 3) | none to build; Saad accepts at Gate 3 | Gate 3 closed; the report lists the tests that still pin TR-2 as default (existing-test edits need Saad) |
 | 2 | Merge TR3-DEFAULT and the G4-DOCS branch `release/G4-docs` into `experiment/scroll` | S merges; A prepares the PRs | **APPROVAL: merge** | `git rev-parse origin/experiment/scroll` is the new tip `T` |
-| 3 | Marker sweep: remove every `[depends on TR3-DEFAULT]` and `[depends on cloudflare-default]` marker from the docs and README once the dependency is on the branch, and make each sentence plain | A: tech-lead | none (docs only) | `git grep -n "depends on TR3-DEFAULT\|depends on cloudflare-default" -- README.md docs/final agent-config.json` prints nothing |
+| 3 | Marker sweep: remove the two dependency markers (on TR3-DEFAULT, on cloudflare-default) from the docs and README and make each sentence plain. **Done on `release/G4-RC` (G4-RC).** | A: tech-lead | none (docs only) | `git grep -n '\[depends on \(TR3-DEFAULT\|cloudflare-default\)\]' -- README.md docs/final agent-config.json ':!docs/final/orchestration'` prints nothing |
 | 4 | Land the Cloudflare default (`task/cloudflare-default` 70ed1e2: `python -m server` opens a public tunnel, `--lan` keeps LAN). Decision #304 says it is merged to `main`; in this worktree `git branch -a --contains 70ed1e2` lists only `task/cloudflare-default`, so this plan treats it as **not merged** until `git branch -r --contains 70ed1e2` shows `origin/main`. Its README and `ONLINE_PLAY.md` edits overlap the G4-DOCS README launch block; resolve in the merge | S (merge) / A (conflict resolution) | **APPROVAL: merge** | `git merge-base --is-ancestor 70ed1e2 <T>` exits 0 |
 | 5 | Open the PR `experiment/scroll` into dev `main` (decision #306 route). Scroll is **not** a descendant of `main` (`git merge-base --is-ancestor f3fe8e1 main` is false) and `main` has orchestration records, session records and the ARCH-2 agent files that scroll lacks, so expect conflicts in docs; resolve with a merge commit, never a squash, and keep both sides' records | A: orchestrator prepares; S merges | **APPROVAL: merge** | dev CI (`ci.yml`, Python 3.11 and 3.12, full suite) is green on the PR head; `D` = the merge commit on `main` |
 | 6 | **Pages deploys by itself on that push** (`.github/workflows/pages.yml`: push to `main`, then `tools/web/build.py`, then `actions/deploy-pages`). So step 5 is also the production deploy. Saad approves both together, or says to hold the merge until the recording has been taken from a local build | S | **APPROVAL: production deploy** (same act as step 5) | the Pages run for `D` is green; record its run id |
@@ -96,7 +96,7 @@ After step 9, `README.md` (launch and replay block), `docs/final/GAME_MODES.md`,
 official root README must send the reader to the tag and the release note for the build identity, and must not hard-code a
 commit SHA of their own tree. Their launch lines are the ones already in the root README: `play.py` (menu), `python -m
 server` (online), `tools/web/build.py` (page). After TR3-DEFAULT none of them needs `SM_RIVAL` or `--rival` to get
-the gold rival [depends on TR3-DEFAULT].
+the gold rival (`sm_playtest.py:31`).
 
 ## Open facts this plan cannot settle
 
