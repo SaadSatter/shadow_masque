@@ -28,6 +28,7 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 > 2. **Gold candidate and official repository:** https://github.com/columbia-university-ai-games/final-saadsatter (exists today;
 >    the `game/` folder equals the Gold commit only after the G4 push). Tag and release with `game.zip`, source archive and
 >    `SHA256SUMS`: `<LINK: GitHub release for the gold tag, unverified>`. The README names where each deliverable is.
+>    Deployed game (browser build): https://saadsatter.github.io/shadow_masque/
 > 3. **Final GDD and Configuration Document** (dated "Changes since the last gate" for G4 at the top of each):
 >    https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/GDD.md and
 >    https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/CONFIGURATION.md

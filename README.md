@@ -27,6 +27,8 @@ and is shipped by Saad's documented exception (decision #300), not as a pass. TR
 fallback, and the scripted baseline is a selectable mode. No held-out (H7) result and no live-model trial exist. The rival makes
 no paid call.
 
+Play the released browser build: <https://saadsatter.github.io/shadow_masque/>
+
 Launch and replay (details in [`GAME_MODES.md`](docs/final/GAME_MODES.md),
 [`ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md), [`VERSUS_RUNNER.md`](docs/final/VERSUS_RUNNER.md)):
 

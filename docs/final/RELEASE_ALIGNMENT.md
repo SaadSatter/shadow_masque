@@ -103,13 +103,13 @@ the gold rival (`sm_playtest.py:31`).
 
 - The hosted page is served at `https://saadsatter.github.io/shadow_masque/` (decision #333). The identity check uses
   that URL.
+- Whether `task/cloudflare-default` is on `main` (step 4).
+- Browser (Pyodide) latency and a two-machine online duel are unmeasured; the release note says so.
+- The course schedule and any grader-side requirement not in the repository.
 
 **Note, 2026-12-13 (G4-URL, decision #333).** The custom domain `shadowmasque.com` was never registered (NXDOMAIN at
 8.8.8.8, whois "No match"). It was removed by decision #333 as a hosting configuration correction (`CNAME` deleted in
 `96512eb`). No change was made to the game.
-- Whether `task/cloudflare-default` is on `main` (step 4).
-- Browser (Pyodide) latency and a two-machine online duel are unmeasured; the release note says so.
-- The course schedule and any grader-side requirement not in the repository.
 
 ## G4-RC identity record (release candidate `release/G4-RC`, task G4-RC, 2026-12-12)
 
