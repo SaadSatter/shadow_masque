@@ -15,3 +15,10 @@ Decision #329. File: `docs/final/G4_DISCUSSION_POST.md`.
 - Work on branch `docs/G4-POST-c1`, created from `release/G4-RC-pr` @ 5c1480f, in your own worktree.
 - Commit and push `docs/final/orchestration/reports/G4-POST-c1-tech-lead.md`. That report is the handoff to QA.
 - Do not merge and do not open a PR.
+
+## Amendment 1 (orchestrator, after report 28984c5)
+Same correction as item 1 (dive-kick art resolved by PR #82, merged into experiment/scroll as 967f9d9), applied to the two stale mentions the report lists:
+- the V1 "Known limit" row in `VERIFICATION_PROTOCOL_G4.md`;
+- checklist row 3 in `G4_DISCUSSION_POST.md` ("the dive-kick art wording").
+
+Leave the protocol's status header unchanged: using the protocol is not approved, only the sentence is. Commit on `docs/G4-POST-c1` and add a short addendum to your report.
