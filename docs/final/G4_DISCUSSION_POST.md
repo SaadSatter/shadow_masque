@@ -10,8 +10,7 @@ Update Playtest Log and Risk Register; release instructions; evidence that triag
 accounted for in the coverage map; accepted defects and the deterministic fallback.* The course's own numbered list of
 G4 post categories was **not found in the repository or the reader**: the G2/G3 post had six (decision #142, in
 `tasks/AUDIT-G23-final.md`) and I found no count of eight written down. The eight below are my grouping of that reader
-list; if the course announcement lists them differently, change the headings and keep the links. [INFERRED: confirm
-against the announcement.]
+list; if the course announcement lists them differently, change the headings and keep the links.
 
 **Link state.** `exists today` means the path exists on official `main` 939a445 (the G2/G3 snapshot; checked with `gh api`,
 read-only), **not** that its G4 content is there: the G4 content arrives with the one approved official push
@@ -41,8 +40,11 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 >    the handoff-driven revision R-C `<LINK: R-C commit, unverified; approved and applied in this release candidate as commit 83f0cad, #322, #324>`
 > 5. **Evaluation harness and results (TR-3 evaluation, including the two failed criteria):**
 >    `<LINK: TR3-EVAL report in the official repository, unverified; the report is included unchanged in this release candidate, not yet in the official repository>`.
->    TR-3 failed C1 (146 wins of 256, threshold 148) and C5 (186 time-up draws of 704, cap 71), 7 of 9 criteria passed, no
->    threshold changed; it ships by my documented exception, decision #300. CI evidence: `<LINK: CI run on the gold commit, unverified>`
+>    In the frozen TR3-EVAL development evaluation, TR-3 failed C1 (146 wins of 256, threshold 148) and C5 (186 time-up
+>    draws of 704, cap 71), 7 of 9 criteria passed, no threshold changed; it ships by my documented exception, decision
+>    #300. Separately, Evaluation A, the local regression and integrity run (2x72 games, 21-21 wins each way, 30 time-up
+>    draws, legacy-command caveat), is regression and integrity evidence, not strength evidence, and is not part of the
+>    C1 and C5 figures. CI evidence: `<LINK: CI run on the gold commit, unverified>`
 > 6. **Updated Playtest Log and Risk Register:**
 >    https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/LOG.md (exists today),
 >    https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/PROJECT_PLAN.md (exists today),
@@ -60,7 +62,7 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 > (exists, "Gate decisions", open).
 >
 > Known limits, stated plainly: TR-3 times out against a rival that hides; no H7 run and no paid
-> model run were made; browser latency and a two-machine online duel are unmeasured; the dive-kick art is `<PENDING: Saad's art session>`.
+> model run were made; browser latency and a two-machine online duel are unmeasured.
 
 ## Checklist before posting (Saad)
 
@@ -68,6 +70,6 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 | --- | --- | --- |
 | 1 | Every `<LINK: ...>` replaced; each opened in a private window (a private Drive link must be shared to the grader) | |
 | 2 | The Gold commit sha, tag, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Build-identity check" printed `ALIGNED`) | |
-| 3 | The three items that need a choice are made: whether the Gold request is posted in the issue, the dive-kick art wording, and whether R-C is shown (it is approved and applied) | |
+| 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |
