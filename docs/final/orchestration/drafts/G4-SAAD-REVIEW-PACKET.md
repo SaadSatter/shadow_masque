@@ -1,10 +1,16 @@
 # G4 review packet r2: drafts of the "Saad writes" sections
 
+**Signed by Saad Satter, 2026-12-13 (decision #324): T1, T2, T3, P02 observations and interpretation.** T4 is NOT signed yet; a proposed revision awaits his signature in 6.3a. Nothing else in this packet is signed. The Gold request and final release authorization remain separate decisions (#324).
+
+r3 (G4-DRAFTS-r3, 2026-12-13, documentation only, from `gate/G4-DRAFTS-r2-qa` cd725e1) records the sign-off, proposes the T4 wording, replaces the placeholder filenames, labels the linked-records blocks, adds the #306 clarification and commits the P02 launch record (`docs/final/playtest/P02-LAUNCH-RECORD.md`).
+
 Revised 2026-12-12 by the Tech Lead worker (task G4-DRAFTS-r2, brief on main 70a7171, decision #322). Branch `release/G4-drafts-r2`, from `fix/G4-DRAFTS-c1` 500e9d0 (r1). Documentation, agent-instruction files and one pre-commit image check only; gameplay scope is frozen (#321).
 
 **Every section below is DRAFT — for Saad's final sign-off, except the four texts Saad wrote himself (T1 to T4).** T1 to T4 are his words from `docs/final/orchestration/SAAD-TEXTS-2026-12-12.md` (committed by the orchestrator), placed here unchanged. Everything else is drafted by me from committed records. Nothing in this file is an approval, a Student decision, or a statement that Saad has read, agreed with or accepted anything (#322: "Do not interpret these instructions as approval of unsupported inferred statements"). Until he signs, a first-person section is not his.
 
 ## For Saad's final sign-off
+
+Status after #324 (2026-12-13): his texts T1 (row 1), T2 (row 2), T3 (row 4) and his P02 observations and interpretation (row 8) are signed, but only those texts; the drafted remainder of those sections is not; row 7 (T4) is not, a proposal is in 6.3a. All other drafted parts remain unsigned. The table below is as written in r2.
 
 Every first-person section that still needs his signature, with its location. T1 to T4 are his own wording; he still signs the document each sits in.
 
@@ -100,7 +106,7 @@ Rather than having the Tech Lead or ML Agent switch between feature development 
 
 The objective was not to eliminate review cycles, but to distribute responsibilities more effectively and allow development and corrective work to proceed independently where possible.
 
-Linked records. DRAFT, drafted from committed records and not Saad's words; the course tool counts links in this section. Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - T20 (2026-11-25): QA REJECT [8139bae](https://github.com/SaadSatter/shadow_masque/commit/8139bae); first repair, then Gate 2 REJECT [5700c42](https://github.com/SaadSatter/shadow_masque/commit/5700c42); second repair (T20-fix2), QA ACCEPT and Gate 2 ACCEPT WITH NOTES. The Tech Lead agent made the original change and both repairs (`reports/T20-tech-lead.md`, `T20-fix1-tech-lead.md`, `T20-fix2-tech-lead.md`).
 - T41 (2026-12-01 to 2026-12-02): after Gate 2 ACCEPT WITH NOTES [abc5769](https://github.com/SaadSatter/shadow_masque/commit/abc5769), further repair tasks, each with a Tech Lead report and a QA gate: T41-fix3 [422c52f](https://github.com/SaadSatter/shadow_masque/commit/422c52f), T41-fix4 [1b009a1](https://github.com/SaadSatter/shadow_masque/commit/1b009a1), T41-fix5 [b93fa70](https://github.com/SaadSatter/shadow_masque/commit/b93fa70), QA ACCEPT [58b6115](https://github.com/SaadSatter/shadow_masque/commit/58b6115), Gate 3 closed [b6bffa1](https://github.com/SaadSatter/shadow_masque/commit/b6bffa1).
@@ -149,7 +155,7 @@ These experiences motivated me to establish a dedicated ML Agent with clearly de
 
 I retained control over training authorization, evaluation methodology, spending, and changes to the observation and action contracts.
 
-Linked records. DRAFT, drafted from committed records and not Saad's words; the course tool counts links in this section. Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - 2026-11-24, decisions #52 to #55 ([53e7ece](https://github.com/SaadSatter/shadow_masque/commit/53e7ece)): the gameplay clean-up request begins "Another claude code session is working on the PPO and RL agent. I want this to clean up the game play."
 - 2026-11-29, decision #152 ([a46dab4](https://github.com/SaadSatter/shadow_masque/commit/a46dab4)): "Can we work on making the game a side scroller on continuous maps? We will worry about the retraining later."
@@ -420,6 +426,8 @@ r1 listed one table of "accepted defects". r2 separates five kinds, so an intend
 
 **C. Alternative-policy (TR-2) limitations.** TR-2 is a selectable alternative rival (the row for #306 says "TR-2 stays fallback"; per #322 item 11 the wording in release text is "selectable alternative"); it is not the failure fallback, which is the labelled WAIT action (#322 item 11).
 
+Note (#322, #324): TR-2 remains a selectable alternative policy; WAIT is the deterministic failed-decision fallback (#322, #324).
+
 | Item | Evidence | Decision |
 | --- | --- | --- |
 | TR-2's policy walks into spikes | #264 item 2: "Accept and disclose the weakness." | the TR-2 rival can die on spikes; disclosed, not fixed |
@@ -447,7 +455,7 @@ r1 listed one table of "accepted defects". r2 separates five kinds, so an intend
 | Hosted build omitted the disguise rival (QA-F1) | T43-c1 a518c71 | #194 | resolved (section 3) |
 | Evidence screenshots tracked in git | T43-c2, T44-c2 | #201, R-C | resolved; guarded by the staged-image check |
 
-### 6.3 TR-3 exception statement (T4, Saad's own words, unchanged)
+### 6.3 TR-3 exception statement (T4 as Saad wrote it, unchanged; NOT yet signed, a revised sentence is proposed in 6.3a)
 
 #322 item 11: "Preserve REJECT, C1/C5, frozen thresholds, #300; remove 'TR-2 previously passed'; TR-2 is a selectable alternative, not the failure fallback; WAIT is the labelled failure fallback." T4 already says all of that and nothing is added to it. For the GDD, CONFIGURATION, README and the recording, this is the statement:
 
@@ -456,6 +464,39 @@ r1 listed one table of "accepted defects". r2 separates five kinds, so an intend
 > TR-3 passed seven of nine criteria but failed C1, achieving 146 wins against the required 148, and C5, producing 186 time-up draws against the permitted 71. I retained the original thresholds and recorded the evaluation verdict as REJECT.
 >
 > Despite these limitations, I chose TR-3 because its improvements in combat and environmental interactions better supported the gameplay experience I wanted to deliver. The external P02 playtest also provided qualitative evidence that the rival was challenging but beatable, and that its defensive behavior encouraged strategic adaptation.
+>
+> Excessive avoidance remains a known balance limitation. TR-2 remains available as an alternative rival, while the deterministic WAIT fallback handles failed decisions.
+>
+> My decision prioritizes the overall player experience rather than claiming that TR-3 satisfied every quantitative acceptance criterion. The available evaluation evidence is limited to development scenarios, and I make no claims about held-out performance.
+
+### 6.3a T4 proposed revision (PROPOSED — awaits Saad's signature)
+
+Decision #324: T4 is not signed. He asked to "retain my rationale for selecting TR-3, but align the statement about combat and environmental interactions with the documented reasons in decision #300 and the corresponding evaluation evidence. Do not introduce unsupported performance claims." Only that one sentence changes; every other T4 sentence is verbatim (table below). `SAAD-TEXTS-2026-12-12.md` is not edited. The quotation of T4 above stays as he wrote it.
+
+| | Sentence |
+| --- | --- |
+| Old (T4 as written) | Despite these limitations, I chose TR-3 because its improvements in combat and environmental interactions better supported the gameplay experience I wanted to deliver. |
+| PROPOSED — awaits Saad's signature | Despite these limitations, I chose TR-3 because, against TR-2 on the same frozen development evaluation, it improved win rate, sword combat, spike avoidance and guard interactions, which better supported the gameplay experience I wanted to deliver. |
+
+The reasons are #300's recorded rationale: "TR-3 improves win rate, sword combat, spike avoidance and guard interactions vs TR-2". Evidence for each, from `gate/TR3-EVAL` f511ea5 (`reports/TR3-EVAL.md` section 2 and `evaluation/results/TR3-EVAL/criteria_values.json`; greedy arm, TR-3 against the RC4 TR-2 control under the identical frozen protocol, development starts only):
+
+| Item in the sentence | Evidence in f511ea5 (TR-3 against TR-2 control) | Shows it? |
+| --- | --- | --- |
+| Win rate | All 704 greedy games: 457 wins against 343. C1 in-sample, 256 games: 146 (0.570) against 116 (0.453), though C1 still fails its threshold of 148. C2 out-of-mix, 448 games: 311 (0.694) against 227 (0.507). Losses: 61 against 323 of 704; C6 losses on tuning starts, 352 games: 38 against 148 | yes (and the two failures, C1 and C5, are stated in the sentence before it) |
+| Sword combat | C4 weapon class, wins of 64: 54 against 27 versus weapon-spk4 and 42 against 25 versus weapon-spk2 (thresholds 20 and 18) | yes |
+| Spike avoidance | C3 spike deaths in 704 greedy games: 0 against 128 (threshold 64 or fewer); sampled arm, 7,040 games: 178 against 1,530 | yes |
+| Guard interactions | C9 learner-attributed guard-sweep loop games: greedy 4 against 12 of 704 and sampled 26 against 124 of 7,040 (thresholds 12 and 124). The evidence is fewer guard-sweep loops, not a measured gain in beating guards; the report also notes any-cause guard-knockdown loop counts of 12 greedy and 112 sampled, with 8 and 86 attributed to the opponent | partly: it supports "guard interactions" only in this narrow sense |
+| Dropped from T4 | "environmental interactions" as a general phrase (spike avoidance is the only environmental measure in the evidence) and "combat" as a general phrase (sword combat is the measured part) | n/a |
+
+If he prefers a sentence that claims only what is firmly shown, drop "and guard interactions"; that is his call. Nothing here claims a held-out result: the figures are development-start results from one training seed (`TR3-EVAL.md` section 5, "No claim about unseen starts").
+
+Proposed T4 in full (only the third paragraph's first sentence differs):
+
+> I selected TR-3 as the default AI rival through an explicitly documented exception to the frozen evaluation criteria.
+>
+> TR-3 passed seven of nine criteria but failed C1, achieving 146 wins against the required 148, and C5, producing 186 time-up draws against the permitted 71. I retained the original thresholds and recorded the evaluation verdict as REJECT.
+>
+> Despite these limitations, I chose TR-3 because, against TR-2 on the same frozen development evaluation, it improved win rate, sword combat, spike avoidance and guard interactions, which better supported the gameplay experience I wanted to deliver. The external P02 playtest also provided qualitative evidence that the rival was challenging but beatable, and that its defensive behavior encouraged strategic adaptation.
 >
 > Excessive avoidance remains a known balance limitation. TR-2 remains available as an alternative rival, while the deterministic WAIT fallback handles failed decisions.
 >
@@ -550,8 +591,8 @@ Mapping to the playtest LOG (`docs/final/playtest/LOG.md`, not edited by this ta
 | Session id and date | P02, 2026-12-11 | his record, section 1 |
 | Participant | external player, a friend of the developer; consented to the documentation of anonymized playtest observations | his record, section 1 (#322 item 12) |
 | Build | "TR-3 playtest build" | his record; no commit, hash or launch command in it |
-| Build commit and weights | The build prepared for P02 under #301 was `e7a3145` with weights `7723bcee...7ab`. A local worktree at `sm-play-rc4-tr3` has HEAD `e7a3145a1ced376304ccfddbfc2f6643ce5a8ce5` (P02-TR3-BUILD report) and a server log whose banner reads `build d4d9b110`. Which build ran during the P02 session is not recorded in any committed record | #301; local launch records (not committed): `../sm-play-rc4-tr3.server.log`; the exact launch command is not in a file I found |
-| Telemetry | The same worktree holds two telemetry duels with file times 2026-12-11 00:17 and 00:25 local (`traces/playtest/2026-12-11-TLTB-001-A.jsonl`, `-002-A.jsonl`, build commit `e7a3145a1ced`, engine seed 0, human seat lost both). They do not contain a win, whereas his record says P02 eventually defeated TR-3, so I cannot attribute them to P02 and do not. P02 telemetry file: not recorded | local, uncommitted; Saad confirms or says not recorded |
+| Build commit and weights | See `docs/final/playtest/P02-LAUNCH-RECORD.md` (verified from local launch records, #324). The build prepared for P02 under #301 was `e7a3145` with weights `7723bcee...7ab`. A local worktree at `sm-play-rc4-tr3` has HEAD `e7a3145a1ced376304ccfddbfc2f6643ce5a8ce5` (P02-TR3-BUILD report) and a server log whose banner reads `build d4d9b110`. Which build ran during the P02 session is not recorded in any committed record | #301; local launch records (not committed): `../sm-play-rc4-tr3.server.log`; the exact launch command is not in a file I found |
+| Telemetry | See the launch record (file names and SHA-256). The same worktree holds two telemetry duels with file times 2026-12-11 00:17 and 00:25 local (`traces/playtest/2026-12-11-TLTB-001-A.jsonl`, `-002-A.jsonl`, build commit `e7a3145a1ced`, engine seed 0, human seat lost both). They do not contain a win, whereas his record says P02 eventually defeated TR-3, so I cannot attribute them to P02 and do not. P02 telemetry file: not recorded | local, uncommitted; Saad confirms or says not recorded |
 | Seeds, player start, time limit | not recorded (the logs show engine seed 0 and 3,600 frames for the two duels above only) | n/a |
 | Consent option read (a or b), who read it, time | his record says consent to the documentation of anonymized observations; option and reader not recorded | his record |
 | Rounds played and outcomes | his record gives the arc (early spike deaths, a guard defeated, several unsuccessful TR-3 attempts, then a TR-3 win); no round counts recorded | his record, section 2 |

@@ -1,4 +1,4 @@
-# python -m team validate (scratch clone at official 939a445 + this patch; nothing pushed)
+# python -m team validate (scratch clone at official 939a445 + this patch; nothing pushed; re-run 2026-12-13 for G4-DRAFTS-r3)
 agents=3 origin_notes=1
 exit=0
 

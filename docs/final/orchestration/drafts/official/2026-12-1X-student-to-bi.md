@@ -14,7 +14,7 @@ These experiences motivated me to establish a dedicated ML Agent with clearly de
 
 I retained control over training authorization, evaluation methodology, spending, and changes to the observation and action contracts.
 
-Linked records. DRAFT, drafted from committed records and not Saad's words; the course tool counts links in this section. Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - 2026-11-24, decisions #52 to #55 ([53e7ece](https://github.com/SaadSatter/shadow_masque/commit/53e7ece)): the gameplay clean-up request begins "Another claude code session is working on the PPO and RL agent. I want this to clean up the game play."
 - 2026-11-29, decision #152 ([a46dab4](https://github.com/SaadSatter/shadow_masque/commit/a46dab4)): "Can we work on making the game a side scroller on continuous maps? We will worry about the retraining later."
