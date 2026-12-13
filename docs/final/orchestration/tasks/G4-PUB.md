@@ -69,3 +69,17 @@ Commit and push `docs/final/orchestration/reports/G4-PUB-tech-lead.md` on `docs/
 - the identity outputs (a), (b) and (c).
 
 Do not run the full suite; CI on the PRs is the evidence. Do not touch the main checkout's working tree.
+
+## Amendment 1 (after QA 9852b72 and audit b7b5cee)
+Apply on both PRs, keep within the allowlist, and keep the dev and official copies identical:
+1. **QA F1.** In `G4_GOLD_REQUEST_DRAFT.md`, quote packet 6.6 **verbatim**, including the intro and holds 1 and 2 in full. Check it with QA's command (`sed -n '/^### 6.6/,/^### 7/p'` at `gold`). Use no "as written" or "byte-unchanged" label unless it is true.
+2. **QA F2.** Category 1's title becomes exactly "Recording." (#341). Put the 3-to-5-minute note on a separate line.
+3. **Auditor contradictions.**
+   - `REQUIREMENTS_CHECKLIST.md:43,44` and `EVIDENCE_INDEX.md:8`: update the stale "not started" and 2026-11-16 statuses to the current verified status, or mark them superseded with a pointer to the dated banner.
+4. **CI policy statement.** In the README relationship section, or in `RELEASE_ALIGNMENT.md`, and in the tracker, add one line stating:
+   - dev `main` has no protection or rulesets;
+   - official `main` has a ruleset with only `deletion` and `non_fast_forward`;
+   - passing CI before a merge is a documented manual policy, not technically enforced.
+5. **Main has moved.** Merge `origin/main` into `docs/G4-PUB`. It now carries orchestration records only, including the `evidence-artifacts.tsv` line for QA's screenshot.
+
+Then re-run the allowlist check and validate/render, push both branches (never force-push), and add an addendum to your report.
