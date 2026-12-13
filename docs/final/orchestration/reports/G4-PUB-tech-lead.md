@@ -258,3 +258,12 @@ Re-run results:
 - Build: `tools/web/build.py` at the new dev head against `gold`: `diff -rq` empty (manifest `8b66ca08...5fe7`, `game.zip` `c5e16318...ba67`, build `140aa513`).
 - Official `python -m team validate`: `agents=3 origin_notes=1`, exit 0. `python -m team render`: exit 0, the same 7 files, no change outside the commit.
 - Both branches pushed without force. Head SHAs are in the handback message (a report cannot contain its own commit sha).
+
+## Addendum 2 (amendment 2 of the brief at c1af061, decision #343)
+
+Fast-forwarded `docs/G4-PUB` to 3aca445 (orchestrator: fix/G4-ABBREV-c1 merge and the #342 allowlist exception), merged `origin/main` (c1af061), then:
+
+- Official note `agent-team/handoffs/2026-12-13-tech-to-qa-T43.md` (from `drafts/G4-T43` d754d23). Its Student decision field now carries two verbatim texts, extracted by script from their sources, each labelled and stated not to be a 2026-12-02 decision: "Retrospective, written 2026-12-12, signed 2026-12-13 (#325)" (packet 3.2 H1 paragraph) and "Retrospective Student decision, 2026-12-13 (#343)" (Saad's sentence, `DECISIONS-2026-11-28.md` row 343). The contemporaneous Evidence section is unchanged and separate.
+- Dev: the note under `drafts/official/`, `drafts/T43-H1-DECISION-DRAFT.md` (status line pointing to #343 added above the unchanged text) and `reports/G4-T43-HANDOFF-tech-lead.md`. Official `game/` copies of these and of every other allowlisted file equal the dev head (`diff -rq` excluding `tests/`, below).
+- Allowlist: dev `gold..HEAD` and `origin/main..HEAD`: 0 violations; the only non-documentation path is `tests/test_TR3_WIRE.py` (one line, `--abbrev=7`, #342). It is not copied to official `game/tests/`, which stays identical to `gold`. Official PR: only the documentation paths, root README, and `agent-team/**` (with the regenerated `team.json`, `board.html`, `coverage-map.md` where the tool changes them).
+- Official `python -m team validate` and `render`: recorded in the PR commit message and the handback.
