@@ -83,3 +83,17 @@ Apply on both PRs, keep within the allowlist, and keep the dev and official copi
 5. **Main has moved.** Merge `origin/main` into `docs/G4-PUB`. It now carries orchestration records only, including the `evidence-artifacts.tsv` line for QA's screenshot.
 
 Then re-run the allowlist check and validate/render, push both branches (never force-push), and add an addendum to your report.
+
+## Amendment 2 (decision #343)
+1. Take the draft note from `drafts/G4-T43` @ d754d23 (`drafts/official/agent-team-handoffs-2026-12-13-tech-to-qa-T43.md`). Fill its Student decision field with two quotations, each copied **verbatim** from #343 / packet 3.2 and each labelled:
+   - **"Retrospective, written 2026-12-12, signed 2026-12-13 (#325)":** the packet section 3.2 H1 paragraph, starting "H1 is the first handoff of the chain I chose in decision #218 …";
+   - **"Retrospective Student decision, 2026-12-13 (#343)":** Saad's sentence in #343, starting "I accept the Tech Lead's implementation …".
+
+   State plainly that neither is a decision recorded on 2026-12-02. Keep the contemporaneous evidence section separate.
+2. **Official PR #8 (`docs/g4-final`):** add the note as `agent-team/handoffs/2026-12-13-tech-to-qa-T43.md`. Run `python -m team validate` and `render`, and commit the regenerated files (team.json, board.html) together with the note. `agent-team/**` is allowlisted. Push without force.
+3. **Dev PR #85 (`docs/G4-PUB`, now at 3aca445, so fetch it first):**
+   - add the same note under `docs/final/orchestration/drafts/official/`;
+   - copy `drafts/G4-T43`'s `T43-H1-DECISION-DRAFT.md`, with a status line pointing to #343;
+   - add the G4-T43-HANDOFF report;
+   - keep the official `game/` copy of these files identical to dev.
+4. Re-run the allowlist check on both heads (the only non-documentation path stays `tests/test_TR3_WIRE.py`), plus validate and render. Push, and append Addendum 2 to your report.
