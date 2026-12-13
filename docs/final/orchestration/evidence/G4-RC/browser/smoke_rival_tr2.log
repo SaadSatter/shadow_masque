@@ -1,0 +1,12 @@
+[rival-tr2] build 9e5bdf8b  weights_sha256 254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab
+[rival-tr2] chooser: [{"href":"?play=ai","text":"AI Model (trained)"},{"href":"?play=baseline","text":"Baseline (scripted)"},{"href":"?play=human","text":"Human vs Human"}]
+PASS [rival-tr2] chooser lists the three modes (ai, baseline, human)
+[rival-tr2] ?play=ai: {"controller":"ppo-254690a8","kind":"policy","pin":"254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab","sm_playtest":false}  #rival="AI Model (trained)"
+PASS [rival-tr2] default ai mode loads ppo-254690a8
+[rival-tr2] ?play=ai full game: {"ended":true,"text":"You lose vs AI Model (trained) (won:B). Press R for a rematch.","secs":360.691,"frames":"232"}
+PASS [rival-tr2] ?play=ai plays from start to an ending  You lose vs AI Model (trained) (won:B). Press R for a rematch.
+[rival-tr2] ?play=baseline: {"controller":"versus-baseline","kind":"scripted","pin":"254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab","sm_playtest":false}  #rival="Baseline (scripted)"
+PASS [rival-tr2] baseline mode is the scripted baseline  versus-baseline
+[rival-tr2] ?play=baseline full game: {"ended":true,"text":"You win vs Baseline (scripted) (won:A). Press R for a rematch.","secs":8.208,"frames":"101"}
+PASS [rival-tr2] ?play=baseline plays from start to an ending  You win vs Baseline (scripted) (won:A). Press R for a rematch.
+PASS [rival-tr2] no console or page errors

@@ -75,7 +75,7 @@ PY
 # the hosted page serves the same build (use the URL the Pages run printed):
 curl -fsS "$PAGES_URL/manifest.json" | python3 -c 'import json,sys; print("hosted build", json.load(sys.stdin)["build"])'
 # the rival the page offers is the one the local game loads:
-uv run --frozen python -c "from agents import modes; print('local weights', modes.verify_shipped())"
+uv run --frozen python -c "import sm_playtest; sm_playtest.install(); from agents import modes; print('local weights', modes.verify_shipped())"
 echo ALIGNED   # only reached if every line above succeeded and the printed values equal the release note
 ```
 
@@ -105,3 +105,20 @@ the gold rival (`sm_playtest.py:31`).
 - Whether `task/cloudflare-default` is on `main` (step 4).
 - Browser (Pyodide) latency and a two-machine online duel are unmeasured; the release note says so.
 - The course schedule and any grader-side requirement not in the repository.
+
+## G4-RC identity record (release candidate `release/G4-RC`, task G4-RC, 2026-12-12)
+
+Verified on `release/G4-RC` commit `41c68393e8b5d042347136e38f850da05c8d1148` (the head commit of the branch is in
+`orchestration/reports/G4-RC-tech-lead.md`; commits after 41c6839 change only documents, evidence text and the report, and the
+web build and `game.zip` were rebuilt on the final head with the same values). Two builds each, `uv run --frozen python tools/web/build.py`
+and `python3 tools/web/build.py`, gave identical directories:
+
+| Build | `manifest.json` `build` | `weights_sha256` | `game.zip` SHA-256 | `manifest.json` SHA-256 |
+| --- | --- | --- | --- | --- |
+| Default (TR-3), what `pages.yml` builds | `140aa513` | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` | `8b66ca0867be8b6300bd0637654b4a0c9948e235526680ae127a202405265fe7` |
+| `--rival tr2` (rollback) | `9e5bdf8b` | `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab` | `5d62aed9f712a6c4be75df0444bbe2180b04fb299d4fa231894b280d631edd2a` | `30025cde79a9e8bd49ed244fe2a1c2427177c3adf0a69269838fd448b2dc66f1` |
+
+The local game loads the same rival: `uv run --frozen python -c "import sm_playtest; print(sm_playtest.install())"` prints `tr3`, and
+`modes.verify_shipped()` after it prints the TR-3 hash. **`modes.verify_shipped()` alone, without `install()`, prints the TR-2 hash**
+(the pin is moved by `install()`); the identity-check block above now calls `install()` first. These values are for the RC; the Gold values
+are those of the commit `D` that Saad merges. Rebuild and compare on `D`.

@@ -1,0 +1,2 @@
+as specified: 72 row replays, mismatches 0 (exit code 0 on every tools/eval/run_versus_suite.py --replay <row dir>)
+supplementary TR-3: replayed 72 dirs, mismatches 0
