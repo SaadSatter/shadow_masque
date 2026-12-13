@@ -72,7 +72,8 @@ zip_sha = hashlib.sha256(open(out + "/game.zip", "rb").read()).hexdigest()
 print("build", m["build"], "game.zip", zip_sha, "weights", m["weights_sha256"])
 assert m["weights_sha256"] == want, "the page loads a different rival"
 PY
-# the hosted page serves the same build (use the URL the Pages run printed):
+# the hosted page serves the same build (decision #333: the working Pages URL, no custom domain):
+PAGES_URL=https://saadsatter.github.io/shadow_masque
 curl -fsS "$PAGES_URL/manifest.json" | python3 -c 'import json,sys; print("hosted build", json.load(sys.stdin)["build"])'
 # the rival the page offers is the one the local game loads:
 uv run --frozen python -c "import sm_playtest; sm_playtest.install(); from agents import modes; print('local weights', modes.verify_shipped())"
@@ -100,8 +101,12 @@ the gold rival (`sm_playtest.py:31`).
 
 ## Open facts this plan cannot settle
 
-- Whether `shadowmasque.com` (the `CNAME` file) serves the Pages site is unverified (G4-AUDIT-2); the identity check
-  takes the URL from the Pages run, not from the CNAME.
+- The hosted page is served at `https://saadsatter.github.io/shadow_masque/` (decision #333). The identity check uses
+  that URL.
+
+**Note, 2026-12-13 (G4-URL, decision #333).** The custom domain `shadowmasque.com` was never registered (NXDOMAIN at
+8.8.8.8, whois "No match"). It was removed by decision #333 as a hosting configuration correction (`CNAME` deleted in
+`96512eb`). No change was made to the game.
 - Whether `task/cloudflare-default` is on `main` (step 4).
 - Browser (Pyodide) latency and a two-machine online duel are unmeasured; the release note says so.
 - The course schedule and any grader-side requirement not in the repository.
