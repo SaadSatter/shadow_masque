@@ -108,10 +108,10 @@ the gold rival (`sm_playtest.py:31`).
 
 ## G4-RC identity record (release candidate `release/G4-RC`, task G4-RC, 2026-12-12)
 
-Verified on `release/G4-RC` commit `41c68393e8b5d042347136e38f850da05c8d1148` (the head commit of the branch is in
-`orchestration/reports/G4-RC-tech-lead.md`; commits after 41c6839 change only documents, evidence text and the report, and the
-web build and `game.zip` were rebuilt on the final head with the same values). Two builds each, `uv run --frozen python tools/web/build.py`
-and `python3 tools/web/build.py`, gave identical directories:
+Verified on `release/G4-RC` commit `374d9111915f3552ceabe3966071fffc235840b7` (the head commit of the branch is in
+`orchestration/reports/G4-RC-tech-lead.md`; commits after 374d911 change only documents, evidence text and the report). Two builds each,
+`uv run --frozen python tools/web/build.py` and `python3 tools/web/build.py`, gave identical directories (the same values were also found on earlier
+RC commits 41c6839 and 51635df):
 
 | Build | `manifest.json` `build` | `weights_sha256` | `game.zip` SHA-256 | `manifest.json` SHA-256 |
 | --- | --- | --- | --- | --- |
