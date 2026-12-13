@@ -48,7 +48,7 @@ Do **not** assume a round file is written; use consent option (a) unless the fac
 ### 0.3 Consent
 
 Read `CONSENT.md` aloud, word for word, with option (a) or (b) marked on the sheet. Then add this one sentence, which
-is the only addition and **needs Saad's approval before use** (a new protocol version in `LOG.md`):
+is the only addition. **Saad approved the added consent sentence (decision #329, 2026-12-13).** It stays a protocol addition; `CONSENT.md` is unchanged. A new protocol version in `LOG.md` is still to be recorded when it is first used. No verification session has been run:
 
 > This session is shorter than the others. I will ask you to try a few specific moves, one at a time, so we can check
 > that things we changed since last time work on your screen. You can say no to any of them.
