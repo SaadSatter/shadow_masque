@@ -63,7 +63,7 @@ right Shift (VERSUS_SPEC 2.3, OQ-7; trap key T38, decision #170).
 
 Labels on the page, the HUD line and the end screen are the honest names, "AI Model
 (trained)" and "Baseline (scripted)" (#88); `&label=neutral` still shows only "Rival". A
-wrong or missing weights file stops the page's AI mode with an error, not a silent baseline. The scripted baseline stays the fallback rival (`?play=baseline`, #217) and is chosen by a person, never swapped in by the page. No H7 result exists for TR-2.
+wrong or missing weights file stops the page's AI mode with an error, not a silent baseline. The scripted baseline stays a selectable rollback mode (`?play=baseline`, #217; the failed-decision fallback is `WAIT`) and is chosen by a person, never swapped in by the page. No H7 result exists for TR-2.
 The bundle grows by the weights file (about 430 KB, before compression).
 
 ## Build and run locally

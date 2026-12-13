@@ -14,6 +14,10 @@ Status values: **done** (evidence exists and is linked), **in progress**,
 
 Updated 2026-11-16; decisions and notes brought up to 2026-11-24 (task T10a) and again to 2026-11-26 (task T10b). Where a row says "on `orch/reviewed`", it is in PR #12 (open) and not yet on `main`. The G2/G3 date is **Sat 28 Nov 2026, 11:59 p.m.** (`orchestration/inputs/FINAL_REQUIREMENTS.md` section 6), not Mon 30 Nov. Task state: [`TRACKER.md`](TRACKER.md); branch state: [`orchestration/STATUS.md`](orchestration/STATUS.md).
 
+## Status banner, 2026-12-13 (G4-FINAL-FIX, decision #339)
+
+The gate table below was last refreshed on 2026-11-26 and is history; rows are not rewritten. Status at 2026-12-13: G4 Gold build **met** (dev tag `gold` eb997e6, official tag `gold` f5c2cc0, both frozen, #338); Final GDD and Configuration **met** (dated 2026-12-12 blocks, with post-Gold corrections of 2026-12-13); harness and results **partial** (TR3-EVAL REJECT disclosed, exception #300; no H7, no live-model run); Playtest Log **partial** (P01 and P02 in `LOG.md` v1.1; no external verification session); Risk Register and tracker updated 2026-12-13; the recording and the three Braintrust replies are **Saad's and not done**; G5 rows are not started. The `not started` Gold rows in the table were true when written.
+
 ## Gates
 
 | Gate | Date | Deliverable | Status | Notes |
@@ -31,8 +35,8 @@ Updated 2026-11-16; decisions and notes brought up to 2026-11-24 (task T10a) and
 | Checkpoint | Mon 23 Nov | Forced-timeout fallback | done | Per-seat labelled `WAIT` fallback, 5 s timeout, abort over the limit (#24), on `main`; online live AI seat 0.04 s budget, log-only fallbacks (#45, #49) |
 | G2+G3 | Sat 28 Nov | First playable recording | not started | Saad records it. The build exists (pygame menu on `orch/reviewed`, online server and hosted page on `main`); no hosted URL (Pages deploy returned 404 on 2026-11-26) |
 | G2+G3 | Sat 28 Nov | First playable build | in progress | Duel, disguise, scripted guards, trained rival, online play: built. Needs PR #12 merged, CI green (T29) and the official-repository copy (T03) |
-| G2+G3 | Sat 28 Nov | Initial Playtest Log | blocked | No external playtest has been run. [`playtest/LOG.md`](playtest/LOG.md) is an empty template; the protocol, hypotheses and consent sentence are drafts that Saad has not approved |
-| G2+G3 | Sat 28 Nov | Scope-lock plan | in progress | Draft [`SCOPE_LOCK.md`](SCOPE_LOCK.md), not approved by Saad. Cut order: GDD Section 8 |
+| G2+G3 | Sat 28 Nov | Initial Playtest Log | done (status corrected 2026-12-13) | *Original 2026-11-26 note: no external playtest had been run and the kit was a draft.* Superseded: Saad approved the kit and hypotheses 2026-11-27 (#126); P01 ran 2026-11-27 and P02 on 2026-12-11; [`playtest/LOG.md`](playtest/LOG.md) v1.1 holds both |
+| G2+G3 | Sat 28 Nov | Scope-lock plan | done (status corrected 2026-12-13) | [`SCOPE_LOCK.md`](SCOPE_LOCK.md), approved by Saad 2026-11-27 (#127), amended #137. Cut order: GDD Section 8 |
 | G2+G3 | Sat 28 Nov | Update GDD and Configuration Document | in progress | Dated "Changes since the last gate" entries of 2026-11-26 cover decisions #31 to #118 (T10b, pending QA and Saad's merge); the 2026-11-24 entries are kept as history |
 | G2+G3 | Sat 28 Nov | Updated Risk Register | not started | Dated risk notes of 2026-11-26 are in [`PROJECT_PLAN.md`](PROJECT_PLAN.md); Saad owns the re-scoring |
 | G2+G3 | Mon 30 Nov | Three Braintrust replies | not started | Saad. Due Mon 30 Nov, 11:59 p.m. |
