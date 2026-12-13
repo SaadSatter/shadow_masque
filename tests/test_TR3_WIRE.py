@@ -81,9 +81,15 @@ def test_an_empty_tr3_episode_has_tr3_shaped_arrays(monkeypatch):
 
 
 def _git_archive(sha, dest):
-    r = subprocess.run(f"git archive {sha} | tar -x -C {shlex.quote(str(dest))}", shell=True, cwd=ROOT,
-                       capture_output=True)
-    if r.returncode != 0:
+    # G4-RC (decision #323): the same `git archive | tar -x` pipe, without a shell.
+    ga = subprocess.Popen(["git", "archive", sha], cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    tar = subprocess.Popen(["tar", "-x", "-C", str(dest)], stdin=ga.stdout, stdout=subprocess.PIPE,
+                           stderr=subprocess.PIPE)
+    ga.stdout.close()                       # tar sees EOF when git archive ends
+    tar.communicate()
+    ga.wait()
+    ga.stderr.close()
+    if ga.returncode != 0 or tar.returncode != 0:
         pytest.skip(f"{sha} not available")
 
 
