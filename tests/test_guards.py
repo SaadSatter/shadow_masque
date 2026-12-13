@@ -16,6 +16,7 @@ from pop import versus as V
 from pop.guards import (ALERT_DRAW_FRAMES, PATROL_PAUSE, REACTION_FRAMES, SIGHT_CELLS,
                         LUNGE_COOLDOWN)
 from pop.versus import VersusEpisode
+from tests.t28_view import room_col
 
 AWAY = {"A": (1, 2, 2, +1), "B": (3, 2, 7, -1)}       # both rivals far from any guard
 
@@ -62,15 +63,15 @@ def test_patrol_walks_at_step_speed_and_pauses_at_each_end():
 
 # R-V14 -------------------------------------------------------------------
 @pytest.mark.parametrize("a,seen", [
-    ((4, 2, 6, -1), True),                       # 5 cells in front
-    ((4, 2, 7, -1), False),                      # 6 cells: too far
+    ((4, 2, 5, -1), True),                       # 4 cells in front (#161)
+    ((4, 2, 6, -1), False),                      # 5 cells: too far (#161)
     ((4, 1, 3, -1), False),                      # another row
 ])
-def test_sight_is_same_row_in_front_within_5_cells(a, seen):
+def test_sight_is_same_row_in_front_within_4_cells(a, seen):
     ep = episode(a=a)
     run(ep, 1)
     assert (guard(ep).target == "A") is seen
-    assert SIGHT_CELLS == 5
+    assert SIGHT_CELLS == 4
 
 
 def test_a_guard_does_not_see_behind_itself():
@@ -130,12 +131,16 @@ def test_guards_are_hostile_to_both_rivals():
 
 
 # R-V16 -------------------------------------------------------------------
-def test_one_clean_lunge_downs_a_guard_for_good():
+def test_two_clean_lunges_down_a_guard_for_good():
+    # PT-7 p2 (#264.3): was one lunge; a guard has two hearts. The first leaves it standing.
     ep = episode(posts={"g": (2, 0, (5, 8))}, a=(2, 0, 4, +1))   # behind a guard walking away
     draw_sword(ep, "A")
     ep.step("A", "LUNGE")
     run(ep, V.LUNGE_WINDUP + 1)
     g = ep._duel.guards["g"]
+    assert not g.downed
+    run(ep, V.INVULNERABLE_FRAMES + 1)
+    ep._duel._hit_guard(g, +1)                                   # the second hit, after the window
     assert g.downed and g.uniform
     run(ep, 300)
     assert g.downed
@@ -152,12 +157,16 @@ def test_a_matching_guard_blocks_the_lunge():
     assert not guard(ep).downed
 
 
-def test_a_thrown_sword_downs_a_guard():
+def test_a_thrown_sword_costs_a_guard_a_heart_and_two_down_it():
+    # PT-7 p2 (#264.3): one throw is one heart; the last heart downs it.
     ep = episode(a=(4, 2, 7, -1))
     draw_sword(ep, "A")
     ep._duel.rivals["A"].stance = "low"
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
+    assert not guard(ep).downed
+    run(ep, V.INVULNERABLE_FRAMES + 1)
+    ep._duel._hit_guard(guard(ep), -1)
     assert guard(ep).downed
 
 
@@ -172,16 +181,18 @@ def test_rivals_cannot_walk_through_a_standing_guard_but_can_cross_a_downed_one(
     ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 1)
-    assert ep.observe("A")["me"]["col"] == 4
+    assert room_col(ep) == 4              # T28 (#159): room column, not window column
     ep._duel.guards["g"].downed = True
     ep.step("A", "RIGHT")
     run(ep, P.RUN + 1)
-    assert ep.observe("A")["me"]["col"] == 5
+    assert room_col(ep) == 5
 
 
 # observation -------------------------------------------------------------
 def test_guards_are_figures_only_in_their_room_and_look_like_any_figure():
-    ep = episode(a=(4, 0, 2, +1))
+    # T28 (#157, #159): a guard is a figure only within 4 columns and 1 row, so A stands one
+    # row below (was row 0, two rows above the barracks guard's row).
+    ep = episode(a=(4, 1, 2, +1))
     figs = ep.observe("A")["figures"]
     assert len(figs) == 1 and set(figs[0]) == V.FIGURE_KEYS
     assert figs[0]["kind"] == "guard" and figs[0]["armed"] is False and figs[0]["stance"] is None

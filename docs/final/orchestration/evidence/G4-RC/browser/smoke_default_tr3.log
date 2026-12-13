@@ -1,0 +1,15 @@
+[default-tr3] build 140aa513  weights_sha256 7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab
+[default-tr3] chooser: [{"href":"?play=ai","text":"AI Model (trained)"},{"href":"?play=baseline","text":"Baseline (scripted)"},{"href":"?play=human","text":"Human vs Human"}]
+PASS [default-tr3] chooser lists the three modes (ai, baseline, human)
+[default-tr3] ?play=ai: {"controller":"ppo-tr3-7723bcee","kind":"policy","pin":"7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab","sm_playtest":true}  #rival="AI Model (trained)"
+PASS [default-tr3] default ai mode loads ppo-tr3-7723bcee
+[default-tr3] visible label after one injected failure: "AI Model (trained)" (honest names, decision #88: no count is shown on the page)
+[default-tr3] browser console warnings "AI seat fallback (source: fallback)": 2 raw entries; entries: [{"call":55,"seat":"B","source":"fallback","reason":"controller_failed_no_input"},{"call":55,"seat":"B","source":"fallback","reason":"policy_error"}]; unique failed decisions (seat+call): 1
+PASS [default-tr3] exactly one failed decision in the page's fallback log (console warnings, unique by seat+call)  raw console warnings 2
+[default-tr3] ?play=ai full game: {"ended":true,"text":"You lose vs AI Model (trained) (won:B). Press R for a rematch.","secs":40.422,"frames":"667"}
+PASS [default-tr3] ?play=ai plays from start to an ending  You lose vs AI Model (trained) (won:B). Press R for a rematch.
+[default-tr3] ?play=baseline: {"controller":"versus-baseline","kind":"scripted","pin":"7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab","sm_playtest":true}  #rival="Baseline (scripted)"
+PASS [default-tr3] baseline mode is the scripted baseline  versus-baseline
+[default-tr3] ?play=baseline full game: {"ended":true,"text":"You win vs Baseline (scripted) (won:A). Press R for a rematch.","secs":8.332,"frames":"101"}
+PASS [default-tr3] ?play=baseline plays from start to an ending  You win vs Baseline (scripted) (won:A). Press R for a rematch.
+PASS [default-tr3] no console or page errors

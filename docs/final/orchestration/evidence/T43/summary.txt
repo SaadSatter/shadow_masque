@@ -1,0 +1,17 @@
+T43 recorded episodes: baseline-4 vs baseline-disguise on the same start and seed
+
+B2 B2-b seed 0 frames 600
+  baseline-4         disguised 0.89 mean_susp 7.0 max_susp 88 take None broke 349 at dist 1 end_disguised False outcome won:A
+  baseline-disguise  disguised 0.90 mean_susp 0.5 max_susp 24 take None broke 367 at dist 1 end_disguised False outcome won:A
+
+D1 D1-b seed 1 frames 600
+  baseline-4         disguised 0.84 mean_susp 0.0 max_susp 0 take 84 broke None at dist None end_disguised True outcome None
+  baseline-disguise  disguised 0.84 mean_susp 0.0 max_susp 0 take 84 broke None at dist None end_disguised True outcome None
+
+V7 V7-3 seed 2 frames 1200
+  baseline-4         disguised 0.78 mean_susp 0.3 max_susp 18 take 132 broke 793 at dist 1 end_disguised False outcome won:A
+  baseline-disguise  disguised 0.88 mean_susp 0.0 max_susp 18 take 132 broke None at dist None end_disguised True outcome None
+
+synthetic T43-strike seed 0 frames 600
+  baseline-4         disguised 0.29 mean_susp 0.0 max_susp 0 take None broke 19 at dist 1 end_disguised False outcome won:A
+  baseline-disguise  disguised 0.29 mean_susp 0.0 max_susp 0 take None broke 19 at dist 1 end_disguised False outcome won:A

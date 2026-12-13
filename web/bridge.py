@@ -35,9 +35,11 @@ import random
 from pathlib import Path
 
 from pop import physics as P
+from pop.display_view import display_observation
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode, arena_episode
 from pop.seats import WAIT
 from render import draw_list
+from render.draw_list import FollowCamera
 
 MODES = ("human_vs_ai", "local_two_players")
 LOCAL_LABEL = ("Local test mode: both players share one keyboard and see both panels. "
@@ -52,18 +54,22 @@ KEY_MAP = {
           "draw": "/", "take": "'", "shift": "rshift"},
 }
 
+# T38 (decision #170): the trap key, one per seat, apart from KEY_MAP (play.py RIG_KEYS).
+RIG_KEYS = {"A": "e", "B": ";"}
 
 # T19, decision #55 (Saad, 2026-11-24): outside local two-player, both sets drive the
 # player's own seat. Logical key name -> the physical names of both sets.
-ALL_KEY_NAMES = frozenset(name for m in KEY_MAP.values() for name in m.values())
+ALL_KEY_NAMES = frozenset(name for m in KEY_MAP.values() for name in m.values()) | frozenset(
+    RIG_KEYS.values())
 _LOGICAL = {name: logical for m in KEY_MAP.values() for logical, name in m.items()}
+_LOGICAL.update({name: "rig" for name in RIG_KEYS.values()})
 
 
 def to_seat_keys(seat: str, names) -> set[str]:
     """Physical key names from either set, renamed into `seat`'s own set (the online
     server uses one two-seat game, whose seats read their own names). Unknown
     names, and anything that is not text, are dropped."""
-    mine = KEY_MAP[seat]
+    mine = {**KEY_MAP[seat], "rig": RIG_KEYS[seat]}
     return {mine[_LOGICAL[n]] for n in names if isinstance(n, str) and n in _LOGICAL}
 
 
@@ -75,11 +81,50 @@ def running_dir(me: dict) -> str | None:
     return None
 
 
+ATTACKS = ("LUNGE", "THROW", "SWEEP")
+
+
+def air_attack(act: str | None, legal) -> str | None:
+    """PT-DK (#253): the one place an attack key becomes a dive kick. In the air, when
+    KICK is legal, LUNGE/THROW/SWEEP (F alone, or with Up/Down still held from the jump)
+    all mean KICK. Ground input is unchanged. Used by web/bridge.py, play.py, server/match.py."""
+    if act in ATTACKS and "KICK" in legal:
+        return "KICK"
+    return act
+
+
+class KickLatch:
+    """#255: after a dive kick, an attack key still held from the kick asks for nothing
+    until it is released, so no follow-up lunge, sword throw or sweep is queued."""
+
+    def __init__(self) -> None:
+        self.kicked: set = set()
+
+    def suppresses(self, seat, act: str | None, held) -> bool:
+        return act in ATTACKS and "attack" in held and seat in self.kicked
+
+    def apply(self, seat, act: str | None, legal, held) -> str | None:
+        """air_attack plus the latch. Fresh presses and ground controls are unchanged."""
+        if "attack" not in held:
+            self.kicked.discard(seat)
+        elif seat in self.kicked and act in ATTACKS:
+            return None
+        out = air_attack(act, legal)
+        if out == "KICK" and act in ATTACKS and "attack" in held:
+            self.kicked.add(seat)
+        return out
+
+    def reset(self) -> None:
+        self.kicked.clear()
+
+
 def seat_input(held: set[str], shift: bool, armed: bool = False,
                running: str | None = None) -> str | None:
     """play.py versus_input: the action a held key set asks for this frame."""
     if "take" in held:
         return "TAKE"
+    if "rig" in held:
+        return "RIG"                  # T38 (#170)
     if "draw" in held:
         return "SHEATHE" if armed else "DRAW"
     if "attack" in held:
@@ -184,7 +229,7 @@ class SeatControllerRival:
 
 
 NEUTRAL_LABEL = "Rival"
-RIVALS = ("baseline", "idle", "random", "ai")
+RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise", "baseline-weapon")
 
 
 def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
@@ -199,9 +244,9 @@ def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
         r = RandomRival(seed)
     elif rival == "idle":
         r = IdleRival()
-    elif rival == "ai" or (honest and rival == "baseline"):
+    elif rival in ("ai", "baseline-disguise", "baseline-weapon") or (honest and rival == "baseline"):
         from agents import modes                            # shipped in game.zip
-        r = modes.make_seat_rival("ai" if rival == "ai" else "baseline")
+        r = modes.make_seat_rival(rival)
         label = r.mode_label
     else:
         from agents.versus_baseline import make_baseline    # shipped in game.zip
@@ -248,8 +293,10 @@ class WebGame:
         self.episode = episode if episode is not None else arena_episode(seed)
         self.humans = SEATS if mode == "local_two_players" else (human_seat,)
         self.released: list[str] = []
+        self.kick_latch = KickLatch()
         self._keys: dict[str, bool] = {}
         self._caches = {seat: {} for seat in SEATS}
+        self._scrollers = {seat: FollowCamera() for seat in SEATS}     # T39 (#173): display only
         self.display_tick = 0
         self.neutral = False                   # make_game: label the rival just "Rival"
         self.rival_label: str | None = None    # make_game (T22): the honest mode label, if any
@@ -265,8 +312,10 @@ class WebGame:
         """The seat's logical keys. Human vs AI reads both sets (#55); local two-player
         keeps seat A on its set and seat B on its own."""
         maps = list(KEY_MAP.values()) if self.mode == "human_vs_ai" else [KEY_MAP[seat]]
+        rigs = list(RIG_KEYS.values()) if self.mode == "human_vs_ai" else [RIG_KEYS[seat]]
         held = sorted({k for m in maps for k, name in m.items()
-                       if k != "shift" and self._keys.get(name)})
+                       if k != "shift" and self._keys.get(name)}
+                      | ({"rig"} if any(self._keys.get(n) for n in rigs) else set()))
         return {"held": held, "shift": any(self._keys.get(m["shift"]) for m in maps)}
 
     def rematch(self) -> None:
@@ -275,11 +324,21 @@ class WebGame:
         if hasattr(self.rival, "reset"):
             self.rival.reset(self.seed)
         self._caches = {seat: {} for seat in SEATS}
+        self.kick_latch.reset()
+        for sc in self._scrollers.values():
+            sc.reset()
         self.display_tick = 0
 
     # --- one frame ----------------------------------------------------------
     def tick(self) -> dict:
         ep = self.episode
+        if ep.outcome()["status"] == "terminal":
+            # RC4-THROW-r1: the duel is over; the rules are frozen. Keep drawing (the throw
+            # finishes, the loser falls) until the epilogue ends. No input, no AI, no ep.tick().
+            self.released = []
+            ep.epilogue_tick()
+            self.display_tick += 1
+            return self.payload()
         self.released = []                           # T23-fix1: human seats released this tick (server trace)
         for seat in SEATS:                           # A then B, as play.py
             if seat in self.humans:
@@ -288,8 +347,7 @@ class WebGame:
                 me = ep.observe(seat)["me"]
                 act = seat_input(set(k["held"]), k["shift"], armed=me["armed"],
                                  running=running_dir(me))
-                if act == "LUNGE" and "KICK" in legal:
-                    act = "KICK"                     # attack in the air: dive kick
+                act = self.kick_latch.apply(seat, act, legal, k["held"])   # attack in the air: dive kick
                 if act and act in legal:
                     ep.step(seat, act)
                 else:
@@ -310,13 +368,23 @@ class WebGame:
     def _seat_payload(self, seat: str) -> dict:
         other = next(s for s in SEATS if s != seat)
         obs = self.episode.observe(seat)
+        # PT-1R (#242): the picture is the whole camera viewport (11 x 3), built beside
+        # observe() from the same duel the hearts below are read from; `seat_view` stays the
+        # AI-shaped observation. Display only; the other seat's data never enters it.
+        shown = display_observation(self.episode._duel, seat)
         p = draw_list.seat_payload(obs, draw_list.COLOURS[seat], draw_list.COLOURS[other],
-                                   self.display_tick, self.art, self._caches[seat])
+                                   self.display_tick, self.art, self._caches[seat],
+                                   self._scrollers[seat], display=shown)
+        # PT-3 (#227): the other seat's hearts, read from the episode, display only.
+        p = draw_list.with_opponent_hearts(p, draw_list.episode_hearts(self.episode, other))
         p["outcome"] = self._outcome(seat)
         return p
 
     def _outcome(self, seat: str) -> dict:
         o = self.episode.outcome()             # only status and reason leave the bridge
+        if o["status"] == "terminal" and not self.episode.epilogue_done:
+            # RC4-THROW-r1 (#290.4): no victory text until the death animation has played.
+            return {"status": "ongoing", "reason": None, "result": None}
         reason = o["reason"]
         result = None
         if reason is not None:

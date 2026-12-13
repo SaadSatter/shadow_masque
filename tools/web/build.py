@@ -54,10 +54,12 @@ RENDER_MODULES = ("__init__.py", "anim.py", "genart.py", "versus_view.py", "draw
                   "webart.py")
 WEB_MODULES = ("__init__.py", "bridge.py")
 # The scripted rival the page plays against; stdlib only (tests/test_web_rival.py).
-AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py", "modes.py")
-# T22: the trained rival, stdlib inference and the shipped weights. The page loads them through
-# agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the shipped one.
-RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-run-1.json")
+AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py", "modes.py",
+                 "disguise_baseline.py", "weapon_baseline.py")
+# T22, INT-I: the trained rival, stdlib inference and the TR-2 weights (policy.RIVAL_*; ppo-run-1 is not bundled). The page loads them through
+# agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the pinned one.
+RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-scroll-run-3.json")
+TR3_FILES = ("tr3.py",)
 PAGE_FILES = ("main.js", "keys.js", "draw.js", "ui.js", "online.js")
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
@@ -69,12 +71,23 @@ def versions() -> dict:
     return v
 
 
-def python_files() -> list[tuple[str, bytes]]:
+def python_files(rival: str = "tr3") -> list[tuple[str, bytes]]:
+    """`rival` "tr3" (the default, TR3-DEFAULT #306; P02-TR3-BUILD #300) swaps the TR-2 weights for TR-3's,
+    adds agents/rl/tr3.py and sm_playtest.py and the `rival.json` marker it reads. "tr2" is the previous
+    build, byte for byte: TR-2 weights, no sm_playtest.py, no marker."""
     files = [(f"pop/{p.name}", p.read_bytes()) for p in sorted((ROOT / "pop").glob("*.py"))]
     files += [(f"render/{n}", (ROOT / "render" / n).read_bytes()) for n in RENDER_MODULES]
     files += [(f"web/{n}", (WEB / n).read_bytes()) for n in WEB_MODULES]
     files += [(f"agents/{n}", (ROOT / "agents" / n).read_bytes()) for n in AGENT_MODULES]
-    files += [(f"agents/rl/{n}", (ROOT / "agents" / "rl" / n).read_bytes()) for n in RL_FILES]
+    rl_files = RL_FILES
+    if rival == "tr3":
+        rl_files = tuple(n for n in RL_FILES if not n.startswith("weights/")) + TR3_FILES
+        files.append(("rival.json", b'{"rival": "tr3"}'))
+        files.append(("rival_weights/tr3-run-1.json", (ROOT / "rival_weights" / "tr3-run-1.json").read_bytes()))
+        files.append(("sm_playtest.py", (ROOT / "sm_playtest.py").read_bytes()))
+    elif rival != "tr2":
+        raise SystemExit(f"unknown rival {rival!r}: tr2 or tr3")
+    files += [(f"agents/rl/{n}", (ROOT / "agents" / "rl" / n).read_bytes()) for n in rl_files]
     art = json.dumps(webart.art_meta(PACK), sort_keys=True, separators=(",", ":"))
     files.append(("web/art.json", art.encode()))
     return sorted(files)
@@ -122,7 +135,10 @@ def build_hash(file_hashes: dict[str, str]) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
-def build(out: Path = DEFAULT_OUT) -> dict:
+def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
+    """`rival` None follows `SM_RIVAL` (so the online server's page bundles the rival its rooms use)."""
+    import os
+    rival = rival or os.environ.get("SM_RIVAL") or "tr3"
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
@@ -131,13 +147,30 @@ def build(out: Path = DEFAULT_OUT) -> dict:
     files: list[tuple[str, bytes]] = [("index.html", page(v)),
                                       ("online.html", page(v, "online.html"))]
     files += [(n, (WEB / n).read_bytes()) for n in PAGE_FILES]
-    files.append(("game.zip", game_zip(python_files())))
+    files.append(("game.zip", game_zip(python_files(rival))))
     files += art_files()
     for name, data in files:
         p = out / name
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
-    weights_sha = modes.verify_shipped()           # refuses to build around a wrong file
+    import sm_playtest
+    if rival == "tr3":                              # check the pin the page will load
+        from agents.rl.policy import WeightsError
+        weights_sha = hashlib.sha256(Path(sm_playtest.TR3_WEIGHTS).read_bytes()).hexdigest()
+        if weights_sha != sm_playtest.TR3_SHA256:
+            raise WeightsError(f"TR-3 weights hash mismatch: file {weights_sha}, expected {sm_playtest.TR3_SHA256}")
+    else:
+        # TR-2 build: `verify_shipped` checks the process's rival pin. If this process already installed the
+        # TR-3 default (play.py, server, `import web`), look at TR-2's pin for this check, then put it back.
+        from agents.rl import policy
+        flipped = policy.RIVAL_SHA256 == sm_playtest.TR3_SHA256
+        saved = (policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256)
+        if flipped:
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = sm_playtest.TR2_WEIGHTS, sm_playtest.TR2_SHA256
+        try:
+            weights_sha = modes.verify_shipped()   # refuses to build around a wrong file
+        finally:
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = saved
     sheets = sorted(n[len("art/"):-len(".png")] for n, _ in files if n.startswith("art/"))
     hashes = {n: hashlib.sha256(d).hexdigest() for n, d in sorted(files)}
     manifest = {
@@ -155,8 +188,10 @@ def build(out: Path = DEFAULT_OUT) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--rival", choices=("tr2", "tr3"), default="tr3",
+                    help="the AI rival bundled in game.zip (default tr3, decision #306; tr2 is the previous rival)")
     args = ap.parse_args(argv)
-    m = build(args.out)
+    m = build(args.out, args.rival)
     for name, digest in m["files"].items():
         print(f"{digest}  {name}")
     whole = hashlib.sha256((args.out / "manifest.json").read_bytes()).hexdigest()

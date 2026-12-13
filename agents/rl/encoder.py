@@ -5,7 +5,7 @@ a fixed-length vector of floats. Standard library only (it also runs in the
 browser build).
 
 What it reads (everything a human sees on screen, nothing else):
-  room tiles, edges, `me` (position, facing, posture, hearts, stance, sword,
+  the window tiles, edges, the window origin `obs["view"]` (left, top; R-V42), `me` (position, facing, posture, hearts, stance, sword,
   disguise, knock-down timer, current move), `figures` (position, facing,
   posture, stance, sword, current move and the label "guard" or "rival"),
   `swords`, `suspicion` (the on-screen meter).
@@ -26,14 +26,16 @@ from agents.macros import MACROS, RESERVED
 MACRO_SLOTS: tuple[str, ...] = tuple(MACROS) + tuple(RESERVED)   # 9 slots; RIG_TRAP stays masked
 K_FIGURES = 3
 ROWS, COLS = 3, 10
-SIGHT = 5                         # a guard sees 5 cells (R-V14, a published rule)
+SIGHT = 4                         # a guard sees 4 cells (R-V14 on the scrolling line, #161)
+FIG_RANGE = 4                     # every figure is visible within 4 columns (R-V43, #157)
+WORLD_COLS, WORLD_ROWS = 30, 6    # the world grid (R-V37); a fixed code constant, never read from obs
 POSTURES = ("standing", "hanging", "falling")           # anything else is "other"
 FIG_POSTURES = ("standing", "downed", "knocked_down")
 STANCES = (None, "low", "mid", "high")
 LEAPS = ("jumped", "flipped", "climbed", "hanging", "dropped")
 TILE_CHANNELS = {"wall": "#", "air": ".", "hazard": "^", "loose": "L"}
 SPECIAL = set("GupEe")            # gates, plates, exits
-STILL_CAP, NOREACT_CAP, ROOM_CAP = 48, 24, 60
+STILL_CAP, NOREACT_CAP = 48, 24
 
 # ----------------------------------------------------------------- feature names
 def _names() -> list[str]:
@@ -55,7 +57,7 @@ def _names() -> list[str]:
                               "stance_none", "stance_low", "stance_mid", "stance_high",
                               "moving", "leap_seen", "still", "noreact")]
     n += [f"last_macro_{m}" for m in MACRO_SLOTS] + ["last_macro_none"]
-    n += ["last_running", "last_done", "last_failed", "rooms_seen", "in_room"]
+    n += ["last_running", "last_done", "last_failed", "view_left", "view_top"]
     return n
 
 
@@ -70,8 +72,8 @@ def _onehot(value, options) -> list[float]:
 
 @dataclass
 class _Track:
-    row: int
-    col: int
+    row: int            # world row (window top + window row), so a vertical scroll keeps the track
+    wcol: int           # world column (window left + window column), so a horizontal one does
     still: int = 0
     noreact: int = 0
     leap: bool = False
@@ -85,33 +87,27 @@ class Encoder:
 
     decision_every: int = 6
     tracks: list = field(default_factory=list)
-    rooms: set = field(default_factory=set)
-    room: str | None = None
-    in_room: int = 0
 
     def reset(self) -> None:
-        self.tracks, self.rooms, self.room, self.in_room = [], set(), None, 0
+        self.tracks = []
 
     # ---------------------------------------------------------------- history
     def update(self, obs: dict) -> None:
-        label = obs["room"]
-        if label != self.room:
-            self.room, self.in_room, self.tracks = label, 0, []
-            self.rooms.add(label)
-        self.in_room += 1
         me = obs["me"]
+        left, top = obs["view"]["left"], obs["view"]["top"]     # the seat's own window (R-V42)
         old, new = self.tracks, []
         for f in sorted(obs["figures"], key=_fields_key):
             if f["posture"] in ("downed", "dead"):
                 continue
             best = None
+            wrow, wcol = top + f["row"], left + f["col"]
             for t in old:
-                if (not t.used and t.row == f["row"] and abs(t.col - f["col"]) <= 2
-                        and (best is None or abs(t.col - f["col"]) < abs(best.col - f["col"]))):
+                if (not t.used and t.row == wrow and abs(t.wcol - wcol) <= 2
+                        and (best is None or abs(t.wcol - wcol) < abs(best.wcol - wcol))):
                     best = t
             if best is not None:
                 best.used = True
-            tr = _Track(f["row"], f["col"], best.still if best else 0,
+            tr = _Track(wrow, wcol, best.still if best else 0,
                         best.noreact if best else 0, best.leap if best else False)
             m = f["motion"]
             tr.still = tr.still + self.decision_every if m is None else 0
@@ -131,9 +127,10 @@ class Encoder:
             t.used = False
         self.tracks = new
 
-    def _track_for(self, f: dict):
+    def _track_for(self, f: dict, obs: dict):
+        row, col = obs["view"]["top"] + f["row"], obs["view"]["left"] + f["col"]
         for t in self.tracks:
-            if t.row == f["row"] and t.col == f["col"]:
+            if t.row == row and t.wcol == col:
                 return t
         return None
 
@@ -176,12 +173,12 @@ class Encoder:
         figs = sorted(obs["figures"], key=lambda f: (
             abs(f["row"] - me["row"]) * 4 + abs(f["col"] - me["col"]), _fields_key(f)))[:K_FIGURES]
         for f in figs:
-            t = self._track_for(f)
+            t = self._track_for(f, obs)
             dx = f["col"] - me["col"]
             fpost = f["posture"] if f["posture"] in FIG_POSTURES else "other"
             fm = f["motion"]
             fside = 1 if f["facing"] == "right" else -1
-            x += [1.0, dx / 9.0, (f["row"] - me["row"]) / 2.0, float(f["row"] == me["row"]),
+            x += [1.0, dx / FIG_RANGE, (f["row"] - me["row"]) / 2.0, float(f["row"] == me["row"]),
                   float(dx * (1 if face > 0 else -1) > 0),
                   float(dx != 0 and fside * dx < 0), float(f["kind"] == "rival")]
             x += _onehot(fpost, FIG_POSTURES + ("other",))
@@ -195,7 +192,7 @@ class Encoder:
         x += _onehot(last, MACRO_SLOTS) + [0.0 if last in MACRO_SLOTS else 1.0]
         st = status["state"] if status else "idle"
         x += [float(st == "running"), float(st == "done"), float(st == "failed")]
-        x += [min(len(self.rooms), 6) / 6.0, min(self.in_room, ROOM_CAP) / ROOM_CAP]
+        x += [obs["view"]["left"] / (WORLD_COLS - 1), obs["view"]["top"] / (WORLD_ROWS - 1)]
         return x
 
 

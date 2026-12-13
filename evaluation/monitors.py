@@ -37,10 +37,28 @@ from __future__ import annotations
 
 from typing import Any
 
+from pop import arena
+from pop.window import build_world
+
 SEATS = ("A", "B")
 SUSPICION_MAX = 100              # R-V19 (pop/versus.py)
 B2_LOW_THRESHOLD = 50            # decision #58
 B2_MIN_CELLS = 6                 # evaluator's activity floor for the extra `success_active`
+
+
+_WORLD = build_world(arena.LINKS)
+FIGURE_COLS, FIGURE_ROWS = 4, 1          # R-V43 / #157: pop.versus.RIVAL_SIGHT_COLS, RIVAL_SIGHT_ROWS
+ON_SCREEN_READINGS = ("room", "sight")
+
+
+def figure_visible(mine: tuple, there: tuple) -> bool:
+    """Decision #168 (D1 "on screen"): the other rival is where a seat can see a figure, within
+    4 columns and 1 row on the world grid, both ways alike. This is `Duel.sees_figure` on two
+    (room, row, col) cells; a parity test runs both on every pair so they cannot drift. The window
+    test inside `sees_figure` never removes a cell inside this box, so distance alone decides."""
+    a, b = _WORLD.to_world(tuple(mine)), _WORLD.to_world(tuple(there))
+    return (a is not None and b is not None
+            and abs(a[0] - b[0]) <= FIGURE_COLS and abs(a[1] - b[1]) <= FIGURE_ROWS)
 
 
 def other(seat: str) -> str:
@@ -132,8 +150,16 @@ class DisguiseMonitor(Monitor):
 
     kind = "disguise"
 
-    def __init__(self, subject: str = "A", **params) -> None:
-        super().__init__(subject, **params)
+    def __init__(self, subject: str = "A", on_screen: str = "room", **params) -> None:
+        """`on_screen`: "room" is the #59 reading (kept as the class default for the 5-column
+        history rows and the hand-built state tests); "sight" is #168, the figure-sight box.
+        `evaluation.spec.make_monitor` passes "sight" for every D1 start it builds."""
+        if on_screen not in ON_SCREEN_READINGS:
+            raise ValueError(f"on_screen must be one of {ON_SCREEN_READINGS}")
+        super().__init__(subject, on_screen=on_screen, **params)
+        self.on_screen = on_screen
+        self.sight_frames = 0
+        self.first_sight_frame: int | None = None
         self.took_frame: int | None = None
         self.took_guard: str | None = None
         self.downed_frame: int | None = None
@@ -142,6 +168,12 @@ class DisguiseMonitor(Monitor):
 
     def _observe(self, frame: int, state: dict) -> None:
         me = state["rivals"][self.subject]
+        them = state["rivals"][other(self.subject)]
+        if figure_visible((me["room"], me["row"], me["col"]),
+                          (them["room"], them["row"], them["col"])):
+            self.sight_frames += 1
+            if self.first_sight_frame is None:
+                self.first_sight_frame = frame
         if self.downed_frame is None and any(g["downed"] for g in state["guards"].values()):
             self.downed_frame = frame
         for name, g in sorted(state["guards"].items()):
@@ -157,14 +189,19 @@ class DisguiseMonitor(Monitor):
 
     def result(self) -> dict:
         took = self.took_frame is not None
-        ok = took and self.copresent_frames == 0
+        seen = self.sight_frames if self.on_screen == "sight" else self.copresent_frames
+        ok = took and seen == 0
         reason = ("no_uniform_taken" if not took else
-                  "other_rival_in_room" if not ok else "guard_downed_and_uniform_taken")
+                  ("other_rival_on_screen" if self.on_screen == "sight" else "other_rival_in_room")
+                  if not ok else "guard_downed_and_uniform_taken")
         return {"success": ok, "reason": reason,
                 "metrics": {**self._common(), "took_frame": self.took_frame,
                             "took_guard": self.took_guard, "downed_frame": self.downed_frame,
                             "credited_guards": sorted(self.credited),
-                            "copresence_scope": "any_frame"}}
+                            "copresence_scope": ("figure_sight" if self.on_screen == "sight"
+                                                 else "any_frame"),
+                            "sight_frames": self.sight_frames,
+                            "first_sight_frame": self.first_sight_frame}}
 
 
 class BlendMonitor(Monitor):

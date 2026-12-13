@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pop import arena
 from pop.versus import VersusEpisode
+from tests.t28_view import room_figures
 
 
 def episode(a, b, disguised_b=False, disguised_a=False):
@@ -29,7 +30,8 @@ def test_a_disguised_jump_that_changes_the_others_rig_legality_is_visible_in_tha
                     e.tick(); c.tick()
                     if e.legal_actions("A") != c.legal_actions("A"):
                         figs = e.observe("A")["figures"]
-                        b_cell_unchanged = figs and (figs[0]["row"], figs[0]["col"]) == (0, bcol)
+                        rf = room_figures(e, "A")             # T28 (#159): room frame
+                        b_cell_unchanged = rf and (rf[0]["row"], rf[0]["col"]) == (0, bcol)
                         if b_cell_unchanged:           # still mid-flight, not landed
                             assert figs[0]["motion"] is not None, (bcol, jump, acol, t)
                             shown += 1
@@ -41,7 +43,8 @@ def test_an_undisguised_kneel_is_visible_with_facing_but_a_disguised_one_is_not_
     """Documents TRAPS_SPEC 'does not see which cell': facing plus the visible kneel
     already point at the cell ahead for an undisguised rival (a human sees the same)."""
     for disguised in (False, True):
-        e = episode((2, 0, 1, +1), (2, 0, 8, -1), disguised_a=disguised)
+        # T28 (#157, #159): B sees A only within 4 columns, so B stands at col 5 (was 8).
+        e = episode((2, 0, 1, +1), (2, 0, 5, -1), disguised_a=disguised)
         before = e.observe("B")["tiles"]
         assert e.step("A", "RIG")["accepted"]
         for _ in range(4):

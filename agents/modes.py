@@ -1,6 +1,6 @@
 """The three ways to play, in one list (task T22, decisions #87 to #90).
 
-    ai        "AI Model (trained)"   the shipped PPO rival, loaded by SHA-256
+    ai        "AI Model (trained)"   the TR-2 PPO rival (policy.RIVAL_*), loaded by SHA-256, greedy
     baseline  "Baseline (scripted)"  agents/versus_baseline.make_baseline()
     human     "Human vs Human"       no controller: two people
 
@@ -43,11 +43,31 @@ MODES: tuple[Mode, ...] = (
     Mode("human", "Human vs Human", False),
 )
 MODE_IDS: tuple[str, ...] = tuple(m.id for m in MODES)
+# T43: scripted rivals that can be chosen by name (`--rival`, `?play=`, `make_controller`) but are
+# not menu modes: the menu, the manifest and MODE_IDS stay the three of T22.
+EXTRA_RIVALS: tuple[Mode, ...] = (
+    Mode("baseline-disguise", "Baseline, disguise specialist (scripted)", True),
+    Mode("baseline-weapon", "Baseline, weapon specialist (scripted)", True),     # T44
+    # PT-6b (#268): the same three scripted bots with the spike assumption corrected, separately
+    # named and versioned (agents/spike_aware.py). The names above keep the historical planner.
+    Mode("baseline-4-spk1", "Baseline-4, spike-aware v1 (scripted)", True),
+    Mode("baseline-disguise-spk1", "Baseline, disguise specialist, spike-aware v1 (scripted)", True),
+    Mode("baseline-weapon-spk1", "Baseline, weapon specialist, spike-aware v1 (scripted)", True),
+    # PT-7 p1 (#273): the weapon bot that never strikes a protected (knocked-down) body.
+    Mode("baseline-weapon-spk2", "Baseline, weapon specialist, protected-body-aware v2 (scripted)", True),
+    # PT-7 p1 r2 (#275, #276): spk2 plus a short hold-back on a just-risen rival.
+    Mode("baseline-weapon-spk3", "Baseline, weapon specialist, hold-back-on-rising v3 (scripted)", True),
+    # SPK4 (#282): spk3 plus a lunge, not a sweep, at a guard that has been knocked down and risen.
+    Mode("baseline-weapon-spk4", "Baseline, weapon specialist, lunge-a-risen-guard v4 (scripted)", True),
+    # TR3 kick bot (#291): spk4 plus a flip and dive kick at a rival in reach. TR-3 training pool only.
+    Mode("baseline-kick-v1", "Baseline, kicking opponent v1 (scripted, TR-3 training)", True),
+)
+RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
 
 
 def get(mode_id: str) -> Mode:
-    for m in MODES:
+    for m in MODES + EXTRA_RIVALS:
         if m.id == mode_id:
             return m
     raise ModeError(f"unknown mode {mode_id!r}; choose one of {', '.join(MODE_IDS)}")
@@ -68,17 +88,24 @@ def _policy():
     return policy
 
 
-def verify_shipped() -> str:
-    """Check the shipped weights by hash (no inference). Raises WeightsError. Returns the hash."""
+def verify_rival() -> str:
+    """Check the playable rival's weights (TR-2, `policy.RIVAL_*`) by hash, no inference.
+    Raises WeightsError. Returns the hash."""
     policy = _policy()
-    path = Path(policy.SHIPPED_WEIGHTS)
+    path = Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
-        raise policy.WeightsError(f"shipped weights are missing: {path}")
+        raise policy.WeightsError(f"rival weights are missing: {path}")
     got = policy.file_sha256(path)
-    if got != policy.SHIPPED_SHA256:
+    if got != policy.RIVAL_SHA256:
         raise policy.WeightsError(
-            f"weights hash mismatch: file {got}, expected {policy.SHIPPED_SHA256}")
+            f"weights hash mismatch: file {got}, expected {policy.RIVAL_SHA256}")
     return got
+
+
+def verify_shipped() -> str:
+    """Name kept for the server and the web build, which call it. Since INT-I it checks the
+    playable rival (`RIVAL_*`, TR-2), not the legacy `SHIPPED_*` pair (ppo-run-1)."""
+    return verify_rival()
 
 
 # The loaded network is immutable (a controller's state lives in PolicyMacro, not in Net), so
@@ -113,19 +140,40 @@ def _rl_rival(policy, path: Path, sha256: str):
 
 
 def make_controller(mode_id: str, weights=None, sha256: str | None = None):
-    """A fresh seat controller for an AI mode. The weights default to the shipped file and
-    the shipped hash; a wrong hash or a missing file raises `WeightsError` (no fallback)."""
+    """A fresh seat controller for an AI mode. The weights default to the playable rival (TR-2,
+    `RIVAL_*`) and its hash; a wrong hash or a missing file raises `WeightsError` (no fallback)."""
     m = get(mode_id)
     if not m.ai:
         raise ModeError(f"{m.label} has no controller: two people play")
     if m.id == "baseline":
         from agents.versus_baseline import make_baseline
         return make_baseline()
+    if m.id == "baseline-disguise":
+        from agents.disguise_baseline import make_disguise_baseline
+        return make_disguise_baseline()
+    if m.id == "baseline-weapon":
+        from agents.weapon_baseline import make_weapon_baseline
+        return make_weapon_baseline()
+    if m.id == "baseline-kick-v1":
+        from agents.kick_bot import FACTORIES as FACTORIES_KB
+        return FACTORIES_KB[m.id]()
+    if m.id.endswith("-spk4"):
+        from agents.lunge_aware import FACTORIES as FACTORIES_V4
+        return FACTORIES_V4[m.id]()
+    if m.id.endswith("-spk3"):
+        from agents.hold_aware import FACTORIES as FACTORIES_V3
+        return FACTORIES_V3[m.id]()
+    if m.id.endswith("-spk2"):
+        from agents.protected_aware import FACTORIES as FACTORIES_V2
+        return FACTORIES_V2[m.id]()
+    if m.id.endswith("-spk1"):
+        from agents.spike_aware import FACTORIES
+        return FACTORIES[m.id]()
     policy = _policy()
-    path = Path(weights) if weights is not None else Path(policy.SHIPPED_WEIGHTS)
+    path = Path(weights) if weights is not None else Path(policy.RIVAL_WEIGHTS)
     if not path.is_file():
         raise policy.WeightsError(f"weights are missing: {path}")
-    return _rl_rival(policy, path, sha256 if sha256 is not None else policy.SHIPPED_SHA256)
+    return _rl_rival(policy, path, sha256 if sha256 is not None else policy.RIVAL_SHA256)
 
 
 def _rival_class():
@@ -164,6 +212,12 @@ def _rival_class():
             if not due:
                 return None
             legal = tuple(legal)
+            if not legal:
+                # `VersusRunner` asks only seats that have a legal input (pop/versus_runner.py, the
+                # `asking` list). A controller called with none (mid-attack, knocked down) would
+                # think it had acted and its macro state would drift from the evaluated runner's
+                # (INT-I, E3: the first divergence was at frame 276 of the first tuning start).
+                return None
             try:
                 action = self.controller.decide(observation, legal)
             except Exception:                       # a failing controller must not stop the seat

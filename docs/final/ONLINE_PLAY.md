@@ -1,21 +1,36 @@
 # Online play (T13)
 
-Two people on two computers on the same Wi-Fi play one arena duel. Decisions:
+Two people on two computers play one arena duel: by default through a public Cloudflare Tunnel URL (decision #304), or on the same Wi-Fi with `--lan`. Decisions:
 #35 (build it), #36 (Saad's laptop, same LAN), #37 (`websockets`, the `online`
 extra), #38 (pause 15 s, then forfeit), #41 (a Rematch button in the game's
 style), #25 (rematch keeps the seed). The server holds the only `GameState`.
+
+## Default: public play through Cloudflare Tunnel
+
+Install `cloudflared` once (`brew install cloudflared` on macOS), then run:
+
+```sh
+uv run --extra online python -m server
+```
+
+The command starts the authoritative game server on localhost and opens a temporary
+Cloudflare Tunnel. Share the HTTPS `trycloudflare.com` URL printed by cloudflared.
+All three modes and multiplayer room codes use that URL. Keep the Mac awake and
+connected; Ctrl-C stops both processes. Each restart creates a new URL. If the
+tunnel exits, the command stops rather than leaving an apparently public server.
+No Cloudflare account is needed. Missing cloudflared produces installation guidance.
 
 ## Run it on a LAN
 
 On the host machine (Saad's Mac):
 
 ```sh
-uv run --extra online python -m server            # two humans
-uv run --extra online python -m server --rival baseline   # you alone vs the scripted baseline on seat B
-uv run --extra online python -m server --rival ai         # you alone vs the trained AI Model on seat B
+uv run --extra online python -m server --lan      # two humans
+uv run --extra online python -m server --lan --rival baseline   # you alone vs the scripted baseline on seat B
+uv run --extra online python -m server --lan --rival ai         # you alone vs the trained AI Model on seat B
 ```
 
-Options: `--host` (default `0.0.0.0`), `--port` (default 8765), `--seed`
+Options: `--lan` (skip the tunnel), `--host` (default `127.0.0.1`, or `0.0.0.0` with `--lan`), `--port` (default 8765), `--seed`
 (default 0; the seed is never sent to a client), `--rival baseline`,
 `--rival ai` (the shipped PPO rival; the server checks its weights by hash at start and
 refuses to start on a wrong file), `--neutral` (label the AI seat just "Rival"), `--trace-dir` (default
@@ -38,7 +53,7 @@ Many duels can run on one server at once, one per room.
 3. Player 2 types the code (any case) and presses **Join room**, and takes seat
    B. The duel starts.
    Either control set drives your own seat (decision #55, 2026-11-24): WASD, F,
-   G, T, left Shift **or** the arrows, `.`, `/`, `'`, right Shift, and keys from
+   G, T, E (rig a trap), left Shift **or** the arrows, `.`, `/`, `'`, `;` (rig a trap), right Shift, and keys from
    both sets held together combine. The page's key hints say so. Local
    two-player on one keyboard still gives seat A the WASD set and seat B the
    arrows.
@@ -90,7 +105,7 @@ Limits as built are approved (#57): 10 failed joins per connection per minute,
 
 **Internet is needed.** The page loads Phaser from the pinned CDN
 (`web/versions.json`, decision #25), so the host's players and the page's
-browsers need internet access. The game channel itself stays on the LAN.
+browsers need internet access. With `--lan` the game channel itself stays on the LAN; by default it goes through the tunnel.
 
 ### Find the Mac's IP
 
@@ -102,7 +117,7 @@ or `ipconfig getifaddr en0` in Terminal.
 The first run may show "Do you want the application Python to accept incoming
 network connections?" Choose Allow. If players cannot connect, check System
 Settings, Network, Firewall, and that both machines are on the same Wi-Fi (guest
-or "client isolation" networks block it).
+or "client isolation" networks block it). This applies to `--lan` only; the tunnel needs no firewall or same-network setup.
 
 ## What each player sees
 
@@ -135,11 +150,16 @@ WAIT, so a slow controller never stalls the human's loop.
 The server serves only `online.html`, its four scripts, `art/*` and
 `manifest.json`. It never serves `game.zip`, `index.html`, `main.js` or any
 engine or agent code (the arena layout and guard scripts are in `game.zip`).
-The rival is chosen by the room's creator (the mode field) or by `--rival`; the page
-never receives the controller, only its honest label. The AI seat's fallbacks
+The mode (`ai`, `baseline`, `human`) is chosen by the room's creator (the mode field) or by `--rival`; the page
+never receives the controller, only its honest label.
+
+### Which trained rival the rooms use (process-wide)
+
+The server picks the trained rival **once per process**, not per room. `python -m server` runs `sm_playtest.install()` once at start (`server/__main__.py:164-166`): TR-3 unless `SM_RIVAL=tr2` is set in the environment of that command. Every `ai` room (the code-less default room, coded rooms, and each rematch) builds its AI seat from that process-wide pin (`server/match.py:77-79`, `agents/modes.py` `make_controller`), so all simultaneous rooms play the same trained rival. The room creator chooses only the mode. To serve TR-2, restart the server with `SM_RIVAL=tr2`. Changing the variable after the server has started has no effect. Observed 2026-12-12 on the release candidate: three simultaneous `ai` rooms all built `ppo-tr3-7723bcee` (`docs/final/orchestration/evidence/G4-RC/process_wide_rival.txt`). This is the intended design (the frozen evaluation protocol hashes `agents/` so the pin is rebound at runtime); it was not changed. The AI seat's fallbacks
 (a slow answer replaced by WAIT, or a failed controller) are counted in the
 server-side trace as `{"source": "fallback", "seat": "B", ...}` and
 summarised in the server log; they are never sent to the human's client.
+`trace["fallbacks"]` is the raw diagnostic event list (about 2 entries per failed TR-3 decision: `controller_failed_no_input`, then `policy_error`). `trace["failed_decisions"]` is the authoritative count of failed decisions, and the server's end-of-duel log line prints that count (decision #321; `server/__main__.py:68-70`). Cite `failed_decisions`, never `len(fallbacks)`. The hosted single-player page does the same for its own log: the browser console prints one warning per raw entry (about 2 per failed decision) and the page shows no count.
 Online play only logs these fallbacks (`"source": "fallback"`) and never aborts a
 live duel because of one (decision #49). Each duel's trace (including after a
 rematch) carries exactly its own fallbacks. `traces/online/` is git-ignored.
@@ -165,7 +185,7 @@ rematch) carries exactly its own fallbacks. `traces/online/` is git-ignored.
   with the same token shows "This seat was opened in another tab" and does not
   reconnect.
 * A WebSocket whose `Origin` host differs from the `Host` header is refused
-  (403); this is a LAN-only server. Clients with no `Origin` are accepted.
+  (403). Clients with no `Origin` are accepted.
 * When the duel ends a **Rematch** button pops up on each screen (click, R or
   Enter). The first press shows "Waiting for rival…"; the other player sees
   "Rival wants a rematch". When both have pressed, the duel restarts with the

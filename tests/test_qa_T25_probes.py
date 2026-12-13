@@ -155,7 +155,8 @@ def test_ai_room_messages_carry_only_the_owners_payload():
             await r.ticks(10)
             msgs = [hello] + await drain(wa)
             assert set(hello) == {"type", "seat", "token", "rival", "code"}
-            wire = json.dumps(msgs[1:]).lower()
+            # PT-3 (#227): the two approved hud keys contain "ppo"; blank only those names
+            wire = json.dumps(msgs[1:]).lower().replace("opponent_max_hp", "x").replace("opponent_hp", "x")
             for w in ("seed", "token", hello["token"].lower(), '"code"', "ppo", "fallback", "weights"):
                 assert w not in wire, w
             assert {m["type"] for m in msgs[1:]} <= {"state", "status"}
@@ -171,7 +172,7 @@ def test_rematch_in_a_private_room_is_one_press():
             await r.ticks(3)
             m = r.made["AAAA"]
             m.episode._duel.terminal = "won:B"
-            await r.ticks(3)
+            await r.ticks(3 + 10)           # RC4-THROW-r1: the end shows after the 10-tick epilogue (was 3)
             assert m.state == "ended"
             await wa.send(json.dumps({"type": "rematch"}))
             await asyncio.sleep(0.1)

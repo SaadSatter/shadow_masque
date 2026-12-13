@@ -1,0 +1,2 @@
+hello {'type': 'hello', 'seat': 'A', 'rival': None}
+client saw terminal outcome {'status': 'terminal', 'reason': 'draw:time_up', 'result': 'draw'} after 3611 state msgs; 'fallback' in any state msg so far: False

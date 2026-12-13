@@ -188,7 +188,7 @@ def test_the_rematch_message_over_the_wire(site):
             wb, _ = await join(r.port)
             await r.ticks(3)
             r.match.episode._duel.terminal = "won:B"
-            await r.ticks(1)
+            await r.ticks(11)           # RC4-THROW-r1 (#289): the match ends after the epilogue
             await drain(wa), await drain(wb)
             await wa.send(json.dumps({"type": "rematch"}))
             await settle()

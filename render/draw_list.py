@@ -98,13 +98,15 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
         for x in range(0, ROOM_W, size):
             out.append(_img("back", "tiles", tile("1111"), x, y, tint=WALL_TINT))
 
+    cols = len(rows[0])                                     # 11 on the human screen (PT-1R)
+
     def solid(r, c):
-        return rows[r][min(max(c, 0), 9)] in SOLID
+        return rows[r][min(max(c, 0), cols - 1)] in SOLID
 
     floor: list[dict] = []
     covered: dict[tuple[int, int], set[int]] = {}           # column-0 floor pixels per (r, c)
     for r in range(3):
-        for tx in range(-1, 10):
+        for tx in range(-1, cols):
             a, b = solid(r, tx), solid(r, tx + 1)
             if not (a or b):
                 continue
@@ -122,7 +124,7 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
             col.update(surface_y(r) - art["cap_top"] + y for y in art["col0"][cap])
 
     def vis_bottom(r):
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] in SOLID and rows[r][c] != T.WALL:
                 ys = [y for y in covered.get((r, c), ())
                       if surface_y(r) <= y < min(ROOM_H, surface_y(r) + 30)]
@@ -133,7 +135,7 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
     head = [0] + [vis_bottom(r - 1) + 1 for r in (1, 2)]
 
     for r in range(3):                                      # solid wall blocks
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] != T.WALL:
                 continue
             x0, top, bottom = c * COL_W, head[r], surface_y(r) + 2
@@ -142,12 +144,12 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
                 out.append(_img("walls", "tiles", [*wang["1111"], size, hh], x0, y))
             if c > 0 and rows[r][c - 1] != T.WALL:
                 out.append(_line("walls", x0, top, x0, bottom, SHADOW))
-            if c < 9 and rows[r][c + 1] != T.WALL:
+            if c < cols - 1 and rows[r][c + 1] != T.WALL:
                 out.append(_line("walls", x0 + COL_W - 1, top, x0 + COL_W - 1, bottom, SHADOW))
 
     props = art["props"]
     for r in range(3):                                      # background props
-        for c in range(10):
+        for c in range(cols):
             t = rows[r][c]
             if t == T.PILLAR:
                 p = props["pillar"]
@@ -162,14 +164,14 @@ def room_draws(rows: list[str], ctx: dict, art: dict) -> list[dict]:
                 out.extend(_exit(r, c, head[r], pct, props["door"]))
 
     for r in range(3):                                      # gates, behind the floor lip
-        for c in range(10):
+        for c in range(cols):
             if rows[r][c] == T.GATE:
                 out.extend(_gate(r, c, head[r], ctx["gates"].get((r, c), 0)))
 
     out.extend(floor)
 
     for r in range(3):                                      # floor details
-        for c in range(10):
+        for c in range(cols):
             out.extend(_detail(rows[r][c], r, c, vis_bottom(r), ctx))
     return out
 
@@ -287,7 +289,7 @@ def rival_draws(layer: str, view: dict, room: str, colour: str, sprites: dict,
     spr = versus_view.sprite(view, counts)
     if spr is not None:
         return [actor(layer, sheet, spr.strip, spr.index, spr.x, spr.y, spr.facing,
-                      sprites["rival"])]
+                      sprites["rival"], spr.spin)]
     return pose_draw(layer, sheet, "rival", versus_view.pose(view, room, cache, key), sprites)
 
 
@@ -334,6 +336,244 @@ def heart_draws(hp: int, max_hp: int, x0: int = 2, y0: int = ROOM_H + 1) -> list
     return out
 
 
+# --- smooth scrolling for the view window (T28, decision #110) --------------------
+# Display only. It lives in this module because the web bundle (tools/web/build.py) packs a
+# fixed list of render modules and this one is on it.
+#
+# A seat's observation carries the window as it is now (`obs["view"]`: its left and top
+# on the world grid, in cells). When the window moves by a cell the picture would jump a
+# whole cell; `Scroller` instead keeps what was drawn near its old spot and eases it to
+# its new one over a few frames. It reads nothing but the one seat's own `view` and
+# draws nothing but that window's own content, moved by less than one cell: the strip
+# the move uncovers stays the black background. It never sees the world.
+EASE = 0.5                  # share of the remaining distance kept each frame
+SNAP = 0.5                  # px: below this the picture has arrived
+LIMIT_X, LIMIT_Y = COL_W, ROW_H   # never more than one cell behind (a jump shows no ghost)
+FIXED_LAYERS = ("back", "hud")    # the black background and the hearts do not scroll
+
+
+class Scroller:
+    """Per seat: remembers the last window origin and the pixels still to catch up."""
+
+    def __init__(self) -> None:
+        self._last: tuple[int, int] | None = None
+        self._dx = 0.0
+        self._dy = 0.0
+        self._tick: int | None = None
+
+    def reset(self) -> None:
+        self._last, self._dx, self._dy, self._tick = None, 0.0, 0.0, None
+
+    def offset(self, view: dict, tick: int | None = None) -> tuple[float, float]:
+        """Pixels to shift this frame's picture by. `tick` names the displayed frame, so
+        asking twice for the same frame (a payload built twice) gives the same answer."""
+        if tick is not None and tick == self._tick:
+            return (self._dx, self._dy)
+        self._tick = tick
+        now = (view["left"], view["top"])
+        if self._last is not None:
+            # The window moved right/down, so its content moved left/up on screen:
+            # push it back the other way, then ease it home.
+            self._dx += (now[0] - self._last[0]) * COL_W
+            self._dy += (now[1] - self._last[1]) * ROW_H
+        self._last = now
+        self._dx = max(-LIMIT_X, min(LIMIT_X, self._dx)) * EASE
+        self._dy = max(-LIMIT_Y, min(LIMIT_Y, self._dy)) * EASE
+        if abs(self._dx) < SNAP:
+            self._dx = 0.0
+        if abs(self._dy) < SNAP:
+            self._dy = 0.0
+        return (self._dx, self._dy)
+
+
+def shift_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
+    """The draw list (render/draw_list.py) moved by (dx, dy) px, except the black
+    background and the hud. Returns new dicts; the input is not changed. The page's
+    canvas clips what moves past its edge."""
+    fixed = {L[name] for name in FIXED_LAYERS}
+    mx, my = round(dx), round(dy)
+    if not (mx or my):
+        return draws
+    out = []
+    for d in draws:
+        if d["layer"] in fixed:
+            out.append(d)
+            continue
+        d = dict(d)
+        if "rect" in d:
+            x, y, w, h = d["rect"]
+            d["rect"] = [x + mx, y + my, w, h]
+        elif "line" in d:
+            x1, y1, x2, y2 = d["line"]
+            d["line"] = [x1 + mx, y1 + my, x2 + mx, y2 + my]
+        else:
+            d["x"], d["y"] = d["x"] + mx, d["y"] + my
+        out.append(d)
+    return out
+
+
+# --- the follow camera (T39, decision #173) -------------------------------------------
+# Display only, and the same function in all three front ends (play.py, the hosted page's
+# bridge, the online server's bridge). It replaces the T28 `Scroller` there, which kept the
+# picture near its old spot and eased it home over a few frames, so a run read as steps.
+#
+# The window's own tiles are drawn exactly as before. The picture is then moved so the
+# seat's own rival is drawn where a resting rival is in an unclamped window (4 columns from
+# the left, the middle row), at whatever fraction of a cell it has moved. So the camera moves
+# by exactly the rival's own drawn move each frame. At the world's edge the window cannot
+# scroll, and neither does the camera: `obs["edges"]` and `obs["view"]["top"]` say so
+# (the bottom edge is when the rival stands in the window's last row, which an unclamped
+# window never does). That is all this reads: one seat's own observation and its own
+# rival's drawn point. The strip the move uncovers at a screen edge holds no tile the
+# observation does not carry, so it stays the black background; whatever the move pushes past
+# the room picture is clipped away, so nothing outside the window is ever drawn.
+VIEW_CENTRE_COL, VIEW_ROWS = 5, 3        # pop/display_view.py: 5 columns each side of the rival, 3 rows
+REST_X, REST_Y = stand_point(1, VIEW_CENTRE_COL)       # a resting rival in an unclamped window
+
+
+def me_anchor(obs: dict, sprites: dict, cache: dict | None = None) -> tuple[float, float]:
+    """The point (window pixels) this seat's own rival is drawn at this frame, in-cell
+    animation offset included: the same pose or strip frame `seat_draws` draws."""
+    me = obs["me"]
+    room = obs["room"]
+    if not sprites:                                  # play.py --placeholder: poses only
+        spr = None
+    elif me["disguised"]:
+        counts = {k: v["n"] for k, v in sprites["guard"].items()}
+        spr = versus_view.guard_sprite(me, counts)
+    else:
+        counts = {k: v["n"] for k, v in sprites["rival"].items()}
+        spr = versus_view.sprite(me, counts)
+    if spr is None:
+        p = versus_view.pose(me, room, cache, "me")
+        return (p.x, p.y)
+    return (spr.x, spr.y)
+
+
+def _follow_axis(point: float, rest: float, low_pinned: bool, high_pinned: bool) -> float:
+    shift = rest - point
+    if low_pinned:
+        shift = min(0.0, shift)         # cannot reveal before the world's first cell
+    if high_pinned:
+        shift = max(0.0, shift)         # nor after its last
+    return shift
+
+
+def follow_shift(obs: dict, anchor: tuple[float, float]) -> tuple[float, float]:
+    """Pixels to move this frame's picture by so the rival's drawn point `anchor` sits at
+    the resting spot. Continuous in the rival's own drawn move across a window change
+    (the origin moves a whole cell exactly as the rival's window-relative point jumps back).
+    Clamped at the world's edges."""
+    edges = obs["edges"]
+    dx = _follow_axis(anchor[0], REST_X, not edges["left"], not edges["right"])
+    dy = _follow_axis(anchor[1], REST_Y, obs["view"]["top"] == 0, obs["me"]["row"] == VIEW_ROWS - 1)
+    return (dx, dy)
+
+
+class FollowCamera:
+    """Per seat (kept on the bridge as `_scrollers`, where the T28 Scroller was). It holds no
+    memory: the shift is a pure function of the seat's observation and drawn rival point."""
+
+    def reset(self) -> None:
+        pass
+
+    def shift(self, obs: dict, sprites: dict, cache: dict | None = None) -> tuple[float, float]:
+        return follow_shift(obs, me_anchor(obs, sprites, cache))
+
+
+def fixed_draw(d: dict) -> bool:
+    """The black background and the hearts do not move with the camera."""
+    if d["layer"] == L["hud"]:
+        return True
+    return d["layer"] == L["back"] and d.get("rect") == [0, 0, SCREEN_W, SCREEN_H]
+
+
+def _clip_span(lo: float, size: float, limit: float) -> tuple[float, float, float, float] | None:
+    """Keep [lo, lo+size) inside [0, limit): (new lo, new size, cut at the low end, cut at the
+    high end), or None when nothing is left."""
+    a, b = max(lo, 0), min(lo + size, limit)
+    if b <= a:
+        return None
+    return a, b - a, a - lo, (lo + size) - b
+
+
+def _clip_line(x1, y1, x2, y2, w, h):
+    """Liang-Barsky: the part of a one-pixel line inside [0, w-1] x [0, h-1], or None."""
+    t0, t1 = 0.0, 1.0
+    dx, dy = x2 - x1, y2 - y1
+    for p, q in ((-dx, x1), (dx, w - 1 - x1), (-dy, y1), (dy, h - 1 - y1)):
+        if p == 0:
+            if q < 0:
+                return None
+        else:
+            t = q / p
+            if p < 0:
+                t0 = max(t0, t)
+            else:
+                t1 = min(t1, t)
+    if t0 > t1:
+        return None
+    return [round(x1 + t0 * dx), round(y1 + t0 * dy), round(x1 + t1 * dx), round(y1 + t1 * dy)]
+
+
+def clip_draws(draws: list[dict], w: int = ROOM_W, h: int = ROOM_H) -> list[dict]:
+    """Everything but the fixed layers cut to the room picture [0, w) x [0, h), so a moved
+    picture never draws over the hearts, the gap between two panels or the other panel.
+    Images keep their scale (the source rectangle is cut in step); a turning figure is
+    kept whole unless it is wholly outside."""
+    out = []
+    for d in draws:
+        if fixed_draw(d):
+            out.append(d)
+        elif "rect" in d:
+            x, y, rw, rh = d["rect"]
+            cx, cy = _clip_span(x, rw, w), _clip_span(y, rh, h)
+            if cx and cy:
+                out.append(dict(d, rect=[round(cx[0]), round(cy[0]), round(cx[1]), round(cy[1])]))
+        elif "line" in d:
+            ln = _clip_line(*d["line"], w, h)
+            if ln is not None:
+                out.append(dict(d, line=ln))
+        else:
+            cx, cy = _clip_span(d["x"], d["w"], w), _clip_span(d["y"], d["h"], h)
+            if not (cx and cy):
+                continue
+            if d["rot"] or (cx[2] == 0 and cx[3] == 0 and cy[2] == 0 and cy[3] == 0):
+                out.append(d)
+                continue
+            sx, sy, sw, sh = d["src"]
+            kx, ky = sw / d["w"], sh / d["h"]
+            lo, hi = round(cx[2] * kx), round(cx[3] * kx)
+            if d["flip"]:
+                lo, hi = hi, lo
+            top, bot = round(cy[2] * ky), round(cy[3] * ky)
+            src = [sx + lo, sy + top, max(1, sw - lo - hi), max(1, sh - top - bot)]
+            out.append(dict(d, src=src, x=round(cx[0]), y=round(cy[0]),
+                            w=round(cx[1]), h=round(cy[1])))
+    return out
+
+
+def follow_draws(draws: list[dict], dx: float, dy: float) -> list[dict]:
+    """The draw list moved by the camera's shift, then clipped to the room picture."""
+    mx, my = round(dx), round(dy)
+    out = []
+    for d in draws:
+        if fixed_draw(d) or not (mx or my):
+            out.append(d)
+            continue
+        d = dict(d)
+        if "rect" in d:
+            x, y, w, h = d["rect"]
+            d["rect"] = [x + mx, y + my, w, h]
+        elif "line" in d:
+            x1, y1, x2, y2 = d["line"]
+            d["line"] = [x1 + mx, y1 + my, x2 + mx, y2 + my]
+        else:
+            d["x"], d["y"] = d["x"] + mx, d["y"] + my
+        out.append(d)
+    return clip_draws(out)
+
+
 # --- one seat's payload ---------------------------------------------------------
 def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
                cache: dict | None = None) -> list[dict]:
@@ -358,6 +598,50 @@ def seat_draws(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
     return out
 
 
+# PT-3 (#226, #227): the other rival's hearts, drawn bottom right in blue-grey so they are
+# never mistaken for the player's red hearts bottom left. Only hp and max_hp are drawn.
+OPP_HEART, OPP_HEART_DK = (80, 150, 220), (24, 40, 70)
+HEART_HEX, OPP_HEART_HEX, OPP_HEART_DK_HEX = hexc(HEART), hexc(OPP_HEART), hexc(OPP_HEART_DK)
+OPP_COLOURS = {OPP_HEART_HEX, OPP_HEART_DK_HEX}
+
+
+def opponent_heart_draws(hp: int, max_hp: int) -> list[dict]:
+    """The `hud` layer is not scrolled (FIXED_LAYERS), so these stay put."""
+    x0 = SCREEN_W - 2 - (max_hp * 9 - 2)
+    out = []
+    for k in range(max_hp):
+        col = OPP_HEART if k < hp else OPP_HEART_DK
+        for dy, row in enumerate(HEART_SHAPE):
+            start = None
+            for dx, ch in enumerate(row + "."):
+                if ch == "#" and start is None:
+                    start = dx
+                elif ch != "#" and start is not None:
+                    out.append(_rect("hud", x0 + k * 9 + start, ROOM_H + 1 + dy, dx - start, 1, col))
+                    start = None
+    return out
+
+
+def episode_hearts(episode, seat: str) -> dict:
+    """The hearts of `seat`, read-only, for a display layer. Reads the episode's own duel
+    the way the server and bridge already do; changes nothing, and is never given to a seat.
+    (A `pop/versus.py` accessor was approved in #227 but the frozen-file tests, T44, pin
+    that file byte for byte, so the display layer reads it from here instead.)"""
+    k = episode._duel.rivals[seat].kid
+    return {"hp": k.hp, "max_hp": k.max_hp}
+
+
+def with_opponent_hearts(payload: dict, hearts: dict) -> dict:
+    """PT-3: add the other seat's hearts to one seat's payload (display only). Nothing
+    else about the other rival goes in, and `seat_view` is untouched."""
+    hp, mx = int(hearts["hp"]), int(hearts["max_hp"])
+    h = payload["hud"]
+    return {**payload,
+            "draw": payload["draw"] + opponent_heart_draws(hp, mx),
+            "hud": {**h, "opponent_hp": hp, "opponent_max_hp": mx,
+                    "text": f"{h['text']} · rival hearts {hp}/{mx}"}}
+
+
 def hud(obs: dict) -> dict:
     """Text the page shows beside the panel: all from this seat's own rival."""
     me = obs["me"]
@@ -371,8 +655,16 @@ def hud(obs: dict) -> dict:
 
 
 def seat_payload(obs: dict, colour: str, other_colour: str, tick: int, art: dict,
-                 cache: dict | None = None) -> dict:
-    """{"seat_view", "draw", "hud"} for one seat: a function of `obs` (and the
-    display tick and art sizes) only."""
-    return {"seat_view": obs, "draw": seat_draws(obs, colour, other_colour, tick, art, cache),
-            "hud": hud(obs)}
+                 cache: dict | None = None, scroller=None, display: dict | None = None) -> dict:
+    """{"seat_view", "draw", "hud"} for one seat. `seat_view` and `hud` are `obs`
+    (`observe(seat)`, 10 x 3, what the AI would see). PT-1R: the picture is drawn from
+    `display` (pop/display_view.py, 11 x 3, the whole camera viewport) when given, else
+    from `obs`. The draw list is a function of that one seat's own display observation, the
+    display tick, the art sizes and the camera, which holds no memory (T39)."""
+    src = obs if display is None else display
+    draws = seat_draws(src, colour, other_colour, tick, art, cache)
+    if isinstance(scroller, FollowCamera):            # T39 (#173): follow the rival continuously
+        draws = follow_draws(draws, *scroller.shift(src, art["sprites"], cache))
+    elif scroller is not None:                         # the T28 stepped ease, kept for its tests
+        draws = shift_draws(draws, *scroller.offset(src["view"], tick))
+    return {"seat_view": obs, "draw": draws, "hud": hud(obs)}

@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 
 from pop.versus import arena_episode
+from tests.t28_view import local
 from server.match import TICK_S, Match
 
 T = TICK_S
@@ -115,7 +116,8 @@ def _guard_scene(disguised_rival: bool):
     d = ep._duel
     a, b = d.rivals["A"], d.rivals["B"]
     g = next(iter(d.guards.values()))
-    a.kid.room, a.kid.row, a.kid.col = g.room, g.row, 1
+    # T28 (#157, #159): A stands 4 columns from the figure (was col 1, 7 away: now unseen).
+    a.kid.room, a.kid.row, a.kid.col = g.room, g.row, 4
     if disguised_rival:
         b.kid.room, b.kid.row, b.kid.col, b.kid.facing = g.room, g.row, 8, g.facing
         b.disguised = True
@@ -129,7 +131,7 @@ def _guard_scene(disguised_rival: bool):
 def test_a_disguised_rival_and_a_real_guard_give_a_the_same_bytes():
     ref = _guard_scene(False)
     obs_ref = ref.observe("A")
-    fig = [f for f in obs_ref["figures"] if f["col"] == 8]
+    fig = [f for f in obs_ref["figures"] if (f["row"], f["col"]) == local(obs_ref, (ref._duel.guards[next(iter(ref._duel.guards))].room, ref._duel.guards[next(iter(ref._duel.guards))].row, 8))]
     assert len(fig) == 1 and fig[0]["kind"] == "guard"
 
     msgs = []

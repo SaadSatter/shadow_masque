@@ -11,6 +11,7 @@ from pop import versus as V
 from pop.guards import Guard
 from pop.mechanics import LOOSE_DELAY
 from pop.versus import VersusEpisode
+from tests.t28_view import local, room_traps
 
 
 def episode(a=(2, 0, 1, +1), b=(2, 0, 8, -1), posts=None, seed=0):
@@ -64,7 +65,7 @@ def test_rigging_toward_each_other_both_succeed_and_budgets_drop_independently()
     assert "RIG" in ep.legal_actions("A") and "RIG" in ep.legal_actions("B")
     ep.step("A", "RIG"), ep.step("B", "RIG")
     run(ep, V.RIG_FRAMES + 1)
-    assert ep.observe("A")["my_traps"] == ep.observe("B")["my_traps"] == [{"row": 0, "col": 2, "kind": "loose"}]
+    assert room_traps(ep, "A") == room_traps(ep, "B") == [{"row": 0, "col": 2, "kind": "loose"}]   # T28 (#159)
     assert ep.observe("A")["me"]["traps_left"] == ep.observe("B")["me"]["traps_left"] == 3
 
 
@@ -99,7 +100,9 @@ def test_four_rigs_spend_the_whole_budget_then_the_fifth_is_illegal():
 
 
 def test_illegal_rig_at_room_edge_is_refused_not_a_free_kneel():
-    ep = episode(a=(2, 0, 9, +1))
+    # T28 (#110, #159): the next room is in the window, so a room edge is not an edge; the
+    # refusal is tested against a wall ahead (room 3 col 9).
+    ep = episode(a=(3, 0, 8, +1))
     assert ep.step("A", "RIG")["accepted"] is False
     run(ep, 3)
     motion = ep.observe("A")["me"]["motion"]
@@ -161,7 +164,7 @@ def test_spring_delay_matches_the_existing_loose_delay():
     shook_at = fell_at = None
     for i in range(60):
         ep.tick()
-        if shook_at is None and [0, 2] in ep.observe("B")["state"]["loose_shaking"]:
+        if shook_at is None and list(local(ep.observe("B"), (2, 0, 2))) in ep.observe("B")["state"]["loose_shaking"]:
             shook_at = i
         if shook_at is not None and ep._duel.geom.tile((2, 0, 2)) != "_":
             fell_at = i

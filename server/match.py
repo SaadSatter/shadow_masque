@@ -25,8 +25,10 @@ import logging
 import secrets
 from typing import Callable
 
+from web.fallback_count import count_failed_decisions
+from agents.modes import RIVAL_IDS
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode
-from web.bridge import (ALL_KEY_NAMES, WebGame, make_game, running_dir, seat_input,
+from web.bridge import (ALL_KEY_NAMES, air_attack, WebGame, make_game, running_dir, seat_input,
                         to_seat_keys)
 
 from .rival import DEFAULT_BUDGET_S, TimeLimitedRival
@@ -55,8 +57,8 @@ class Match:
                  on_finish: Callable[[dict], None] | None = None,
                  neutral: bool = False, rival_budget_s: float = DEFAULT_BUDGET_S,
                  honest: bool = False, telemetry: Telemetry | None = None):
-        if rival not in (None, "baseline", "ai"):
-            raise ValueError("rival must be None, 'baseline' or 'ai'")
+        if rival is not None and rival not in RIVAL_IDS:
+            raise ValueError("rival must be None, " + ", ".join(repr(r) for r in RIVAL_IDS))
         self.rival = rival
         self.honest = honest                       # T22 (#88): honest mode names (agents/modes.py), not "AI rival: ..."
         self.neutral = neutral                     # label the AI seat just "Rival"
@@ -73,7 +75,7 @@ class Match:
 
     # --- construction ---------------------------------------------------------
     def _new_game(self) -> WebGame:
-        if self.rival in ("baseline", "ai"):
+        if self.rival in RIVAL_IDS:
             g = make_game("human_vs_ai", "A", self.seed, self.rival, neutral=self.neutral,
                           honest=self.honest)
             # The bridge calls its rival synchronously with no limit: bound it so a
@@ -138,8 +140,11 @@ class Match:
             legal = ep.legal_actions(seat)
             me = ep.observe(seat)["me"]
             act = seat_input(set(k["held"]), k["shift"], armed=me["armed"], running=running_dir(me))
-            if act == "LUNGE" and "KICK" in legal:
-                act = "KICK"
+            if self.game.kick_latch.suppresses(seat, act, k["held"]):
+                if act:
+                    self._rec.refused(seat, act)      # the tick drops it: log it refused (DK-5)
+                continue
+            act = air_attack(act, legal)
             if act and act not in legal:
                 self._rec.refused(seat, act)
 
@@ -187,6 +192,10 @@ class Match:
             self._push_state(seat)
             self._announce()
             return {"ok": True, "seat": seat, "token": self.tokens[seat]}
+        if self.state == "ended" and not any(self.connected.values()):
+            # QA-THROW-FIX-1: both seats dropped inside the epilogue, so the match ended with
+            # nobody to trigger the ordinary reset. The result was already recorded; reset now.
+            self._reset_lobby()
         seat = next((s for s in self.human_seats if s not in self.tokens), None)
         if seat is None:
             return {"ok": False, "code": "full"}
@@ -216,6 +225,11 @@ class Match:
         self.held[seat] = set()
         self.rematch_pressed.discard(seat)
         self._tele(lambda r: r.disconnect(seat, now))
+        if self.state == "playing" and self.episode.outcome()["status"] == "terminal":
+            # QA-THROW-1: the engine already decided the result; the display-only epilogue
+            # (#289) keeps running to its end and no pause or forfeit may overturn it.
+            self._announce()
+            return
         if self.state == "playing":
             self._tele(lambda r: r.pause(True, now))
         if self.state == "waiting":
@@ -305,7 +319,17 @@ class Match:
 
     def _tick(self) -> None:
         if self.episode.outcome()["status"] == "terminal":
-            self._finish()
+            # RC4-THROW-r1: the end is shown only after the epilogue (display frames; the rules
+            # stay frozen). The last state message carries the terminal outcome.
+            if self.episode.epilogue_done:
+                self._finish()
+                return
+            payload = self.game.tick()
+            for seat in self.human_seats:
+                if self.connected.get(seat):
+                    self._outbox[seat].append(self._state_message(seat, payload))
+            if self.episode.epilogue_done:
+                self._finish()
             return
         if self.rival:                    # one human seat: the bridge reads both sets itself
             keys = {name: True for seat in self.human_seats for name in self.held[seat]}
@@ -321,12 +345,9 @@ class Match:
         self._releases.append(list(self.game.released))   # replay needs them: a release changes the engine
         self._tele(lambda r: r.after_tick(accepted, self._now))
         self._note_fallbacks()
-        ended = self.episode.outcome()["status"] == "terminal"
         for seat in self.human_seats:
             if self.connected.get(seat):
                 self._outbox[seat].append(self._state_message(seat, payload))
-        if ended:
-            self._finish()
 
     def _fallback_counts(self) -> tuple[int, int, int]:
         rival = self.game.rival if self.rival else None
@@ -420,5 +441,6 @@ class Match:
                 "ticks": [[list(x) for x in t] for t in self._ticks],
                 "releases": [list(r) for r in self._releases],
                 "fallbacks": list(self._fallbacks[self._duel_fallbacks_from:]),
+                "failed_decisions": count_failed_decisions(self._fallbacks[self._duel_fallbacks_from:]),
                 "forfeit": self.forfeit, "outcome": self.episode.outcome(),
                 "state_hash": state_hash(self.episode)}

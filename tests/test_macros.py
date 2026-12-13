@@ -185,7 +185,9 @@ def test_blend_has_no_idle_gap_between_steps_and_matches_a_guard_patrol_shape():
     blender = episode(a=start, b=far)
     ctrl = MacroController(Fixed("BLEND"), decision_every=EVERY)
     mine = drive(blender, "A", ctrl, 240)
-    guard_ep = episode(a=(1, 0, 7, -1), b=far, posts={"g": (1, 2, (1, 6), +1)})
+    # T28-QA (#157, #159): the observer stands at col 4 of row 1, within 4 columns and 1 row of the
+    # whole patrol (cols 1..6, row 2); at col 7 of row 0 it saw only part of it, now none of it.
+    guard_ep = episode(a=(1, 1, 4, -1), b=far, posts={"g": (1, 2, (1, 6), +1)})
     theirs = []
     for _ in range(240):
         guard_ep.tick()
@@ -314,7 +316,9 @@ def test_search_visits_every_reachable_room_including_the_lower_floor():
 def test_flee_leaves_by_a_pit_when_both_sides_are_walls():
     rooms = {1: ("#________#", "#________#", "#____.___#"), 2: ("__________",) * 3}
     links = {1: (0, 0, 0, 2), 2: (0, 0, 1, 0)}
-    ep = _custom(rooms, links, (1, 2, 3, +1), (2, 2, 5, -1), {"g": (1, 2, (7, 8), -1)})
+    # T28-QA (#157, #159): the guard patrols cols 5..6 (was 7..8): 4-5 columns off it dropped out
+    # of sight and FLEE ended "clear" before leaving. Within sight the leave-by-a-pit path holds.
+    ep = _custom(rooms, links, (1, 2, 3, +1), (2, 2, 5, -1), {"g": (1, 2, (5, 6), -1)})
     ep._duel.guards["g"].sword = "drawn"             # test setup: an armed guard in the room
     ctrl = MacroController(Fixed("FLEE"), decision_every=EVERY)
     ev = drive_one(ep, "A", ctrl, 500)

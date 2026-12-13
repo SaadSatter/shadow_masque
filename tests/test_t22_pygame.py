@@ -125,9 +125,9 @@ def test_mode_is_refused_with_watch_and_replay(argv):
         play.main(argv)
 
 
-def test_mode_ai_refuses_a_wrong_hash_with_a_clear_error(monkeypatch, capsys, tmp_path):
-    from agents.rl import policy
-    monkeypatch.setattr(policy, "SHIPPED_SHA256", "0" * 64)
+def test_mode_ai_refuses_a_wrong_hash_with_a_clear_error(rival_pins, monkeypatch, capsys, tmp_path):
+    import sm_playtest
+    monkeypatch.setattr(sm_playtest, "TR3_SHA256", "0" * 64)
     rc = play.main(["--mode", "ai", "--scale", "1", "--screenshot", str(tmp_path / "x.png")])
     assert rc == 2 and "hash" in capsys.readouterr().err
     assert not (tmp_path / "x.png").exists()                     # no silent baseline game

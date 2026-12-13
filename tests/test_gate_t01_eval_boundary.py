@@ -21,6 +21,7 @@ import pytest
 from pop import arena
 from pop import versus as V
 from pop.versus import VersusEpisode, arena_episode
+from tests.t28_view import local
 
 
 def episode(a, b, posts):
@@ -106,7 +107,7 @@ def test_tell_a_real_guard_draws_on_an_undisguised_rival_in_front_a_disguised_on
     effects = {}
     for name, ep in (("real", real), ("fake", fake)):
         ep.tick()
-        (fig,) = [f for f in ep.observe("B")["figures"] if f["col"] == 6]
+        (fig,) = [f for f in ep.observe("B")["figures"] if f["col"] == local(ep.observe("B"), (2, 0, 6))[1]]   # T28 (#159)
         effects[name] = (fig["kind"], fig["motion"] and fig["motion"]["effect"])
     assert effects == {"real": ("guard", "drew"), "fake": ("guard", None)}
 
@@ -115,7 +116,8 @@ def test_tell_a_disguised_run_out_of_any_guards_sight_is_shown_at_no_cost():
     """R-V25 exempts moves that raise suspicion *by type*, not by actual cost:
     with no guard in sight, a run (moved/4 while unarmed, which no guard shows:
     guards run only to chase, sword drawn) is shown to B and costs nothing."""
-    ep = episode((2, 0, 5, -1), (2, 1, 0, +1), {})
+    # T28 (#157, #159): B stands at col 1 (4 columns from A; was col 0, 5 away: unseen).
+    ep = episode((2, 0, 5, -1), (2, 1, 1, +1), {})
     disguise(ep)
     ep.step("A", "LEFT")
     ep.tick()
@@ -130,7 +132,8 @@ def test_tell_a_gap_between_moves_unless_the_next_input_is_queued_ahead():
     of motion None between moves unless its controller sends the next input no
     later than the frame the current move ends (AUDIT-C tell c). At a ~4 s
     macro cadence this needs the macro layer to queue primitives ahead."""
-    ep = episode((2, 0, 7, -1), (2, 1, 0, +1), {})
+    # T28 (#157, #159): B stands at col 4, in sight of A's whole walk (was col 0, 7 away).
+    ep = episode((2, 0, 7, -1), (2, 1, 4, +1), {})
     disguise(ep)
     ep.step("A", "STEP_LEFT")
     shown = []

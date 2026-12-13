@@ -117,9 +117,9 @@ def test_weights_cache_recovers_when_the_file_is_restored(tmp_path):
     """Item 3: edit -> refused, restore -> accepted again, and the shared net is reused."""
     import shutil
     from agents.rl import policy
-    src = policy.SHIPPED_WEIGHTS if hasattr(policy, "SHIPPED_WEIGHTS") else None
+    src = policy.RIVAL_WEIGHTS if hasattr(policy, "RIVAL_WEIGHTS") else None
     if src is None:
-        pytest.skip("no SHIPPED_WEIGHTS constant")
+        pytest.skip("no RIVAL_WEIGHTS constant")
     w = tmp_path / "w.json"
     shutil.copy(src, w)
     a = modes.make_controller("ai", weights=w)

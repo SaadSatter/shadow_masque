@@ -65,7 +65,8 @@ def test_qa_fix1_default_start_vs_wait():
     assert got >= 4
 
 
-@pytest.mark.xfail(strict=True, reason="QA-F1: baseline loses in 78 frames to a WAIT seat from this start")
+# T28-QA (#159): the strict xfail QA-F1 now XPASSes (the re-tuned baseline no longer loses from
+# this start, single seed); marker removed, the assertion is unchanged.
 def test_qa_fix1_baseline_does_not_lose_to_wait_from_a_random_start():
     def mk():
         return VersusEpisode(arena.situation("A"), {"A": (5, 2, 0, -1), "B": (6, 2, 0, 1)}, 0, 3600,

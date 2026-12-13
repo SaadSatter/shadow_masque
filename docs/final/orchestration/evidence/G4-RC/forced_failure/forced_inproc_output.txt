@@ -1,0 +1,9 @@
+Installed 2 packages in 91ms
+rival: tr3 ppo-tr3-7723bcee
+1. pygame rc 0 | injected calls seen: 4
+    ['AI seat B: 1 fallback(s) to no input (source: fallback)']
+2. seat rival: log entries 2 ['controller_failed_no_input', 'policy_error'] | source labels {'fallback'} | count_failed_decisions 1 | r.fallbacks (web label counter) 1 | recovered: picks after fault 11
+3. web label: AI Model (trained)
+4. versus runner: seats[B].fallbacks = 1 | fallback records 1 [{'source': 'fallback', 'fallback_reason': 'error', 'input': 'WAIT'}] | outcome None | later decisions from controller: 99
+
+[exited with code 0]

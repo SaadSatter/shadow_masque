@@ -26,9 +26,9 @@ view while I am not disguised.
 
 from __future__ import annotations
 
-from agents.macros import MacroController
+from agents.macros import MacroController, note_rival, pursued
 
-SIGHT = 5                     # a guard sees 5 cells ahead (VERSUS_SPEC R-V14, a published rule)
+SIGHT = 4                     # a guard sees 4 cells ahead (VERSUS_SPEC R-V14, #161)
 STILL_SUSPECT = 24            # frames motionless: a guard pauses 12
 STILL_MAYBE = 12
 NOREACT_SUSPECT = 12          # frames in sight without drawing: a guard draws within 3
@@ -37,6 +37,7 @@ AVOID_FOR = 8                 # decisions to leave a failed macro alone
 FLEE_RANGE = 4
 BLEND_SUSPICION = 50
 FAVOUR_HP = 3                 # full hearts (hearts are 3): a lone-guard fight must not cost one
+FOLLOW_HP = 2                 # T28-fix1: following, waiting for a patrol and going down to a guard need 2 hearts
 DANGER_RANGE = 3              # an armed guard this close in my row has come for me
 ENGAGED = 2                   # closer than this, fleeing costs more hearts than fighting
 WAIT_FOR_BACK = 40            # decisions to wait for a patrolling guard to turn its back
@@ -108,12 +109,14 @@ class VersusBaseline:
         self.n = 0
         self.avoid: dict[str, int] = {}
         self.waits = 0
+        self.rival_seen = None
 
     def reset(self, seed: int) -> None:
         self.tracker = FigureTracker(self.tracker.every)
         self.n = 0
         self.avoid = {}
         self.waits = 0
+        self.rival_seen = None
 
     def _ok(self, macro: str) -> bool:
         return self.n - self.avoid.get(macro, -AVOID_FOR) >= AVOID_FOR
@@ -123,6 +126,7 @@ class VersusBaseline:
         if status["state"] == "failed" and status["macro"]:
             self.avoid[status["macro"]] = self.n
         self.tracker.update(obs)
+        self.rival_seen = note_rival(self.rival_seen, obs, self.n)
         me = obs["me"]
         figs = [f for f in obs["figures"] if f["posture"] not in ("downed", "dead")]
         if not figs:
@@ -144,9 +148,14 @@ class VersusBaseline:
         if rivals or sus:
             if self._ok("STRIKE"):
                 return "STRIKE", {"suspects": sus}
+            # T28-fix1: the window shows a rival on another floor; it cannot be walked
+            # to, so change floor toward it before waiting for it to come.
+            off = [f for f in rivals if f["row"] != me["row"]]
+            if off and self._ok("CLIMB"):
+                return "CLIMB", {"direction": "up" if off[0]["row"] < me["row"] else "down"}
             return "WAIT"                       # cannot reach it just now: let it come
         maybes = self.tracker.maybes()
-        if maybes and self._ok("FOLLOW"):
+        if maybes and (me["hp"] >= FOLLOW_HP or me["disguised"]) and self._ok("FOLLOW"):
             return "FOLLOW", {"suspects": maybes}
         if not me["disguised"]:
             if any(f["posture"] == "downed" for f in obs["figures"]) and self._ok("DISGUISE"):
@@ -166,12 +175,12 @@ class VersusBaseline:
                         return "FLEE", {"suspects": [(g["row"], g["col"])]}
                     if self._ok("STRIKE"):
                         return "STRIKE", {"suspects": [(g["row"], g["col"])]}
-                if (self.waits < WAIT_FOR_BACK and me["hp"] >= FAVOUR_HP and not g["armed"]
+                if (self.waits < WAIT_FOR_BACK and me["hp"] >= FOLLOW_HP and not g["armed"]
                         and g["row"] == me["row"] and not self._in_sight(obs, g)):
                     # Not favourable yet, and it cannot see me: let a patrol turn its back.
                     self.waits += 1
                     return "WAIT"
-                if (me["hp"] >= FAVOUR_HP and g["row"] > me["row"] and not g["armed"]
+                if (me["hp"] >= FOLLOW_HP and g["row"] > me["row"] and not g["armed"]
                         and self._ok("CLIMB")):
                     # A uniform comes from a downed guard, and a guard is fought on its own
                     # row: go down to it (a drop of one row at a time, hearts kept).
@@ -180,11 +189,14 @@ class VersusBaseline:
             level = max([s["level"] for s in obs.get("suspicion", [])] or [0])
             if (level > BLEND_SUSPICION or me["hp"] <= 1) and self._ok("BLEND"):
                 return "BLEND"
+        if (pursued(self.rival_seen, obs, self.n) is not None
+                and self._ok("STRIKE")):
+            return "STRIKE", {"suspects": []}          # chase it where it was last seen
         return "SEARCH", {"prefer": "down"}
 
     @staticmethod
     def _in_sight(obs: dict, g: dict) -> bool:
-        """Would this guard see me now (R-V14: its row, in front, within 5, no wall)?"""
+        """Would this guard see me now (R-V14: its row, in front, within 4, no wall)?"""
         me = obs["me"]
         ahead = (me["col"] - g["col"]) * (1 if g["facing"] == "right" else -1)
         return (g["row"] == me["row"] and 1 <= ahead <= SIGHT

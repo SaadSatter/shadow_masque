@@ -1,0 +1,17 @@
+{
+ "planner_calls": 1017,
+ "left_histogram": {
+  "0": 897,
+  "2": 29,
+  "3": 1,
+  "6": 90
+ },
+ "phases_offered_by_planner_in_duels": {
+  "early": 987,
+  "late": 222
+ },
+ "presses_taken": {
+  "late|frames=12": 44,
+  "early|frames=8": 289
+ }
+}

@@ -681,7 +681,7 @@ def test_cli_process_two_scripted_clients_real_clock_and_trace_dir(tmp_path, riv
     port = _free_port()
     trace_dir = tmp_path / "traces"
     proc = subprocess.Popen(
-        [sys.executable, "-m", "server", "--host", "127.0.0.1", "--port", str(port),
+        [sys.executable, "-m", "server", "--lan", "--host", "127.0.0.1", "--port", str(port),
          "--rival", rival, "--seed", "4", "--trace-dir", str(trace_dir)],
         cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
 

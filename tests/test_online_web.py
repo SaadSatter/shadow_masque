@@ -103,10 +103,13 @@ def test_the_local_page_uses_the_same_button():
 
 
 def test_the_online_page_draws_with_draw_js():
-    """Both entry points load and use the same seat-scoped renderer."""
-    for page, script in (("index", "main"), ("online", "online")):
-        assert '<script src="draw.js"></script>' in (WEB / (page + ".html")).read_text()
-        assert "SMDraw.makeDrawer(" in (WEB / (script + ".js")).read_text()
+    """draw.js is main.js's drawer, copied (tests/test_gate_t14_qa_main_contract.py pins
+    main.js as one self-contained file, so it was not refactored to share it)."""
+    drawer = (WEB / "draw.js").read_text()
+    assert "function makeDrawer" in drawer
+    for fragment in ("setDisplaySize(d.w, d.h)", "setFillStyle(colour(d.color), alpha(d.color))",
+                     "setStrokeStyle(1, colour(d.color))"):
+        assert fragment in drawer and fragment in (WEB / "main.js").read_text()
 
 
 def test_the_build_ships_the_online_page_and_its_scripts(tmp_path):

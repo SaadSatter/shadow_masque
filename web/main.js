@@ -1,13 +1,13 @@
 // Shadow Masque web page (T14): load Pyodide, run web/bridge.py, blit its draw list with Phaser.
 // No game logic here: keys go to the bridge as physical key names, and every
 // picture, number and message drawn comes from the bridge's payload.
-/* global loadPyodide, Phaser, SMKeys, SMUi, SMDraw */
+/* global loadPyodide, Phaser, SMKeys, SMUi */
 "use strict";
 
 (function () {
   const TICKS_PER_SECOND = 12;
   const MAX_CATCH_UP = 3;
-  const PANEL_W = 320;
+  const PANEL_W = 352;
   const PANEL_H = 200;
   const GAP = 4;
   const ZOOM = 3;
@@ -22,7 +22,6 @@
   const buildEl = document.getElementById("build");
   const keysEl = document.getElementById("keys");
 
-  let drawer = null;
   let held = {};
   let frames = 0;
   let game = null; // the Python WebGame (a Pyodide proxy)
@@ -36,9 +35,6 @@
   // with the same seed (#25). Absent (null) where ui.js is not loaded.
   const rematchButton = (typeof SMUi !== "undefined" && document.body)
     ? SMUi.createRematch(document, document.body, function () {
-      if (drawer) drawer.reset();
-      held = {};
-      acc = 0;
       game.rematch();
       frames = 0;
       loggedFallbacks = 0;
@@ -62,9 +58,6 @@
       e.preventDefault();
     }
     if (SMKeys.keyName(e.code) === "r" && !e.repeat && game !== null) {
-      if (drawer) drawer.reset();
-      held = {};
-      acc = 0;
       game.rematch();
       frames = 0;
       loggedFallbacks = 0;
@@ -134,6 +127,86 @@
     window.__smLast = { frame: frames, me: { room: v.room, row: v.me.row, col: v.me.col } };
   }
 
+  // --- drawing: pooled Phaser objects, one per draw entry, depth = list order ---
+  function makeDrawer(scene) {
+    const pools = { img: [], rect: [], line: [] };
+    const used = { img: 0, rect: 0, line: 0 };
+
+    function take(kind, create) {
+      let obj = pools[kind][used[kind]];
+      if (obj === undefined) {
+        obj = create();
+        pools[kind].push(obj);
+      }
+      used[kind] += 1;
+      obj.setVisible(true);
+      return obj;
+    }
+
+    function frameKey(sheet, src) {
+      const key = src.join(",");
+      const tex = scene.textures.get(sheet);
+      if (!tex.has(key)) {
+        tex.add(key, 0, src[0], src[1], src[2], src[3]);
+      }
+      return key;
+    }
+
+    function colour(hex) {
+      return parseInt(hex.slice(1, 7), 16);
+    }
+
+    // "#rrggbbaa" is a translucent fill (the dimmed unseen column, PT-1-fix); "#rrggbb" is solid.
+    function alpha(hex) {
+      return hex.length > 7 ? parseInt(hex.slice(7, 9), 16) / 255 : 1;
+    }
+
+    function draw(list, dx, depth0) {
+      list.forEach(function (d, i) {
+        const depth = depth0 + i;
+        if (d.img !== undefined) {
+          const im = take("img", function () { return scene.add.image(0, 0, d.img); });
+          im.setTexture(d.img, frameKey(d.img, d.src));
+          im.setFlipX(d.flip);
+          im.setDisplaySize(d.w, d.h);
+          im.setOrigin(d.ox / d.w, d.oy / d.h);
+          im.setPosition(dx + d.x + d.ox, d.y + d.oy);
+          im.setAngle(d.rot);
+          if (d.tint) { im.setTint(colour(d.tint)); } else { im.clearTint(); }
+          im.setDepth(depth);
+        } else if (d.rect !== undefined) {
+          const r = take("rect", function () { return scene.add.rectangle(0, 0, 1, 1, 0).setOrigin(0, 0); });
+          r.setPosition(dx + d.rect[0], d.rect[1]);
+          r.setSize(d.rect[2], d.rect[3]);
+          r.setFillStyle(colour(d.color), alpha(d.color));
+          r.setDepth(depth);
+        } else if (d.line !== undefined) {
+          const l = take("line", function () { return scene.add.line(0, 0, 0, 0, 1, 1, 0).setOrigin(0, 0).setLineWidth(1); });
+          l.setPosition(dx + 0.5, 0.5);
+          l.setTo(d.line[0], d.line[1], d.line[2], d.line[3]);
+          l.setStrokeStyle(1, colour(d.color));
+          l.setDepth(depth);
+        }
+      });
+      return depth0 + list.length;
+    }
+
+    return {
+      frame: function (panels) {
+        used.img = 0; used.rect = 0; used.line = 0;
+        let depth = 0;
+        panels.forEach(function (p, k) {
+          depth = draw(p.draw, k * (PANEL_W + GAP), depth);
+        });
+        ["img", "rect", "line"].forEach(function (kind) {
+          for (let i = used[kind]; i < pools[kind].length; i += 1) {
+            pools[kind][i].setVisible(false);
+          }
+        });
+      },
+    };
+  }
+
   function showText(p) {
     const local = p.mode === "local_two_players";
     const panels = local ? [p.seats.A, p.seats.B] : [p];
@@ -192,7 +265,7 @@
     setStatus("loading Python", "loading");
     await startPython();
     const panels = opts.mode === "local_two_players" ? 2 : 1;
-
+    let drawer = null;
     new Phaser.Game({
       type: Phaser.AUTO,
       parent: "game",
@@ -206,20 +279,21 @@
           manifest.sheets.forEach(function (s) { this.load.image(s, "art/" + s + ".png"); }, this);
         },
         create: function () {
-          drawer = SMDraw.makeDrawer(this, PANEL_W, GAP);
+          drawer = makeDrawer(this);
           stepGame();
           drawer.frame(showText(payload));
-          drawer.advance(0);
           setStatus("ready", "ready");
         },
         update: function (time, delta) {
           const due = SMKeys.stepClock(acc, delta, TICKS_PER_SECOND, MAX_CATCH_UP);
           acc = due.acc;
+          if (due.steps === 0) {
+            return;
+          }
           for (let i = 0; i < due.steps; i += 1) {
             stepGame();
-            drawer.frame(showText(payload));
           }
-          drawer.advance(delta / 1000);
+          drawer.frame(showText(payload));
         },
       },
     });

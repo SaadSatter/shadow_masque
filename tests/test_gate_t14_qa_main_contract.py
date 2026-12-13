@@ -51,15 +51,7 @@ function run(label, search, payloads) {
       });
     }
     const textures = {};
-    function renderTexture() {
-      return {
-        setOrigin() {return this;}, setDisplaySize() {return this;}, setPosition() {return this;},
-        clear() {return this;}, destroy() {},
-        draw(entries) { if (!Array.isArray(entries)) fail("missing draw list"); return this; },
-      };
-    }
     const scene = {
-      make: {renderTexture},
       load: { image(key, url) { calls.loaded.push(key); check(label, "load.image", [key, url]); } },
       textures: { get(sheet) {
         if (!calls.loaded.includes(sheet)) fail(`${label}: texture ${sheet} drawn but never loaded`);
@@ -67,7 +59,6 @@ function run(label, search, payloads) {
         return { has: (k) => frames.has(k), add: (k, ...r) => { check(label, "tex.add", r); frames.add(k); } };
       } },
       add: {
-        renderTexture,
         image(x, y, key) { const o = {}; o.self = chainWith(o, "img"); o.key = key; return o.self; },
         rectangle() { const o = {}; o.self = chainWith(o, "rect"); return o.self; },
         line() { const o = {}; o.self = chainWith(o, "line"); return o.self; },
@@ -112,7 +103,6 @@ function run(label, search, payloads) {
     sandbox.window = { location: { search }, addEventListener: (n, f) => { (listeners[n] = listeners[n] || []).push(f); },
                        SM_CONFIG: { pyodideUrl: "x/" } };
     sandbox.window.window = sandbox.window;
-    vm.runInNewContext(fs.readFileSync(webDir + "/draw.js", "utf8"), sandbox);
     vm.runInNewContext(fs.readFileSync(webDir + "/main.js", "utf8"), sandbox);
   });
 }
@@ -126,8 +116,8 @@ function run(label, search, payloads) {
     if (r.calls.ticks < 20) fail(`${label}: clock ran ${r.calls.ticks} ticks in 40 updates`);
     if (!r.els.hud.textContent.includes("hearts")) fail(`${label}: hud text ${r.els.hud.textContent}`);
     const w = r.cfg.width, h = r.cfg.height;
-    if (label === "ai" && (w !== 320 || h !== 200)) fail(`${label}: canvas ${w}x${h}`);
-    if (label === "local" && w !== 644) fail(`${label}: canvas width ${w}`);
+    if (label === "ai" && (w !== 352 || h !== 200)) fail(`${label}: canvas ${w}x${h}`);
+    if (label === "local" && w !== 708) fail(`${label}: canvas width ${w}`);
     if (label === "local" && !r.els.label.textContent.includes("Local test mode")) fail("local label missing");
     const last = r.calls.last;
     if (label === "ai" && r.els.rival.textContent !== last.rival) fail("rival label is not the payload's");
@@ -178,6 +168,8 @@ def recorded(tmp_path_factory):
     local = stream(WebGame(mode="local_two_players", seed=2), keys_ab)
     g = WebGame(seed=1, rival=RandomRival(1))
     while g.episode.outcome()["status"] != "terminal":
+        terminal = g.tick()
+    while not g.episode.epilogue_done:     # RC4-THROW-r1 (#289): the end text shows after the epilogue
         terminal = g.tick()
     return {"manifest": manifest, "ai": ai, "local": local, "terminal": terminal}
 

@@ -177,6 +177,8 @@ def episode_factory(scenario: Scenario, start_id: str):
 
 def make_monitor(scenario: Scenario, start: Start, **overrides):
     params = {**scenario.params, **overrides}
+    if scenario.kind == "disguise":
+        params.setdefault("on_screen", "sight")      # decision #168; a file may say "room" (history)
     if scenario.kind == "identify":
         rival = "B" if start.subject == "A" else "A"
         params.setdefault("rival_hp_start", start.hearts[rival])

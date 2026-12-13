@@ -1,0 +1,23 @@
+{
+ "good_ok": true,
+ "good_problems": [],
+ "kick_absent_ok": false,
+ "kick_absent_problems": [
+  "pool_empty: baseline-4-spk1 got 106, expected 64.0 +- 4.0*7.16",
+  "pool_empty: baseline-kick-v1 got 0, expected 85.3 +- 4.0*7.91"
+ ],
+ "substituted_ok": false,
+ "redistributed_wrong_ok": false,
+ "phase_kick_pre": {
+  "expected": 85.33,
+  "got": 84,
+  "sd": 7.91,
+  "p": 0.2667
+ },
+ "phase_kick_post": {
+  "expected": 704.0,
+  "got": 682,
+  "sd": 23.73,
+  "p": 0.2
+ }
+}

@@ -1,0 +1,7492 @@
+{
+"pop": "/tmp/dk/base/pop/__init__.py",
+"n": 224,
+"rows": [
+{
+"id": "p0f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 5
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 5,
+"STEP_RIGHT": 1,
+"LEFT": 10,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "80b9440227bd3fc1",
+"final_state": "97def16714396377"
+},
+{
+"id": "p0f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 5
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 5,
+"STEP_RIGHT": 1,
+"LEFT": 10,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "80b9440227bd3fc1",
+"final_state": "97def16714396377"
+},
+{
+"id": "p0f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 5
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 5,
+"STEP_RIGHT": 1,
+"LEFT": 10,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "80b9440227bd3fc1",
+"final_state": "97def16714396377"
+},
+{
+"id": "p0f/A/tr2s-v-b4",
+"seed": 60000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 5
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 5,
+"STEP_RIGHT": 1,
+"LEFT": 10,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "80b9440227bd3fc1",
+"final_state": "97def16714396377"
+},
+{
+"id": "p0f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p0f/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p0f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p0l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 283,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 46,
+"B": 46
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 7,
+"B": 8
+},
+"inputs": {
+"LEFT": 19,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 21,
+"JUMP_LEFT": 5,
+"STEP_LEFT": 4,
+"RIGHT": 17,
+"JUMP_RIGHT": 2,
+"UP": 7,
+"RUN_JUMP_RIGHT": 4,
+"STEP_RIGHT": 5,
+"DRAW": 2,
+"SWEEP": 2,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "ebc2304452b65729",
+"final_state": "8a93b97dcf6fc704"
+},
+{
+"id": "p0l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 283,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 46,
+"B": 46
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 7,
+"B": 8
+},
+"inputs": {
+"LEFT": 19,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 21,
+"JUMP_LEFT": 5,
+"STEP_LEFT": 4,
+"RIGHT": 17,
+"JUMP_RIGHT": 2,
+"UP": 7,
+"RUN_JUMP_RIGHT": 4,
+"STEP_RIGHT": 5,
+"DRAW": 2,
+"SWEEP": 2,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "ebc2304452b65729",
+"final_state": "8a93b97dcf6fc704"
+},
+{
+"id": "p0l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 283,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 46,
+"B": 46
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 7,
+"B": 8
+},
+"inputs": {
+"LEFT": 19,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 21,
+"JUMP_LEFT": 5,
+"STEP_LEFT": 4,
+"RIGHT": 17,
+"JUMP_RIGHT": 2,
+"UP": 7,
+"RUN_JUMP_RIGHT": 4,
+"STEP_RIGHT": 5,
+"DRAW": 2,
+"SWEEP": 2,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "ebc2304452b65729",
+"final_state": "8a93b97dcf6fc704"
+},
+{
+"id": "p0l/A/tr2s-v-b4",
+"seed": 60000,
+"frames": 273,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 42,
+"B": 42
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 8
+},
+"inputs": {
+"LEFT": 18,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 12,
+"JUMP_LEFT": 4,
+"STEP_LEFT": 4,
+"RIGHT": 18,
+"JUMP_RIGHT": 2,
+"UP": 6,
+"STEP_RIGHT": 4,
+"DRAW": 3,
+"SWEEP": 4,
+"LUNGE": 4,
+"RUN_JUMP_RIGHT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 11,
+"decision_chain": "c4404908808d12e6",
+"final_state": "1347dd363f8faf73"
+},
+{
+"id": "p0l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0l/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 10,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "9da1a5cafe0f83ea",
+"final_state": "7b09a8dd62e8608a"
+},
+{
+"id": "p0f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 10,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "9da1a5cafe0f83ea",
+"final_state": "7b09a8dd62e8608a"
+},
+{
+"id": "p0f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 10,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "9da1a5cafe0f83ea",
+"final_state": "7b09a8dd62e8608a"
+},
+{
+"id": "p0f/B/tr2s-v-b4",
+"seed": 60000,
+"frames": 153,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 22,
+"B": 22
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 3
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 9,
+"WAIT": 10,
+"JUMP_LEFT": 1,
+"UP": 1,
+"DRAW": 3,
+"LUNGE": 3,
+"SWEEP": 4,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "eb17d5bb0f9ebc59",
+"final_state": "df59a31b63cda1f1"
+},
+{
+"id": "p0f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0f/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"WAIT": 5,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "481deeef112db696",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p0l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 327,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 53,
+"B": 53
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 7,
+"A": 8
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 4,
+"RIGHT": 19,
+"WAIT": 18,
+"JUMP_RIGHT": 2,
+"LEFT": 33,
+"UP": 8,
+"JUMP_LEFT": 5,
+"DRAW": 2,
+"SWEEP": 2,
+"RUN_JUMP_LEFT": 1,
+"STEP_LEFT": 4,
+"STEP_RIGHT": 5,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "c239651ff3b0d859",
+"final_state": "5f95df36c93c0382"
+},
+{
+"id": "p0l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 327,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 53,
+"B": 53
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 7,
+"A": 8
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 4,
+"RIGHT": 19,
+"WAIT": 18,
+"JUMP_RIGHT": 2,
+"LEFT": 33,
+"UP": 8,
+"JUMP_LEFT": 5,
+"DRAW": 2,
+"SWEEP": 2,
+"RUN_JUMP_LEFT": 1,
+"STEP_LEFT": 4,
+"STEP_RIGHT": 5,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "c239651ff3b0d859",
+"final_state": "5f95df36c93c0382"
+},
+{
+"id": "p0l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 823,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 136,
+"B": 134
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 7,
+"A": 8
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 4,
+"RIGHT": 95,
+"WAIT": 41,
+"JUMP_RIGHT": 2,
+"LEFT": 96,
+"UP": 7,
+"JUMP_LEFT": 5,
+"DRAW": 2,
+"SWEEP": 3,
+"DOWN": 1,
+"LUNGE": 4,
+"RUN_JUMP_LEFT": 1,
+"STEP_LEFT": 4,
+"STEP_RIGHT": 5
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "bcc49eada8016369",
+"final_state": "b3880580935933aa"
+},
+{
+"id": "p0l/B/tr2s-v-b4",
+"seed": 60000,
+"frames": 399,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 63,
+"B": 65
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 7,
+"A": 8
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 4,
+"RIGHT": 24,
+"WAIT": 21,
+"JUMP_RIGHT": 2,
+"LEFT": 32,
+"UP": 10,
+"JUMP_LEFT": 5,
+"DRAW": 4,
+"SHEATHE": 2,
+"DOWN": 2,
+"LUNGE": 10,
+"SWEEP": 3,
+"RUN_JUMP_LEFT": 1,
+"STEP_LEFT": 4,
+"STEP_RIGHT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 12,
+"decision_chain": "e6ceafa6a693a467",
+"final_state": "8b3fb6f06573e38f"
+},
+{
+"id": "p0l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p0l/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p0l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 5
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 9,
+"WAIT": 5,
+"JUMP_RIGHT": 1,
+"UP": 1,
+"RUN_JUMP_LEFT": 1,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "8eda7f59217fd3ef",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"STEP_RIGHT": 2,
+"WAIT": 4,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "b126c67ad59e073b",
+"final_state": "da8ee981d483fdd7"
+},
+{
+"id": "p1f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"STEP_RIGHT": 2,
+"WAIT": 4,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "b126c67ad59e073b",
+"final_state": "da8ee981d483fdd7"
+},
+{
+"id": "p1f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"STEP_RIGHT": 2,
+"WAIT": 4,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "b126c67ad59e073b",
+"final_state": "da8ee981d483fdd7"
+},
+{
+"id": "p1f/A/tr2s-v-b4",
+"seed": 60001,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"STEP_RIGHT": 2,
+"WAIT": 4,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "b126c67ad59e073b",
+"final_state": "da8ee981d483fdd7"
+},
+{
+"id": "p1f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1f/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 393,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 64,
+"B": 64
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 17,
+"B": 2
+},
+"inputs": {
+"LEFT": 8,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 26,
+"JUMP_LEFT": 15,
+"DOWN": 13,
+"DRAW": 2,
+"SWEEP": 2,
+"RIGHT": 41,
+"JUMP_RIGHT": 2,
+"UP": 15,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "3dec0b41b08d544b",
+"final_state": "01b1e6f9b0a0bcb7"
+},
+{
+"id": "p1l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 393,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 64,
+"B": 64
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 17,
+"B": 2
+},
+"inputs": {
+"LEFT": 8,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 26,
+"JUMP_LEFT": 15,
+"DOWN": 13,
+"DRAW": 2,
+"SWEEP": 2,
+"RIGHT": 41,
+"JUMP_RIGHT": 2,
+"UP": 15,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "3dec0b41b08d544b",
+"final_state": "01b1e6f9b0a0bcb7"
+},
+{
+"id": "p1l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 393,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 64,
+"B": 64
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 17,
+"B": 2
+},
+"inputs": {
+"LEFT": 8,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 26,
+"JUMP_LEFT": 15,
+"DOWN": 13,
+"DRAW": 2,
+"SWEEP": 2,
+"RIGHT": 41,
+"JUMP_RIGHT": 2,
+"UP": 15,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "3dec0b41b08d544b",
+"final_state": "01b1e6f9b0a0bcb7"
+},
+{
+"id": "p1l/A/tr2s-v-b4",
+"seed": 60001,
+"frames": 363,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 53,
+"B": 47
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 6,
+"B": 2
+},
+"inputs": {
+"LEFT": 18,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 24,
+"JUMP_LEFT": 4,
+"DOWN": 3,
+"RIGHT": 18,
+"DRAW": 2,
+"SWEEP": 11,
+"LUNGE": 8,
+"STEP_LEFT": 3,
+"JUMP_RIGHT": 2,
+"UP": 6
+},
+"kick_inputs": 0,
+"jump_inputs": 7,
+"decision_chain": "6de379c7dd9c6c7b",
+"final_state": "16608ad542aa2593"
+},
+{
+"id": "p1l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1l/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"WAIT": 4,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "5e05e180d24cfc3e",
+"final_state": "c23438510016d10b"
+},
+{
+"id": "p1f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"WAIT": 4,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "5e05e180d24cfc3e",
+"final_state": "c23438510016d10b"
+},
+{
+"id": "p1f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"WAIT": 4,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "5e05e180d24cfc3e",
+"final_state": "c23438510016d10b"
+},
+{
+"id": "p1f/B/tr2s-v-b4",
+"seed": 60001,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"WAIT": 4,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"DRAW": 1,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "5e05e180d24cfc3e",
+"final_state": "c23438510016d10b"
+},
+{
+"id": "p1f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1f/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"WAIT": 3,
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"JUMP_RIGHT": 2,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "6b4e4f3b8c0f5475",
+"final_state": "d223c7caedbb1719"
+},
+{
+"id": "p1l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 417,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 68,
+"B": 68
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 17,
+"A": 2
+},
+"inputs": {
+"RIGHT": 39,
+"JUMP_RIGHT": 2,
+"WAIT": 27,
+"UP": 16,
+"DRAW": 2,
+"SWEEP": 2,
+"LEFT": 16,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 15,
+"DOWN": 13,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "c97f1a1d1da88c48",
+"final_state": "ac67e7b1e6dbafdf"
+},
+{
+"id": "p1l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 417,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 68,
+"B": 68
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 17,
+"A": 2
+},
+"inputs": {
+"RIGHT": 39,
+"JUMP_RIGHT": 2,
+"WAIT": 27,
+"UP": 16,
+"DRAW": 2,
+"SWEEP": 2,
+"LEFT": 16,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 15,
+"DOWN": 13,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "c97f1a1d1da88c48",
+"final_state": "ac67e7b1e6dbafdf"
+},
+{
+"id": "p1l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 927,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 153,
+"B": 151
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 17,
+"A": 2
+},
+"inputs": {
+"RIGHT": 118,
+"JUMP_RIGHT": 2,
+"WAIT": 45,
+"UP": 15,
+"DRAW": 2,
+"SWEEP": 3,
+"DOWN": 14,
+"LUNGE": 4,
+"LEFT": 85,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 15
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "90e954b4bab4c6c7",
+"final_state": "4590ca7be890de76"
+},
+{
+"id": "p1l/B/tr2s-v-b4",
+"seed": 60001,
+"frames": 363,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 48,
+"B": 53
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 6,
+"A": 3
+},
+"inputs": {
+"RIGHT": 19,
+"JUMP_RIGHT": 4,
+"WAIT": 28,
+"UP": 8,
+"DRAW": 2,
+"LUNGE": 9,
+"SWEEP": 11,
+"LEFT": 15,
+"RUN_JUMP_LEFT": 1,
+"JUMP_LEFT": 3,
+"DOWN": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "91732fa2202fcf65",
+"final_state": "0232c0a316052df8"
+},
+{
+"id": "p1l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1l/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p1l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"RIGHT": 10,
+"JUMP_RIGHT": 2,
+"WAIT": 3,
+"RUN_JUMP_RIGHT": 2,
+"UP": 1,
+"LEFT": 9,
+"JUMP_LEFT": 2,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "a46ee1801e10781d",
+"final_state": "2785848a2ee79f7c"
+},
+{
+"id": "p2f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 1
+},
+"inputs": {
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 1,
+"WAIT": 7,
+"LEFT": 5,
+"UP": 1,
+"STEP_LEFT": 1,
+"DRAW": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "93259197b9eaf1d7",
+"final_state": "573e616aa7a71824"
+},
+{
+"id": "p2f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "draw:both_died",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 1
+},
+"inputs": {
+"RIGHT": 12,
+"RUN_JUMP_RIGHT": 1,
+"WAIT": 3,
+"LEFT": 5,
+"UP": 1,
+"STEP_LEFT": 1,
+"DRAW": 2,
+"JUMP_LEFT": 1,
+"LUNGE": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "942825ac898ca0c9",
+"final_state": "8b0da0dbf9349fc1"
+},
+{
+"id": "p2f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 1
+},
+"inputs": {
+"RIGHT": 10,
+"RUN_JUMP_RIGHT": 1,
+"WAIT": 7,
+"LEFT": 5,
+"UP": 1,
+"STEP_LEFT": 1,
+"DRAW": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "93259197b9eaf1d7",
+"final_state": "573e616aa7a71824"
+},
+{
+"id": "p2f/A/tr2s-v-b4",
+"seed": 60002,
+"frames": 224,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 38,
+"B": 36
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 6
+},
+"inputs": {
+"RIGHT": 21,
+"RUN_JUMP_RIGHT": 4,
+"WAIT": 22,
+"STEP_RIGHT": 3,
+"LEFT": 11,
+"UP": 1,
+"DOWN": 2,
+"DRAW": 3,
+"SWEEP": 2,
+"LUNGE": 3,
+"JUMP_LEFT": 1,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "2ea9e5f2e3028ac3",
+"final_state": "15f863751b77496d"
+},
+{
+"id": "p2f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 3
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 6,
+"RIGHT": 8,
+"DOWN": 2,
+"DRAW": 4,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "ab25f5afa46645ca",
+"final_state": "49bff46c11c539cb"
+},
+{
+"id": "p2f/A/dis-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 3
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 6,
+"RIGHT": 8,
+"DOWN": 2,
+"DRAW": 4,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "ab25f5afa46645ca",
+"final_state": "49bff46c11c539cb"
+},
+{
+"id": "p2f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 3
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 6,
+"RIGHT": 8,
+"DOWN": 2,
+"DRAW": 4,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "ab25f5afa46645ca",
+"final_state": "49bff46c11c539cb"
+},
+{
+"id": "p2l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 117,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"DRAW": 3,
+"LEFT": 10,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"RIGHT": 10,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DOWN": 2,
+"SHEATHE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1325e9a73e2a5194",
+"final_state": "2b310bf04e392178"
+},
+{
+"id": "p2l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 117,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"DRAW": 3,
+"LEFT": 10,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"RIGHT": 10,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DOWN": 2,
+"SHEATHE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1325e9a73e2a5194",
+"final_state": "2b310bf04e392178"
+},
+{
+"id": "p2l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 153,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 24,
+"B": 24
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"DRAW": 2,
+"LEFT": 13,
+"SWEEP": 3,
+"JUMP_LEFT": 1,
+"RIGHT": 13,
+"LUNGE": 5,
+"JUMP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1,
+"WAIT": 9
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "85cb7dca23ea712b",
+"final_state": "c49fd5dd3abe2df8"
+},
+{
+"id": "p2l/A/tr2s-v-b4",
+"seed": 60002,
+"frames": 117,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"DRAW": 3,
+"LEFT": 10,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"RIGHT": 10,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DOWN": 2,
+"SHEATHE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1325e9a73e2a5194",
+"final_state": "2b310bf04e392178"
+},
+{
+"id": "p2l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 3,
+"B": 0
+},
+"inputs": {
+"LEFT": 11,
+"RIGHT": 8,
+"DRAW": 4,
+"JUMP_LEFT": 1,
+"WAIT": 6,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1,
+"DOWN": 2,
+"LUNGE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c4617807d100f592",
+"final_state": "5ed1e6c0608e7bef"
+},
+{
+"id": "p2l/A/dis-v-b4",
+"seed": 10000,
+"frames": 140,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 24,
+"B": 24
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 2
+},
+"inputs": {
+"LEFT": 14,
+"RIGHT": 13,
+"DRAW": 3,
+"JUMP_LEFT": 2,
+"JUMP_RIGHT": 2,
+"SHEATHE": 1,
+"UP": 1,
+"DOWN": 4,
+"WAIT": 6,
+"LUNGE": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "72b00dcc86926d45",
+"final_state": "1b765fbfe3b20401"
+},
+{
+"id": "p2l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 3,
+"B": 0
+},
+"inputs": {
+"LEFT": 11,
+"RIGHT": 8,
+"DRAW": 4,
+"JUMP_LEFT": 1,
+"WAIT": 6,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1,
+"DOWN": 2,
+"LUNGE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c4617807d100f592",
+"final_state": "5ed1e6c0608e7bef"
+},
+{
+"id": "p2f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 1
+},
+"inputs": {
+"LEFT": 5,
+"RIGHT": 10,
+"DRAW": 2,
+"JUMP_LEFT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f9cd7e59552bd9f4",
+"final_state": "ddf0c9aff0f44ca0"
+},
+{
+"id": "p2f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "draw:both_died",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 1
+},
+"inputs": {
+"LEFT": 5,
+"RIGHT": 12,
+"DRAW": 2,
+"JUMP_LEFT": 1,
+"LUNGE": 1,
+"STEP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1,
+"WAIT": 3,
+"UP": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "aba8a0975ccd31a8",
+"final_state": "069d41c55524f32d"
+},
+{
+"id": "p2f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 1
+},
+"inputs": {
+"LEFT": 5,
+"RIGHT": 10,
+"DRAW": 2,
+"JUMP_LEFT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f9cd7e59552bd9f4",
+"final_state": "ddf0c9aff0f44ca0"
+},
+{
+"id": "p2f/B/tr2s-v-b4",
+"seed": 60002,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 1
+},
+"inputs": {
+"LEFT": 5,
+"RIGHT": 10,
+"DRAW": 2,
+"JUMP_LEFT": 1,
+"WAIT": 7,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f9cd7e59552bd9f4",
+"final_state": "ddf0c9aff0f44ca0"
+},
+{
+"id": "p2f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 3
+},
+"inputs": {
+"LEFT": 11,
+"RIGHT": 8,
+"DRAW": 4,
+"JUMP_LEFT": 1,
+"WAIT": 6,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1,
+"DOWN": 2,
+"LUNGE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c4617807d100f592",
+"final_state": "5ed1e6c0608e7bef"
+},
+{
+"id": "p2f/B/dis-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 3
+},
+"inputs": {
+"LEFT": 11,
+"RIGHT": 8,
+"DRAW": 4,
+"JUMP_LEFT": 1,
+"WAIT": 6,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1,
+"DOWN": 2,
+"LUNGE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c4617807d100f592",
+"final_state": "5ed1e6c0608e7bef"
+},
+{
+"id": "p2f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 3
+},
+"inputs": {
+"LEFT": 11,
+"RIGHT": 8,
+"DRAW": 4,
+"JUMP_LEFT": 1,
+"WAIT": 6,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1,
+"DOWN": 2,
+"LUNGE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c4617807d100f592",
+"final_state": "5ed1e6c0608e7bef"
+},
+{
+"id": "p2l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 117,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 7,
+"RIGHT": 10,
+"DOWN": 2,
+"DRAW": 3,
+"SHEATHE": 1,
+"STEP_LEFT": 1,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "586aca0c064f4254",
+"final_state": "77c57395a585edca"
+},
+{
+"id": "p2l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 117,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 7,
+"RIGHT": 10,
+"DOWN": 2,
+"DRAW": 3,
+"SHEATHE": 1,
+"STEP_LEFT": 1,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "586aca0c064f4254",
+"final_state": "77c57395a585edca"
+},
+{
+"id": "p2l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 117,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 4,
+"RIGHT": 9,
+"DRAW": 2,
+"SWEEP": 4,
+"JUMP_LEFT": 1,
+"LUNGE": 3,
+"JUMP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "a3d6cf4923118d5b",
+"final_state": "1d5e25a4bb01287e"
+},
+{
+"id": "p2l/B/tr2s-v-b4",
+"seed": 60002,
+"frames": 117,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 20,
+"B": 20
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 7,
+"RIGHT": 10,
+"DOWN": 2,
+"DRAW": 3,
+"SHEATHE": 1,
+"STEP_LEFT": 1,
+"SWEEP": 1,
+"JUMP_LEFT": 1,
+"LUNGE": 2,
+"JUMP_RIGHT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "586aca0c064f4254",
+"final_state": "77c57395a585edca"
+},
+{
+"id": "p2l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 0
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 6,
+"RIGHT": 8,
+"DOWN": 2,
+"DRAW": 4,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "ab25f5afa46645ca",
+"final_state": "49bff46c11c539cb"
+},
+{
+"id": "p2l/B/dis-v-b4",
+"seed": 10000,
+"frames": 140,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 24,
+"B": 24
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 2
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 6,
+"RIGHT": 13,
+"DOWN": 4,
+"DRAW": 3,
+"LUNGE": 1,
+"RUN_JUMP_RIGHT": 1,
+"JUMP_RIGHT": 2,
+"JUMP_LEFT": 2,
+"SHEATHE": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "5112b6d38831db1a",
+"final_state": "13e97f82972acfdc"
+},
+{
+"id": "p2l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 104,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 0
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 6,
+"RIGHT": 8,
+"DOWN": 2,
+"DRAW": 4,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"SHEATHE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "ab25f5afa46645ca",
+"final_state": "49bff46c11c539cb"
+},
+{
+"id": "p3f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"DOWN": 2,
+"WAIT": 13,
+"STEP_RIGHT": 2,
+"LEFT": 7,
+"STEP_LEFT": 7,
+"RIGHT": 2,
+"DRAW": 2,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "b412aeb035c9b9ec",
+"final_state": "ed10008923e773e7"
+},
+{
+"id": "p3f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"DOWN": 2,
+"WAIT": 5,
+"STEP_RIGHT": 2,
+"LEFT": 8,
+"STEP_LEFT": 5,
+"RIGHT": 2,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "b31cf57789577a0b",
+"final_state": "5b26fad1c1276136"
+},
+{
+"id": "p3f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 513,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 86,
+"B": 86
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 17,
+"B": 10
+},
+"inputs": {
+"DOWN": 2,
+"WAIT": 34,
+"STEP_RIGHT": 10,
+"LEFT": 48,
+"STEP_LEFT": 13,
+"RIGHT": 28,
+"RUN_JUMP_RIGHT": 8,
+"UP": 4,
+"RUN_JUMP_LEFT": 2,
+"JUMP_LEFT": 6,
+"DRAW": 6,
+"JUMP_RIGHT": 2,
+"SHEATHE": 5,
+"SWEEP": 2,
+"STANCE_UP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "d087fdccd7dd9703",
+"final_state": "ff8a6583dfb71f0f"
+},
+{
+"id": "p3f/A/tr2s-v-b4",
+"seed": 60003,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"DOWN": 2,
+"WAIT": 13,
+"STEP_RIGHT": 2,
+"LEFT": 7,
+"STEP_LEFT": 7,
+"RIGHT": 2,
+"DRAW": 2,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "fe00c226a0cef7fd",
+"final_state": "bbab36502a9b39e3"
+},
+{
+"id": "p3f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 1
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 9,
+"JUMP_LEFT": 1,
+"RIGHT": 5,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 3,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "544097471ea10964",
+"final_state": "476dadbada99df28"
+},
+{
+"id": "p3f/A/dis-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 1
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 9,
+"JUMP_LEFT": 1,
+"RIGHT": 5,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 3,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "544097471ea10964",
+"final_state": "476dadbada99df28"
+},
+{
+"id": "p3f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 1
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 9,
+"JUMP_LEFT": 1,
+"RIGHT": 5,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 3,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "544097471ea10964",
+"final_state": "476dadbada99df28"
+},
+{
+"id": "p3l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 170,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 29,
+"B": 26
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 6
+},
+"inputs": {
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"WAIT": 19,
+"SWEEP": 5,
+"LUNGE": 9,
+"RIGHT": 7,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "12a3227d5742267f",
+"final_state": "df99e4f44469874d"
+},
+{
+"id": "p3l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 170,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 29,
+"B": 26
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 6
+},
+"inputs": {
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"WAIT": 19,
+"SWEEP": 5,
+"LUNGE": 9,
+"RIGHT": 7,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "12a3227d5742267f",
+"final_state": "df99e4f44469874d"
+},
+{
+"id": "p3l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 199,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 32,
+"B": 32
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 6
+},
+"inputs": {
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"WAIT": 23,
+"SWEEP": 5,
+"LUNGE": 10,
+"RIGHT": 9,
+"LEFT": 10,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "abbf5a6e4c2a0ffe",
+"final_state": "d5e07b4ebc411f4a"
+},
+{
+"id": "p3l/A/tr2s-v-b4",
+"seed": 60003,
+"frames": 170,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 29,
+"B": 26
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 6
+},
+"inputs": {
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"WAIT": 19,
+"SWEEP": 5,
+"LUNGE": 9,
+"RIGHT": 7,
+"LEFT": 8,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "392a5b897f0051bd",
+"final_state": "9fd4b058e3051593"
+},
+{
+"id": "p3l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 249,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 39,
+"B": 42
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 6
+},
+"inputs": {
+"RIGHT": 20,
+"LEFT": 23,
+"DRAW": 3,
+"JUMP_RIGHT": 3,
+"WAIT": 21,
+"JUMP_LEFT": 3,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 2,
+"LUNGE": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "24edf129bcb1ac8b",
+"final_state": "3a350c769ce4a650"
+},
+{
+"id": "p3l/A/dis-v-b4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 3
+},
+"inputs": {
+"RIGHT": 4,
+"LEFT": 14,
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"LUNGE": 1,
+"STEP_LEFT": 1,
+"WAIT": 2,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "f947fbda07195392",
+"final_state": "106ed7a89ad53d62"
+},
+{
+"id": "p3l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 4
+},
+"inputs": {
+"RIGHT": 5,
+"LEFT": 14,
+"DRAW": 3,
+"JUMP_RIGHT": 2,
+"WAIT": 9,
+"STEP_LEFT": 1,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "9b33e2c65be4cc4f",
+"final_state": "6bcf0fb055a08406"
+},
+{
+"id": "p3f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 2,
+"LEFT": 7,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 13,
+"STEP_LEFT": 7,
+"DOWN": 2,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "250b8b40a15c0cc4",
+"final_state": "500ab7b1805b5a66"
+},
+{
+"id": "p3f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 2,
+"LEFT": 8,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"LUNGE": 1,
+"STEP_LEFT": 5,
+"DOWN": 2,
+"WAIT": 5,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "28081b61c3d7cf03",
+"final_state": "f49cedfc902e35df"
+},
+{
+"id": "p3f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 513,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 86,
+"B": 86
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 17,
+"A": 10
+},
+"inputs": {
+"RIGHT": 28,
+"LEFT": 48,
+"DRAW": 6,
+"JUMP_RIGHT": 2,
+"WAIT": 34,
+"JUMP_LEFT": 6,
+"SHEATHE": 5,
+"SWEEP": 2,
+"STANCE_UP": 1,
+"LUNGE": 1,
+"RUN_JUMP_RIGHT": 8,
+"UP": 4,
+"DOWN": 2,
+"STEP_RIGHT": 10,
+"STEP_LEFT": 13,
+"RUN_JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 18,
+"decision_chain": "337aa673bd4bf189",
+"final_state": "90e87bea5c4846fc"
+},
+{
+"id": "p3f/B/tr2s-v-b4",
+"seed": 60003,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 2,
+"LEFT": 7,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 13,
+"STEP_LEFT": 7,
+"DOWN": 2,
+"STEP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "250b8b40a15c0cc4",
+"final_state": "500ab7b1805b5a66"
+},
+{
+"id": "p3f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 1
+},
+"inputs": {
+"RIGHT": 5,
+"LEFT": 14,
+"DRAW": 3,
+"JUMP_RIGHT": 2,
+"WAIT": 9,
+"STEP_LEFT": 1,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "9b33e2c65be4cc4f",
+"final_state": "6bcf0fb055a08406"
+},
+{
+"id": "p3f/B/dis-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 1
+},
+"inputs": {
+"RIGHT": 5,
+"LEFT": 14,
+"DRAW": 3,
+"JUMP_RIGHT": 2,
+"WAIT": 9,
+"STEP_LEFT": 1,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "9b33e2c65be4cc4f",
+"final_state": "6bcf0fb055a08406"
+},
+{
+"id": "p3f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 1
+},
+"inputs": {
+"RIGHT": 5,
+"LEFT": 14,
+"DRAW": 3,
+"JUMP_RIGHT": 2,
+"WAIT": 9,
+"STEP_LEFT": 1,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "9b33e2c65be4cc4f",
+"final_state": "6bcf0fb055a08406"
+},
+{
+"id": "p3l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 170,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 26,
+"B": 29
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 6
+},
+"inputs": {
+"LEFT": 8,
+"WAIT": 19,
+"JUMP_LEFT": 1,
+"RIGHT": 7,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 5,
+"LUNGE": 9
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "00a1300b82277b89",
+"final_state": "a310fe6218ad5f76"
+},
+{
+"id": "p3l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 170,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 26,
+"B": 29
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 6
+},
+"inputs": {
+"LEFT": 8,
+"WAIT": 19,
+"JUMP_LEFT": 1,
+"RIGHT": 7,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 5,
+"LUNGE": 9
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "00a1300b82277b89",
+"final_state": "a310fe6218ad5f76"
+},
+{
+"id": "p3l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 218,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 35,
+"B": 31
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 6
+},
+"inputs": {
+"LEFT": 11,
+"WAIT": 24,
+"JUMP_LEFT": 1,
+"RIGHT": 9,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 2,
+"LUNGE": 8,
+"SWEEP": 7
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "de3a5d6b368ab369",
+"final_state": "720a116dcd6559da"
+},
+{
+"id": "p3l/B/tr2s-v-b4",
+"seed": 60003,
+"frames": 170,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 26,
+"B": 29
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 6
+},
+"inputs": {
+"LEFT": 8,
+"WAIT": 19,
+"JUMP_LEFT": 1,
+"RIGHT": 7,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 5,
+"LUNGE": 9
+},
+"kick_inputs": 0,
+"jump_inputs": 5,
+"decision_chain": "8b2fde8b21ae01b3",
+"final_state": "2840d59c166c963b"
+},
+{
+"id": "p3l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 249,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 42,
+"B": 39
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 6
+},
+"inputs": {
+"LEFT": 23,
+"WAIT": 21,
+"JUMP_LEFT": 3,
+"RIGHT": 20,
+"JUMP_RIGHT": 3,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 3,
+"SWEEP": 2,
+"LUNGE": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "9b336c36fa298733",
+"final_state": "b65e7646f4f0f914"
+},
+{
+"id": "p3l/B/dis-v-b4",
+"seed": 10000,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 3
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 2,
+"JUMP_LEFT": 1,
+"RIGHT": 4,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 2,
+"LUNGE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "f32269ae9cc5eae6",
+"final_state": "64960afc54d39585"
+},
+{
+"id": "p3l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 4
+},
+"inputs": {
+"LEFT": 14,
+"WAIT": 9,
+"JUMP_LEFT": 1,
+"RIGHT": 5,
+"JUMP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 3,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "544097471ea10964",
+"final_state": "476dadbada99df28"
+},
+{
+"id": "p4f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 4,
+"STEP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "a052fd1896b0d1f3",
+"final_state": "db2472d0df8c753c"
+},
+{
+"id": "p4f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 4,
+"STEP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "a052fd1896b0d1f3",
+"final_state": "db2472d0df8c753c"
+},
+{
+"id": "p4f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 437,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 71,
+"B": 71
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 12,
+"B": 9
+},
+"inputs": {
+"RIGHT": 29,
+"WAIT": 37,
+"STEP_RIGHT": 5,
+"LEFT": 32,
+"RUN_JUMP_RIGHT": 5,
+"RUN_JUMP_LEFT": 3,
+"UP": 5,
+"STEP_LEFT": 7,
+"JUMP_LEFT": 2,
+"JUMP_RIGHT": 3,
+"DRAW": 4,
+"LUNGE": 4,
+"SHEATHE": 2,
+"SWEEP": 2,
+"DOWN": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 13,
+"decision_chain": "5661011d4f8c2dde",
+"final_state": "0eb8750d7069470a"
+},
+{
+"id": "p4f/A/tr2s-v-b4",
+"seed": 60004,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 4,
+"STEP_RIGHT": 2,
+"RUN_JUMP_RIGHT": 1,
+"LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "a052fd1896b0d1f3",
+"final_state": "db2472d0df8c753c"
+},
+{
+"id": "p4f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "2b0213e493583e6d",
+"final_state": "669f8f8b4198a1a2"
+},
+{
+"id": "p4f/A/dis-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "2b0213e493583e6d",
+"final_state": "669f8f8b4198a1a2"
+},
+{
+"id": "p4f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 2
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "2b0213e493583e6d",
+"final_state": "669f8f8b4198a1a2"
+},
+{
+"id": "p4l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 39,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 5,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "e35450b50418ccbe",
+"final_state": "52a55dd3272f7d34"
+},
+{
+"id": "p4l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 39,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 5,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "e35450b50418ccbe",
+"final_state": "52a55dd3272f7d34"
+},
+{
+"id": "p4l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 39,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 5,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "e35450b50418ccbe",
+"final_state": "52a55dd3272f7d34"
+},
+{
+"id": "p4l/A/tr2s-v-b4",
+"seed": 60004,
+"frames": 39,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 5,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "e35450b50418ccbe",
+"final_state": "52a55dd3272f7d34"
+},
+{
+"id": "p4l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 200,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 32,
+"B": 30
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 4
+},
+"inputs": {
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 2,
+"JUMP_RIGHT": 4,
+"LEFT": 13,
+"WAIT": 18,
+"DRAW": 2,
+"RUN_JUMP_LEFT": 9,
+"SWEEP": 3,
+"DOWN": 1,
+"LUNGE": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 16,
+"decision_chain": "49287e19f70bddb7",
+"final_state": "02bb5376a2f6de67"
+},
+{
+"id": "p4l/A/dis-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1,
+"LEFT": 3,
+"WAIT": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "4327bb12fd43a979",
+"final_state": "efe4f95d31c2c0d4"
+},
+{
+"id": "p4l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1,
+"LEFT": 3,
+"WAIT": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "4327bb12fd43a979",
+"final_state": "efe4f95d31c2c0d4"
+},
+{
+"id": "p4f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 2
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 2,
+"LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "94dd82ee6c17ddcd",
+"final_state": "af3fcf42052f3268"
+},
+{
+"id": "p4f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 2
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 2,
+"LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "94dd82ee6c17ddcd",
+"final_state": "af3fcf42052f3268"
+},
+{
+"id": "p4f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 462,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 75,
+"B": 73
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 12,
+"A": 9
+},
+"inputs": {
+"RIGHT": 31,
+"RUN_JUMP_RIGHT": 5,
+"JUMP_RIGHT": 3,
+"LEFT": 36,
+"WAIT": 36,
+"DRAW": 4,
+"RUN_JUMP_LEFT": 3,
+"JUMP_LEFT": 2,
+"SHEATHE": 2,
+"UP": 5,
+"DOWN": 3,
+"SWEEP": 3,
+"STEP_RIGHT": 5,
+"STEP_LEFT": 7,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 13,
+"decision_chain": "f1d22021733ce734",
+"final_state": "d639b80a84af60ee"
+},
+{
+"id": "p4f/B/tr2s-v-b4",
+"seed": 60004,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 2
+},
+"inputs": {
+"RIGHT": 6,
+"RUN_JUMP_RIGHT": 2,
+"STEP_RIGHT": 1,
+"LEFT": 1,
+"WAIT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "9472c89ffcc1537f",
+"final_state": "0667fd873af608b1"
+},
+{
+"id": "p4f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 2
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1,
+"LEFT": 3,
+"WAIT": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "4327bb12fd43a979",
+"final_state": "efe4f95d31c2c0d4"
+},
+{
+"id": "p4f/B/dis-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 2
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1,
+"LEFT": 3,
+"WAIT": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "4327bb12fd43a979",
+"final_state": "efe4f95d31c2c0d4"
+},
+{
+"id": "p4f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 2
+},
+"inputs": {
+"RIGHT": 4,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1,
+"LEFT": 3,
+"WAIT": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "4327bb12fd43a979",
+"final_state": "efe4f95d31c2c0d4"
+},
+{
+"id": "p4l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 39,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c851d0152c95240b",
+"final_state": "98d47c57c4520129"
+},
+{
+"id": "p4l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 39,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c851d0152c95240b",
+"final_state": "98d47c57c4520129"
+},
+{
+"id": "p4l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 39,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c851d0152c95240b",
+"final_state": "98d47c57c4520129"
+},
+{
+"id": "p4l/B/tr2s-v-b4",
+"seed": 60004,
+"frames": 39,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 7,
+"B": 7
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "c851d0152c95240b",
+"final_state": "98d47c57c4520129"
+},
+{
+"id": "p4l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 177,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 28,
+"B": 28
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 4
+},
+"inputs": {
+"RIGHT": 9,
+"WAIT": 16,
+"LEFT": 15,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 2,
+"JUMP_RIGHT": 3,
+"SWEEP": 2,
+"RUN_JUMP_LEFT": 3,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 9,
+"decision_chain": "8d56f82e1c6d2475",
+"final_state": "1a3e577905a33c0c"
+},
+{
+"id": "p4l/B/dis-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "2b0213e493583e6d",
+"final_state": "669f8f8b4198a1a2"
+},
+{
+"id": "p4l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 33,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"RIGHT": 4,
+"WAIT": 2,
+"LEFT": 3,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1,
+"STEP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "2b0213e493583e6d",
+"final_state": "669f8f8b4198a1a2"
+},
+{
+"id": "p5f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 165,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 28,
+"B": 24
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 2
+},
+"inputs": {
+"LEFT": 10,
+"UP": 1,
+"WAIT": 18,
+"RIGHT": 9,
+"JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 2,
+"LUNGE": 6,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "d5efaff88d06f33e",
+"final_state": "30a76896747d22c4"
+},
+{
+"id": "p5f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 165,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 28,
+"B": 24
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 2
+},
+"inputs": {
+"LEFT": 10,
+"UP": 1,
+"WAIT": 18,
+"RIGHT": 9,
+"JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 2,
+"LUNGE": 6,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "d5efaff88d06f33e",
+"final_state": "30a76896747d22c4"
+},
+{
+"id": "p5f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 483,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 79,
+"B": 77
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 6
+},
+"inputs": {
+"LEFT": 33,
+"UP": 10,
+"WAIT": 43,
+"RIGHT": 33,
+"JUMP_RIGHT": 4,
+"DRAW": 5,
+"SWEEP": 3,
+"LUNGE": 10,
+"DOWN": 5,
+"JUMP_LEFT": 5,
+"SHEATHE": 3,
+"THROW": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 10,
+"decision_chain": "a2408525e82aa858",
+"final_state": "893bd890a777b475"
+},
+{
+"id": "p5f/A/tr2s-v-b4",
+"seed": 60005,
+"frames": 351,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 45,
+"B": 41
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 2
+},
+"inputs": {
+"LEFT": 9,
+"UP": 1,
+"WAIT": 30,
+"RIGHT": 6,
+"JUMP_RIGHT": 2,
+"DRAW": 2,
+"SWEEP": 16,
+"LUNGE": 18,
+"JUMP_LEFT": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "61999cc8312f4d3e",
+"final_state": "cf9f3b0284819725"
+},
+{
+"id": "p5f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 3
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p5f/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 3
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p5f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 3
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p5l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 150,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 7
+},
+"inputs": {
+"JUMP_RIGHT": 3,
+"RIGHT": 12,
+"WAIT": 8,
+"STEP_RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"DOWN": 3,
+"DRAW": 2,
+"SWEEP": 1,
+"SHEATHE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "1b9f891611eebd23",
+"final_state": "7b085ca7e060d4d1"
+},
+{
+"id": "p5l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 150,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 7
+},
+"inputs": {
+"JUMP_RIGHT": 3,
+"RIGHT": 12,
+"WAIT": 8,
+"STEP_RIGHT": 8,
+"RUN_JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"DOWN": 3,
+"DRAW": 2,
+"SWEEP": 1,
+"SHEATHE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "1b9f891611eebd23",
+"final_state": "7b085ca7e060d4d1"
+},
+{
+"id": "p5l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 150,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 7
+},
+"inputs": {
+"JUMP_RIGHT": 3,
+"RIGHT": 12,
+"WAIT": 9,
+"STEP_RIGHT": 7,
+"RUN_JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"DOWN": 3,
+"DRAW": 2,
+"SWEEP": 1,
+"SHEATHE": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "6fdd0749f8252174",
+"final_state": "7b085ca7e060d4d1"
+},
+{
+"id": "p5l/A/tr2s-v-b4",
+"seed": 60005,
+"frames": 183,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 31,
+"B": 31
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 6
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 17,
+"WAIT": 14,
+"STEP_RIGHT": 3,
+"LEFT": 13,
+"JUMP_LEFT": 2,
+"UP": 3,
+"STEP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2,
+"DRAW": 1,
+"SWEEP": 1,
+"LUNGE": 2,
+"TAKE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "88853eedbc7dbf7e",
+"final_state": "7f3b6e4b25f51efe"
+},
+{
+"id": "p5l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 3,
+"B": 5
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5l/A/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 3,
+"B": 5
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 3,
+"B": 5
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 165,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 24,
+"B": 28
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 2
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 18,
+"LEFT": 10,
+"JUMP_LEFT": 1,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1,
+"SWEEP": 2,
+"LUNGE": 6
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "305b6f88bbae4bd1",
+"final_state": "af1a3869a1881c63"
+},
+{
+"id": "p5f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 165,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 24,
+"B": 28
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 2
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 18,
+"LEFT": 10,
+"JUMP_LEFT": 1,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1,
+"SWEEP": 2,
+"LUNGE": 6
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "305b6f88bbae4bd1",
+"final_state": "af1a3869a1881c63"
+},
+{
+"id": "p5f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 483,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 77,
+"B": 79
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 6
+},
+"inputs": {
+"JUMP_RIGHT": 4,
+"RIGHT": 33,
+"WAIT": 43,
+"LEFT": 33,
+"JUMP_LEFT": 5,
+"DRAW": 5,
+"SWEEP": 3,
+"DOWN": 5,
+"LUNGE": 10,
+"SHEATHE": 3,
+"UP": 10,
+"THROW": 1,
+"RUN_JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 10,
+"decision_chain": "cc2b3f7d2426e96f",
+"final_state": "c46dc4d1a8c57f04"
+},
+{
+"id": "p5f/B/tr2s-v-b4",
+"seed": 60005,
+"frames": 447,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 57,
+"B": 61
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 2
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 10,
+"WAIT": 37,
+"LEFT": 14,
+"JUMP_LEFT": 1,
+"DRAW": 2,
+"SWEEP": 16,
+"LUNGE": 34,
+"RUN_JUMP_RIGHT": 1,
+"UP": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "ee5576b3a962bb85",
+"final_state": "f6af99ad1f1a1cf7"
+},
+{
+"id": "p5f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 3
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5f/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 3
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 3
+},
+"inputs": {
+"JUMP_RIGHT": 2,
+"RIGHT": 9,
+"WAIT": 4,
+"LEFT": 7,
+"JUMP_LEFT": 2,
+"DRAW": 2,
+"RUN_JUMP_RIGHT": 2,
+"SWEEP": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "f2fdb8c7d4c70231",
+"final_state": "9fa14133d2d26d7a"
+},
+{
+"id": "p5l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 150,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 7
+},
+"inputs": {
+"RIGHT": 12,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"SHEATHE": 2,
+"STEP_RIGHT": 8,
+"DOWN": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "a1469e9df3f135d5",
+"final_state": "62129da0fd6a0385"
+},
+{
+"id": "p5l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 150,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 7
+},
+"inputs": {
+"RIGHT": 12,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"SHEATHE": 2,
+"STEP_RIGHT": 8,
+"DOWN": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "a1469e9df3f135d5",
+"final_state": "62129da0fd6a0385"
+},
+{
+"id": "p5l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 150,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 25,
+"B": 25
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 7
+},
+"inputs": {
+"RIGHT": 12,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 9,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 3,
+"LEFT": 6,
+"JUMP_LEFT": 2,
+"SHEATHE": 2,
+"STEP_RIGHT": 7,
+"DOWN": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 8,
+"decision_chain": "30a760ed56c0286a",
+"final_state": "62129da0fd6a0385"
+},
+{
+"id": "p5l/B/tr2s-v-b4",
+"seed": 60005,
+"frames": 128,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 22,
+"B": 22
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 6
+},
+"inputs": {
+"RIGHT": 11,
+"RUN_JUMP_RIGHT": 3,
+"WAIT": 11,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 3,
+"LEFT": 2,
+"JUMP_LEFT": 1,
+"SHEATHE": 2,
+"STEP_RIGHT": 3,
+"DOWN": 2,
+"LUNGE": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 7,
+"decision_chain": "54a8fda8595604a3",
+"final_state": "798ef8453904b22c"
+},
+{
+"id": "p5l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 5
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p5l/B/dis-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 5
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p5l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 3,
+"A": 5
+},
+"inputs": {
+"RIGHT": 9,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 2,
+"LEFT": 7,
+"LUNGE": 1,
+"JUMP_LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 6,
+"decision_chain": "7400a3ed50b9b6ad",
+"final_state": "58e280dacf771c72"
+},
+{
+"id": "p6f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"DRAW": 2,
+"RIGHT": 8,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LEFT": 9,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "7443c4e59980d07a",
+"final_state": "b859fac2b8d0d241"
+},
+{
+"id": "p6f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"DRAW": 2,
+"RIGHT": 8,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LEFT": 9,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "7443c4e59980d07a",
+"final_state": "b859fac2b8d0d241"
+},
+{
+"id": "p6f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"DRAW": 2,
+"RIGHT": 8,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LEFT": 9,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "7443c4e59980d07a",
+"final_state": "b859fac2b8d0d241"
+},
+{
+"id": "p6f/A/tr2s-v-b4",
+"seed": 60006,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 0
+},
+"inputs": {
+"DRAW": 2,
+"RIGHT": 8,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LEFT": 9,
+"LUNGE": 2,
+"JUMP_LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "7443c4e59980d07a",
+"final_state": "b859fac2b8d0d241"
+},
+{
+"id": "p6f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 0
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 10,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"WAIT": 8
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "63cf0d6a2b057f90",
+"final_state": "33db495ec2afa540"
+},
+{
+"id": "p6f/A/dis-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 0
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 12,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"LUNGE": 1,
+"STEP_LEFT": 1,
+"WAIT": 4
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "c8b73b9999882a5d",
+"final_state": "0fa220539410c2ee"
+},
+{
+"id": "p6f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 0
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 10,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"WAIT": 8
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "63cf0d6a2b057f90",
+"final_state": "33db495ec2afa540"
+},
+{
+"id": "p6l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 1
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 11,
+"LEFT": 7,
+"STEP_RIGHT": 3,
+"JUMP_RIGHT": 2,
+"DRAW": 2,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "79d8cc488eed7b35",
+"final_state": "f8dd8f370ee1337f"
+},
+{
+"id": "p6l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 1
+},
+"inputs": {
+"RIGHT": 6,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"LEFT": 8,
+"STEP_RIGHT": 3,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"LUNGE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "0b7f95b97b8bbe42",
+"final_state": "e6ea0303fa5212ad"
+},
+{
+"id": "p6l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 417,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 70,
+"B": 70
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 12,
+"B": 8
+},
+"inputs": {
+"RIGHT": 24,
+"RUN_JUMP_RIGHT": 5,
+"WAIT": 37,
+"LEFT": 42,
+"STEP_RIGHT": 3,
+"JUMP_RIGHT": 4,
+"RUN_JUMP_LEFT": 1,
+"UP": 5,
+"STEP_LEFT": 4,
+"DOWN": 2,
+"DRAW": 3,
+"JUMP_LEFT": 5,
+"SWEEP": 2,
+"STANCE_UP": 1,
+"STANCE_DOWN": 1,
+"LUNGE": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 15,
+"decision_chain": "95c43eb45e881b28",
+"final_state": "191aae5199bc1b39"
+},
+{
+"id": "p6l/A/tr2s-v-b4",
+"seed": 60006,
+"frames": 105,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 5,
+"B": 1
+},
+"inputs": {
+"RIGHT": 8,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 11,
+"LEFT": 7,
+"STEP_RIGHT": 3,
+"JUMP_RIGHT": 2,
+"DRAW": 2,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "79d8cc488eed7b35",
+"final_state": "f8dd8f370ee1337f"
+},
+{
+"id": "p6l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 8,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "4081a7f1a34b742b",
+"final_state": "a7bf91193c5ff09b"
+},
+{
+"id": "p6l/A/dis-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 8,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "4081a7f1a34b742b",
+"final_state": "a7bf91193c5ff09b"
+},
+{
+"id": "p6l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 1
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 8,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "4081a7f1a34b742b",
+"final_state": "a7bf91193c5ff09b"
+},
+{
+"id": "p6f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"LEFT": 9,
+"WAIT": 4,
+"RIGHT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LUNGE": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f03436787bba8ad6",
+"final_state": "989aa0eca9869bfa"
+},
+{
+"id": "p6f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"LEFT": 9,
+"WAIT": 4,
+"RIGHT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LUNGE": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f03436787bba8ad6",
+"final_state": "989aa0eca9869bfa"
+},
+{
+"id": "p6f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"LEFT": 9,
+"WAIT": 4,
+"RIGHT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LUNGE": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f03436787bba8ad6",
+"final_state": "989aa0eca9869bfa"
+},
+{
+"id": "p6f/B/tr2s-v-b4",
+"seed": 60006,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 0
+},
+"inputs": {
+"LEFT": 9,
+"WAIT": 4,
+"RIGHT": 8,
+"DRAW": 2,
+"SWEEP": 1,
+"JUMP_RIGHT": 1,
+"LUNGE": 2,
+"JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "f03436787bba8ad6",
+"final_state": "989aa0eca9869bfa"
+},
+{
+"id": "p6f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 0
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 8,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "4081a7f1a34b742b",
+"final_state": "a7bf91193c5ff09b"
+},
+{
+"id": "p6f/B/dis-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 0
+},
+"inputs": {
+"LEFT": 12,
+"WAIT": 4,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"LUNGE": 1,
+"STEP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "9f46c2a9e55ab1a9",
+"final_state": "008d341aca11c662"
+},
+{
+"id": "p6f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 0
+},
+"inputs": {
+"LEFT": 10,
+"WAIT": 8,
+"RIGHT": 6,
+"DRAW": 3,
+"JUMP_RIGHT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "4081a7f1a34b742b",
+"final_state": "a7bf91193c5ff09b"
+},
+{
+"id": "p6l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 5,
+"A": 1
+},
+"inputs": {
+"RIGHT": 8,
+"LEFT": 7,
+"DRAW": 2,
+"JUMP_RIGHT": 2,
+"WAIT": 11,
+"STEP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2,
+"STEP_RIGHT": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "046ec1927467a708",
+"final_state": "8213e4c5ea493f24"
+},
+{
+"id": "p6l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 81,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 1
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 8,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"LUNGE": 1,
+"STEP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2,
+"WAIT": 4,
+"STEP_RIGHT": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "7059b49a2129b3cf",
+"final_state": "6ef3841730a523c6"
+},
+{
+"id": "p6l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 417,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 70,
+"B": 70
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 12,
+"A": 8
+},
+"inputs": {
+"RIGHT": 24,
+"LEFT": 42,
+"DRAW": 3,
+"JUMP_RIGHT": 4,
+"WAIT": 37,
+"JUMP_LEFT": 5,
+"SWEEP": 2,
+"STANCE_UP": 1,
+"STANCE_DOWN": 1,
+"LUNGE": 1,
+"RUN_JUMP_RIGHT": 5,
+"UP": 5,
+"STEP_RIGHT": 3,
+"RUN_JUMP_LEFT": 1,
+"STEP_LEFT": 4,
+"DOWN": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 15,
+"decision_chain": "ea910ff93d82f3ab",
+"final_state": "851b5733130fdd8b"
+},
+{
+"id": "p6l/B/tr2s-v-b4",
+"seed": 60006,
+"frames": 105,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 18,
+"B": 18
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 1
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 8,
+"DRAW": 2,
+"JUMP_RIGHT": 1,
+"WAIT": 13,
+"STEP_LEFT": 1,
+"RUN_JUMP_RIGHT": 2,
+"STEP_RIGHT": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "a04e590d4bcac548",
+"final_state": "08af0e2f8c3f1574"
+},
+{
+"id": "p6l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 10,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"WAIT": 8
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "63cf0d6a2b057f90",
+"final_state": "33db495ec2afa540"
+},
+{
+"id": "p6l/B/dis-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 10,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"WAIT": 8
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "63cf0d6a2b057f90",
+"final_state": "33db495ec2afa540"
+},
+{
+"id": "p6l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 79,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 14,
+"B": 14
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 1
+},
+"inputs": {
+"RIGHT": 6,
+"LEFT": 10,
+"DRAW": 3,
+"JUMP_RIGHT": 1,
+"WAIT": 8
+},
+"kick_inputs": 0,
+"jump_inputs": 1,
+"decision_chain": "63cf0d6a2b057f90",
+"final_state": "33db495ec2afa540"
+},
+{
+"id": "p7f/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 3
+},
+"inputs": {
+"UP": 3,
+"LEFT": 11,
+"WAIT": 5,
+"JUMP_LEFT": 2,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "060904ececda3e89",
+"final_state": "d6cc989487963e3f"
+},
+{
+"id": "p7f/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 3
+},
+"inputs": {
+"UP": 3,
+"LEFT": 11,
+"WAIT": 5,
+"JUMP_LEFT": 2,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "060904ececda3e89",
+"final_state": "d6cc989487963e3f"
+},
+{
+"id": "p7f/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 3
+},
+"inputs": {
+"UP": 3,
+"LEFT": 11,
+"WAIT": 5,
+"JUMP_LEFT": 2,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "060904ececda3e89",
+"final_state": "d6cc989487963e3f"
+},
+{
+"id": "p7f/A/tr2s-v-b4",
+"seed": 60007,
+"frames": 87,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 1,
+"B": 3
+},
+"inputs": {
+"UP": 3,
+"LEFT": 11,
+"WAIT": 5,
+"JUMP_LEFT": 2,
+"RIGHT": 7,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "060904ececda3e89",
+"final_state": "d6cc989487963e3f"
+},
+{
+"id": "p7f/A/spk4-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+},
+{
+"id": "p7f/A/dis-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+},
+{
+"id": "p7f/A/wpn-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 4,
+"B": 0
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+},
+{
+"id": "p7l/A/tr2g-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "cce2a8b2fcfa5b97",
+"final_state": "0f774c287d3e6162"
+},
+{
+"id": "p7l/A/tr2g-v-dis",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "cce2a8b2fcfa5b97",
+"final_state": "0f774c287d3e6162"
+},
+{
+"id": "p7l/A/tr2g-v-spk4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "cce2a8b2fcfa5b97",
+"final_state": "0f774c287d3e6162"
+},
+{
+"id": "p7l/A/tr2s-v-b4",
+"seed": 60007,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 2,
+"B": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1,
+"WAIT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "cce2a8b2fcfa5b97",
+"final_state": "0f774c287d3e6162"
+},
+{
+"id": "p7l/A/spk4-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 4
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7l/A/dis-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 4
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7l/A/wpn-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"A": 0,
+"B": 4
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7f/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 3
+},
+"inputs": {
+"RIGHT": 7,
+"WAIT": 5,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"UP": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1a46b827a639aa2d",
+"final_state": "b0f1b336e8b13198"
+},
+{
+"id": "p7f/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 3
+},
+"inputs": {
+"RIGHT": 7,
+"WAIT": 5,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"UP": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1a46b827a639aa2d",
+"final_state": "b0f1b336e8b13198"
+},
+{
+"id": "p7f/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 3
+},
+"inputs": {
+"RIGHT": 7,
+"WAIT": 5,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"UP": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1a46b827a639aa2d",
+"final_state": "b0f1b336e8b13198"
+},
+{
+"id": "p7f/B/tr2s-v-b4",
+"seed": 60007,
+"frames": 87,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 15,
+"B": 15
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 1,
+"A": 3
+},
+"inputs": {
+"RIGHT": 7,
+"WAIT": 5,
+"LEFT": 11,
+"JUMP_LEFT": 2,
+"RUN_JUMP_RIGHT": 1,
+"DRAW": 1,
+"UP": 3
+},
+"kick_inputs": 0,
+"jump_inputs": 3,
+"decision_chain": "1a46b827a639aa2d",
+"final_state": "b0f1b336e8b13198"
+},
+{
+"id": "p7f/B/spk4-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7f/B/dis-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7f/B/wpn-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:A",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 4,
+"A": 0
+},
+"inputs": {
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2,
+"RUN_JUMP_RIGHT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "3832890cb83ff67d",
+"final_state": "b80f57432fce0af5"
+},
+{
+"id": "p7l/B/tr2g-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"WAIT": 1,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "473f32f82be7bb26",
+"final_state": "966845baba681421"
+},
+{
+"id": "p7l/B/tr2g-v-dis",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"WAIT": 1,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "473f32f82be7bb26",
+"final_state": "966845baba681421"
+},
+{
+"id": "p7l/B/tr2g-v-spk4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"WAIT": 1,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "473f32f82be7bb26",
+"final_state": "966845baba681421"
+},
+{
+"id": "p7l/B/tr2s-v-b4",
+"seed": 60007,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 2,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 3,
+"RIGHT": 5,
+"WAIT": 1,
+"LEFT": 2,
+"RUN_JUMP_LEFT": 1
+},
+"kick_inputs": 0,
+"jump_inputs": 4,
+"decision_chain": "473f32f82be7bb26",
+"final_state": "966845baba681421"
+},
+{
+"id": "p7l/B/spk4-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+},
+{
+"id": "p7l/B/dis-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+},
+{
+"id": "p7l/B/wpn-v-b4",
+"seed": 10000,
+"frames": 36,
+"reason": "won:B",
+"runner_terminal": null,
+"decisions": {
+"A": 6,
+"B": 6
+},
+"fallbacks": {
+"A": 0,
+"B": 0
+},
+"kick_legal_decisions": {
+"B": 0,
+"A": 4
+},
+"inputs": {
+"RUN_JUMP_RIGHT": 2,
+"RIGHT": 5,
+"WAIT": 3,
+"LEFT": 2
+},
+"kick_inputs": 0,
+"jump_inputs": 2,
+"decision_chain": "6b6a46e5a0f85e94",
+"final_state": "caa0337db0d3a013"
+}
+]
+}

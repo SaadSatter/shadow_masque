@@ -1,0 +1,28 @@
+{
+ "kind": "base_rand",
+ "episodes": 320,
+ "fallbacks": 0,
+ "mean_frames": 304.1,
+ "distinct_final_states": 289,
+ "wins": 299,
+ "draws": 0,
+ "losses": 21,
+ "aborted": 0,
+ "reasons": {
+  "won:A": 161,
+  "won:B": 159
+ },
+ "by_seat_wdl": {
+  "A": [
+   150,
+   0,
+   10
+  ],
+  "B": [
+   149,
+   0,
+   11
+  ]
+ },
+ "wall_s": 12.0
+}

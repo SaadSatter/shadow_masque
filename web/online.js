@@ -7,7 +7,7 @@
 "use strict";
 
 (function () {
-  const PANEL_W = 320;
+  const PANEL_W = 352;
   const PANEL_H = 200;
   const ZOOM = 3;
   const RETRY_MS = 1000;
@@ -16,7 +16,7 @@
   const MODE_KEY = "sm-room-mode";   // sessionStorage: the mode of that room (a refresh keeps the code hidden in AI rooms)
 
   // Decision #55: either control set steers the player's own seat; the server accepts
-  // the same 16 names (web/bridge.py ALL_KEY_NAMES) and renames them into the seat's set.
+  // the same 18 names (web/bridge.py ALL_KEY_NAMES) and renames them into the seat's set.
 
   const statusEl = document.getElementById("status");
   const hudEl = document.getElementById("hud");
@@ -107,7 +107,6 @@
     everJoined = false;
     seat = null;
     latest = null;
-    if (drawer) drawer.reset();
     showLobby(message);
   }
 
@@ -180,8 +179,6 @@
 
   function onMessage(msg) {
     if (msg.type === "hello") {
-      if (drawer) drawer.reset();
-      latest = null;
       seat = msg.seat;
       everJoined = true;
       store(TOKEN_KEY, msg.token);
@@ -205,7 +202,6 @@
         show(latest);
       }
     } else if (msg.type === "state") {
-      if (latest && latest.outcome.status === "terminal" && msg.outcome.status !== "terminal" && drawer) drawer.reset();
       latest = msg;
       show(msg);
     }
@@ -328,9 +324,6 @@
       scene: {
         preload: function () {
           manifest.sheets.forEach(function (s) { this.load.image(s, "art/" + s + ".png"); }, this);
-        },
-        update: function (time, delta) {
-          if (drawer) drawer.advance(delta / 1000);
         },
         create: function () {
           drawer = SMDraw.makeDrawer(this, PANEL_W, 0);

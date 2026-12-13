@@ -233,12 +233,14 @@ class DungeonArt:
             for x in range(0, ROOM_W, 32):
                 s.blit(self.wall, (x, y))
 
+        cols = len(rows[0])                                     # 11 on the human screen (PT-1R)
+
         def solid(r, c):
-            return rows[r][min(max(c, 0), 9)] in SOLID
+            return rows[r][min(max(c, 0), cols - 1)] in SOLID
 
         floor = ready(pygame.Surface((ROOM_W, ROOM_H), pygame.SRCALPHA))
         for r in range(3):
-            for tx in range(-1, 10):
+            for tx in range(-1, cols):
                 a, b = solid(r, tx), solid(r, tx + 1)
                 if not (a or b):
                     continue
@@ -251,7 +253,7 @@ class DungeonArt:
 
         def vis_bottom(r):
             """Lowest drawn slab pixel under row r (measured, not assumed)."""
-            for c in range(10):
+            for c in range(cols):
                 if rows[r][c] in SOLID and rows[r][c] != T.WALL:
                     x = c * COL_W + COL_W // 2
                     ys = [y for y in range(surface_y(r), min(ROOM_H, surface_y(r) + 30))
@@ -263,7 +265,7 @@ class DungeonArt:
         head = [0] + [vis_bottom(r - 1) + 1 for r in (1, 2)]   # underside of the slab above
 
         for r in range(3):                                      # solid wall blocks
-            for c in range(10):
+            for c in range(cols):
                 if rows[r][c] != T.WALL:
                     continue
                 rect = pygame.Rect(c * COL_W, head[r], COL_W, surface_y(r) - head[r] + 2)
@@ -271,11 +273,11 @@ class DungeonArt:
                     s.blit(self.inner, (rect.x, y), area=pygame.Rect(0, 0, 32, min(32, rect.bottom - y)))
                 if c > 0 and rows[r][c - 1] != T.WALL:
                     pygame.draw.line(s, SHADOW, rect.topleft, rect.bottomleft)
-                if c < 9 and rows[r][c + 1] != T.WALL:
+                if c < cols - 1 and rows[r][c + 1] != T.WALL:
                     pygame.draw.line(s, SHADOW, (rect.right - 1, rect.top), (rect.right - 1, rect.bottom))
 
         for r in range(3):                                      # background props
-            for c in range(10):
+            for c in range(cols):
                 t = rows[r][c]
                 if t == T.PILLAR:
                     h = surface_y(r) - head[r]
@@ -287,7 +289,7 @@ class DungeonArt:
                     self._exit(s, r, c, head[r], ctx["exits"].get((r, c), ctx["exits"].get((r, c + 1), 0)))
 
         for r in range(3):                                      # gates, behind the floor lip
-            for c in range(10):
+            for c in range(cols):
                 if rows[r][c] != T.GATE:
                     continue
                 full = surface_y(r) + 2 - head[r]
@@ -303,7 +305,7 @@ class DungeonArt:
         s.blit(floor, (0, 0))
 
         for r in range(3):                                      # floor details
-            for c in range(10):
+            for c in range(cols):
                 t = rows[r][c]
                 x0, y0 = c * COL_W, surface_y(r)
                 if t in (T.LOOSE, T.RAISE_PLATE, T.DROP_PLATE):

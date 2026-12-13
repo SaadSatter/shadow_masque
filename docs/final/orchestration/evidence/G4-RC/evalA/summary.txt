@@ -1,0 +1,19 @@
+run 20261213T040139Z commit 374d9111915f3552ceabe3966071fffc235840b7 dirty False rows 72
+M seat controllers: Counter({('ppo-80e4a110', '80e4a110'): 72})
+aborted 0 harness_error 0 error 0
+success 20
+termination {'won:A': 20, 'draw:time_up': 32, 'won:B': 20}
+result_subject {'win': 14, 'draw': 32, 'loss': 26}
+keys ['subject_seat', 'seats']
+fallbacks 0 policy_errors 0
+by scenario {'B2': {'draw:time_up': 18}, 'D1': {'won:A': 3, 'draw:time_up': 12, 'won:B': 3}, 'F5': {'won:B': 8, 'won:A': 8, 'draw:time_up': 2}, 'I3': {'won:B': 9, 'won:A': 9}}
+
+run 20261213T040201Z commit 374d9111915f3552ceabe3966071fffc235840b7 dirty False rows 72
+M seat controllers: Counter({('ppo-tr3-7723bcee', '7723bcee'): 72})
+aborted 0 harness_error 0 error 0
+success 3
+termination {'won:B': 21, 'draw:time_up': 30, 'won:A': 21}
+result_subject {'loss': 33, 'draw': 30, 'win': 9}
+keys ['subject_seat', 'seats']
+fallbacks 0 policy_errors 0
+by scenario {'B2': {'draw:time_up': 12, 'won:A': 3, 'won:B': 3}, 'D1': {'won:B': 3, 'draw:time_up': 12, 'won:A': 3}, 'F5': {'won:B': 9, 'won:A': 9}, 'I3': {'won:B': 6, 'draw:time_up': 6, 'won:A': 6}}

@@ -12,6 +12,7 @@ import pytest
 
 from pop import arena
 from pop import physics as P
+from tests.t28_view import local, room_figures, room_me
 from pop.versus import (FIGURE_KEYS, ME_EXTRA_KEYS, OBSERVATION_KEYS, SEATS, VersusEpisode,
                         arena_episode)
 
@@ -31,7 +32,7 @@ def run(ep: VersusEpisode, n: int) -> None:
 
 
 def me(ep, seat):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col/motion.to -> room frame
 
 
 # --- ticks and inputs ----------------------------------------------------
@@ -148,7 +149,7 @@ def test_observation_fields():
     assert set(obs) == OBSERVATION_KEYS
     assert ME_EXTRA_KEYS <= set(obs["me"])
     assert len(obs["figures"]) == 1 and set(obs["figures"][0]) == FIGURE_KEYS
-    assert obs["figures"][0]["kind"] == "rival" and obs["figures"][0]["col"] == 6
+    assert obs["figures"][0]["kind"] == "rival" and room_figures(ep, "A")[0]["col"] == 6   # T28 (#159)
 
 
 def test_a_rival_in_another_room_is_not_observed():
@@ -164,8 +165,9 @@ def test_observation_names_no_seat_and_shows_no_other_room():
     text = json.dumps(ep.observe("A"))
     for secret in ('"seat"', '"A"', '"B"', "pending", "plate_links", "seed", "situation"):
         assert secret not in text, secret
+    # T28 (#159): the tiles are A's 10 x 3 window (world columns 8..17), not the room.
     rows = ep.observe("A")["tiles"]
-    assert rows == list(arena.ROOMS[2]) or rows == arena.ROOMS[2]
+    assert rows == [arena.ROOMS[1][r][8:] + arena.ROOMS[2][r][:8] for r in range(3)]
 
 
 def test_a_move_ending_in_another_room_does_not_show_where():
@@ -173,7 +175,8 @@ def test_a_move_ending_in_another_room_does_not_show_where():
     ep.step("A", "RIGHT")                                   # runs into the Gatehouse
     ep.tick()
     motion = me(ep, "A")["motion"]
-    assert motion["effect"] == "moved" and motion["to"] is None
+    # T28 (#110, #159): the end cell is inside A's window, so it is shown (room-1 frame col 10).
+    assert motion["effect"] == "moved" and motion["to"] == [0, 10]
 
 
 def test_the_other_rivals_input_is_never_observed():
@@ -207,13 +210,15 @@ def test_versus_window_draws_each_seats_own_view(tmp_path):
 
 def test_versus_pose_follows_the_move_in_progress():
     from render import versus_view
-    ep = episode(a=(2, 0, 2, +1), b=(2, 0, 7, -1))
+    # T28 (#157, #159): B stands 4 columns from A (was 5), and the pose is in B's window.
+    ep = episode(a=(2, 0, 2, +1), b=(2, 0, 6, -1))
     ep.step("A", "RIGHT")
     run(ep, 2)
     obs = ep.observe("B")
     fig = obs["figures"][0]
     p = versus_view.pose(fig, obs["room"])
-    assert p.kind == "run" and 2 * 32 + 16 < p.x < 3 * 32 + 16      # on its way to col 3
+    c2, c3 = local(obs, (2, 0, 2))[1], local(obs, (2, 0, 3))[1]
+    assert p.kind == "run" and c2 * 32 + 16 < p.x < c3 * 32 + 16      # on its way to col 3
 
 
 @pytest.mark.parametrize("held,armed,expected", [

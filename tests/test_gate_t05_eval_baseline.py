@@ -68,7 +68,8 @@ class _Staged(VersusEpisode):
             self._setup(self._duel)
 
 
-ALLOWED_TOP = {"room", "edges", "tiles", "state", "kid", "me", "figures", "suspicion"}
+ALLOWED_TOP = {"room", "edges", "tiles", "state", "kid", "me", "figures", "suspicion",
+               "view"}      # T28 #154: the scroll origin is part of the observation
 ALLOWED_FIGURE = {"kind", "row", "col", "facing", "posture", "stance", "armed", "motion"}
 
 

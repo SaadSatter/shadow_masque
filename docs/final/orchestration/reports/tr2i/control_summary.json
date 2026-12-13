@@ -1,0 +1,212 @@
+{
+ "greedy-b4": {
+  "outcomes": {
+   "win": 73,
+   "draw": 6,
+   "loss": 1,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 8,
+   "opponent": 56,
+   "tie": 4,
+   "undefined": 0,
+   "sighted": 68,
+   "never_sighted": 12,
+   "n": 80,
+   "share": 0.11764705882352941,
+   "wilson": [
+    0.0608,
+    0.2153
+   ]
+  },
+  "sighted": 68,
+  "first_sight_median": 300.0,
+  "hearts_lost_mean_on_wins": 0.4520547945205479,
+  "share_ge2_on_wins": 0.0410958904109589,
+  "win_frames_mean": 968.8219178082192,
+  "wall_s": 14.2,
+  "games": 80
+ },
+ "greedy-lurk": {
+  "outcomes": {
+   "win": 2,
+   "draw": 78,
+   "loss": 0,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 2,
+   "opponent": 0,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 2,
+   "never_sighted": 78,
+   "n": 80,
+   "share": 1.0,
+   "wilson": [
+    0.3424,
+    1.0
+   ]
+  },
+  "sighted": 2,
+  "first_sight_median": 216.0,
+  "hearts_lost_mean_on_wins": 1.0,
+  "share_ge2_on_wins": 0.0,
+  "win_frames_mean": 412.0,
+  "wall_s": 49.3,
+  "games": 80
+ },
+ "greedy-spec": {
+  "outcomes": {
+   "win": 120,
+   "draw": 8,
+   "loss": 0,
+   "aborted": 0,
+   "n": 128
+  },
+  "initiation": {
+   "learner": 20,
+   "opponent": 86,
+   "tie": 6,
+   "undefined": 0,
+   "sighted": 112,
+   "never_sighted": 16,
+   "n": 128,
+   "share": 0.17857142857142858,
+   "wilson": [
+    0.1187,
+    0.2598
+   ]
+  },
+  "sighted": 112,
+  "first_sight_median": 327.0,
+  "hearts_lost_mean_on_wins": 0.38333333333333336,
+  "share_ge2_on_wins": 0.016666666666666666,
+  "win_frames_mean": 1021.1,
+  "wall_s": 47.4,
+  "games": 128
+ },
+ "greedy-wait": {
+  "outcomes": {
+   "win": 10,
+   "draw": 70,
+   "loss": 0,
+   "aborted": 0,
+   "n": 80
+  },
+  "initiation": {
+   "learner": 2,
+   "opponent": 0,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 2,
+   "never_sighted": 78,
+   "n": 80,
+   "share": 1.0,
+   "wilson": [
+    0.3424,
+    1.0
+   ]
+  },
+  "sighted": 2,
+  "first_sight_median": 216.0,
+  "hearts_lost_mean_on_wins": 0.0,
+  "share_ge2_on_wins": 0.0,
+  "win_frames_mean": 103.4,
+  "wall_s": 69.3,
+  "games": 80
+ },
+ "sampled-collateral": {
+  "outcomes": {
+   "win": 274,
+   "draw": 7,
+   "loss": 7,
+   "aborted": 0,
+   "n": 288
+  },
+  "initiation": {
+   "learner": 71,
+   "opponent": 191,
+   "tie": 8,
+   "undefined": 0,
+   "sighted": 270,
+   "never_sighted": 18,
+   "n": 288,
+   "share": 0.26296296296296295,
+   "wilson": [
+    0.214,
+    0.3185
+   ]
+  },
+  "sighted": 270,
+  "first_sight_median": 210.0,
+  "hearts_lost_mean_on_wins": 0.5036496350364964,
+  "share_ge2_on_wins": 0.06934306569343066,
+  "win_frames_mean": 837.4817518248175,
+  "wall_s": 41.1,
+  "games": 288
+ },
+ "sampled-lurk": {
+  "outcomes": {
+   "win": 53,
+   "draw": 104,
+   "loss": 3,
+   "aborted": 0,
+   "n": 160
+  },
+  "initiation": {
+   "learner": 79,
+   "opponent": 0,
+   "tie": 0,
+   "undefined": 0,
+   "sighted": 79,
+   "never_sighted": 81,
+   "n": 160,
+   "share": 1.0,
+   "wilson": [
+    0.9536,
+    1.0
+   ]
+  },
+  "sighted": 79,
+  "first_sight_median": 1524,
+  "hearts_lost_mean_on_wins": 0.660377358490566,
+  "share_ge2_on_wins": 0.1320754716981132,
+  "win_frames_mean": 1745.698113207547,
+  "wall_s": 62.6,
+  "games": 160
+ },
+ "sampled-problem": {
+  "outcomes": {
+   "win": 246,
+   "draw": 224,
+   "loss": 10,
+   "aborted": 0,
+   "n": 480
+  },
+  "initiation": {
+   "learner": 94,
+   "opponent": 174,
+   "tie": 6,
+   "undefined": 0,
+   "sighted": 274,
+   "never_sighted": 206,
+   "n": 480,
+   "share": 0.34306569343065696,
+   "wilson": [
+    0.2894,
+    0.4011
+   ]
+  },
+  "sighted": 274,
+  "first_sight_median": 426.0,
+  "hearts_lost_mean_on_wins": 0.8130081300813008,
+  "share_ge2_on_wins": 0.21544715447154472,
+  "win_frames_mean": 1429.8495934959349,
+  "wall_s": 274.2,
+  "games": 480
+ }
+}

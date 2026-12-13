@@ -15,6 +15,7 @@ import pytest
 from pop import arena
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import room_col, room_row
 from render import versus_view
 from web import bridge
 
@@ -30,7 +31,7 @@ def episode(a, b=FAR, posts=None, seed=0) -> VersusEpisode:
 def snap(ep, seat="A"):
     me = ep.observe(seat)["me"]
     room = ep._duel.rivals[seat].kid.room          # the observation hides the room id
-    return (room, me["row"], me["col"], me["posture"], me["facing"])
+    return (room, room_row(ep, seat), room_col(ep, seat), me["posture"], me["facing"])   # T28 (#159)
 
 
 def play(ep, script, ticks=TICKS, seat="A"):
@@ -74,6 +75,8 @@ def test_jump_then_direction_ends_where_the_plain_jump_does_in_every_cell(d, gap
     hops = 0
     for room, row, col, facing in CELLS:
         start = (room, row, col, facing)
+        if arena.ROOMS[room][row][col] == "^":
+            continue                      # PT-6-impl (#266 D4): a rival placed on spikes dies on frame 1
         if "climbed" in [e for e, _ in play(episode(start), {0: "UP"}, 30)]:
             continue                      # UP under a ledge climbs: not a hop
         hops += 1
@@ -266,7 +269,7 @@ def test_held_keys_through_the_bridge_give_a_flip_not_a_run(gap, order, scheme):
         effects.append(m["effect"] if m else None)
     assert "flipped" in effects, effects
     assert effects.index("flipped") == gap, effects            # starts on the second press
-    end = g.episode.observe("A")["me"]["col"]
+    end = room_col(g.episode)                 # T28 (#159): room column
     assert end in (2, 5), (end, effects)      # never a run's one-cell step before the flip
 
 

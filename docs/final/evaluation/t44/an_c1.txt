@@ -1,0 +1,44 @@
+runs per ctrl 94
+standin weap vs b4 trace differs 8 / 47 final differs 8
+standin weap vs disg trace differs 19 / 47 final differs 19
+standin disg vs b4 trace differs 13 / 47 final differs 13
+b4 weap vs b4 trace differs 9 / 47 final differs 9
+b4 weap vs disg trace differs 16 / 47 final differs 16
+b4 disg vs b4 trace differs 7 / 47 final differs 7
+
+standin b4 n 47 armed 6350 draw 64 throw 0 down 1 sweep 13 lunge 114 hp_o_loss 97 [('won:A', 23), ('won:B', 15), ('draw:time_up', 9)]
+standin disg n 47 armed 6410 draw 60 throw 0 down 0 sweep 13 lunge 116 hp_o_loss 94 [('won:A', 18), ('won:B', 15), ('draw:time_up', 14)]
+standin weap n 47 armed 6094 draw 64 throw 8 down 9 sweep 20 lunge 105 hp_o_loss 97 [('won:A', 23), ('won:B', 15), ('draw:time_up', 9)]
+b4 b4 n 47 armed 59304 draw 70 throw 0 down 15 sweep 2027 lunge 42 hp_o_loss 26 [('draw:time_up', 25), ('won:B', 12), ('won:A', 10)]
+b4 disg n 47 armed 62727 draw 71 throw 0 down 17 sweep 2034 lunge 49 hp_o_loss 27 [('draw:time_up', 26), ('won:B', 12), ('won:A', 9)]
+b4 weap n 47 armed 52552 draw 71 throw 9 down 16 sweep 1852 lunge 48 hp_o_loss 32 [('draw:time_up', 21), ('won:B', 13), ('won:A', 13)]
+
+rows where weap differs from b4 (opp, start, seat): fields
+('tuning', 'B2-a', 'A', 'b4') W {'out': 'won:B', 'armed': 668, 'throw': 1, 'down': 1, 'sweep': 2, 'lunge': 1, 'draw': 1, 'hp_me': 0, 'hp_o': 3} B4 {'out': 'draw:time_up', 'armed': 1113, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 0, 'draw': 1, 'hp_me': 3, 'hp_o': 3}
+('tuning', 'B2-a-B', 'B', 'b4') W {'out': 'won:A', 'armed': 668, 'throw': 1, 'down': 1, 'sweep': 2, 'lunge': 1, 'draw': 1, 'hp_me': 0, 'hp_o': 3} B4 {'out': 'draw:time_up', 'armed': 1113, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 0, 'draw': 1, 'hp_me': 3, 'hp_o': 3}
+('tuning', 'B2-c', 'A', 'standin') W {'out': 'won:A', 'armed': 57, 'throw': 1, 'down': 1, 'sweep': 1, 'lunge': 3, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:A', 'armed': 79, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 4, 'draw': 2, 'hp_me': 3, 'hp_o': 0}
+('tuning', 'B2-c-B', 'B', 'standin') W {'out': 'won:B', 'armed': 57, 'throw': 1, 'down': 1, 'sweep': 1, 'lunge': 3, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:B', 'armed': 79, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 4, 'draw': 2, 'hp_me': 3, 'hp_o': 0}
+('tuning', 'D1-b', 'A', 'standin') W {'out': 'won:A', 'armed': 99, 'throw': 1, 'down': 1, 'sweep': 2, 'lunge': 3, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:A', 'armed': 121, 'throw': 0, 'down': 0, 'sweep': 1, 'lunge': 4, 'draw': 2, 'hp_me': 3, 'hp_o': 0}
+('tuning', 'D1-b-B', 'B', 'standin') W {'out': 'won:B', 'armed': 99, 'throw': 1, 'down': 1, 'sweep': 2, 'lunge': 3, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:B', 'armed': 121, 'throw': 0, 'down': 0, 'sweep': 1, 'lunge': 4, 'draw': 2, 'hp_me': 3, 'hp_o': 0}
+('tuning', 'D1-c', 'A', 'b4') W {'out': 'won:B', 'armed': 40, 'throw': 1, 'down': 0, 'sweep': 1, 'lunge': 1, 'draw': 3, 'hp_me': 0, 'hp_o': 2} B4 {'out': 'won:B', 'armed': 581, 'throw': 0, 'down': 0, 'sweep': 1, 'lunge': 1, 'draw': 3, 'hp_me': 0, 'hp_o': 3}
+('tuning', 'D1-c-B', 'B', 'b4') W {'out': 'won:A', 'armed': 40, 'throw': 1, 'down': 0, 'sweep': 1, 'lunge': 1, 'draw': 3, 'hp_me': 0, 'hp_o': 2} B4 {'out': 'won:A', 'armed': 581, 'throw': 0, 'down': 0, 'sweep': 1, 'lunge': 1, 'draw': 3, 'hp_me': 0, 'hp_o': 3}
+('tuning', 'F5-a', 'A', 'standin') W {'out': 'won:A', 'armed': 75, 'throw': 1, 'down': 1, 'sweep': 1, 'lunge': 3, 'draw': 2, 'hp_me': 2, 'hp_o': 0} B4 {'out': 'won:A', 'armed': 97, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 4, 'draw': 2, 'hp_me': 2, 'hp_o': 0}
+('tuning', 'F5-a-B', 'B', 'standin') W {'out': 'won:B', 'armed': 75, 'throw': 1, 'down': 1, 'sweep': 1, 'lunge': 3, 'draw': 2, 'hp_me': 2, 'hp_o': 0} B4 {'out': 'won:B', 'armed': 97, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 4, 'draw': 2, 'hp_me': 2, 'hp_o': 0}
+('tuning_ledge', 'F5La', 'A', 'b4') W {'out': 'won:B', 'armed': 118, 'throw': 1, 'down': 0, 'sweep': 2, 'lunge': 2, 'draw': 2, 'hp_me': 0, 'hp_o': 2} B4 {'out': 'draw:time_up', 'armed': 1700, 'throw': 0, 'down': 0, 'sweep': 60, 'lunge': 3, 'draw': 2, 'hp_me': 2, 'hp_o': 2}
+('tuning_ledge', 'F5Lb', 'A', 'b4') W {'out': 'draw:time_up', 'armed': 1622, 'throw': 1, 'down': 1, 'sweep': 59, 'lunge': 1, 'draw': 2, 'hp_me': 3, 'hp_o': 2} B4 {'out': 'draw:time_up', 'armed': 1379, 'throw': 0, 'down': 5, 'sweep': 65, 'lunge': 3, 'draw': 2, 'hp_me': 1, 'hp_o': 2}
+('tuning_ledge', 'F5Lb', 'A', 'standin') W {'out': 'won:A', 'armed': 65, 'throw': 1, 'down': 1, 'sweep': 0, 'lunge': 3, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:A', 'armed': 167, 'throw': 0, 'down': 0, 'sweep': 0, 'lunge': 5, 'draw': 2, 'hp_me': 3, 'hp_o': 0}
+('validation_b', 'V7-1', 'B', 'b4') W {'out': 'won:B', 'armed': 170, 'throw': 1, 'down': 1, 'sweep': 7, 'lunge': 3, 'draw': 1, 'hp_me': 2, 'hp_o': 0} B4 {'out': 'won:B', 'armed': 228, 'throw': 0, 'down': 0, 'sweep': 6, 'lunge': 3, 'draw': 1, 'hp_me': 3, 'hp_o': 0}
+('validation_b', 'V7-4', 'A', 'b4') W {'out': 'won:A', 'armed': 242, 'throw': 1, 'down': 1, 'sweep': 7, 'lunge': 5, 'draw': 2, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:B', 'armed': 222, 'throw': 0, 'down': 0, 'sweep': 4, 'lunge': 1, 'draw': 1, 'hp_me': 0, 'hp_o': 2}
+('validation_b', 'V7-5', 'A', 'b4') W {'out': 'won:A', 'armed': 134, 'throw': 1, 'down': 1, 'sweep': 3, 'lunge': 4, 'draw': 1, 'hp_me': 2, 'hp_o': 0} B4 {'out': 'draw:time_up', 'armed': 3537, 'throw': 0, 'down': 0, 'sweep': 122, 'lunge': 1, 'draw': 1, 'hp_me': 2, 'hp_o': 2}
+('validation_b', 'V7-6', 'A', 'standin') W {'out': 'won:A', 'armed': 86, 'throw': 1, 'down': 1, 'sweep': 2, 'lunge': 2, 'draw': 1, 'hp_me': 3, 'hp_o': 0} B4 {'out': 'won:A', 'armed': 108, 'throw': 0, 'down': 0, 'sweep': 1, 'lunge': 3, 'draw': 1, 'hp_me': 3, 'hp_o': 0}
+
+rows where disg differs from b4 count by scenario kind
+('tuning', 'B2') n 12 disg!=b4 8 weap!=b4 4
+('tuning', 'D1') n 12 disg!=b4 0 weap!=b4 4
+('tuning', 'F5') n 10 disg!=b4 4 weap!=b4 2
+('tuning', 'I3') n 12 disg!=b4 0 weap!=b4 0
+('tuning_ledge', 'B2') n 4 disg!=b4 3 weap!=b4 0
+('tuning_ledge', 'D1') n 4 disg!=b4 0 weap!=b4 0
+('tuning_ledge', 'F5') n 4 disg!=b4 0 weap!=b4 3
+('tuning_ledge', 'I3') n 4 disg!=b4 1 weap!=b4 0
+('validation_b', 'V7') n 32 disg!=b4 4 weap!=b4 4

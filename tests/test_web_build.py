@@ -148,3 +148,16 @@ def test_build_prints_the_hashes(tmp_path):
     m = json.loads((tmp_path / "d" / "manifest.json").read_text())
     for name, digest in m["files"].items():
         assert f"{digest}  {name}" in out.stdout
+
+
+def test_the_archive_can_load_the_disguise_rival(built, tmp_path):
+    """T43 QA-F1: `?play=baseline-disguise` builds the rival from the unpacked archive alone."""
+    _, _, d1, _, _ = built
+    zipfile.ZipFile(d1 / "game.zip").extractall(tmp_path)
+    code = ("import sys, json; sys.path.insert(0, '.'); from web.bridge import make_game; "
+            "g = make_game(seed=3, rival='baseline-disguise'); p = json.loads(g.tick_json()); "
+            "[g.tick_json() for _ in range(30)]; assert g.rival_label; assert 'pygame' not in sys.modules; print('ok')")
+    out = subprocess.run([sys.executable, "-I", "-c", code], cwd=tmp_path,
+                         capture_output=True, text=True, timeout=60)
+    assert out.returncode == 0, out.stderr
+    assert out.stdout.startswith("ok")

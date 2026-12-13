@@ -1,0 +1,67 @@
+[
+ {
+  "name": "2p: frames recorded",
+  "ok": true,
+  "detail": "n=80"
+ },
+ {
+  "name": "2p: seat A crossed at least one window-column change (the seam)",
+  "ok": true,
+  "detail": "left values 0,1,2,3,4,5,6,7,8,9,10,11,12"
+ },
+ {
+  "name": "2p: seat A camera delta never larger than 8 px/frame (no column-sized jump)",
+  "ok": true,
+  "detail": "max |dO|=8 deltas 8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8"
+ },
+ {
+  "name": "2p: seat A's rival drawn at a constant screen x while unclamped (spread px)",
+  "ok": true,
+  "detail": "spread=0"
+ },
+ {
+  "name": "2p: camera delta 0 once the rival has stopped (last 6 frames, after release)",
+  "ok": true,
+  "detail": "0,0,0,0,0,0"
+ },
+ {
+  "name": "2p: seat B (standing) camera never moves",
+  "ok": true,
+  "detail": "max 0"
+ },
+ {
+  "name": "2p: no draw outside the 320x192 room picture, either panel",
+  "ok": true,
+  "detail": "A 0 B 0"
+ },
+ {
+  "name": "2p: running on, still no jump > 8 px and nothing outside the picture",
+  "ok": true,
+  "detail": "max 8 oob 0"
+ },
+ {
+  "name": "1p: crossed a column change",
+  "ok": true,
+  "detail": "lefts 0,1,2,3,4,5,6,7,8"
+ },
+ {
+  "name": "1p: no camera jump > 8 px",
+  "ok": true,
+  "detail": "max 8"
+ },
+ {
+  "name": "1p: nothing outside the picture",
+  "ok": true,
+  "detail": "oob 0"
+ },
+ {
+  "name": "1p jump recorded (a non-run motion or posture)",
+  "ok": true,
+  "detail": "standing/null standing/moved falling/null standing/flipped"
+ },
+ {
+  "name": "no console/page errors",
+  "ok": true,
+  "detail": ""
+ }
+]

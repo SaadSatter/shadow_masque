@@ -1,0 +1,5 @@
+Shadow Masque online, build 140aa513
+Players open:  http://192.168.2.123:8813/
+This machine:  http://127.0.0.1:8813/
+The page loads Phaser from a CDN: every player needs internet. Ctrl-C stops.
+Room DWDU, AI seat B: 1 fallback(s) this duel (source: fallback), see the trace

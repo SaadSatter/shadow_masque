@@ -88,6 +88,11 @@ def _run(tmp_path, seed, rival, ticks, rng_seed):
 @pytest.mark.parametrize("seed,rival", [(1, None), (2, None), (3, None), (4, "baseline"),
                                         (5, "baseline")])
 def test_refused_mirror_agrees_with_real_resolution(tmp_path, seed, rival):
-    mism, asked, refused = _run(tmp_path, seed, rival, 1500, rng_seed=seed * 13)
+    # PT-6-impl (#266 D4): a duel against the baseline now ends within ~100 frames (spike deaths), so
+    # the baseline cases pool 4 seeded matches (seed, seed+20, ...) to reach the same bar of 200 asked.
+    runs = [_run(tmp_path, seed + 20 * k, rival, 1500, rng_seed=(seed + 20 * k) * 13)
+            for k in range(1 if rival is None else 4)]
+    mism = [m for r in runs for m in r[0]]
+    asked, refused = sum(r[1] for r in runs), sum(r[2] for r in runs)
     assert asked > 200 and refused > 20, (asked, refused)
     assert mism == [], mism[:5]

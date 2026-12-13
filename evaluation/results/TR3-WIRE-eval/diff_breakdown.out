@@ -1,0 +1,3 @@
+136 Counter({'S1': 126, 'G': 10}) Counter({'wpns1': 33, 'wpns4': 26, 'wpns3': 26, 'wpns2': 26, 'wpn': 25})
+6 [('train/p14l/B/wpns4/S1/60009', 'loss', 'win'), ('train/p14l/B/wpns3/S1/60009', 'loss', 'win'), ('train/p12f/B/wpns2/S1/60000', 'win', 'loss'), ('train/p08l/A/wpns1/S1/60002', 'win', 'draw'), ('train/p08l/B/wpns1/S1/60005', 'win', 'loss'), ('train/p12f/B/wpns1/S1/60000', 'win', 'loss')]
+sweep flag changed 0

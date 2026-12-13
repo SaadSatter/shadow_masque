@@ -19,7 +19,12 @@
     KeyR: "r",
   });
 
+  // T38 (decision #170): the trap key of each seat (E, seat A; ;, seat B), apart from the
+  // sixteen keys above (web/bridge.py RIG_KEYS).
+  const RIG_CODE_TO_KEY = Object.freeze({ KeyE: "e", Semicolon: ";" });
+
   function keyName(code) {
+    if (Object.prototype.hasOwnProperty.call(RIG_CODE_TO_KEY, code)) { return RIG_CODE_TO_KEY[code]; }
     return Object.prototype.hasOwnProperty.call(CODE_TO_KEY, code) ? CODE_TO_KEY[code] : null;
   }
 
@@ -32,7 +37,7 @@
   // sends this; the server steers the sender's own seat with either set).
   function gameKeys(held) {
     return Object.keys(held).filter(function (k) {
-      return held[k] && Object.values(CODE_TO_KEY).indexOf(k) >= 0 && k !== "r";
+      return held[k] && (Object.values(CODE_TO_KEY).indexOf(k) >= 0 || Object.values(RIG_CODE_TO_KEY).indexOf(k) >= 0) && k !== "r";
     }).sort();
   }
 
@@ -79,7 +84,10 @@
     const n = parseInt(q.get("seed") || "0", 10);
     const seed = Number.isFinite(n) && n >= 0 ? n : 0;
     const r = q.get("rival");
-    const rival = play === "ai" ? "ai" : (r === "random" || r === "idle" ? r : "baseline");
+    const SPECIALISTS = ["baseline-disguise", "baseline-weapon"];     // T43, T44: scripted specialists, by name
+    const named = play === "ai" || SPECIALISTS.includes(play) ? play
+      : (SPECIALISTS.includes(r) ? r : null);
+    const rival = named || (r === "random" || r === "idle" ? r : "baseline");
     return { mode: mode, seat: seat, seed: seed, rival: rival, neutral: q.get("label") === "neutral" };
   }
 
@@ -94,17 +102,19 @@
   // test placeholder rival. Used only to mark the current mode button.
   function currentPlay(opts) {
     if (opts.mode === "local_two_players") { return "human"; }
-    return opts.rival === "ai" || opts.rival === "baseline" ? opts.rival : null;
+    return opts.rival === "ai" || opts.rival === "baseline" || opts.rival === "baseline-disguise"
+        || opts.rival === "baseline-weapon"
+      ? opts.rival : null;
   }
 
   // The key hints for the seat actually played (text only; the keys themselves
   // are mapped by KEY_MAP in web/bridge.py). Outside local two-player both sets work.
-  const EITHER_A = " The ←↑↓→ keys, . / ' and right Shift work too (the WASD set is shown above).";
-  const EITHER_B = " WASD, F, G, T and left Shift work too (the arrow set is shown above).";
+  const EITHER_A = " The ←↑↓→ keys, . / ' and right Shift work too (the WASD set is shown above). The ; key rigs a trap too.";
+  const EITHER_B = " WASD, F, G, T and left Shift work too (the arrow set is shown above). The E key rigs a trap too.";
   const HINT_A = "A/D run (Shift: careful step), W up / jump, S down, F attack " +
-    "(with W: throw, with S: sweep; in the air: dive kick), G draw or sheathe, T take a uniform.";
+    "(with W: throw, with S: sweep). During a flip, press F to dive kick. G draw or sheathe, T take a uniform, E rig a trap (the floor ahead).";
   const HINT_B = "Arrow keys move (right Shift: careful step; up: jump), . attack " +
-    "(with up: throw, with down: sweep; in the air: dive kick), / draw or sheathe, ' take a uniform.";
+    "(with up: throw, with down: sweep). During a flip, press . to dive kick. / draw or sheathe, ' take a uniform, ; rig a trap (the floor ahead).";
 
   // Decision #98: with a drawn sword the stance key (down) does not kneel, so the hint says
   // to sheathe first (G or /), or press T to take the uniform.
@@ -132,12 +142,161 @@
              showCreateJoin: human, showCode: human };
   }
 
+  // PT-9 (#258): the instructions panel. Data only; every key is looked up from SCHEMES, and
+  // tests/test_pt9_help_panel.py checks SCHEMES against web/bridge.py (KEY_MAP, RIG_KEYS) and
+  // play.VERSUS_KEYS, and every control row against web/bridge.py seat_input (`held` are
+  // logical keys, `action` is what seat_input returns for them).
+  const SCHEMES = Object.freeze({
+    A: Object.freeze({ left: "a", right: "d", up: "w", down: "s", attack: "f", draw: "g",
+      take: "t", shift: "lshift", rig: "e" }),
+    B: Object.freeze({ left: "left", right: "right", up: "up", down: "down", attack: ".",
+      draw: "/", take: "'", shift: "rshift", rig: ";" }),
+  });
+  const KEY_LABELS = Object.freeze({
+    a: "A", d: "D", w: "W", s: "S", f: "F", g: "G", t: "T", e: "E", lshift: "Left Shift",
+    left: "←", right: "→", up: "↑", down: "↓", ".": ".", "/": "/", "'": "'",
+    ";": ";", rshift: "Right Shift",
+  });
+
+  // mirror: the row also works with left and right swapped (action names swap LEFT/RIGHT).
+  const CONTROLS = Object.freeze([
+    { group: "Movement", name: "Run", held: ["left"], action: "LEFT", mirror: true },
+    { group: "Movement", name: "Careful step", held: ["left"], shift: true, action: "STEP_LEFT",
+      mirror: true, note: "Precise movement; never walks off a ledge. It does not make spikes safe." },
+    { group: "Movement", name: "Hop (straight up)", held: ["up"], action: "UP",
+      note: "Also climbs a ledge when one is above." },
+    { group: "Movement", name: "Flip (standing jump)", held: ["left", "up"], action: "JUMP_LEFT",
+      mirror: true },
+    { group: "Movement", name: "Running flip", held: ["left", "up"], shift: true,
+      action: "RUN_JUMP_LEFT", mirror: true,
+      note: "Hold the careful-step key with a direction and up, or press up while running that way." },
+    { group: "Movement", name: "Kneel / crouch", held: ["down"], action: "DOWN",
+      note: "Unarmed only; with a drawn sword this key changes stance." },
+    { group: "Combat", name: "Lunge", held: ["attack"], action: "LUNGE",
+      note: "Needs a drawn sword." },
+    { group: "Combat", name: "Block: raise stance (sword drawn)", held: ["up"], armed: true,
+      action: "STANCE_UP", note: "A lunge is blocked when your stance matches the attacker's." },
+    { group: "Combat", name: "Block: lower stance (sword drawn)", held: ["down"], armed: true,
+      action: "STANCE_DOWN" },
+    { group: "Combat", name: "Throw sword", held: ["attack", "up"], action: "THROW",
+      note: "You are unarmed afterwards." },
+    { group: "Combat", name: "Sweep", held: ["attack", "down"], action: "SWEEP" },
+    { group: "Combat", name: "Dive kick", held: ["attack"], action: "LUNGE", diveKick: true },
+    { group: "Sword", name: "Draw sword", held: ["draw"], action: "DRAW" },
+    { group: "Sword", name: "Sheathe sword", held: ["draw"], armed: true, action: "SHEATHE" },
+    { group: "Sword", name: "Pick up a dropped sword", held: ["down"], action: "DOWN",
+      note: "Kneel on the sword's cell." },
+    { group: "Disguise and traps", name: "Take a uniform", held: ["take"], action: "TAKE",
+      note: "Beside or over a downed guard. Kneeling over it works too." },
+    { group: "Disguise and traps", name: "Rig a trap", held: ["rig"], action: "RIG",
+      note: "Rigs the floor ahead of you." },
+  ]);
+
+  // Rules, as the engine plays them today (pop/versus.py, pop/engine.py, pop/guards.py;
+  // docs/RULE_SOURCE_MAP.md rows R-V01 to R-V21, R-V49 to R-V61). DOCS-PT9 (#248 to #284)
+  // synced the text to PT-4 to PT-7. PT-6 and PT-7 are approved and
+  // merged (#274, #279, #284), so no section is marked pending.
+  const RULES = Object.freeze([
+    { id: "hearts", title: "Hearts", pending: false,
+      text: "Each rival has 3 hearts. A sword hit, a thrown sword, a guard's stab, a sprung trap " +
+        "or a damaging fall costs 1. A hit pushes the defender back a cell and gives 12 frames " +
+        "of protection. At 0 hearts you lose. The duel lasts 5 minutes; if time runs out it is a draw. " +
+        "A thrown sword keeps flying into the next room until it hits a rival or a guard, a wall " +
+        "or a closed gate." },
+    { id: "knockdowns", title: "Knockdowns", pending: false,
+      text: "A sweep or a dive kick knocks the rival down for 10 frames without costing a heart. " +
+        "A knocked-down rival cannot act, and cannot be hurt by a sword: a lunge or a thrown sword " +
+        "does nothing to a body on the floor, and it cannot be pushed. It also cannot disarm its " +
+        "attacker while down. A sweep misses a rival in a low stance or in the air. A dive kick is " +
+        "blocked by a high stance. A kick or sweep that lands on a rival holding a drawn sword " +
+        "knocks the sword away one time in four. Spikes, falls and traps still hurt a body on the floor." },
+    { id: "spikes", title: "Spikes", pending: false,
+      text: "Any rival standing on a spike cell dies, whether the spikes are out or not, and however " +
+        "it got there: running, walking, a careful step, a climb, landing from a jump or a fall, or " +
+        "a push from a hit or a block. A careful step is not safe. Only passing over spikes in the " +
+        "air (a flip) is safe. Spikes spring when a rival or a guard is within a cell and retract " +
+        "15 frames after they leave. Guards are never hurt by spikes." },
+    { id: "gates", title: "Gates", pending: false,
+      text: "A run, careful step, flip or climb that would cross a gate while it is barred stops at " +
+        "the last open cell before the gate, with no damage, even if the gate rises again a moment later." },
+    { id: "guards", title: "Guards", pending: false,
+      text: "Guards patrol a fixed route and attack any undisguised rival in front of them within " +
+        "4 cells. A guard has 2 hearts you cannot see. A sword hit or a thrown sword costs one: the " +
+        "guard turns to face you, is pushed back a cell, and is stunned and unhurtable for 12 frames, " +
+        "then walks back to its post. The second hit, or a trap, downs it for the rest of the duel. " +
+        "A sweep or dive kick knocks a guard down for 10 frames (it is then protected) without costing " +
+        "a heart. A guard cannot be disarmed. Guards spring spikes but are immune to them, so a figure " +
+        "standing on spikes is a real guard: a disguised rival there would die." },
+    { id: "disguise", title: "Disguise", pending: false,
+      text: "Kneel beside or over a downed guard (or press the take key) for 12 frames to wear its " +
+        "uniform. Guards then ignore you, and the other rival sees you as a guard. Running, " +
+        "jumping and climbing near a guard raise its suspicion, and walking lowers it. The " +
+        "disguise breaks when you draw, pick up a dropped sword, attack, change stance, lose a heart, " +
+        "or a guard's suspicion fills. Each downed guard gives one uniform." },
+  ]);
+
+  function esc(t) {
+    return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+  function keyLabel(name) {
+    return Object.prototype.hasOwnProperty.call(KEY_LABELS, name) ? KEY_LABELS[name] : name;
+  }
+  function comboText(row, seat, swap) {
+    const flip = { left: "right", right: "left" };
+    const s = SCHEMES[seat];
+    const parts = row.held.map(function (k) { return keyLabel(s[swap ? (flip[k] || k) : k]); });
+    if (row.shift) { parts.unshift(keyLabel(s.shift)); }
+    return parts.join(" + ");
+  }
+  function rowKeys(row, seat) {
+    return row.mirror ? comboText(row, seat, false) + " / " + comboText(row, seat, true)
+      : comboText(row, seat, false);
+  }
+  function diveKickText(seat) {
+    return "During a flip, press " + keyLabel(SCHEMES[seat].attack) + " to dive kick.";
+  }
+
+  // The panel's HTML (static text from the data above; nothing from the game or the network).
+  function helpHtml() {
+    const out = ["<h2>How to play</h2>",
+      "<p>The game keys work with either hand: the WASD set or the arrow set. In the local " +
+      "two-player page, seat A uses WASD and seat B the arrows.</p>"];
+    let group = null;
+    out.push('<table class="help-keys"><thead><tr><th>Action</th><th>WASD set</th>' +
+      "<th>Arrow set</th></tr></thead><tbody>");
+    CONTROLS.forEach(function (row) {
+      if (row.group !== group) {
+        group = row.group;
+        out.push('<tr class="help-group"><th colspan="3">' + esc(group) + "</th></tr>");
+      }
+      const note = row.diveKick
+        ? diveKickText("A") + " " + diveKickText("B") + " Vertical hops do not support dive kicks."
+        : (row.note || "");
+      out.push("<tr><td>" + esc(row.name) + (note ? '<div class="help-note">' + esc(note) + "</div>" : "") +
+        "</td><td>" + esc(rowKeys(row, "A")) + "</td><td>" + esc(rowKeys(row, "B")) + "</td></tr>");
+    });
+    out.push("</tbody></table>");
+    out.push("<p>Rematch: R or Enter when the duel ends.</p>");
+    out.push("<h3>Rules</h3>");
+    RULES.forEach(function (r) {
+      out.push('<section class="help-rule' + (r.pending ? " help-pending" : "") + '" id="help-' + r.id +
+        '"><h4>' + esc(r.title) + "</h4><p>" + esc(r.text) + "</p>" +
+        "</section>");
+    });
+    return out.join("\n");
+  }
+
+  const HELP = Object.freeze({ schemes: SCHEMES, labels: KEY_LABELS, controls: CONTROLS, rules: RULES });
+
   return Object.freeze({
+    HELP: HELP,
+    helpHtml: helpHtml,
     lobbyView: lobbyView,
     keyHints: keyHints,
     currentPlay: currentPlay,
     needsChooser: needsChooser,
     CODE_TO_KEY: CODE_TO_KEY,
+    RIG_CODE_TO_KEY: RIG_CODE_TO_KEY,
     gameKeys: gameKeys,
     keyName: keyName,
     shouldPrevent: shouldPrevent,

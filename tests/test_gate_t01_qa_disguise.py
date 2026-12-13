@@ -23,6 +23,7 @@ from pop import guards as G
 from pop import physics as P
 from pop import versus as V
 from pop.versus import VersusEpisode
+from tests.t28_view import local, world
 
 OTHER = {"A": "B", "B": "A"}
 FLOOR = set("_tpPLr")     # tiles a rival can be placed standing on (checked by posture)
@@ -134,8 +135,18 @@ def _observed_frames(seat, start, observer, posts):
             ep.tick()
             if r.kid.room != start[0] or d.rivals[OTHER[seat]].kid.room != start[0]:
                 break
+            # T28 (#157, #159): the figure is in window coordinates, and is shown only within 4
+            # columns and 1 row of the observer; out of that range there is nothing to compare.
+            ow = world(d.rivals[OTHER[seat]].kid.cell)
+            rw = world(r.kid.cell)
+            if abs(ow[0] - rw[0]) > 4 or abs(ow[1] - rw[1]) > 1:
+                assert not [f for f in ep.observe(OTHER[seat])["figures"] if f["kind"] == "rival"]
+                if not d.busy(seat) and d.pending[seat] is None:
+                    break
+                continue
+            at = local(ep.observe(OTHER[seat]), r.kid.cell)
             figs = [f for f in ep.observe(OTHER[seat])["figures"]
-                    if (f["row"], f["col"]) == (r.kid.row, r.kid.col)
+                    if (f["row"], f["col"]) == at
                     and not any((g.room, g.row, g.col) == r.kid.cell
                                 for g in d.guards.values())]
             assert len(figs) == 1, (seat, start, act)
@@ -172,7 +183,9 @@ def test_exhaustive_standing_disguised_figure_is_guard_shaped_or_suspicious():
             if s in REAL or d.suspicious_rise(seat):
                 continue
             bad.setdefault((act, s), (seat, start, posts))
-    assert frames > 100_000
+    # T28 (#157, #159): frames outside the 4-column / 1-row sight show nothing and are skipped, so
+    # fewer frames are compared (84,240 measured on this line; was over 100,000).
+    assert frames > 50_000
     assert not bad, sorted(bad.items(), key=str)[:10]
 
 
@@ -183,7 +196,9 @@ def test_masked_moves_never_move_or_turn_the_figure_unseen():
     for seat, start, observer, posts in CASES:
         prev = None
         for act, d, r, fig in _observed_frames(seat, start, observer, posts):
-            cur = (act, fig["row"], fig["col"], fig["facing"], fig["posture"])
+            # T28 (#159): the observer's window can move (it falls or settles), so the figure's
+            # position is its world cell, not its window cell.
+            cur = (act, *world(r.kid.cell)[::-1], fig["facing"], fig["posture"])
             if (prev is not None and prev[0] == act and prev[5] is None
                     and prev[4] == cur[4] == "standing" and prev[1:4] != cur[1:4]):
                 bad.setdefault(act, (seat, start, prev[1:4], cur[1:4]))
@@ -193,10 +208,12 @@ def test_masked_moves_never_move_or_turn_the_figure_unseen():
 
 def test_disguised_step_toward_the_next_room_is_guard_shaped():
     # Room 1 row 0 col 9 facing right: STEP_RIGHT ends in room 2.
-    ep = _episode("A", (1, 0, 9, +1), (1, 0, 3, +1), {})
+    # T28 (#157, #159): the observer stands at col 6, 3 columns from A and 4 from the step's end
+    # cell, so the end is in sight (was col 3: 6 columns away).
+    ep = _episode("A", (1, 0, 9, +1), (1, 0, 6, +1), {})
     assert ep.step("A", "STEP_RIGHT")["accepted"]
     ep.tick()
-    fig = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == (0, 9)][0]
+    fig = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == local(ep.observe("B"), (1, 0, 9))][0]
     assert fig["kind"] == "guard"
     assert _shape(fig) in REAL or ep._duel.suspicious_rise("A"), _shape(fig)
 
@@ -205,7 +222,9 @@ def test_disguised_step_toward_the_next_room_is_guard_shaped():
                    "rival is observed as a guard with posture 'hanging' after DOWN at an edge, "
                    "and stays so with no motion and no suspicion; no guard ever hangs")
 def test_disguised_hang_is_not_a_free_guard_tell():
-    ep = _episode("A", (1, 0, 7, +1), (1, 0, 3, +1), {})
+    # T28 (#157, #159): the hanging rival is at col 8; the observer moves from col 3 (5 away, so
+    # nothing was shown and the strict xfail passed vacuously) to col 4, which is in range.
+    ep = _episode("A", (1, 0, 7, +1), (1, 0, 4, +1), {})
     assert ep.step("A", "DOWN")["accepted"]
     for _ in range(20):
         ep.tick()
@@ -252,7 +271,7 @@ def test_masking_only_touches_the_other_seats_view():
     assert ep.step("A", "LEFT")["accepted"]                 # into the wall: a bump
     ep.tick()
     me = ep.observe("A")["me"]["motion"]
-    fig = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == (0, 1)][0]
+    fig = [f for f in ep.observe("B")["figures"] if (f["row"], f["col"]) == local(ep.observe("B"), (1, 0, 1))][0]
     assert me is not None and fig["motion"] is None
 
 

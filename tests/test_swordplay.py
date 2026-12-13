@@ -9,6 +9,7 @@ from __future__ import annotations
 import pytest
 
 from pop import arena
+from tests.t28_view import room_me, room_swords
 from pop.versus import VersusEpisode
 from pop import versus as V
 
@@ -29,7 +30,7 @@ def run(ep, n):
 
 
 def me(ep, seat):
-    return ep.observe(seat)["me"]
+    return room_me(ep, seat)       # T28 (#159): window row/col -> room row/col
 
 
 def rival(ep, seat):
@@ -162,40 +163,44 @@ def test_disarm_knocks_the_sword_one_or_two_cells_behind_the_attacker():
 
 # R-V08 -------------------------------------------------------------------
 def test_thrown_sword_hits_the_first_rival_in_the_row_for_one_heart():
-    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 8, -1))
+    # T28 (#110, #159): the sword that drops at col 8 would be outside A's window (cols 7..16 of
+    # the world: A is at col 1), so B stands at col 5, the farthest cell A still sees B on.
+    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 5, -1))
     set_stance(ep, "B", "low")
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
     assert me(ep, "B")["hp"] == 2
     assert rival(ep, "A").sword == "none" and me(ep, "A")["armed"] is False
-    assert [(s["col"], s["flying"]) for s in ep.observe("A")["swords"]] == [(8, False)]
+    assert [(s["col"], s["flying"]) for s in room_swords(ep, "A")] == [(5, False)]
     assert V.THROW_SPEED == 2
 
 
 def test_thrown_sword_is_deflected_by_the_throwers_stance():
-    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 8, -1))             # both mid, facing
+    ep = duel(a=(2, 0, 1, +1), b=(2, 0, 5, -1))             # both mid, facing (T28: 4 apart)
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
     assert me(ep, "B")["hp"] == 3
     assert len(ep.observe("A")["swords"]) == 1
 
 
-def test_thrown_sword_stops_at_the_room_edge():
+def test_thrown_sword_stops_at_a_wall_not_the_room_edge():
+    # PT-4 (#249). Was test_thrown_sword_stops_at_the_room_edge: a throw from col 7
+    # landed at col 9. It now crosses into room 3 and stops before that room's wall.
     ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
-    run(ep, V.THROW_RELEASE + 4)
-    swords = ep.observe("A")["swords"]
-    assert len(swords) == 1 and swords[0]["col"] == 9 and not swords[0]["flying"]
+    run(ep, V.THROW_RELEASE + 12)
+    assert ep._duel.flying == [] and len(ep._duel.swords) == 1
+    assert ep._duel.swords[0][0] == 3 and ep._duel.swords[0][2] <= 8
 
 
 # R-V09 -------------------------------------------------------------------
 def test_unarmed_cannot_lunge_throw_or_block_but_picks_a_sword_up():
-    ep = duel(a=(2, 0, 7, +1), b=(1, 2, 2, +1))
+    ep = duel(a=(3, 0, 6, +1), b=(1, 2, 2, +1))
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + V.THROW_RECOVERY + 4)
     legal = ep.legal_actions("A")
     assert "LUNGE" not in legal and "THROW" not in legal and "SWEEP" in legal
-    rival(ep, "A").kid.col = 9                              # stand on the sword
+    rival(ep, "A").kid.col = 8                              # stand on the sword (PT-4 #266 D4: thrown at room 3's wall, rests at col 8)
     ep.step("A", "DOWN")
     run(ep, V.PICKUP_FRAMES + 1)
     assert me(ep, "A")["armed"] is True and ep.observe("A")["swords"] == []
@@ -219,13 +224,36 @@ def _jump_then_kick(ep, seat):
     run(ep, V.KICK_FRAMES + 2)
 
 
-def test_dive_kick_disarms_and_knocks_down_without_a_heart():
+class _Roll:
+    """A fixed answer to the PT-7 part 1 disarm roll (randrange(4) == 0 disarms)."""
+
+    def __init__(self, n):
+        self.n = n
+
+    def randrange(self, _):
+        return self.n
+
+    def choice(self, seq):
+        return seq[0]
+
+
+def test_dive_kick_knocks_down_without_a_heart_and_disarms_on_a_successful_roll():
+    # PT-7 p1 (#251, #264.4): was "dive kick disarms"; the guarantee is gone, 25 percent roll.
     ep = duel(a=(2, 0, 2, +1), b=(2, 0, 4, -1))
+    ep._duel.rng = _Roll(0)
     _jump_then_kick(ep, "A")
     b = me(ep, "B")
     assert b["hp"] == 3 and b["armed"] is False and b["knocked_down_frames"] > 0
     assert me(ep, "A")["col"] == 3                          # landed 1 cell ahead
     assert V.KNOCKDOWN_FRAMES == 10
+
+
+def test_dive_kick_keeps_the_sword_on_a_failed_roll():
+    ep = duel(a=(2, 0, 2, +1), b=(2, 0, 4, -1))
+    ep._duel.rng = _Roll(1)
+    _jump_then_kick(ep, "A")
+    b = me(ep, "B")
+    assert b["hp"] == 3 and b["armed"] is True and b["knocked_down_frames"] > 0
 
 
 def test_dive_kick_is_blocked_by_a_high_stance():
@@ -259,13 +287,14 @@ def test_sweep_is_avoided_by_a_low_stance():
 
 
 # R-V12 -------------------------------------------------------------------
-def test_knocked_down_cannot_act_and_a_lunge_always_hits():
+def test_knocked_down_cannot_act_and_a_lunge_on_it_does_nothing():
+    # PT-7 p1 (#248, #250, #259, #264.1): was "a lunge always hits"; a downed body is protected.
     ep = duel()
     rival(ep, "B").knocked_down = 8
     assert ep.legal_actions("B") == []
     assert ep.observe("A")["figures"][0]["posture"] == "knocked_down"
-    lunge_until_active_end(ep, "A")                        # B is mid like A: still hits
-    assert me(ep, "B")["hp"] == 2
+    lunge_until_active_end(ep, "A")                        # B is mid like A: spent, no damage
+    assert me(ep, "B")["hp"] == 3
 
 
 def test_swordplay_is_deterministic():

@@ -165,6 +165,149 @@ The rule is implemented in `tools/eval/select_heldout_starts.py` and tested in
 `tests/test_eval_t08fix1_h6.py`, which regenerates H6-5 to H6-8 from H6-1 to
 H6-4 and the lists above and compares them with the frozen file.
 
+### 3.2 Selection rule for H7 and validation batch (b) on the 30 x 6 world (T28-prep, step 0)
+
+Section 3.1 is defined on rooms 1 to 6 and "a different room", which mean nothing on the scrolling
+world, so it is not reused. **This section is committed before any H7 or validation start exists**,
+with its tool (`tools/eval/h7_rule.py`) and tests. It reads the world map and lists of used cells
+and posts only, never a policy, a baseline result, a checkpoint or a run log; no start is kept or
+dropped for how a controller plays it. Values: decisions #165 (9 columns, 5 columns), #169, #174,
+#175, #176. Nothing here authorises training (#172).
+
+**Claim.** H7 measures generalisation to unseen starting configurations (start pairs and guard
+layouts) on a known, fixed map. It does not measure generalisation to new maps. The result is
+reported by start stratum (upper, mid, ground); the pool is about 95 % ledge, so no ground-floor
+claim is made.
+
+**Definitions.** `H(s)` is the lowercase hex SHA-256 of the ASCII string `s`; candidates are ordered
+by `H` ascending. A world cell is `(col, row)` on the 30 x 6 grid. A *floor cell* is a cell for which
+`evaluation.spec._floor_ok(room, row, col)` is true (walkable tile `_tPr`; loose tiles, plates,
+spikes, gates, air and walls are not floor). This one test is used for rival cells and for guard
+spans alike. A cell is *strong* if it lies in the strongly connected component of default start A in
+the map-only movement graph with no jumps (`evaluation/t28prepdist/reach_counts.py`).
+
+**Inputs.** The world map; the eight `TUNING_STARTS`; the default `STARTS` and `GUARD_POSTS`; every
+start cell and post of every tuning scenario in `tuning.json` and `tuning_ledge.json`; H6-1 to H6-8
+as frozen (`HELDOUT_SHA256`), mapped to world cells; the 16 training pairs of
+`train_distribution.json` (tag `tr|`), including its 12 new ledge cells. They give the used cells
+`U` and the used posts `P` (tuples `(row, c0, c1)` in world columns). The S2 keep-out (#175) is the
+set of cells one column either way, on the same world row, of any training cell.
+
+**Rule.**
+1. Pool: every floor cell that is strong, not in `U`, and not in the S2 keep-out.
+2. **Order: H7 first.** Candidates are ordered by `H("h7|cell|<col>|<row>")`. For k = 1 to 8, seat A
+   takes the first candidate not yet taken; seat B takes the first not yet taken with
+   `|col_B - col_A| >= 9` (9 columns), whatever the row. Both cells are then taken. Facing is +1 if
+   `col < 15`, else -1. Hearts 3, no disguise.
+3. Guard post candidates: a world row and a span of 2 to 4 cells `(c0, c1)`, **every cell of a span a
+   floor cell and all in one room**. The engine's post is the room-local tuple
+   `(room, row, (c0, c1))`, so a span across a room boundary cannot be expressed and is never a
+   candidate. Its tuple is not in `P`; it contains neither rival cell of this start; and its nearest
+   cell is at least 5 columns (sight 4 plus margin 1) from both rival cells when the rows are the
+   same or adjacent. Ordered by `H("h7|post|<row>|<c0>|<c1>")`. Guard 1 takes the first; guard 2 takes
+   the first whose span is at least 9 columns from guard 1's. Both tuples join `P`. Facing is +1 if
+   the first byte of `H("h7|face|<row>|<c0>|<c1>")` is even, else -1.
+4. **Then validation batch (b)**, with `v7|` in place of `h7|`, over what is left: it **excludes**
+   every cell and post H7 took (and the S2 keep-out and `U`). Eight starts. H7 never depends on
+   batch (b): generating H7 alone gives the same eight starts.
+5. Facing and names follow the same pattern (`h7<k>-g1`, `v7<k>-g1`, and so on).
+6. Check, and fail the build rather than adjust: every new rival cell is outside `U`; no new post
+   tuple is in `P`; no new start repeats a training or tuning configuration; H7 and batch (b) share
+   no cell or post. A rule that cannot be satisfied raises an error; it never relaxes a value.
+
+The pool is counted by `python3 tools/eval/h7_rule.py` (counts only). The Evaluation Specialist
+generates and seals H7 and batch (b) in the commits after this one; the generator `real_generate` is
+called by nothing in this repository.
+
+**Ledge tuning scenarios (tag `tn|`, #176).** Eight validation starts, two per kind, in
+`evaluation/scenarios/tuning_ledge.json`, written by `author_ledge_scenarios`. Subject and other-rival
+cells are among the 12 new training cells, except the two I3 decoy cells (same room and floor, 2 to 3
+columns from the subject), which cost two pool cells and join `U`. Guard spans are new one-room spans
+and join `P`.
+
+**D1 "on screen" (decision #168).** The other rival is on screen at a frame if it is within 4
+columns and 1 row of the agent on the world grid (the figure-sight predicate, R-V43), not merely
+inside the 10 x 3 window. D1 fails if that holds at any frame. Seat observations are untouched:
+only the evaluator's monitor reads the true state. The older room reading (#59) stays only as the
+monitor class default for the history rows.
+
+### 3.3 The H7 decision rule (decision #182, T41; frozen at the seal)
+
+Written before any H7 or validation start exists and before any run. It replaces the
+"wins minus losses not below the baseline's, interval not wholly below 50 %" wording of
+`T28-retrain.md` section 7 item 3 (Gate 2 F8: that wording had two readings and a wrong
+cut-off). It is implemented by `evaluation/h7_decision.py` and checked by
+`tests/test_t41_h7_decision.py`, which compares the constants below with the module and an
+independent re-implementation over every possible result.
+
+```
+H7_N_STARTS = 8
+H7_N_GAMES = 16
+H7_FAIL_UPPER_BELOW = 0.5
+H7_ACCEPT_LOWER_AT_LEAST = 0.25
+H7_ACCEPT_MIN_WINS = 4   (wins; #185, Gate 2 N1)
+H7_STRATUM_MIN_STARTS = 4
+```
+
+These values are proposed by the Tech Lead worker and are **frozen at the seal**: they may not change
+after the H7 file is sealed, and a change afterwards voids the seal.
+
+**Unit of analysis.** The independent units are the **8 independent start configurations** (a
+start pair and a guard layout). The run has **16 total games**: each start in both seat orders
+(#181). The two games of one start share the start and the controllers are deterministic, so the
+**effective n** is between 8 and 16 and not 16. The Wilson interval is computed over the 16 games,
+the n the thresholds below are set for; this is optimistic, and the bar is therefore a "not
+collapsing" bar, not a superiority test.
+
+**Matched reference.** baseline-4 (path margin 1) against itself on the same 16 games (the same
+8 starts, both seat orders), run **after the seal, in the same CLI call** as the policy run, so no
+baseline result on H7 exists earlier to steer anything. Its results are read from the seat the
+policy takes in each game.
+
+**Score.** For the policy, W = 1, D = 0.5, L = 0. The score share `s` is the score divided by 16.
+The interval is the 95 % Wilson interval of `s` with n = 16 (`evaluation.stats.wilson`).
+
+**Three outcomes, defined before any run.**
+- **FAIL**: any policy error, or any aborted game, or the Wilson upper bound of `s` is below 0.5
+  (that is, 4.0 win-equivalents or fewer of 16; the upper bound is 0.495 at 4.0 and 0.526 at 4.5).
+- **ACCEPT**: not FAIL, and the policy's wins minus losses is at least baseline-4's own on the
+  same 16 games, and the Wilson lower bound of `s` is at least 0.25 (7.5 win-equivalents or more;
+  the lower bound is 0.231 at 7.0 and 0.255 at 7.5), and the policy has **at least 4 wins** (#185,
+  a draw cap: 0 W, 16 D, 0 L has score 8.0 and wins minus losses 0 but is not ACCEPT; it is
+  INCONCLUSIVE).
+- **INCONCLUSIVE**: neither. No other reading exists, and no rerun changes it.
+
+Wilson 95 % interval at n = 16, by policy score (W + D/2):
+
+| Score | 3.5 | 4.0 | 4.5 | 5.0 | 7.0 | 7.5 | 8.0 | 10.0 | 12.0 | 14.0 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Lower | 0.083 | 0.102 | 0.121 | 0.142 | 0.231 | 0.255 | 0.280 | 0.386 | 0.505 | 0.640 |
+| Upper | 0.463 | 0.495 | 0.526 | 0.556 | 0.668 | 0.694 | 0.720 | 0.815 | 0.898 | 0.965 |
+
+**Wording.** ACCEPT does not establish statistical superiority over the baseline. It means: on
+unseen starting configurations (start pairs and guard layouts) of a known, fixed map, the policy
+was not worse than baseline-4 (path margin 1) by this bar. INCONCLUSIVE and FAIL are reported
+with the same numbers, and nothing stronger is said of any outcome. A draws-only result
+(0 W, 16 D, 0 L) is INCONCLUSIVE, not ACCEPT, by the 4-win minimum (#185, which replaces the earlier
+tech-lead note that such a result was accepted by arithmetic). The passive-play check is still
+criterion 4 (WAIT share and fallbacks, QA); the 4-win minimum is a floor, not a replacement for it.
+
+**Claim wording (Gate 2 N3).** The one sentence that may be said of an ACCEPT is: the policy is
+"not collapsing relative to baseline-4 on 8 unseen start configurations of the known map". The
+policy sees its window position (`view_left`, `view_top`) and the map is fixed, so it can learn
+the map by position. Never say it "beats" baseline-4, "navigates", or "reads the screen", and never
+claim generalisation to other maps.
+
+**Strata.** A start is `ground` if both rivals start on the ground floor (room row 2) and
+`ledge` otherwise. Ground and ledge are reported separately **only where the stratum has at least
+4 starts** (`H7_STRATUM_MIN_STARTS`, 8 games); below that the report says
+"insufficient sample, no claim" and gives the raw counts as description only, with no interval. No ground-floor claim is made
+from an insufficient sample (the pool has 3 ground cells, so a ground stratum of 4 starts cannot
+occur). Strata never change the outcome.
+
+**Screening limitation (#181).** The eight ledge tuning scenarios have no seat-B ledge mirrors;
+seat-B behaviour on ledges is therefore not screened on validation. Both seat orders are kept in H7.
+
 ## 4. Freeze rule
 
 1. `H6.json` is committed once and never edited. The CLI recomputes its

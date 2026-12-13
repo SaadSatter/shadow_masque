@@ -1,0 +1,1076 @@
+{
+ "schema": "t44-evidence/1",
+ "episodes": [
+  {
+   "episode": "fetch: A has lost its sword, one lies four cells ahead, B is in the next room",
+   "frames": 400,
+   "seed": 0,
+   "controllers": {
+    "baseline-4": {
+     "outcome": "draw:time_up",
+     "trace_sha": "80e036a612a059892299b9c20ee27a9af2edf91d6758b4aa5b45441bfe1eabf0",
+     "final_sha": "f6472f9e5a09e0f80d7c3d2be6117d335a66e1bb813a91971cef55d3bc6df70d",
+     "throws": 0,
+     "kneels": 0,
+     "lunges": 0,
+     "sweeps": 0,
+     "draws": 0,
+     "first_draw": null,
+     "first_throw": null,
+     "armed_frames": 0,
+     "first_armed": null,
+     "inputs": [
+      [
+       0,
+       "LEFT"
+      ],
+      [
+       6,
+       "JUMP_LEFT"
+      ],
+      [
+       12,
+       "LEFT"
+      ],
+      [
+       18,
+       "LEFT"
+      ],
+      [
+       24,
+       "WAIT"
+      ],
+      [
+       30,
+       "RIGHT"
+      ],
+      [
+       36,
+       "JUMP_RIGHT"
+      ],
+      [
+       42,
+       "RIGHT"
+      ],
+      [
+       48,
+       "RIGHT"
+      ],
+      [
+       54,
+       "WAIT"
+      ],
+      [
+       60,
+       "JUMP_RIGHT"
+      ],
+      [
+       66,
+       "RIGHT"
+      ],
+      [
+       72,
+       "RIGHT"
+      ],
+      [
+       78,
+       "WAIT"
+      ],
+      [
+       84,
+       "LEFT"
+      ],
+      [
+       90,
+       "JUMP_LEFT"
+      ],
+      [
+       96,
+       "LEFT"
+      ],
+      [
+       102,
+       "LEFT"
+      ],
+      [
+       108,
+       "LEFT"
+      ],
+      [
+       114,
+       "JUMP_LEFT"
+      ],
+      [
+       120,
+       "LEFT"
+      ],
+      [
+       126,
+       "LEFT"
+      ],
+      [
+       132,
+       "WAIT"
+      ],
+      [
+       138,
+       "RIGHT"
+      ],
+      [
+       144,
+       "UP"
+      ],
+      [
+       150,
+       "RIGHT"
+      ],
+      [
+       156,
+       "RIGHT"
+      ],
+      [
+       162,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       168,
+       "WAIT"
+      ],
+      [
+       174,
+       "RIGHT"
+      ],
+      [
+       180,
+       "RIGHT"
+      ],
+      [
+       186,
+       "WAIT"
+      ],
+      [
+       192,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       198,
+       "RIGHT"
+      ],
+      [
+       204,
+       "RIGHT"
+      ],
+      [
+       210,
+       "WAIT"
+      ],
+      [
+       216,
+       "JUMP_RIGHT"
+      ],
+      [
+       222,
+       "RIGHT"
+      ],
+      [
+       228,
+       "RIGHT"
+      ],
+      [
+       234,
+       "LEFT"
+      ],
+      [
+       240,
+       "LEFT"
+      ],
+      [
+       246,
+       "JUMP_LEFT"
+      ],
+      [
+       252,
+       "UP"
+      ],
+      [
+       258,
+       "UP"
+      ],
+      [
+       264,
+       "JUMP_LEFT"
+      ],
+      [
+       270,
+       "JUMP_LEFT"
+      ],
+      [
+       276,
+       "UP"
+      ],
+      [
+       282,
+       "UP"
+      ],
+      [
+       288,
+       "WAIT"
+      ],
+      [
+       294,
+       "UP"
+      ],
+      [
+       300,
+       "LEFT"
+      ],
+      [
+       306,
+       "RIGHT"
+      ],
+      [
+       312,
+       "RIGHT"
+      ],
+      [
+       318,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       324,
+       "RIGHT"
+      ],
+      [
+       330,
+       "RIGHT"
+      ],
+      [
+       336,
+       "WAIT"
+      ],
+      [
+       342,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       348,
+       "RIGHT"
+      ],
+      [
+       354,
+       "RIGHT"
+      ],
+      [
+       360,
+       "LEFT"
+      ],
+      [
+       366,
+       "LEFT"
+      ],
+      [
+       372,
+       "JUMP_LEFT"
+      ],
+      [
+       378,
+       "UP"
+      ],
+      [
+       384,
+       "UP"
+      ],
+      [
+       390,
+       "UP"
+      ],
+      [
+       396,
+       "UP"
+      ]
+     ]
+    },
+    "baseline-weapon": {
+     "outcome": "draw:time_up",
+     "trace_sha": "46199cbea063b8cb9bfc7b01fe239f6cfa1eb2b4cb0f79665dc0084b017d2b42",
+     "final_sha": "c23f691e99ed0357adfb51deccc1b0371dd1a33452f69511a2ed205eed0ff998",
+     "throws": 0,
+     "kneels": 1,
+     "lunges": 0,
+     "sweeps": 0,
+     "draws": 0,
+     "first_draw": null,
+     "first_throw": null,
+     "armed_frames": 153,
+     "first_armed": 30,
+     "inputs": [
+      [
+       0,
+       "RIGHT"
+      ],
+      [
+       6,
+       "JUMP_RIGHT"
+      ],
+      [
+       12,
+       "WAIT"
+      ],
+      [
+       18,
+       "WAIT"
+      ],
+      [
+       24,
+       "DOWN"
+      ],
+      [
+       30,
+       "WAIT"
+      ],
+      [
+       36,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       42,
+       "RIGHT"
+      ],
+      [
+       48,
+       "RIGHT"
+      ],
+      [
+       54,
+       "WAIT"
+      ],
+      [
+       60,
+       "WAIT"
+      ],
+      [
+       66,
+       "LEFT"
+      ],
+      [
+       72,
+       "JUMP_LEFT"
+      ],
+      [
+       78,
+       "RIGHT"
+      ],
+      [
+       84,
+       "RIGHT"
+      ],
+      [
+       90,
+       "WAIT"
+      ],
+      [
+       96,
+       "JUMP_LEFT"
+      ],
+      [
+       102,
+       "LEFT"
+      ],
+      [
+       108,
+       "LEFT"
+      ],
+      [
+       114,
+       "WAIT"
+      ],
+      [
+       120,
+       "LEFT"
+      ],
+      [
+       126,
+       "JUMP_LEFT"
+      ],
+      [
+       132,
+       "LEFT"
+      ],
+      [
+       138,
+       "LEFT"
+      ],
+      [
+       144,
+       "LEFT"
+      ],
+      [
+       150,
+       "JUMP_LEFT"
+      ],
+      [
+       156,
+       "LEFT"
+      ],
+      [
+       162,
+       "LEFT"
+      ],
+      [
+       168,
+       "WAIT"
+      ],
+      [
+       174,
+       "RIGHT"
+      ],
+      [
+       180,
+       "SHEATHE"
+      ],
+      [
+       186,
+       "UP"
+      ],
+      [
+       192,
+       "RIGHT"
+      ],
+      [
+       198,
+       "RIGHT"
+      ],
+      [
+       204,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       210,
+       "WAIT"
+      ],
+      [
+       216,
+       "RIGHT"
+      ],
+      [
+       222,
+       "RIGHT"
+      ],
+      [
+       228,
+       "WAIT"
+      ],
+      [
+       234,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       240,
+       "RIGHT"
+      ],
+      [
+       246,
+       "RIGHT"
+      ],
+      [
+       252,
+       "WAIT"
+      ],
+      [
+       258,
+       "JUMP_RIGHT"
+      ],
+      [
+       264,
+       "RIGHT"
+      ],
+      [
+       270,
+       "RIGHT"
+      ],
+      [
+       276,
+       "LEFT"
+      ],
+      [
+       282,
+       "LEFT"
+      ],
+      [
+       288,
+       "JUMP_LEFT"
+      ],
+      [
+       294,
+       "UP"
+      ],
+      [
+       300,
+       "UP"
+      ],
+      [
+       306,
+       "JUMP_LEFT"
+      ],
+      [
+       312,
+       "JUMP_LEFT"
+      ],
+      [
+       318,
+       "UP"
+      ],
+      [
+       324,
+       "UP"
+      ],
+      [
+       330,
+       "WAIT"
+      ],
+      [
+       336,
+       "UP"
+      ],
+      [
+       342,
+       "LEFT"
+      ],
+      [
+       348,
+       "RIGHT"
+      ],
+      [
+       354,
+       "RIGHT"
+      ],
+      [
+       360,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       366,
+       "RIGHT"
+      ],
+      [
+       372,
+       "RIGHT"
+      ],
+      [
+       378,
+       "WAIT"
+      ],
+      [
+       384,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       390,
+       "RIGHT"
+      ],
+      [
+       396,
+       "RIGHT"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "episode": "throw: B stands unarmed four cells ahead in A's row",
+   "frames": 600,
+   "seed": 0,
+   "controllers": {
+    "baseline-4": {
+     "outcome": "won:A",
+     "trace_sha": "57ae74ac8361fa58a86173993e4845081365e3d7ec328e76940de7dbcc922310",
+     "final_sha": "a1974ad31bcf4a133079656eb70e4021acbde188549dd2def5f4ac0e4fd88819",
+     "throws": 0,
+     "kneels": 0,
+     "lunges": 3,
+     "sweeps": 0,
+     "draws": 1,
+     "first_draw": 0,
+     "first_throw": null,
+     "armed_frames": 60,
+     "first_armed": 3,
+     "inputs": [
+      [
+       0,
+       "DRAW"
+      ],
+      [
+       6,
+       "JUMP_RIGHT"
+      ],
+      [
+       12,
+       "WAIT"
+      ],
+      [
+       18,
+       "WAIT"
+      ],
+      [
+       24,
+       "LUNGE"
+      ],
+      [
+       30,
+       "RIGHT"
+      ],
+      [
+       36,
+       "WAIT"
+      ],
+      [
+       42,
+       "LUNGE"
+      ],
+      [
+       48,
+       "RIGHT"
+      ],
+      [
+       54,
+       "WAIT"
+      ],
+      [
+       60,
+       "LUNGE"
+      ]
+     ]
+    },
+    "baseline-weapon": {
+     "outcome": "won:A",
+     "trace_sha": "f0f1742f80b47478dded4c8ae0a779cf0e5845c84ff94a9c052580824d08c44c",
+     "final_sha": "b76d23451663a994db4fd902627cf52b2baee6addf07cfe1855519e137000090",
+     "throws": 1,
+     "kneels": 1,
+     "lunges": 2,
+     "sweeps": 1,
+     "draws": 1,
+     "first_draw": 0,
+     "first_throw": 6,
+     "armed_frames": 32,
+     "first_armed": 3,
+     "inputs": [
+      [
+       0,
+       "DRAW"
+      ],
+      [
+       6,
+       "THROW"
+      ],
+      [
+       12,
+       "RIGHT"
+      ],
+      [
+       18,
+       "JUMP_RIGHT"
+      ],
+      [
+       24,
+       "WAIT"
+      ],
+      [
+       30,
+       "WAIT"
+      ],
+      [
+       36,
+       "SWEEP"
+      ],
+      [
+       42,
+       "WAIT"
+      ],
+      [
+       48,
+       "DOWN"
+      ],
+      [
+       54,
+       "WAIT"
+      ],
+      [
+       60,
+       "LUNGE"
+      ],
+      [
+       66,
+       "RIGHT"
+      ],
+      [
+       72,
+       "WAIT"
+      ],
+      [
+       78,
+       "LUNGE"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "episode": "validation_b V7-4 against baseline-4",
+   "frames": 1200,
+   "seed": 0,
+   "controllers": {
+    "baseline-4": {
+     "outcome": "won:B",
+     "trace_sha": "054e97109566b7b4e77c975cd8d80e7eed9620f81458d02d454f30cba80aee05",
+     "final_sha": "29bd057802b434f768078bfc117a705ad78e91d8bc85e29f55405adb9f903954",
+     "throws": 0,
+     "kneels": 0,
+     "lunges": 1,
+     "sweeps": 4,
+     "draws": 1,
+     "first_draw": 36,
+     "first_throw": null,
+     "armed_frames": null,
+     "first_armed": null,
+     "inputs": [
+      [
+       0,
+       "UP"
+      ],
+      [
+       6,
+       "RIGHT"
+      ],
+      [
+       12,
+       "RIGHT"
+      ],
+      [
+       18,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       24,
+       "WAIT"
+      ],
+      [
+       30,
+       "RIGHT"
+      ],
+      [
+       36,
+       "DRAW"
+      ],
+      [
+       42,
+       "JUMP_RIGHT"
+      ],
+      [
+       48,
+       "RIGHT"
+      ],
+      [
+       54,
+       "RIGHT"
+      ],
+      [
+       60,
+       "RIGHT"
+      ],
+      [
+       66,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       72,
+       "LEFT"
+      ],
+      [
+       78,
+       "LEFT"
+      ],
+      [
+       84,
+       "RUN_JUMP_LEFT"
+      ],
+      [
+       90,
+       "RIGHT"
+      ],
+      [
+       96,
+       "RIGHT"
+      ],
+      [
+       102,
+       "RIGHT"
+      ],
+      [
+       108,
+       "RIGHT"
+      ],
+      [
+       114,
+       "WAIT"
+      ],
+      [
+       120,
+       "LUNGE"
+      ],
+      [
+       126,
+       "RIGHT"
+      ],
+      [
+       132,
+       "WAIT"
+      ],
+      [
+       138,
+       "SWEEP"
+      ],
+      [
+       156,
+       "SWEEP"
+      ],
+      [
+       174,
+       "SWEEP"
+      ],
+      [
+       192,
+       "SWEEP"
+      ],
+      [
+       210,
+       "WAIT"
+      ],
+      [
+       228,
+       "WAIT"
+      ],
+      [
+       234,
+       "WAIT"
+      ],
+      [
+       252,
+       "LEFT"
+      ],
+      [
+       258,
+       "LEFT"
+      ]
+     ]
+    },
+    "baseline-weapon": {
+     "outcome": "won:A",
+     "trace_sha": "e3d71ac227a0a6a7b370c26d351f4584c213e72a2a1b3df5c1a301e160da765a",
+     "final_sha": "798bbbcc3b4e660ecaa854175ce22cc9f7f1c9e108390af086ce36079e4ad808",
+     "throws": 1,
+     "kneels": 1,
+     "lunges": 5,
+     "sweeps": 7,
+     "draws": 2,
+     "first_draw": 36,
+     "first_throw": 42,
+     "armed_frames": null,
+     "first_armed": null,
+     "inputs": [
+      [
+       0,
+       "UP"
+      ],
+      [
+       6,
+       "RIGHT"
+      ],
+      [
+       12,
+       "RIGHT"
+      ],
+      [
+       18,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       24,
+       "WAIT"
+      ],
+      [
+       30,
+       "RIGHT"
+      ],
+      [
+       36,
+       "DRAW"
+      ],
+      [
+       42,
+       "THROW"
+      ],
+      [
+       48,
+       "JUMP_RIGHT"
+      ],
+      [
+       54,
+       "RIGHT"
+      ],
+      [
+       60,
+       "RIGHT"
+      ],
+      [
+       66,
+       "WAIT"
+      ],
+      [
+       72,
+       "DOWN"
+      ],
+      [
+       78,
+       "WAIT"
+      ],
+      [
+       84,
+       "RUN_JUMP_RIGHT"
+      ],
+      [
+       90,
+       "LEFT"
+      ],
+      [
+       96,
+       "LEFT"
+      ],
+      [
+       102,
+       "LEFT"
+      ],
+      [
+       108,
+       "LEFT"
+      ],
+      [
+       114,
+       "WAIT"
+      ],
+      [
+       120,
+       "RIGHT"
+      ],
+      [
+       126,
+       "LUNGE"
+      ],
+      [
+       132,
+       "RIGHT"
+      ],
+      [
+       138,
+       "SHEATHE"
+      ],
+      [
+       144,
+       "DRAW"
+      ],
+      [
+       150,
+       "LEFT"
+      ],
+      [
+       156,
+       "SWEEP"
+      ],
+      [
+       174,
+       "SWEEP"
+      ],
+      [
+       192,
+       "SWEEP"
+      ],
+      [
+       210,
+       "SWEEP"
+      ],
+      [
+       228,
+       "SWEEP"
+      ],
+      [
+       246,
+       "SWEEP"
+      ],
+      [
+       252,
+       "LUNGE"
+      ],
+      [
+       258,
+       "LEFT"
+      ],
+      [
+       264,
+       "WAIT"
+      ],
+      [
+       270,
+       "SWEEP"
+      ],
+      [
+       276,
+       "LUNGE"
+      ],
+      [
+       282,
+       "LUNGE"
+      ],
+      [
+       288,
+       "WAIT"
+      ],
+      [
+       294,
+       "LEFT"
+      ],
+      [
+       300,
+       "LEFT"
+      ],
+      [
+       306,
+       "WAIT"
+      ],
+      [
+       312,
+       "LEFT"
+      ],
+      [
+       318,
+       "LUNGE"
+      ]
+     ]
+    }
+   }
+  }
+ ],
+ "arena_final_hash_by_seed": {
+  "baseline-weapon (A) vs baseline-4 (B)": {
+   "0": "324a683a5b64e1bb61c9c57c8c6deaf2cda344b8d9c3dde7b358e469c2f3bc4d",
+   "1": "324a683a5b64e1bb61c9c57c8c6deaf2cda344b8d9c3dde7b358e469c2f3bc4d",
+   "2": "324a683a5b64e1bb61c9c57c8c6deaf2cda344b8d9c3dde7b358e469c2f3bc4d",
+   "3": "324a683a5b64e1bb61c9c57c8c6deaf2cda344b8d9c3dde7b358e469c2f3bc4d"
+  },
+  "baseline-4 (A) vs baseline-4 (B)": {
+   "0": "fa1a0437521a649d5c04fd74c2db94c8c9fb93e87eecd17faa2a0c88a47795f7",
+   "1": "fa1a0437521a649d5c04fd74c2db94c8c9fb93e87eecd17faa2a0c88a47795f7",
+   "2": "fa1a0437521a649d5c04fd74c2db94c8c9fb93e87eecd17faa2a0c88a47795f7",
+   "3": "fa1a0437521a649d5c04fd74c2db94c8c9fb93e87eecd17faa2a0c88a47795f7"
+  }
+ }
+}

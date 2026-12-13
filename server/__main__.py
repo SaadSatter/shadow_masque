@@ -1,6 +1,6 @@
 """python -m server [--host 0.0.0.0] [--port N] [--seed N] [--rival baseline]
 
-Run with `uv run --extra online python -m server`. Prints the LAN URL.
+Run with `uv run --extra online python -m server`. Starts a public Cloudflare Tunnel by default; --lan keeps play on the LAN.
 """
 
 from __future__ import annotations
@@ -9,9 +9,12 @@ import argparse
 import asyncio
 import json
 import socket
+import shutil
 import sys
 import tempfile
 from pathlib import Path
+
+from agents.modes import RIVAL_IDS
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -63,7 +66,7 @@ async def serve_forever(args) -> None:
         (ai, baseline, human) is the creator's choice (T22); None is the server's `--rival`."""
         def write_trace(trace: dict) -> None:
             if trace["fallbacks"]:
-                print(f"Room {code}, AI seat B: {len(trace['fallbacks'])} fallback(s) this duel "
+                print(f"Room {code}, AI seat B: {trace['failed_decisions']} fallback(s) this duel "
                       f"(source: fallback), see the trace", flush=True)
             if trace_dir is None:
                 return
@@ -90,19 +93,57 @@ async def serve_forever(args) -> None:
         server = await srv.start(args.host, args.port)
         port = server.sockets[0].getsockname()[1]
         print(f"Shadow Masque online, build {manifest['build']}", flush=True)
-        print(f"Players open:  http://{lan_ip()}:{port}/", flush=True)
+        lan = getattr(args, "lan", True)  # Direct callers retain the pre-tunnel behavior.
+        if lan:
+            print(f"Players open:  http://{lan_ip()}:{port}/", flush=True)
         print(f"This machine:  http://127.0.0.1:{port}/", flush=True)
         print("The page loads Phaser from a CDN: every player needs internet. Ctrl-C stops.")
-        await srv.run_ticks()
+        tunnel = None
+        try:
+            if not lan:
+                print("Starting Cloudflare Tunnel. Share the https://…trycloudflare.com URL below. "
+                      "Keep this process running and your Mac awake.", flush=True)
+                origin = args.host if args.host not in ("0.0.0.0", "::") else "127.0.0.1"
+                if ":" in origin:
+                    origin = f"[{origin}]"
+                tunnel = await asyncio.create_subprocess_exec(
+                    "cloudflared", "tunnel", "--url", f"http://{origin}:{port}")
+                ticks = asyncio.create_task(srv.run_ticks())
+                exited = asyncio.create_task(tunnel.wait())
+                try:
+                    done, _ = await asyncio.wait((ticks, exited),
+                                                 return_when=asyncio.FIRST_COMPLETED)
+                    if exited in done:
+                        raise RuntimeError("Cloudflare Tunnel stopped; restart the command to get a new public URL")
+                    await ticks
+                finally:
+                    ticks.cancel()
+                    exited.cancel()
+                    await asyncio.gather(ticks, exited, return_exceptions=True)
+            else:
+                await srv.run_ticks()
+        finally:
+            if tunnel is not None and tunnel.returncode is None:
+                tunnel.terminate()
+                try:
+                    await asyncio.wait_for(tunnel.wait(), timeout=5)
+                except asyncio.TimeoutError:
+                    tunnel.kill()
+                    await tunnel.wait()
+            if hasattr(server, "close"):
+                server.close()
+                await server.wait_closed()
 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m server", description=__doc__.splitlines()[0])
-    ap.add_argument("--host", default="0.0.0.0")
+    ap.add_argument("--lan", action="store_true",
+                    help="LAN only: do not open a public Cloudflare Tunnel")
+    ap.add_argument("--host", default=None)
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--seed", type=int, default=0)
-    ap.add_argument("--rival", choices=("none", "baseline", "ai"), default="none",
-                    help="the default room: baseline or ai: the server plays seat B (one human "
+    ap.add_argument("--rival", choices=("none",) + RIVAL_IDS, default="none",
+                    help="the default room: baseline, baseline-disguise, baseline-weapon or ai: the server plays seat B (one human "
                          "can test alone). The room creator can pick any mode on the page.")
     ap.add_argument("--neutral", action="store_true",
                     help="label the AI seat just \"Rival\" (blind playtests)")
@@ -113,9 +154,16 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--telemetry-dir", default="traces/playtest",
                     help="where --playtest logs go (host only, git-ignored)")
     args = ap.parse_args(argv)
+    if args.host is None:
+        args.host = "0.0.0.0" if args.lan else "127.0.0.1"
+    if not args.lan and shutil.which("cloudflared") is None:
+        ap.error("cloudflared is required for public play: brew install cloudflared; "
+                 "or use --lan for LAN-only play")
     from agents import modes
     from agents.rl.policy import WeightsError
+    import sm_playtest                          # TR3-DEFAULT (#306): TR-3 unless SM_RIVAL=tr2
     try:
+        sm_playtest.install()
         modes.verify_shipped()                  # the AI rooms need the weights: fail now, clearly
     except WeightsError as exc:
         print(f"error: {exc}", file=sys.stderr)

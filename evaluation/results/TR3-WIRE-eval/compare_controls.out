@@ -1,0 +1,33 @@
+rows 7744 7744 same gids True
+new file sha256 846b67a4945d6def8ea5b1ccbccfb2b57a41c9a2e60efb02e79e0ece8c61f3cb
+labels Counter({'tr2-control-rc4': 7744}) Counter({'888172a': 7744}) vocab Counter({'tr2': 7744})
+fallbacks 0 policy_errors 0
+results new Counter({'win': 4108, 'loss': 3353, 'draw': 283}) old Counter({'win': 4110, 'loss': 3352, 'draw': 282})
+state_hash equal 7608 result equal 7738
+reason changed [(('won:B', 'won:A'), 3), (('won:A', 'won:B'), 2), (('won:A', 'draw:time_up'), 1)]
+OLD {"c1_min_wins": 148, "c1_n": 256, "c1_control_wins": 116, "c1_control_wilson_upper": 0.5143, "c2_min_wins": 205, "c2_n": 448, "c2_control_wins": 227, "c3_max_spike_deaths": 64, "c3_n": 704, "c3_control_spike_deaths": 128, "c4_min_wins_spk4": 20, "c4_min_wins_spk2": 18, "c4_n_each": 64, "c5_max_time_up": 71, "c5_control_time_up": 36, "c5_max_aborted": 0, "c6_max_losses": 148, "c6_n": 352, "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed 16 then 0", "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean", "c9_max_loops_greedy": 12, "c9_max_loops_sampled": 124, "c9_n_greedy": 704, "c9_n_sampled": 7040}
+RC4 {"c1_min_wins": 148, "c1_n": 256, "c1_control_wins": 116, "c1_control_wilson_upper": 0.5143, "c2_min_wins": 205, "c2_n": 448, "c2_control_wins": 227, "c3_max_spike_deaths": 64, "c3_n": 704, "c3_control_spike_deaths": 128, "c4_min_wins_spk4": 20, "c4_min_wins_spk2": 18, "c4_n_each": 64, "c5_max_time_up": 71, "c5_control_time_up": 36, "c5_max_aborted": 0, "c6_max_losses": 148, "c6_n": 352, "c7": "policy_errors 0; no weights.failed.json; checkpoint_chosen_by_score false; completion verdict recorded; realised mix within 4 binomial SD of 20/14.7/20/18.7/26.7/0 (pool empty) and 15/11/15/14/20/25 (pool non-empty), in the order b4-spk1/disguise-spk1/weapon-spk4/lurk-spk1/kick-v1/snapshot (#292.2); opponent_substituted empty; opponent_redistributed 16 then 0", "c8": "0 replay mismatches on 5 games per opponent cell; key paths/legal digests unchanged; source scan clean", "c9_max_loops_greedy": 12, "c9_max_loops_sampled": 124, "c9_n_greedy": 704, "c9_n_sampled": 7040}
+per cell: greedy wins / sampled wins / spike deaths G / time_up G / loops G
+b4s1     old G 35/64 S 353/640 spk 14 tu 2 loops 0
+b4s1     rc4 G 35/64 S 353/640 spk 14 tu 2 loops 0
+diss1    old G 34/64 S 366/640 spk 13 tu 4 loops 0
+diss1    rc4 G 34/64 S 366/640 spk 13 tu 4 loops 0
+wpns4    old G 27/64 S 334/640 spk 14 tu 0 loops 0
+wpns4    rc4 G 27/64 S 335/640 spk 14 tu 0 loops 0
+lurks1   old G 20/64 S 193/640 spk 15 tu 10 loops 6
+lurks1   rc4 G 20/64 S 193/640 spk 15 tu 10 loops 6
+wpns3    old G 27/64 S 316/640 spk 12 tu 2 loops 0
+wpns3    rc4 G 27/64 S 317/640 spk 12 tu 2 loops 0
+wpns2    old G 25/64 S 320/640 spk 12 tu 4 loops 0
+wpns2    rc4 G 25/64 S 319/640 spk 12 tu 4 loops 0
+wpns1    old G 29/64 S 325/640 spk 12 tu 0 loops 0
+wpns1    rc4 G 29/64 S 322/640 spk 12 tu 0 loops 0
+b4       old G 46/64 S 458/640 spk 7 tu 2 loops 0
+b4       rc4 G 46/64 S 458/640 spk 7 tu 2 loops 0
+dis      old G 44/64 S 472/640 spk 7 tu 2 loops 0
+dis      rc4 G 44/64 S 472/640 spk 7 tu 2 loops 0
+wpn      old G 38/64 S 423/640 spk 6 tu 0 loops 0
+wpn      rc4 G 38/64 S 423/640 spk 6 tu 0 loops 0
+lurk     old G 18/64 S 207/640 spk 16 tu 10 loops 6
+lurk     rc4 G 18/64 S 207/640 spk 16 tu 10 loops 6
+sweep {"G": {"n": 704, "affected": 12, "rate": 0.017045454545454544, "ci": [0.0098, 0.0296], "severity_max": 88, "severity_median": 86.0, "time_up_with_loop": 12, "any_cause": {"n": 704, "affected": 16, "rate": 0.022727272727272728, "ci": [0.014, 0.0366], "severity_max": 183, "severity_median": 87.0}, "opponent_attributed": {"n": 704, "affected": 4, "rate": 0.005681818181818182, "ci": [0.0022, 0.0145], "severity_max": 183, "severity_median": 160.0}}, "S1": {"n": 7040, "affected": 124, "rate": 0.017613636363636363, "ci": [0.0148, 0.021], "severity_max": 108, "severity_median": 84.0, "time_up_with_loop": 95, "any_cause": {"n": 7040, "affected": 150, "rate": 0.02130681818181818, "ci": [0.0182, 0.025], "severity_max": 184, "severity_median": 83.0}, "opponent_attributed": {"n": 7040, "affected": 26, "rate": 0.003693181818181818, "ci": [0.0025, 0.0054], "severity_max": 184, "severity_median": 29.0}}} {'baseline-lurk': 6, 'baseline-lurk-spk1': 6}

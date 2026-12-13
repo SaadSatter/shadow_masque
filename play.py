@@ -18,6 +18,7 @@ Working directory: the project folder.
 Keys: Left/Right run (or turn), Shift+Left/Right careful step, Up climb /
 exit, Down crouch / hang / drop / drink, Up+Left/Right jump,
 Shift+Up+Left/Right running jump, Space wait, R restart, Esc quit.
+(--versus: E / ; rig the floor ahead as a trap, seat A / seat B.)
 
 Every mode goes through the same five operations and the same engine
 (R-D07). Each step is shown as one clip of the step's frames at 12 frames/s
@@ -38,10 +39,12 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from agents import modes
+from web.fallback_count import count_failed_decisions
 from pop import levels
 from pop.interface import PLAYER_ID, SITUATION_DEFAULT, Episode
 from pop.situations import SITUATIONS
 from render import anim
+from web.bridge import KickLatch, air_attack
 
 FPS = 12
 TUNING_SITUATIONS = {"S1", "S2", "S3"}
@@ -88,6 +91,10 @@ VERSUS_KEYS = {
           "draw": "/", "take": "'", "shift": "rshift"},
 }
 
+# T38 (decision #170): one extra key per seat for RIG, kept apart from VERSUS_KEYS so the
+# eight-key sets of T19 stay as they were. E sits beside the WASD set; `;` beside `'`.
+RIG_KEYS = {"A": "e", "B": ";"}
+
 
 def running_dir(me: dict) -> str | None:
     """"left"/"right" while this seat's own rival is mid-run (a run's motion in
@@ -115,6 +122,8 @@ def versus_input(held: set[str], shift: bool, armed: bool = False,
     the hosted page and the online game accept either set for the player's own seat."""
     if "take" in held:
         return "TAKE"                                     # a downed guard's uniform (R-V17)
+    if "rig" in held:
+        return "RIG"                                      # T38 (#170): same legality as an AI seat's RIG
     if "draw" in held:
         return "SHEATHE" if armed else "DRAW"
     if "attack" in held:
@@ -147,6 +156,13 @@ def ai_key_names() -> dict:
     import pygame
     return {pygame.key.key_code(v): ("A", k) for m in VERSUS_KEYS.values()
             for k, v in m.items() if k != "shift"}
+
+
+def rig_key_names(ai: bool = False) -> dict:
+    """pygame key code -> (seat, "rig") for the T38 trap key: each seat its own key in the
+    local test, both keys for seat A against an AI (as the other keys, #55)."""
+    import pygame
+    return {pygame.key.key_code(v): ("A" if ai else seat, "rig") for seat, v in RIG_KEYS.items()}
 
 
 def new_recorder(args, ep, seats=None, kind="human"):
@@ -191,7 +207,9 @@ def versus_main(args, rival=None) -> int:
     import pygame
     from pop.versus import SEATS, arena_episode
     from render import draw, versus_view
-    from render.arena_camera import ArenaCamera, VIEW_W, VIEW_H
+    from render import draw_list
+    from render.draw_list import FollowCamera
+    from pop.display_view import display_observation
 
     ep = arena_episode(args.seed)
     if rival is not None:
@@ -201,14 +219,17 @@ def versus_main(args, rival=None) -> int:
     rec = (new_recorder(args, ep, shown_seats, getattr(args, "mode", None) or "human")
            if args.playtest else None)
     pygame.init()
-    display = pygame.display.Info()
-    width = len(shown_seats) * draw.SCREEN_W + (len(shown_seats) - 1) * 4
-    scale = max(1, min(args.scale, display.current_w // width,
-                       display.current_h // (draw.SCREEN_H + 8)))
+    n_panels = len(shown_seats)
+    if args.scale is None:
+        # PT-1R (#242): two 352 px panels are 2,124 px wide at scale 3, wider than many
+        # desktops: pick the largest whole scale that fits. --scale overrides.
+        from render.layout import fit_scale
+        scale = fit_scale(n_panels, pygame.display.Info().current_w)
+    else:
+        scale = max(1, args.scale)
     gap = 4 * scale
     panel_w, panel_h = draw.SCREEN_W * scale, draw.SCREEN_H * scale
     info_h = 22 * scale // 3
-    n_panels = len(shown_seats)
     window = pygame.display.set_mode((n_panels * panel_w + (n_panels - 1) * gap, panel_h + info_h))
     pygame.display.set_caption("Shadow Masque: " + (
         f"you vs {rival.mode_label}" if rival is not None else "local versus test"))
@@ -220,17 +241,23 @@ def versus_main(args, rival=None) -> int:
     font = pygame.font.Font(None, 9 * scale)
     clock = pygame.time.Clock()
     caches = {seat: {} for seat in SEATS}
+    cameras = {seat: FollowCamera() for seat in SEATS}    # T39 (#173): display only
     scripted = [k for k in args.keys.split(",") if k]       # "A:RIGHT" tokens, one per frame
     frames_left = None if not args.screenshot else max(60, 2 * len(scripted) + 40)
     tick = 0
     names = ai_key_names() if rival is not None else {
         pygame.key.key_code(v): (seat, k) for seat, m in VERSUS_KEYS.items()
         for k, v in m.items() if k != "shift"}
+    names.update(rig_key_names(ai=rival is not None))
 
     counts = ({k: v["n"] for k, v in renderer.dungeon.meta["rival"].items()}
               if renderer.dungeon else {})
     guard_counts = ({k: v["n"] for k, v in renderer.dungeon.meta["guard"].items()}
                     if renderer.dungeon else {})
+
+    # The camera needs the rival's drawn point, from the same strips the panel draws with
+    # (none under --placeholder: then the pose alone, as draw_actor does).
+    sprite_meta = renderer.dungeon.meta if renderer.dungeon else None
 
     def draw_guard(s, view, room="", cache=None, key=None):
         """Anything observed as a guard: guard looks from guard_sprite; any other
@@ -251,7 +278,7 @@ def versus_main(args, rival=None) -> int:
         spr = versus_view.sprite(view, counts) if renderer.dungeon else None
         if spr is not None:
             renderer.dungeon.blit_actor(s, "rival", spr.strip, spr.index, spr.x, spr.y,
-                                        spr.facing, seat_colour)
+                                        spr.facing, seat_colour, spr.spin)
             return
         p = versus_view.pose(view, room, cache, cache_key)
         if renderer.dungeon:
@@ -282,13 +309,20 @@ def versus_main(args, rival=None) -> int:
             pygame.draw.line(s, (220, 231, 236), (x - 7, y), (x + 6, y))
             pygame.draw.line(s, (69, 78, 106), (x - 8, y - 1), (x - 8, y + 1))
 
-    cameras = {seat: ArenaCamera() for seat in shown_seats}
-    terrain = {seat: {} for seat in shown_seats}
-    pictures = {}
-    crop = pygame.Surface((VIEW_W, VIEW_H))
-
-    def step():
-        nonlocal tick
+    kick_latch = KickLatch()
+    running = True
+    while running:
+        for e in pygame.event.get():
+            if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
+                running = False
+            elif e.type == pygame.KEYDOWN and e.key == pygame.K_r:
+                if args.playtest:
+                    rec = restart_recorder(args, ep, rec)
+                else:
+                    ep.reset(args.seed)
+                kick_latch.reset()
+                if rival is not None:
+                    rival.reset(args.seed)             # one press restarts against an AI (#41)
         pressed = pygame.key.get_pressed()
         mods = pygame.key.get_mods()
         logged_before = len(ep.log)
@@ -299,8 +333,8 @@ def versus_main(args, rival=None) -> int:
             legal = ep.legal_actions(seat)
             mine = ep.observe(seat)["me"]
             act = versus_input(held, shift, armed=mine["armed"], running=running_dir(mine))
-            if act == "LUNGE" and "KICK" in legal:
-                act = "KICK"                                  # attack in the air: dive kick
+            latched = kick_latch.apply(seat, act, legal, held)  # #255: None while a kick-held attack key is latched
+            act = air_attack(act, legal) if latched is not None else None   # dive kick (PT-DK, #253, #257)
             if act and act in legal:
                 ep.step(seat, act)
             else:
@@ -312,69 +346,46 @@ def versus_main(args, rival=None) -> int:
             ep.step(seat, act)
         if rival is not None:
             modes.step_ai_seat(ep, rival)              # its own observation and legal list only
-        ep.tick()
+        if ep.outcome()["status"] == "terminal":
+            ep.epilogue_tick()                 # RC4-THROW-r1: display frames only; rules stay frozen
+        else:
+            ep.tick()
         if rec is not None:
             record_tick(rec, ep, logged_before)
 
-        tick += 1
-        for seat in shown_seats:
-            obs = ep.observe(seat)
-            cameras[seat].observe(obs)
-            # Save the terrain before drawing bodies, weapons and private meters.
-            stone = pygame.Surface((draw.SCREEN_W, draw.ROOM_H))
-            renderer.draw_room(stone, obs, tick)
-            terrain[seat][obs["room"]] = stone
-            panel = stone.copy()
-            draw_swords(panel, obs["swords"])
-            for j, fig in enumerate(obs["figures"]):
-                if fig["kind"] == "rival":
-                    draw_actor(panel, fig, obs["room"], colours[other[seat]], ("fig", j), caches[seat])
-                else:
-                    draw_guard(panel, fig, obs["room"], caches[seat], ("guard", j))
-            if obs["me"]["disguised"]:
-                draw_guard(panel, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
-            else:
-                draw_actor(panel, obs["me"], obs["room"], colours[seat], "me", caches[seat])
-            for entry in obs["suspicion"]:
-                draw_meter(panel, entry)
-            pictures[seat] = obs, panel
-
-    elapsed = 1 / FPS
-    running = True
-    while running:
-        for e in pygame.event.get():
-            if e.type == pygame.QUIT or (e.type == pygame.KEYDOWN and e.key == pygame.K_ESCAPE):
-                running = False
-            elif e.type == pygame.KEYDOWN and e.key == pygame.K_r:
-                cameras = {seat: ArenaCamera() for seat in shown_seats}
-                terrain = {seat: {} for seat in shown_seats}
-                elapsed = 1 / FPS
-                if args.playtest:
-                    rec = restart_recorder(args, ep, rec)
-                else:
-                    ep.reset(args.seed)
-                if rival is not None:
-                    rival.reset(args.seed)             # one press restarts against an AI (#41)
-        dt = 1 / FPS if frames_left is not None else clock.tick(60) * args.speed / 1000
-        elapsed = 1 / FPS if frames_left is not None else min(elapsed + dt, 3 / FPS)
-        while elapsed >= 1 / FPS:
-            step()
-            elapsed -= 1 / FPS
         window.fill((0, 0, 0))
         for i, seat in enumerate(shown_seats):
-            obs, live = pictures[seat]
-            cam = cameras[seat]
-            cam.advance(dt)
-            cx, cy = map(round, cam.position)
-            crop.fill((0, 0, 0))
-            for room, stone in terrain[seat].items():
-                ox, oy = cam.origins[room]
-                crop.blit(stone, (ox - cx, oy - cy))
-            ox, oy = cam.origins[obs["room"]]
-            crop.blit(live, (ox - cx, oy - cy))
+            # PT-1R (#242): the human screen is the whole camera viewport (11 x 3), built
+            # beside observe() (display only). Input, legal actions and the AI read observe().
+            obs = display_observation(ep._duel, seat)
+            scene = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
+            renderer.draw_room(scene, obs, tick)
+            draw_swords(scene, obs["swords"])
+            for j, fig in enumerate(obs["figures"]):
+                if fig["kind"] == "rival":
+                    draw_actor(scene, fig, obs["room"], colours[other[seat]], ("fig", j),
+                               caches[seat])
+                else:
+                    draw_guard(scene, fig, obs["room"], caches[seat], ("guard", j))
+            if obs["me"]["disguised"]:
+                draw_guard(scene, obs["me"], obs["room"], caches[seat], "me")   # in uniform (R-V18)
+            else:
+                draw_actor(scene, obs["me"], obs["room"], colours[seat], "me", caches[seat])
+            for entry in obs["suspicion"]:
+                draw_meter(scene, entry)
+            # T39 (#173): the window's own picture, moved so this seat's rival stays at its
+            # resting spot (render/draw_list.py FollowCamera); the strip it uncovers stays
+            # black and the panel clip cuts what leaves the room. The hearts stay put.
             panel = pygame.Surface((draw.SCREEN_W, draw.SCREEN_H))
-            panel.blit(pygame.transform.scale(crop, (draw.SCREEN_W, draw.ROOM_H)), (0, 0))
+            sdx, sdy = cameras[seat].shift(obs, sprite_meta, caches[seat])
+            panel.set_clip(pygame.Rect(0, 0, draw.ROOM_W, draw.ROOM_H))
+            panel.blit(scene, (round(sdx), round(sdy)))
+            panel.set_clip(None)
             renderer.draw_hud(panel, obs)
+            # PT-3 (#226, #227): the other rival's hearts, display only.
+            other_seat = "B" if seat == "A" else "A"
+            h = draw_list.episode_hearts(ep, other_seat)
+            renderer.draw_opponent_hearts(panel, h["hp"], h["max_hp"])
             x = i * (panel_w + gap)
             window.blit(pygame.transform.scale(panel, (panel_w, panel_h)), (x, 0))
             label = (f"rival {seat} ({colours[seat]})  hearts {obs['me']['hp']}"
@@ -384,21 +395,24 @@ def versus_main(args, rival=None) -> int:
                     "  DISGUISED" if obs["me"]["disguised"] else "")
             window.blit(font.render(label, True, (200, 200, 200)), (x + 6, panel_h + 2))
         out = ep.outcome()
-        if out["status"] == "terminal":
+        if out["status"] == "terminal" and ep.epilogue_done:   # after the death animation
             vs = f" vs {rival.mode_label}" if rival is not None else ""
             msg = font.render(f"{out['reason']}{vs}   R to restart, Esc to quit", True, (240, 220, 120))
             window.blit(msg, (panel_w - msg.get_width() // 2, panel_h + 2))
         pygame.display.flip()
+        tick += 1
         if frames_left is not None:
             frames_left -= 1
             if frames_left <= 0:
                 pygame.image.save(window, args.screenshot)
                 break
+            continue
+        clock.tick(FPS * args.speed)
     if rec is not None:
         rec.close(time.monotonic())
     pygame.quit()
     if rival is not None and rival.fallback_log:
-        print(f"AI seat B: {len(rival.fallback_log)} fallback(s) to no input (source: fallback)")
+        print(f"AI seat B: {count_failed_decisions(rival.fallback_log)} fallback(s) to no input (source: fallback)")
     return 0
 
 
@@ -420,7 +434,7 @@ def mode_main(ap, args) -> int:
     if args.menu:
         from render import draw, menu
         pygame.init()
-        scale = max(1, args.scale)
+        scale = max(1, args.scale or 3)
         window = pygame.display.set_mode((draw.SCREEN_W * scale, draw.SCREEN_H * scale))
         pygame.display.set_caption("Shadow Masque")
         scripted = [k for k in args.menu_keys.split(",") if k] if args.menu_keys else None
@@ -574,11 +588,11 @@ class WatchedPlayer:
 
 
 def start_watch(kind: str, situation: str, seed: int, provider: str, model: str | None,
-                out: queue.Queue) -> threading.Thread:
+                out: queue.Queue, rules: str = "midterm") -> threading.Thread:
     from evaluate import make_player
     from pop.runner import run_episode
 
-    player = WatchedPlayer(make_player(kind, provider, model), out)
+    player = WatchedPlayer(make_player(kind, provider, model, rules), out)
 
     def run():
         try:
@@ -594,6 +608,8 @@ def start_watch(kind: str, situation: str, seed: int, provider: str, model: str 
 
 # --- window ------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
+    import sm_playtest                      # TR3-DEFAULT (#306): TR-3 unless SM_RIVAL=tr2
+    sm_playtest.install()
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("situation", nargs="?", default=None,
                     choices=sorted(SITUATIONS) + list(levels.EXHIBITION_IDS),
@@ -613,7 +629,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--menu-keys", default="", help=argparse.SUPPRESS)   # scripted menu keys for checks
     ap.add_argument("--art", choices=("original", "generated", "placeholder"),
                     help="art to draw (default: original if bundled, else generated)")
-    ap.add_argument("--scale", type=int, default=3)
+    ap.add_argument("--scale", type=int, default=None,
+                    help="whole-number zoom (default: 3, or the largest that fits the desktop "
+                         "for the split-screen versus game)")
     ap.add_argument("--speed", type=float, default=1.0, help="animation speed multiplier")
     ap.add_argument("--watch", choices=("baseline", "model-history", "model-obs-only"))
     ap.add_argument("--live", action="store_true", help="allow paid model calls in --watch")
@@ -699,7 +717,7 @@ def main(argv: list[str] | None = None) -> int:
         title = f"play {args.situation}"
 
     pygame.init()
-    scale = max(1, args.scale)
+    scale = max(1, args.scale or 3)
     info_h = 22 * scale // 3 * 2
     window = pygame.display.set_mode((draw.SCREEN_W * scale, draw.SCREEN_H * scale + info_h))
     pygame.display.set_caption(f"Prince of Persia L1 reconstruction: {title}")

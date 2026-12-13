@@ -11,6 +11,7 @@ from __future__ import annotations
 
 from pop import arena
 from pop.versus import VersusEpisode
+from tests.t28_view import room_col
 from web import bridge
 
 START = {"A": (2, 0, 8, -1), "B": (3, 2, 7, -1)}
@@ -34,7 +35,7 @@ def play(script, n=N):
         g.press(keys(*script(t)))
         g.tick()
         s = ep.started_move("A")
-        rows.append((ep.observe("A")["me"]["col"], None if s is None else str(s)))
+        rows.append((room_col(ep), None if s is None else str(s)))     # T28 (#159): room column
     return rows, ep
 
 
@@ -72,5 +73,5 @@ def test_release_clears_only_that_seats_pending_input():
     ep.release("A")
     assert ep._duel.pending["A"] is None
     ep.tick()
-    assert ep.observe("A")["me"]["col"] == 8
+    assert room_col(ep) == 8                              # T28 (#159): room column
     assert len(ep.log) == 1                              # the accepted input stays in the trace

@@ -1,0 +1,4 @@
+- bi: agent game/.claude/agents/ml-agent.md
+  — The ML Agent ("ml-agent"), registered here by path because the course tool has no other slot. It is not a business-intelligence analyst. It implements PPO, observation encoding, rewards, exploration, opponent sampling and training configuration, keeps the ML improvement backlog, and writes tests and code only on ml/<task> branches. It never starts a training run I have not named, never reads held-out data or H7, and does not claim performance. I oversee evaluation and playtest analysis myself, supported by the Evaluation Specialist and the Telemetry Analyst (native agents, not registered here).
+- release: student
+  — I retain authority over merges, deployment, release approval and course submissions, with technical assistance from the production agents. The Bug Fix Agent is a distinct production agent and is not a release manager; see agent-team/external-agents.md.

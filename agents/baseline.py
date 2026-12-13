@@ -73,6 +73,7 @@ class RoomView:
                 self.open_exit_cells |= {(e["row"], e["col"]), (e["row"], e["col"] + 1)}
         self.edges = {-1: obs["edges"]["left"], +1: obs["edges"]["right"]}
         self.hp = obs["kid"]["hp"]
+        self.scrolling = "view" in obs              # T28: the edge is the window's, not a room's
 
     def tile(self, r: int, c: int) -> str:
         if r < 0:
@@ -148,6 +149,8 @@ class RoomView:
         for i in range(1, span + 1):
             c = c0 + p.facing * i
             if self.tile(r, c) == "edge":
+                if self.scrolling:
+                    return None, 0       # T28-fix1: a landing off the window is unseen (a spike row)
                 return LEAVE[p.facing], BLIND_JUMP_COST   # lands somewhere unseen
             if self.blocks(r, c):
                 break

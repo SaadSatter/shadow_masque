@@ -114,7 +114,10 @@ def test_human_on_seat_b_uses_seat_b_keys_only():
         return json.dumps(p["seat_view"]["me"], sort_keys=True)
 
     assert me({"left": True}, "B") != me({}, "B")
-    assert me({"d": True, "a": True, "w": True}, "B") == me({}, "B")
+    # CHANGED (#55, #89, T19): in human_vs_ai the player's own seat accepts both key sets,
+    # so seat B also answers WASD. "A's keys never move B" holds only in local_two_players
+    # and is asserted by the test above.
+    assert me({"d": True, "a": True, "w": True}, "B") != me({}, "B")
 
 
 def test_unknown_and_falsey_keys_do_nothing():
@@ -126,6 +129,8 @@ def test_unknown_and_falsey_keys_do_nothing():
 def test_keys_after_the_duel_ends_change_nothing():
     g = WebGame(seed=1, rival=RandomRival(1))
     while g.episode.outcome()["status"] != "terminal":
+        g.tick()
+    while not g.episode.epilogue_done:   # RC4-THROW-r1 (#289): outcome is shown after the epilogue (was at once)
         g.tick()
     before = json.dumps(g.payload(), sort_keys=True)
     inputs = dict(g.episode.outcome()["inputs"])
@@ -182,10 +187,8 @@ def test_build_is_independent_of_the_working_directory(dist, tmp_path):
 
 
 # --- workflows -------------------------------------------------------------------------
-yaml = pytest.importorskip("yaml")
-
-
 def load_wf(name):
+    yaml = pytest.importorskip("yaml")        # only the workflow tests need PyYAML (not a dependency)
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / name).read_text())
     wf["on"] = wf.get("on", wf.get(True))        # PyYAML reads the key `on` as True
     return wf
