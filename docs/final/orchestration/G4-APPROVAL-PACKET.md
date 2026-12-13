@@ -34,7 +34,7 @@ Saad should check these first:
 | G4-KIT (+c1) | ACCEPT after c1 | n/a | PASS 5cd1d12 | 8-link grouping inferred; consent sentence wording (#126 frozen) |
 | Cloudflare default + CF-c1 | ACCEPT (2402 passed) | n/a | PASS with notes 943ddb5 | N2: in-process `main()` calls at `test_t22_server:144` and `test_qa_T22_probes:135` lack `--lan` (existing-test edit, needs approval) |
 | TR3-DEFAULT | ACCEPT WITH NOTES fe6d197 (4651 passed, 0 failed) | PASS-with-notes 7914c82 | PASS with notes (closed) | F1 → FB-COUNT-c1; N1 rename approved #318; N2 → RC browser smoke |
-| FB-COUNT-c1 | **PENDING** | **PENDING** (fallback reporting change) | **PENDING** | running (Bug Fix) |
+| FB-COUNT-c1 | ACCEPT WITH NOTES 938f5c7 (4666 passed) | PASS-with-notes 7fe0c05 | PASS with notes (closed) | F1 tests replaced (#320); trace schema note → RC |
 | RC4-DK-ART (Saad's session) | ACCEPT | n/a | PASS 2293cc2 | that session's verify_models, its REVIEW_LOG row and its session record were not done |
 
 Dive-kick timing test (`test_pt_dk_qa.py::test_desktop_window_dive_kick_with_wasd_f`):
