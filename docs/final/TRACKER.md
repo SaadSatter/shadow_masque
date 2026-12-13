@@ -10,7 +10,7 @@ Dated 2026-12-12 (decisions #305, #306, #308). The task rows below are the 2026-
 
 | Task | What | State | Gates | Decisions | Evidence |
 | --- | --- | --- | --- | --- | --- |
-| TR-2 | Scrolling-line rival, scroll-run-3 weights (`254690a8...`) | merged into `experiment/scroll` (INT-I, #213 to #217, #225); the immutable policy fallback since #300 | per the INT-I reports | #213 to #217, #225, #300 | [`RL_POLICY.md`](RL_POLICY.md) |
+| TR-2 | Scrolling-line rival, scroll-run-3 weights (`254690a8...`) | merged into `experiment/scroll` (INT-I, #213 to #217, #225); the immutable, selectable alternative policy (TR-2) since #300 | per the INT-I reports | #213 to #217, #225, #300 | [`RL_POLICY.md`](RL_POLICY.md) |
 | TR3-ACT, TR3-D6, TR3-FINAL | TR-3 vocabulary (+`THROW`, +`KICK`), training wiring, frozen protocol and final freeze | closed through the freeze; TR-3 trained once (seed 0, 1,722 updates), launch approved (#296) | per each task's briefs and reports | #290 to #296 | reports `TR3-*` in [`orchestration/reports/`](orchestration/reports/) |
 | TR3-EVAL | Evaluation of TR-3 on the frozen protocol | **REJECT**: C1 failed (146 against 148), C5 failed (186 against 71), 7 of the 9 numbered criteria C1 to C9 met; TR-3-FT no meaningful improvement | Gate 2 | #299, #300 | `gate/TR3-EVAL` f511ea5 (report `TR3-EVAL.md`; not on scroll) |
 | TR-3 selection | TR-3 chosen by documented, student-directed exception; finalized as the AI trained rival after the remote smoke test | recorded; never "passed" | Saad | #300, #302, #303 | decisions file |

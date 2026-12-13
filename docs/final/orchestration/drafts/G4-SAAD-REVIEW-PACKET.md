@@ -1,6 +1,6 @@
 # G4 review packet r2: drafts of the "Saad writes" sections
 
-**Signed by Saad Satter, 2026-12-13 (decision #324): T1, T2, T3, P02 observations and interpretation.** T4 is NOT signed yet; a proposed revision awaits his signature in 6.3a. Nothing else in this packet is signed. The Gold request and final release authorization remain separate decisions (#324).
+**Signed by Saad Satter, 2026-12-13 (decision #324): T1, T2, T3, P02 observations and interpretation.** T4 signed 2026-12-13 (#325): the packet is now fully signed (#325); the signed T4 sentence is in 6.3 and 6.3a is superseded. Everything else in this packet was recorded as signed in #325. The Gold request and final release authorization remain separate decisions (#324).
 
 r3 (G4-DRAFTS-r3, 2026-12-13, documentation only, from `gate/G4-DRAFTS-r2-qa` cd725e1) records the sign-off, proposes the T4 wording, replaces the placeholder filenames, labels the linked-records blocks, adds the #306 clarification and commits the P02 launch record (`docs/final/playtest/P02-LAUNCH-RECORD.md`).
 
@@ -10,7 +10,7 @@ Revised 2026-12-12 by the Tech Lead worker (task G4-DRAFTS-r2, brief on main 70a
 
 ## For Saad's final sign-off
 
-Status after #324 (2026-12-13): his texts T1 (row 1), T2 (row 2), T3 (row 4) and his P02 observations and interpretation (row 8) are signed, but only those texts; the drafted remainder of those sections is not; row 7 (T4) is not, a proposal is in 6.3a. All other drafted parts remain unsigned. The table below is as written in r2.
+Status after #324 (2026-12-13): his texts T1 (row 1), T2 (row 2), T3 (row 4) and his P02 observations and interpretation (row 8) are signed, but only those texts; the drafted remainder of those sections is not; row 7 (T4) was signed 2026-12-13 (#325) and the packet is now fully signed (#325); 6.3a is superseded. This paragraph records the state after #324. The table below is as written in r2.
 
 Every first-person section that still needs his signature, with its location. T1 to T4 are his own wording; he still signs the document each sits in.
 
@@ -22,7 +22,7 @@ Every first-person section that still needs his signature, with its location. T1
 | 4 | R-C rationale | 4.4 | T3 (his). The applied revision (commits `83f0cad`, `184cca8`, `8a38361`) needs your acknowledgement |
 | 5 | `bi` and `release` lines, companion, `PRODUCTION_AGENTS.md` | 5.1, 5.2, 5.3 | Drafted. Your first-person lines (`I oversee ...`, `I retain ...`) are in the `other-roles.md` text |
 | 6 | Scope trade-offs framing and defect consequences | 6.1, 6.2 | Drafted |
-| 7 | TR-3 exception statement | 6.3 | T4 (his), verbatim. Where it is placed (GDD, CONFIGURATION, README, recording) is for G4-RC |
+| 7 | TR-3 exception statement | 6.3 | T4 (his), signed 2026-12-13 (#325). Where it is placed (GDD, CONFIGURATION, README, recording) is for G4-RC |
 | 8 | P02 record mapping | 6.4 | His sections copied unchanged. The fill-in table lists what is not recorded |
 | 9 | Gold approval request and release holds | 6.5, 6.6 | Drafted; the build SHA is deliberately blank until G4-RC verifies it |
 | 10 | Release actions: merge, official push, tag, deploy | section 7, items 14 to 15 | Held (#322 item 14) |
@@ -455,7 +455,7 @@ Note (#322, #324): TR-2 remains a selectable alternative policy; WAIT is the det
 | Hosted build omitted the disguise rival (QA-F1) | T43-c1 a518c71 | #194 | resolved (section 3) |
 | Evidence screenshots tracked in git | T43-c2, T44-c2 | #201, R-C | resolved; guarded by the staged-image check |
 
-### 6.3 TR-3 exception statement (T4 as Saad wrote it, unchanged; NOT yet signed, a revised sentence is proposed in 6.3a)
+### 6.3 TR-3 exception statement (T4 signed 2026-12-13 (#325); the first sentence of paragraph 3 is his signed replacement, the rest is T4 as he wrote it)
 
 #322 item 11: "Preserve REJECT, C1/C5, frozen thresholds, #300; remove 'TR-2 previously passed'; TR-2 is a selectable alternative, not the failure fallback; WAIT is the labelled failure fallback." T4 already says all of that and nothing is added to it. For the GDD, CONFIGURATION, README and the recording, this is the statement:
 
@@ -463,13 +463,15 @@ Note (#322, #324): TR-2 remains a selectable alternative policy; WAIT is the det
 >
 > TR-3 passed seven of nine criteria but failed C1, achieving 146 wins against the required 148, and C5, producing 186 time-up draws against the permitted 71. I retained the original thresholds and recorded the evaluation verdict as REJECT.
 >
-> Despite these limitations, I chose TR-3 because its improvements in combat and environmental interactions better supported the gameplay experience I wanted to deliver. The external P02 playtest also provided qualitative evidence that the rival was challenging but beatable, and that its defensive behavior encouraged strategic adaptation.
+> Despite these limitations, I chose TR-3 because, compared with TR-2 under the same frozen development evaluation, it achieved a higher win rate, more wins against weapon-specialist opponents, fewer spike deaths, and fewer guard-sweep loops. These improvements better supported the gameplay experience I wanted to deliver, despite the increase in time-up draws. The external P02 playtest also provided qualitative evidence that the rival was challenging but beatable, and that its defensive behavior encouraged strategic adaptation.
 >
 > Excessive avoidance remains a known balance limitation. TR-2 remains available as an alternative rival, while the deterministic WAIT fallback handles failed decisions.
 >
 > My decision prioritizes the overall player experience rather than claiming that TR-3 satisfied every quantitative acceptance criterion. The available evaluation evidence is limited to development scenarios, and I make no claims about held-out performance.
 
-### 6.3a T4 proposed revision (PROPOSED — awaits Saad's signature)
+### 6.3a T4 proposed revision (superseded by the signed sentence (#325))
+
+Historical record of the r3 proposal, kept for the audit trail. Saad signed a different replacement sentence on 2026-12-13 (#325, verbatim in `SAAD-TEXTS-2026-12-13.md`, placed in 6.3 above). Nothing below is current.
 
 Decision #324: T4 is not signed. He asked to "retain my rationale for selecting TR-3, but align the statement about combat and environmental interactions with the documented reasons in decision #300 and the corresponding evaluation evidence. Do not introduce unsupported performance claims." Only that one sentence changes; every other T4 sentence is verbatim (table below). `SAAD-TEXTS-2026-12-12.md` is not edited. The quotation of T4 above stays as he wrote it.
 
@@ -635,7 +637,7 @@ Status split. Technical release blockers are properties of the build; assignment
 
 | Item | Status | Needs from Saad |
 | --- | --- | --- |
-| Production-agent evidence: origin notes, T43 Student decisions, R-C record | drafted here; unsigned | sign (section 7) |
+| Production-agent evidence: origin notes, T43 Student decisions, R-C record | drafted here; recorded as signed 2026-12-13 (#325) | none (signed, #325) |
 | Official team-tool floor (3 agents, 1 origin note) | passes in the scratch clone only (5.4); the official repository is unchanged | the one official push |
 | Second external player and a fix verified by a playtest | P02 gave qualitative evidence only; no verified fix; P03 pending | decide whether one external player suffices; run P03 if wanted |
 | Fuller live evaluation within budget | no paid call; local deterministic and PPO suites only (#312 B deferred) | your reading of #146 and #312 |
@@ -643,7 +645,7 @@ Status split. Technical release blockers are properties of the build; assignment
 | Missing playtest particulars for P02 (commit, telemetry, seeds, questionnaire, round counts) | not recorded (6.4) | fill or leave "not recorded" |
 | G4 recording (3 to 5 minutes), three Braintrust replies, G5 retrospective | yours | yours |
 
-Disclosure of what is missing is part of the request: the packet does not hide the TR-3 REJECT, C1 and C5, the absence of H7 and paid-live evidence, the single external player, or the unsigned notes.
+Disclosure of what is missing is part of the request: the packet does not hide the TR-3 REJECT, C1 and C5, the absence of H7 and paid-live evidence, the single external player, or the notes that were unsigned when drafted (recorded as signed 2026-12-13, #325).
 
 ### 6.6 Hold conditions (proposed; you decide which are holds)
 
@@ -660,7 +662,7 @@ Hold Gold, and do not tag or submit, if any of these is true on the commit you w
 
 **Assignment-evidence gaps**
 
-7. The origin notes, the T43 Student decisions and the R-C rationale are unsigned by you.
+7. The origin notes, the T43 Student decisions and the R-C rationale were unsigned when drafted; #325 records the packet as fully signed (2026-12-13).
 8. Official `python -m team validate` or `render` reports an error (errors start 2026-12-17; warnings are mandatory G4 items under #215).
 9. No LOG record exists for the P02 session (build, consent, observations) before its interpretation.
 

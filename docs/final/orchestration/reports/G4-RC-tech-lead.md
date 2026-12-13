@@ -170,3 +170,40 @@ tools/check_staged_images.py
 tools/hooks/pre-commit
 ```
 Non-doc files that changed since the verified code commit 374d911: `.github/workflows/ci.yml`, `.claude/agents/qa.md`, `tools/check_staged_images.py`, `tools/hooks/pre-commit`, `tests/test_g4_drafts_r2_qa.py`, `tests/test_staged_image_check.py`. All come from drafts-r3 (the ci.yml merge resolution aside). No `pop/`, `agents/`, `server/`, `web/`, `evaluation/` or weights file changed, so the browser smoke and web archive hashes need no re-run. The suite result on 374d911 no longer covers the new files; QA's clean full suite will.
+
+## Addendum: G4-RC-docs (2026-12-13; brief on main d8aa394; decisions #325, #326)
+
+Documentation only, on `release/G4-RC` from 40f5560. No code or test file changed; no full suite run. Saad's signed T4 sentence is verbatim from `SAAD-TEXTS-2026-12-13.md`.
+
+Checks run: shot-3 command (below) and the doc-consistency tests that cover touched files (`tests/test_docs_pt9_sync.py test_gate_T07fix1_qa.py test_gate_w3_eval_T07_probes.py test_orchestration_config.py test_pt2_doc_qa.py test_qa_T22fix1_probes.py test_rl_encoder.py test_t41_docs.py test_g4_drafts_r2_qa.py`): `132 passed, 3 skipped in 30.73s`.
+
+Shot-3 command (the four README tests plus the three added), real result line: `8 passed in 3.96s` (seven test ids, eight tests collected; one id expands to two).
+
+### Before and after
+
+1. Packet `drafts/G4-SAAD-REVIEW-PACKET.md`
+   - Line 3. Before: "T4 is NOT signed yet; a proposed revision awaits his signature in 6.3a. Nothing else in this packet is signed." After: "T4 signed 2026-12-13 (#325): the packet is now fully signed (#325); the signed T4 sentence is in 6.3 and 6.3a is superseded. Everything else in this packet was recorded as signed in #325."
+   - Line 13. Before: "row 7 (T4) is not, a proposal is in 6.3a. All other drafted parts remain unsigned." After: "row 7 (T4) was signed 2026-12-13 (#325) and the packet is now fully signed (#325); 6.3a is superseded. This paragraph records the state after #324."
+   - Row 7 of the sign-off table: "T4 (his), verbatim." now "T4 (his), signed 2026-12-13 (#325)."
+   - 6.3 heading. Before: "(T4 as Saad wrote it, unchanged; NOT yet signed, a revised sentence is proposed in 6.3a)". After: "(T4 signed 2026-12-13 (#325); the first sentence of paragraph 3 is his signed replacement, the rest is T4 as he wrote it)".
+   - 6.3 paragraph 3, first sentence. Before: "Despite these limitations, I chose TR-3 because its improvements in combat and environmental interactions better supported the gameplay experience I wanted to deliver." After (his signed text, verbatim, two sentences): "Despite these limitations, I chose TR-3 because, compared with TR-2 under the same frozen development evaluation, it achieved a higher win rate, more wins against weapon-specialist opponents, fewer spike deaths, and fewer guard-sweep loops. These improvements better supported the gameplay experience I wanted to deliver, despite the increase in time-up draws." Remainder of T4 unchanged.
+   - 6.3a heading. Before: "(PROPOSED, awaits Saad's signature)". After: "(superseded by the signed sentence (#325))", plus one note line; the historical proposal text is kept below it unedited, as an audit trail.
+   - Three status lines (table "drafted here; unsigned", "unsigned notes", item 7 "are unsigned by you") now say they were unsigned when drafted and that #325 records the packet as fully signed. I changed these only because they would contradict "fully signed" in the same file.
+   - `reports/G4-DRAFTS-r3-tech-lead.md` not edited: it is a dated record of r3, not a current-status claim.
+2. TR-2 wording (N2). Row 5 heading in the five-doc taxonomy block, before: "**TR-2 as the immutable policy fallback**"; after: "**The immutable, selectable alternative policy (TR-2)**" in README, GDD, CONFIGURATION, GAME_MODES, RL_POLICY (md5 of the row identical across the five). Other sentences:
+   - GAME_MODES:11 "TR-2 stays selectable as the immutable policy fallback." to "TR-2 stays as the immutable, selectable alternative policy (TR-2); WAIT, not TR-2, is the deterministic failed-decision fallback."
+   - RL_POLICY:11, same change with "(#300)" kept.
+   - GDD:25 "byte-identical, selectable and the immutable policy fallback (#300)" to "byte-identical and the immutable, selectable alternative policy (TR-2) (#300)".
+   - README:92 "(TR-3, fallback TR-2)" to "(TR-3; alternative policy TR-2)".
+   - `agent-config.json`: status_note "is the immutable policy fallback;" to "is the immutable, selectable alternative policy (TR-2);"; line 26 "TR-2 (fallback)" to "TR-2 (alternative policy)"; line 64 "TR-2 is the immutable policy fallback (#300)" to "TR-2 is the immutable, selectable alternative policy (#300; WAIT is the deterministic failed-decision fallback)". JSON still parses.
+   - `TRACKER.md:13` (not in the brief's list, same label): "the immutable policy fallback since #300" to "the immutable, selectable alternative policy (TR-2) since #300".
+   - Left unchanged: `tasks/G4-DOCS.md` and a T04 report (historical records under `orchestration/`).
+3. GDD:24 (N4). Before: "evaluation report on `gate/TR3-EVAL`, not on scroll". After: "evaluation report [`TR3-EVAL.md`](orchestration/reports/TR3-EVAL.md) included unchanged in this release candidate (f511ea5); not claimed in the official repository". The "from `gate/TR3-EVAL` f511ea5" provenance earlier in the cell is kept.
+4. `G4_RECORDING_SCRIPT.md` (the two `<LINK>`/`<paste>` cells untouched)
+   - Shot 6. Before: "(branch `gate/TR3-EVAL`, f511ea5; on the release branch only after it is merged)". After: "(included unchanged in this release candidate from f511ea5; not yet in the official repository)". REJECT, C1/C5 and the exception stay visible.
+   - Shot 3 say line. Before: "If the model is unavailable, errors, or answers late, the seat gets WAIT, labelled `source: fallback`, never a silent switch." After: "The shipped TR-3 errors, the seat gets WAIT labelled `source: fallback`, play continues, and `failed_decisions` is the authoritative count, 1 per failed decision." "point at the four test names" now "seven". Command: the three tests added (ids as in the brief). The cell says the README command has the first four only, so README and script differ by design; README was not in the brief's scope for this. Length left at 0:25.
+   - Shot 5. Before: R-C "if Saad has approved it by then; if not, say it is drafted"; file `drafts/G4-RC-qa-image-rule.diff`. After: "approved and applied (commit 83f0cad, #322, #324)"; `.claude/agents/qa.md`. The "Rules for the recording" bullet on R-C not being committed reworded to match.
+   - Shot 4. Before: "(exists after merge; on `main`)". After: "(in this release candidate)".
+5. `G4_DISCUSSION_POST.md`. R-C link placeholder "only if approved and committed" now "approved and applied in this release candidate as commit 83f0cad, #322, #324"; TR3-EVAL link placeholder notes the report is in this release candidate, not yet in the official repository; checklist 3 notes R-C is approved and applied. No T4 or TR-2 wording in that file. Link placeholders kept.
+
+Not verified: the shot timings on a real recording; README's own command text (four tests) was left as is.

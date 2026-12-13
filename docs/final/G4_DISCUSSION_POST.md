@@ -38,9 +38,9 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 >    handoffs https://github.com/columbia-university-ai-games/final-saadsatter/tree/main/agent-team/handoffs (exists today: two G2/G3 files);
 >    origin notes for the Bug Fix and ML agents `<LINK: official agent-team origin notes, unverified>`;
 >    the three-role chain T43 (Tech Lead, QA, Bug Fix, then QA) `<LINK: T43 reports in the official repository, unverified>`;
->    the handoff-driven revision R-C `<LINK: R-C commit, unverified; only if approved and committed>`
+>    the handoff-driven revision R-C `<LINK: R-C commit, unverified; approved and applied in this release candidate as commit 83f0cad, #322, #324>`
 > 5. **Evaluation harness and results (TR-3 evaluation, including the two failed criteria):**
->    `<LINK: TR3-EVAL report in the official repository, unverified>`.
+>    `<LINK: TR3-EVAL report in the official repository, unverified; the report is included unchanged in this release candidate, not yet in the official repository>`.
 >    TR-3 failed C1 (146 wins of 256, threshold 148) and C5 (186 time-up draws of 704, cap 71), 7 of 9 criteria passed, no
 >    threshold changed; it ships by my documented exception, decision #300. CI evidence: `<LINK: CI run on the gold commit, unverified>`
 > 6. **Updated Playtest Log and Risk Register:**
@@ -68,6 +68,6 @@ check. Do not post until every placeholder is replaced by a link opened in a pri
 | --- | --- | --- |
 | 1 | Every `<LINK: ...>` replaced; each opened in a private window (a private Drive link must be shared to the grader) | |
 | 2 | The Gold commit sha, tag, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Build-identity check" printed `ALIGNED`) | |
-| 3 | The three items that need a choice are made: whether the Gold request is posted in the issue, the dive-kick art wording, and whether R-C is shown | |
+| 3 | The three items that need a choice are made: whether the Gold request is posted in the issue, the dive-kick art wording, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |
