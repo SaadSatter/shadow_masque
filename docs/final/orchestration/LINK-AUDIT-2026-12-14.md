@@ -1,0 +1,14 @@
+# Relative-link audit of historical orchestration reports (2026-12-14)
+
+Documentation-only audit, requested by Saad before the G4 submission. A scan of every relative link in `docs/final/orchestration/reports/*.md` (in the official repository, `game/docs/final/orchestration/reports/`) found **32 targets that do not resolve from the report's own folder, on 19 lines of 6 reports**. None is missing evidence: every intended destination exists in the repository. **The reports are left unchanged** because, as the table shows, each of the 32 is quoted text, code, or prose about link syntax. "Fixing" them would alter the historical record.
+
+| Report | Lines | Count | Classification | Intended destination (verified to exist) | Action |
+| --- | --- | --- | --- | --- | --- |
+| `G4-FINAL-FIX-tech-lead.md` | before/after rows I-01, I-02, I-12, I-17b, I-31, I-33, I-34, I-47 (lines 111, 114, 120, 128, 163, 164, 167, 168, 176, 177, 179) | 20 | **Incorrect relative path inside quoted text.** Each cell quotes a line of another file (for example `GDD.md:28`) exactly. The link is relative to that file in `docs/final/`, not to the report | `docs/final/` `playtest/LOG.md`, `SCOPE_LOCK.md`, `RC4_DK_ART_SPEC.md`, `ART_PROVENANCE.md`, `ENGINE_DECISION.md`, `orchestration/PLAYTEST-P02-2026-12-11.md`; repository `AGENT-TEAM.md` | none: altering a quotation would falsify the before/after record |
+| `G4-RC-tech-lead.md` | 201 | 1 | **Incorrect relative path inside quoted text** (the "After" text of GDD line 24) | `docs/final/orchestration/reports/TR3-EVAL.md` | none, same reason |
+| `T37-tech-lead.md` | 54 to 57 | 7 | **Not a link: inside a fenced code block.** The block is a proposed official-README section that the report says is "relative to the official repository root". GitHub does not render it as links | official `game/docs/final/` GDD, CONFIGURATION, playtest/LOG, TRACKER, SCOPE_LOCK, PROJECT_PLAN; `agent-team/coverage-map.md`; `agent-team/handoffs/2026-11-24-qa-to-tech.md` | none |
+| `T10a-qa.md`, `T10a-fix1-qa.md`, `T10a-fix1-tech-lead.md` | 42; 28; 39 | 3 | **Not a link: a code span describing a link check** (the words "relative" and "target" written in backticks as link syntax) | none intended | none |
+
+No link in this table is on the path of a graded requirement. The G4 evidence (the T43 chain, the two handoffs, Saad's decisions, the origin notes and the R-C revision) is linked from the official README and from `agent-team/COVERAGE-MAP-EXTENDED.md`, and those links resolve.
+
+A separate broken link in `EVIDENCE_INDEX.md`, to `docs/agent-sessions/29-orchestrator-rc4-dk-art.md` (session 29), is fixed in the same change. That file had been written on 2026-12-12 but never committed. It was recovered unchanged from Saad's local stash, and its dates, commits, PR #82 merge and QA test counts were checked against git, GitHub and the session transcript.
