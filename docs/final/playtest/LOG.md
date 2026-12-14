@@ -5,6 +5,7 @@
 > format, writes or approves the hypotheses, and writes every interpretation.
 > Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
 > Status 2026-12-13 (version 1.1, approved by Saad in decision #339, Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
+> Status 2026-12-14 (version 1.4): section 13 adds P04, a comparative release playtest (scripted baseline, then TR-3) on the G4 Gold candidate. P04 is not counted as an additional distinct external player (previous participation unconfirmed). P01 to P03 are unchanged.
 > Status 2026-12-14 (version 1.3): section 12 adds the third external session, P03 (2026-12-13), a release verification playtest of the Controls-panel build `1023d542` (tag `gold-controls-panel`, commit `c19f500`); the P02 finding, the change and the P03 verification are linked in sections 7 and 8. P01 and P02 are unchanged.
 > Status 2026-12-13 (version 1.2): section 11 now follows Saad's consolidated P02 record (session details, consent and procedure, questionnaire responses, two further triage rows). P01 and sections 1 to 9 are unchanged.
 
@@ -74,6 +75,8 @@ Note on session 2026-11-27 XGJT: Session type A1 — tests H3 (core loop without
 | P02 | 2026-12-11 (see section 11) | none recorded | yes (a friend of the developer, per Saad's record) |
 | P03 | 2026-12-13 (see section 12) | none recorded | yes (a new external player, per Saad's record) |
 
+P04 (section 13) is a comparative session; whether the participant played before is unconfirmed, so P04 is **not** counted as a distinct external player.
+
 ## 4. Observations (before interpretation)
 
 Written by: the observer (sheets), copied unchanged. One row per session
@@ -131,6 +134,7 @@ Written by: Saad · Date: 2026-11-27
 | 0 (T11) | 2026-11-23 | Initial kit | 2026-11-27 (decision #126) | none |
 | 1.1 (G4-FINAL-FIX) | 2026-12-13 | Section 11 added (P02); one row each in sections 3 and 10; draft labels in section 1 corrected. P01 and sections 4 to 9 untouched | 2026-12-13 (decision #339) | P02 |
 | 1.2 | 2026-12-13 | Section 11 updated to Saad's consolidated P02 record (session, consent and procedure, questionnaire, additional findings, triage rows 5 and 6) | 2026-12-13 (Saad) | P02 |
+| 1.4 | 2026-12-14 | Section 13 added (P04 comparative session); header status line; note under section 3 | 2026-12-14 (Saad) | P04 |
 | 1.3 | 2026-12-14 | Section 12 added (P03); one row each in sections 3, 7 and 10, two rows in section 8; 11.7 points to section 12 | 2026-12-14 (Saad) | P03 |
 
 ---
@@ -341,4 +345,50 @@ See Saad's record, sections 6 to 8, for his full interpretation. The evidence ch
 > The Controls-panel build is recommended for release consideration based on the observed onboarding experience, successful completion of a match against TR-3, and absence of newly reported defects.
 >
 > The existing quantitative evaluation results and previously accepted TR-3 limitations remain unchanged.
+
+---
+
+## 13. Version 1.4 update (G4, 2026-12-14): P04, comparative release playtest
+
+Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P04-COMPARATIVE.md`](../orchestration/PLAYTEST-P04-COMPARATIVE.md). The session date, build identity, seeds and starting conditions were not supplied and are not filled in.
+
+### 13.1 Session and consent
+
+| Field | Details |
+|---|---|
+| Milestone | G4 — Gold Candidate |
+| Session type | Comparative trained-versus-scripted rival playtest |
+| Release | gold-controls-panel (candidate release; confirm session build) |
+| Duration | 20 minutes |
+| Participant | Anonymous; previous participation status unconfirmed (not counted as a distinct external player) |
+| Consent | Anonymized observations only |
+| Telemetry | Not collected |
+| Condition order | Scripted baseline followed by TR-3 |
+
+### 13.2 Match outcomes (before interpretation; participant-reported, human player's perspective)
+
+| Opponent | Matches | Player wins | Player losses | Player win rate |
+|---|---:|---:|---:|---:|
+| Scripted baseline | 2 | 2 | 0 | 100% |
+| TR-3 | 3 | 1 | 2 | 33.3% |
+| Total | 5 | 3 | 2 | 60% |
+
+### 13.3 Participant responses (verbatim, before interpretation)
+
+| Question | Response |
+|---|---|
+| Q1. What differences did you notice between the two opponents? | The baseline isn't much of a challenge, while the AI can keep up. |
+| Q2. Did you have to change your strategy between opponents? How? | The baseline, its easy, just throw your sword or run around until they fall in a trap. AI avoids all traps, and must be chased and fought to win. |
+| Q3. Was either opponent easier to predict or exploit? Why? | AI was harder to predict because it sometimes run towards you and other times run away. |
+| Q4. Did either opponent surprise you with something it did? | The AI treats guards and rival the same, and tries to win either way. |
+| Q5. Did you interact with traps, guards, disguises or combat differently depending on the opponent? | Disguises mostly helped to reclaim weapons rather than tricking. Because at the end we have to win the fight. Avoiding all guards or fighting all guards doesnt help. But forcing baseline to hit a trap is easier. |
+| Q6. Which opponent would you prefer to play against again, and why? | The AI because it was more challenging and interesting |
+
+### 13.4 Interpretation, findings and decision
+
+Saad's interpretation (tactical adaptation, predictability and engagement, environmental interactions, disguise limitations), findings table and student decision are in his record, sections 4, 5 and 7. In summary, against the scripted baseline the player relied on sword throws and luring it into traps; against TR-3 the player had to pursue and fight it, found it harder to predict, and preferred to play it again. Disguises mostly served to recover weapons, not to deceive; Saad accepts this as a G4 design limitation. No software defect was identified, and no change was made.
+
+### 13.5 Limitations (Saad's record, section 6)
+
+One participant and five matches; previous participation unconfirmed; the baseline was always played first, so order and learning effects cannot be excluded; responses and outcomes are participant-reported; no telemetry; seeds and starting-condition equivalence not recorded. The result is a qualitative comparison with Shadow Masque's implemented scripted baseline. It is not statistically significant and makes no claim about every possible scripted opponent.
 
