@@ -8,7 +8,7 @@ that the instructor has approved or awarded Gold.
 titles. The earlier note that the list was not found in the repository, and the checklist item that asked for a comparison with the announcement, are removed.
 
 **Link state (2026-12-14).** Documentation links point at the **official `main`** (`.../blob/main/...`). The playable build links point at the successor Gold candidate,
-tag **`gold-controls-panel`** (the development release, the official tag); the original `gold` tag is kept unchanged as history. One `<LINK: ...>` placeholder remains because its target does not exist: the recording. The official tag has no GitHub release object; the downloadable files are on the
+tag **`gold-controls-panel`** (the development release, the official tag); the original `gold` tag is kept unchanged as history. The recording link was added on 2026-12-14. The official tag has no GitHub release object; the downloadable files are on the
 development release, which the post links. Do not post until the placeholder is replaced, and every link is opened in a private window.
 
 ## Post text
@@ -26,7 +26,7 @@ development release, which the post links. Do not post until the placeholder is 
 > official `main`; build and release links point at the tag. `docs/final/RELEASE_ALIGNMENT.md` ("Successor Gold candidate") gives the identity check (ALIGNED).
 >
 > 1. **Recording.**
->    3 to 5 minutes: `<LINK: G4 recording, unverified; not yet recorded or uploaded>`
+>    3 to 5 minutes: https://drive.google.com/file/d/1_gwvtK0WjOVG-nEIIx6-ocDjHIHoKfNI/view?usp=drive_link
 > 2. **Official repository and gold tag, with README deliverable index:** official repository https://github.com/columbia-university-ai-games/final-saadsatter ;
 >    root README with the "G4 deliverables" index (official `main`): https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/README.md ;
 >    official tag `gold-controls-panel` (a tag page; the official repository has no GitHub release object): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel ;
