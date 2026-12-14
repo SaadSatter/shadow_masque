@@ -125,7 +125,27 @@
     }
   }
 
+  const controlsPanel = document.getElementById("controls-panel");
+  const controlsButton = document.getElementById("controls-button");
+  document.getElementById("controls-content").innerHTML = SMKeys.helpHtml(true);
+  function releaseControls() {
+    held = {};
+    sendKeys();
+  }
+  controlsButton.addEventListener("click", function () {
+    releaseControls();
+    controlsPanel.showModal();
+    document.getElementById("controls-close").focus();
+  });
+  document.getElementById("controls-close").addEventListener("click", function () { controlsPanel.close(); });
+  controlsPanel.addEventListener("close", function () {
+    releaseControls();
+    controlsButton.focus();
+  });
+
   window.addEventListener("keydown", function (e) {
+    if (controlsPanel.open || e.target.closest("input, dialog") ||
+        (e.target.closest("button") && (e.code === "Enter" || e.code === "Space"))) return;
     if (seat === null) {
       return; // on the landing state keys are for the code box, not the game
     }
@@ -140,6 +160,7 @@
     sendKeys();
   });
   window.addEventListener("keyup", function (e) {
+    if (controlsPanel.open) return;
     if (seat === null) {
       return;
     }

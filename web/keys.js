@@ -257,26 +257,47 @@
   }
 
   // The panel's HTML (static text from the data above; nothing from the game or the network).
-  function helpHtml() {
+  function helpHtml(controlsOnly) {
     const out = ["<h2>How to play</h2>",
       "<p>The game keys work with either hand: the WASD set or the arrow set. In the local " +
       "two-player page, seat A uses WASD and seat B the arrows.</p>"];
     let group = null;
     out.push('<table class="help-keys"><thead><tr><th>Action</th><th>WASD set</th>' +
       "<th>Arrow set</th></tr></thead><tbody>");
-    CONTROLS.forEach(function (row) {
+    const groups = { Movement: "Movement and navigation", Jumping: "Jumping and flipping",
+      Combat: "Sword combat", Sword: "Sword combat", "Disguise and traps": "Disguising and environmental interactions" };
+    const rows = controlsOnly ? CONTROLS.map(function (row) {
+      let category = groups[row.group] || row.group;
+      if (/jump|flip|hop/i.test(row.name)) category = "Jumping and flipping";
+      if (row.action === "THROW") category = "Sword throwing";
+      if (row.action === "SWEEP" || row.diveKick) category = "Kicks, sweeps and dive kicks";
+      if (row.action === "DOWN" || row.action === "TAKE" || row.action === "RIG") category = "Disguising and environmental interactions";
+      const notes = {
+        UP: "Sword sheathed: hop straight up, or climb a ledge above. With sword drawn: raise stance.",
+        THROW: "On the ground, with a drawn sword. Throws at your current stance height; leaves you unarmed. During a flip: dive kick.",
+        SWEEP: "On the ground: low attack that knocks down. During a flip: dive kick instead.",
+        DOWN: "Sword sheathed: kneel, pick up a sword or uniform, or hang at a ledge; down again drops. With sword drawn: lower stance."
+      };
+      return Object.assign({}, row, { group: category, note: notes[row.action] || row.note });
+    }).sort(function (a, b) {
+      const order = ["Movement and navigation", "Jumping and flipping", "Sword combat", "Sword throwing",
+        "Kicks, sweeps and dive kicks", "Disguising and environmental interactions"];
+      return order.indexOf(a.group) - order.indexOf(b.group);
+    }) : CONTROLS;
+    rows.forEach(function (row) {
       if (row.group !== group) {
         group = row.group;
         out.push('<tr class="help-group"><th colspan="3">' + esc(group) + "</th></tr>");
       }
       const note = row.diveKick
-        ? diveKickText("A") + " " + diveKickText("B") + " Vertical hops do not support dive kicks."
+        ? diveKickText("A") + " " + diveKickText("B") + (controlsOnly ? " Up or Down may remain held. Release attack before attacking again." : "") + " Vertical hops do not support dive kicks."
         : (row.note || "");
       out.push("<tr><td>" + esc(row.name) + (note ? '<div class="help-note">' + esc(note) + "</div>" : "") +
         "</td><td>" + esc(rowKeys(row, "A")) + "</td><td>" + esc(rowKeys(row, "B")) + "</td></tr>");
     });
     out.push("</tbody></table>");
     out.push("<p>Rematch: R or Enter when the duel ends.</p>");
+    if (controlsOnly) return out.join("\n");
     out.push("<h3>Rules</h3>");
     RULES.forEach(function (r) {
       out.push('<section class="help-rule' + (r.pending ? " help-pending" : "") + '" id="help-' + r.id +

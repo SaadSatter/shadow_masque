@@ -30,6 +30,7 @@ Updated 2026-11-16, branch `final/g1-shadow-masque` (G1 snapshot; superseded for
 
 | Date | Agent or skill | Session | Output | Independent of the builder? |
 | --- | --- | --- | --- | --- |
+| 2026-12-14 UTC | `session-evidence` | S31 | [Online Controls panel](../agent-sessions/31-online-controls-panel.md) | Builder record; no independent review |
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |
 | 2026-11-28 | `session-evidence` | S21 (`c612c020`) | `docs/agent-sessions/21-orchestrator-g23-submission.md` | Records the orchestrator's own session |
 | 2026-12-03 to 12-05 | `session-evidence` | S26 (`cb3e2471`) | `docs/agent-sessions/26-orchestrator-ml-series-tr1.md` | Loaded in an orchestrator session (extractor) |
@@ -62,3 +63,11 @@ are listed by time window from `git log`; overlapping sessions are marked. Worke
 gate reports are on their `gate/*` branches; none of these records is an
 independent review. Session [29](../agent-sessions/29-orchestrator-rc4-dk-art.md)
 records the RC4-DK-ART dive-kick art (PixelLab, QA, PR #82, 2026-12-12).
+
+## Online Controls panel — 2026-12-13
+
+[Session 31](../agent-sessions/31-online-controls-panel.md) records the client-only
+Controls panel on `feature/online-controls-panel`, build `1023d542`, focused
+regressions and two-player Chrome smoke/screenshots. `session-evidence` was read
+and applied in this implementation session; no independent review or external
+playtest, release or deployment is claimed.
