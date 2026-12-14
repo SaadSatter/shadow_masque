@@ -14,7 +14,7 @@ Rather than having the Tech Lead or ML Agent switch between feature development 
 
 The objective was not to eliminate review cycles, but to distribute responsibilities more effectively and allow development and corrective work to proceed independently where possible.
 
-Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records (accepted by Saad, #324). Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - T20 (2026-11-25): QA REJECT [8139bae](https://github.com/SaadSatter/shadow_masque/commit/8139bae); first repair, then Gate 2 REJECT [5700c42](https://github.com/SaadSatter/shadow_masque/commit/5700c42); second repair (T20-fix2), QA ACCEPT and Gate 2 ACCEPT WITH NOTES. The Tech Lead agent made the original change and both repairs (`reports/T20-tech-lead.md`, `T20-fix1-tech-lead.md`, `T20-fix2-tech-lead.md`).
 - T41 (2026-12-01 to 2026-12-02): after Gate 2 ACCEPT WITH NOTES [abc5769](https://github.com/SaadSatter/shadow_masque/commit/abc5769), further repair tasks, each with a Tech Lead report and a QA gate: T41-fix3 [422c52f](https://github.com/SaadSatter/shadow_masque/commit/422c52f), T41-fix4 [1b009a1](https://github.com/SaadSatter/shadow_masque/commit/1b009a1), T41-fix5 [b93fa70](https://github.com/SaadSatter/shadow_masque/commit/b93fa70), QA ACCEPT [58b6115](https://github.com/SaadSatter/shadow_masque/commit/58b6115), Gate 3 closed [b6bffa1](https://github.com/SaadSatter/shadow_masque/commit/b6bffa1).

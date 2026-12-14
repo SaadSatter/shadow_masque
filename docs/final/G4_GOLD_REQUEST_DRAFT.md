@@ -69,7 +69,7 @@ The packet states that disclosure of what is missing is part of the request. Fro
 
 ## Hold conditions (packet section 6.6, quoted verbatim)
 
-Quoted from `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md` at tag `gold`, the section from `### 6.6` up to the line before `---`. Check: `git show gold:docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md | sed -n '/^### 6.6/,/^### 7/p'`. The only differences from that output are the `> ` quote prefix and the omitted closing `---` and `## 7` lines.
+Quoted from section 6.6 of `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md`. Item 7 was reworded on 2026-12-14 at Saad's direction (#345); the other items are unchanged from the packet at tag `gold`. The only other differences are the `> ` quote prefix and the omitted closing `---` and `## 7` lines.
 
 > ### 6.6 Hold conditions (proposed; you decide which are holds)
 >
@@ -86,7 +86,7 @@ Quoted from `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md` at tag `g
 >
 > **Assignment-evidence gaps**
 >
-> 7. The origin notes, the T43 Student decisions and the R-C rationale were unsigned when drafted; #325 records the packet as fully signed (2026-12-13).
+> 7. The origin notes, the T43 Student decisions and the R-C rationale must be signed; #325 records the packet as fully signed (2026-12-13).
 > 8. Official `python -m team validate` or `render` reports an error (errors start 2026-12-17; warnings are mandatory G4 items under #215).
 > 9. No LOG record exists for the P02 session (build, consent, observations) before its interpretation.
 >

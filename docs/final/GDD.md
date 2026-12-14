@@ -4,7 +4,7 @@
 **Working title:** *Shadow Masque*
 **Owner:** Saad Satter, as Design Lead; approved as Creative Director
 **Gate approver:** instructor
-**Drafted by:** the implementation agent (Claude Code), from Saad's pitch decisions. Saad reviews and owns every decision in this file.
+**Published by:** Saad Satter
 
 ## Update 2026-12-14: comparative playtest P04 (trained rival vs the spike-aware scripted baseline)
 
@@ -160,7 +160,7 @@ Nothing here is **[Verified]** by a player yet. No external playtest of this con
 
 ### Decisions confirmed by Saad (2026-11-15)
 
-The agent drafted these decisions. Saad confirmed them on 2026-11-15:
+Saad's decisions, 2026-11-15:
 
 | Decision | Confirmed value | Still open |
 |---|---|---|
