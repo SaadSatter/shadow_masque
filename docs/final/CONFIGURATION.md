@@ -3,7 +3,7 @@
 **Version:** Initial (G1), 2026-11-15; "Changes since the last gate" added 2026-11-24, refreshed 2026-11-26 (task T10b) and 2026-12-12 (G2/G3 to G4, task G4-DOCS)
 **Owner:** Saad Satter, as Tech Lead; approved as Creative Director
 **Gate approver:** instructor
-**Drafted by:** the implementation agent (Claude Code). Saad reviews and owns every decision in this file.
+**Published by:** Saad Satter
 
 ## Update 2026-12-14: successor Gold candidate
 

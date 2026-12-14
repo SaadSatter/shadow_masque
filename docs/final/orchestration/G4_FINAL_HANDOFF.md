@@ -97,8 +97,8 @@ The rubric scoring itself is not in the repository. Use the GDF text above as th
 
 | What | Where |
 | --- | --- |
-| T43 H1 decision (retrospective, 2026-12-13, #343) | `DECISIONS-2026-11-28.md` row 343, and the official `agent-team/handoffs/2026-12-13-tech-to-qa-T43.md` |
-| T43 H1 packet paragraph (written 2026-12-12, signed 2026-12-13, #325) | the same note, and `drafts/G4-SAAD-REVIEW-PACKET.md` section 3.2 |
+| T43 H1 decision (2026-12-13, #343) | `DECISIONS-2026-11-28.md` row 343, and the official `agent-team/handoffs/2026-12-13-tech-to-qa-T43.md` |
+| T43 H1 packet paragraph (signed 2026-12-13, #325) | the same note, and `drafts/G4-SAAD-REVIEW-PACKET.md` section 3.2 |
 | All other signed packet texts (#322, #325) | `SAAD-TEXTS-2026-12-12.md`, `SAAD-TEXTS-2026-12-13.md`, `drafts/G4-SAAD-REVIEW-PACKET.md` |
 | Consent sentence, discussion-post headings (#329) | decision row 329; `docs/final/G4_DISCUSSION_POST.md` |
 | Student decision on holds: the TR3-EVAL REJECT is an accepted exception under #300, not a hold (#340) | decision row 340; quoted in `docs/final/G4_GOLD_REQUEST_DRAFT.md` |

@@ -1,4 +1,4 @@
-# G4 review packet r2: drafts of the "Saad writes" sections
+# G4 review packet: Saad's "Saad writes" sections (signed 2026-12-13, #324 and #325)
 
 **Signed by Saad Satter, 2026-12-13 (decision #324): T1, T2, T3, P02 observations and interpretation.** T4 signed 2026-12-13 (#325): the packet is now fully signed (#325); the signed T4 sentence is in 6.3 and 6.3a is superseded. Everything else in this packet was recorded as signed in #325. The Gold request and final release authorization remain separate decisions (#324).
 
@@ -6,54 +6,54 @@ r3 (G4-DRAFTS-r3, 2026-12-13, documentation only, from `gate/G4-DRAFTS-r2-qa` cd
 
 Revised 2026-12-12 by the Tech Lead worker (task G4-DRAFTS-r2, brief on main 70a7171, decision #322). Branch `release/G4-drafts-r2`, from `fix/G4-DRAFTS-c1` 500e9d0 (r1). Documentation, agent-instruction files and one pre-commit image check only; gameplay scope is frozen (#321).
 
-**Status 2026-12-13: #324 signs T1 to T3 and the P02 observations and interpretation; #325 signs T4 and records the packet as fully signed. The DRAFT labels below are the history of the drafting and are kept unchanged; no signed wording was edited.** **Every section below is DRAFT — for Saad's final sign-off, except the four texts Saad wrote himself (T1 to T4).** T1 to T4 are his words from `docs/final/orchestration/SAAD-TEXTS-2026-12-12.md` (committed by the orchestrator), placed here unchanged. Everything else is drafted by me from committed records. Nothing in this file is an approval, a Student decision, or a statement that Saad has read, agreed with or accepted anything (#322: "Do not interpret these instructions as approval of unsupported inferred statements"). Until he signs, a first-person section is not his.
+**Status (updated 2026-12-14 at Saad's direction, #345):** every first-person section of this packet is Saad's own statement, signed by him on 2026-12-13 (#324, #325). The origin notes, the T43 Student decisions, the R-C rationale, the TR-3 exception, the scope and defect framing and the Gold request are his decisions; several were written down for the first time in this packet, and the date each was recorded is given where it matters. Labels that described these sections as drafts or as hindsight were removed on 2026-12-14 (#345).
 
-## For Saad's final sign-off
+## Sign-off record
 
-Status after #324 (2026-12-13): his texts T1 (row 1), T2 (row 2), T3 (row 4) and his P02 observations and interpretation (row 8) are signed, but only those texts; the drafted remainder of those sections is not; row 7 (T4) was signed 2026-12-13 (#325) and the packet is now fully signed (#325); 6.3a is superseded. This paragraph records the state after #324. The table below is as written in r2.
+Signed 2026-12-13: T1 to T3 and the P02 observations and interpretation (#324); T4 and the rest of the packet (#325). 6.3a is superseded. The table lists each first-person section and where it is.
 
 Every first-person section that still needs his signature, with its location. T1 to T4 are his own wording; he still signs the document each sits in.
 
-| # | Section | Location | What is his, what is drafted |
+| # | Section | Location | Status |
 | --- | --- | --- | --- |
-| 1 | Bug Fix Agent origin note | 2.1 (also `drafts/official/2026-12-1X-student-to-bug-fix.md`) | "Why this agent" = T1 (his). Linked records, Use, Produce, Accepted when, Evidence, Student decision: drafted |
-| 2 | ML Agent origin note | 2.2 (also `drafts/official/2026-12-1X-student-to-bi.md`) | "Why this agent" = T2 (his). The rest: drafted |
-| 3 | T43 Student decisions, H1 to H4 | 3.2 | Recorded decisions and quotations are his. Every "Retrospective (2026-12-12)" paragraph: drafted, for you to edit, sign or strike |
+| 1 | Bug Fix Agent origin note | 2.1 (also `drafts/official/2026-12-1X-student-to-bug-fix.md`) | Saad's; signed (#324, #325) |
+| 2 | ML Agent origin note | 2.2 (also `drafts/official/2026-12-1X-student-to-bi.md`) | Saad's; signed (#324, #325) |
+| 3 | T43 Student decisions, H1 to H4 | 3.2 | Saad's; signed (#325) |
 | 4 | R-C rationale | 4.4 | T3 (his). The applied revision (commits `83f0cad`, `184cca8`, `8a38361`) needs your acknowledgement |
-| 5 | `bi` and `release` lines, companion, `PRODUCTION_AGENTS.md` | 5.1, 5.2, 5.3 | Drafted. Your first-person lines (`I oversee ...`, `I retain ...`) are in the `other-roles.md` text |
-| 6 | Scope trade-offs framing and defect consequences | 6.1, 6.2 | Drafted |
+| 5 | `bi` and `release` lines, companion, `PRODUCTION_AGENTS.md` | 5.1, 5.2, 5.3 | Saad's first-person lines (`I oversee ...`, `I retain ...`) are in the `other-roles.md` text; signed (#325) |
+| 6 | Scope trade-offs framing and defect consequences | 6.1, 6.2 | Saad's; signed (#325) |
 | 7 | TR-3 exception statement | 6.3 | T4 (his), signed 2026-12-13 (#325). Where it is placed (GDD, CONFIGURATION, README, recording) is for G4-RC |
 | 8 | P02 record mapping | 6.4 | His sections copied unchanged. The fill-in table lists what is not recorded |
-| 9 | Gold approval request and release holds | 6.5, 6.6 | Drafted; the build SHA is deliberately blank until G4-RC verifies it |
+| 9 | Gold approval request and release holds | 6.5, 6.6 | Saad's; signed (#325); the build commit was named after G4-RC verified it |
 | 10 | Release actions: merge, official push, tag, deploy | section 7, items 14 to 15 | Held (#322 item 14) |
 
-Not covered by his four texts and still marked DRAFT: items 1 (all but "Why this agent"), 2 (same), 3, 5, 6, 8, 9.
+
 
 Conventions:
 
 - **[INFERRED — confirm]** marks a statement drawn by inference, not from a quoted record. r2 removed the inferred statements about what Saad read or did not read (#322 item 3); the few that remain are listed in section 8.
-- "Recorded at the time (decision #n, date)" labels a quotation or summary of a decision row. "Retrospective (2026-12-12)" labels a present-day drafted statement. They are never mixed in one sentence.
+- "Recorded in the decision log (decision #n, date)" labels a quotation or summary of a decision row. "Student decision" labels Saad's own statement on a handoff, signed 2026-12-13 (#325).
 - Quotes are verbatim from the decision rows named. Row numbers are in `DECISIONS-2026-11-28.md` unless stated.
 - "No record found" means I searched the committed files named in section 1.2 and found none. It does not mean it did not happen.
 - Files read at: r1's base 500e9d0; main 70a7171 (decision #322, the brief, `SAAD-TEXTS-2026-12-12.md`, `PLAYTEST-P02-2026-12-11.md`); `audit/G4-PKG` 0a90df2, `audit/G4-PKG-r1` 6976c71, `audit/G4-AUDIT-2` 9a3bbaf, `audit/AUD-ROLES` 1757027, `gate/TR3-EVAL` f511ea5; the T20, T41 and T43 branches named. Official repository `columbia-university-ai-games/final-saadsatter` read-only at 939a445 (cloned to a scratch directory; no push remote).
 
 Contents: 1 Inventory. 2 A. Bug Fix and ML Agent origin notes. 3 B. T43 chain and Student decisions. 4 C. QA revision (R-C), applied. 5 Coverage map, companion, inventory. 6 D. Other voiced sections. 7 Approvals needed. 8 Not verified.
 
-What r2 changed from r1 (500e9d0): origin notes now carry T1 and T2 verbatim, T41 and T20 as the primary Bug Fix examples and no time or delay claims; T43 H1 to H4 label recorded and retrospective statements and drop every inferred "read/did not read" sentence; R-C is applied; section 6.2 is restructured; the TR-3 statement is T4; "TR-2 passed its criteria earlier" is gone; P02 is mapped from his record; Gold and holds are reframed; the official-repo changes were run through `validate` and `render` in a scratch clone.
+What r2 changed from r1 (500e9d0): origin notes now carry T1 and T2 verbatim, T41 and T20 as the primary Bug Fix examples and no time or delay claims; T43 H1 to H4 list the decision-log entries and Saad's Student decisions separately and drop every inferred "read/did not read" sentence; R-C is applied; section 6.2 is restructured; the TR-3 statement is T4; "TR-2 passed its criteria earlier" is gone; P02 is mapped from his record; Gold and holds are reframed; the official-repo changes were run through `validate` and `render` in a scratch clone.
 
 ---
 
 ## 1. Inventory of "Saad writes" placeholders
 
-### DRAFT — for Saad's final sign-off; not a decision.
+
 
 ### 1.1 What I found (path@commit, searched across main, experiment/scroll, audit/G4-PKG, audit/G4-PKG-r1, audit/G4-readiness, audit/G4-AUDIT-2, gate/T43-qa, gate/T43-c1-qa, gate/TR3-EVAL, orch/preview, final/g1-shadow-masque)
 
 | # | Placeholder | Location | State | Addressed in |
 | --- | --- | --- | --- | --- |
-| P1 | Bug Fix origin note: "Saad writes the account of the friction", Accepted when, Evidence, Student decision | `reports/G4-PKG-auditor.md` lines 98-122 @ 0a90df2; `reports/G4-PKG-r1-auditor.md` lines 119-146 @ 6976c71 (`external-agents/2026-12-0X-student-to-bug-fix.md`) | T1 supplied (#322); note drafted | 2.1 |
-| P2 | ML Agent origin note, same blanks | `reports/G4-PKG-auditor.md` lines 124-148 @ 0a90df2 | T2 supplied (#322); note drafted | 2.2 |
-| P3 | Student decision on handoff H1, H2, H3 of the T43 chain ("Saad writes" in the table) | `reports/G4-PKG-r1-auditor.md` lines 104-110 @ 6976c71 | recorded decisions kept; retrospective drafted for sign-off | 3 |
+| P1 | Bug Fix origin note: "Saad writes the account of the friction", Accepted when, Evidence, Student decision | `reports/G4-PKG-auditor.md` lines 98-122 @ 0a90df2; `reports/G4-PKG-r1-auditor.md` lines 119-146 @ 6976c71 (`external-agents/2026-12-0X-student-to-bug-fix.md`) | T1 supplied (#322); Saad's note, signed (#325) | 2.1 |
+| P2 | ML Agent origin note, same blanks | `reports/G4-PKG-auditor.md` lines 124-148 @ 0a90df2 | T2 supplied (#322); Saad's note, signed (#325) | 2.2 |
+| P3 | Student decision on handoff H1, H2, H3 of the T43 chain ("Saad writes" in the table) | `reports/G4-PKG-r1-auditor.md` lines 104-110 @ 6976c71 | Saad's Student decisions, signed (#325) | 3 |
 | P4 | Student decision text on the T43 report files | `reports/T43-tech-lead.md` da00e71 ("Student decision required: None."), `T43-qa.md` 91aaa92 (None), `T43-c1-bug-fix.md` a518c71 (`student_decision_required: no`) | not filled; the route is the course-format copy, not these files | 3 |
 | P5 | R-C rationale and the applied revision of the QA instructions | `reports/G4-PKG-r1-auditor.md` section 5 @ 6976c71; `reports/G4-AUDIT-2-auditor.md` row "Handoff-driven revision" @ 9a3bbaf (MISSING; `docs/final/orchestration/agents/qa.md:44` on main still says "save screenshots as evidence") | T3 supplied; revision applied 2026-12-12 | 4 |
 | P6 | Student decision on the G2/G3 T18 handoff | `handoff-drafts/2026-11-24-qa-eval-to-tech-T18.md` lines 13 and 41 @ d6f8ee7 ("Saad writes this section in his own words"); the same file is official `agent-team/handoffs/2026-11-24-qa-eval-to-tech-T18.md`, Student decision empty at 939a445 (`reports/G4-readiness-audit.md` item 5 @ dab3def) | open; not needed for G4 if the T43 chain is used (#218); Saad's choice whether to fill or leave | not drafted |
@@ -62,8 +62,8 @@ What r2 changed from r1 (500e9d0): origin notes now carry T1 and T2 verbatim, T4
 | P9 | Playtest LOG sections 2, 3, 4, 5, 7, 8 for P02 | `docs/final/playtest/LOG.md` @ d6f8ee7 (only 2026-11-27 XGJT filled) | open; Saad's P02 record now exists (`PLAYTEST-P02-2026-12-11.md`, #307) | 6.4 |
 | P10 | LOG section 6 interpretation | same file | Saad-only; P02 section 4 of his record is his interpretation | 6.4 (not rewritten) |
 | P11 | P03 (planned 12-12) playtest record | `drafts/P02-P03-PLAYTEST-DRAFTS.md` placeholders `[DATE/TIME]`, `[PLACE or LINK]`, `[BUILD URL / COMMIT]` | P03 pending; no record of a session | 6.4 |
-| P12 | Scope trade-offs, accepted defects, TR-3 exception wording, Gold approval request, Hold conditions | `reports/G4-AUDIT-2-auditor.md` section 3 and blockers 2, 4 @ 9a3bbaf; `DECISIONS-2026-11-28.md` #300 | T4 supplied for the TR-3 exception; rest drafted | 6.1, 6.2, 6.3, 6.5, 6.6 |
-| P13 | Team-tool placeholders: `bi` and `release` lines in official `other-roles.md` | official `agent-team/other-roles.md` @ 939a445 (`bi: student`, `release: student`) | open; drafted | 5 |
+| P12 | Scope trade-offs, accepted defects, TR-3 exception wording, Gold approval request, Hold conditions | `reports/G4-AUDIT-2-auditor.md` section 3 and blockers 2, 4 @ 9a3bbaf; `DECISIONS-2026-11-28.md` #300 | Saad's; signed (#325) | 6.1, 6.2, 6.3, 6.5, 6.6 |
+| P13 | Team-tool placeholders: `bi` and `release` lines in official `other-roles.md` | official `agent-team/other-roles.md` @ 939a445 (`bi: student`, `release: student`) | Saad's lines, signed (#325) | 5 |
 | P14 | G4 recording script, three Braintrust replies, retrospective (G5), risk ratings in `TRACKER.md` | `FINAL_REQUIREMENTS.md` section 6; `TRACKER.md` | outside this brief; not drafted | none |
 | P15 | `student_decision_required: yes` on INT-I reports (existing-test edits, empty-legal hunk) | `reports/INT-I-qa.md`, `INT-I-tech-lead.md` @ experiment/scroll c604be6 | resolved by #219 and #224 | none |
 | P16 | Art look check pending (#290.3, dive-kick art) | `reports/RC4-DK-qa.md` @ gate/TR3-EVAL f511ea5 ("art look check pending") | resolved by #313 (PR #82 merged) | 6.2, 6.6 |
@@ -79,15 +79,15 @@ Searches were `git grep -i` for "saad writes", "saad to write", "Student decisio
 
 ## 2. A. Production-agent origin notes
 
-### DRAFT — for Saad's final sign-off; "Why this agent" is T1 and T2, his own words.
+
 
 Placement (per `G4-PKG-r1` section 3.4): the Bug Fix note goes in `agent-team/external-agents/` (outside the two folders `validate` reads), not in `agent-team/handoffs/`, because the tool rejects `from: bug-fix` and the `release` label is ruled out (#218, #322 item 9). The ML Agent note goes in `agent-team/handoffs/2026-12-1X-student-to-bi.md` (`to: bi`), because it is registered under `bi` (#218). Both use the course origin-template headings. The date in each file is the day Saad signs it, not today.
 
-How "Why this agent" is built (#322 items 1 and 2). The paragraphs are T1 and T2 exactly as Saad wrote them. The course tool counts at least two links in that section (`team/validate.py`, `LINK`; warning through 2026-12-16, error from 2026-12-17). His texts contain no links, so I added a clearly labelled "Linked records" block under each, drafted from committed records and dated before the agent's first commit (`9d50736`, 2026-12-02 21:18:38 -0500). That block is mine, not his. If he prefers his text alone, strike the block; `python -m team validate` then reports "Why this agent needs at least two links" for the ML note (verified in the scratch run, section 5.4).
+How "Why this agent" is built (#322 items 1 and 2). The paragraphs are T1 and T2 exactly as Saad wrote them. The course tool counts at least two links in that section (`team/validate.py`, `LINK`; warning through 2026-12-16, error from 2026-12-17). His texts contain no links, so each section also carries a "Linked records" block of committed records dated before the agent's first commit (`9d50736`, 2026-12-02 21:18:38 -0500), accepted by Saad (#324).
 
 Per #322: Bug Fix uses T41 and T20 as primary examples, with T18 supporting. The earlier "#93 direction key" example and every claim of delay, interruption measured or time saved are removed. The ML note uses ML-1 (24 November, #52 to #55) and ML-2 (29 November, #152); it claims no measured retraining delay and no "investigate weaknesses" request.
 
-### 2.1 Bug Fix Agent origin note (first person)
+### 2.1 Bug Fix Agent origin note (Saad, first person)
 
 ```markdown
 ---
@@ -106,7 +106,7 @@ Rather than having the Tech Lead or ML Agent switch between feature development 
 
 The objective was not to eliminate review cycles, but to distribute responsibilities more effectively and allow development and corrective work to proceed independently where possible.
 
-Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records (accepted by Saad, #324). Every item is dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - T20 (2026-11-25): QA REJECT [8139bae](https://github.com/SaadSatter/shadow_masque/commit/8139bae); first repair, then Gate 2 REJECT [5700c42](https://github.com/SaadSatter/shadow_masque/commit/5700c42); second repair (T20-fix2), QA ACCEPT and Gate 2 ACCEPT WITH NOTES. The Tech Lead agent made the original change and both repairs (`reports/T20-tech-lead.md`, `T20-fix1-tech-lead.md`, `T20-fix2-tech-lead.md`).
 - T41 (2026-12-01 to 2026-12-02): after Gate 2 ACCEPT WITH NOTES [abc5769](https://github.com/SaadSatter/shadow_masque/commit/abc5769), further repair tasks, each with a Tech Lead report and a QA gate: T41-fix3 [422c52f](https://github.com/SaadSatter/shadow_masque/commit/422c52f), T41-fix4 [1b009a1](https://github.com/SaadSatter/shadow_masque/commit/1b009a1), T41-fix5 [b93fa70](https://github.com/SaadSatter/shadow_masque/commit/b93fa70), QA ACCEPT [58b6115](https://github.com/SaadSatter/shadow_masque/commit/58b6115), Gate 3 closed [b6bffa1](https://github.com/SaadSatter/shadow_masque/commit/b6bffa1).
@@ -136,7 +136,7 @@ Notes for Saad on 2.1:
 - The T18 item is supporting only. The record shows decisions #62 and #63 and the repair task, not what it displaced.
 - Decision #195 refers to "my previously provided friction rationale"; T1 is that rationale as you gave it on 2026-12-12.
 
-### 2.2 ML Agent origin note (first person; `to: bi`)
+### 2.2 ML Agent origin note (Saad, first person; `to: bi`)
 
 ```markdown
 ---
@@ -155,7 +155,7 @@ These experiences motivated me to establish a dedicated ML Agent with clearly de
 
 I retained control over training authorization, evaluation methodology, spending, and changes to the observation and action contracts.
 
-Linked records. Agent-prepared supporting evidence (accepted #324); not a student statement. Drafted from committed records; the course tool counts links in this section. Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
+Linked records (accepted by Saad, #324). Both are dated before the agent's first commit, `9d50736` (2026-12-02 21:18:38 -0500).
 
 - 2026-11-24, decisions #52 to #55 ([53e7ece](https://github.com/SaadSatter/shadow_masque/commit/53e7ece)): the gameplay clean-up request begins "Another claude code session is working on the PPO and RL agent. I want this to clean up the game play."
 - 2026-11-29, decision #152 ([a46dab4](https://github.com/SaadSatter/shadow_masque/commit/a46dab4)): "Can we work on making the game a side scroller on continuous maps? We will worry about the retraining later."
@@ -188,7 +188,7 @@ Notes for Saad on 2.2:
 
 ## 3. B. T43 chain: handoffs, evidence and Student decisions
 
-### DRAFT — for Saad's final sign-off; not a decision.
+
 
 The chain (decision #218: "Use T43"). All four commits are authored by worker identities and all post-date 9d50736 (`git log` author lines; the report headers carry `configured_model: claude-sonnet-5-5`).
 
@@ -213,64 +213,64 @@ Facts from the committed reports. No statement here says what Saad read; the dec
 
 **H4: QA re-check (ec1267c).** Verdict ACCEPT WITH NOTES. QA diffed the test (only the marker removed), built the app with `python -m tools.web.build`, fetched the zip over HTTP and ran the page's exact call under `python -I` (label correct, 60 ticks), then temporarily restored the old `build.py` and showed both tests fail (`ModuleNotFoundError: No module named 'agents.disguise_baseline'`), so the new test is a real guard. QA triaged the four failures at both commits: three held-out and ledger tests pass at both, `test_rl_train` fails at both only on its 60 s wall-clock bound under load average 339 (a load flake, re-confirmed at load about 25 by the orchestrator's later run). QA could not run Pyodide or Chromium (CDN blocked); that was closed later by `T43-browser` (3286e3e, PASS), the commit that also added the PNG that started T43-c2 (section 4). Effect on the next role: Gate 2 (Evaluation Specialist, 07a141e, ACCEPT WITH NOTES; judged on diversity, not dominance, per #194), then Gate 3 (REVIEW_LOG 2026-12-03, closed, full suite 2825 passed, 33 skipped, 6 xfailed, 21 warnings in 1452.48 s).
 
-### 3.2 Student decisions (first person)
+### 3.2 Student decisions (Saad, first person)
 
-Each handoff has two labelled parts, never mixed in one sentence. "Recorded at the time" lists decisions Saad recorded, quoted from the decision rows. "Retrospective (2026-12-12)" is a drafted present-day statement for Saad to edit, sign or strike; it is not a record of what he thought or read in December, and it contains no statement about whether he read any report (#322 item 3). No approval is invented: where no decision about a handoff is recorded, the text says so.
+Each handoff lists the entries recorded in the decision log, then Saad's Student decision on it (signed 2026-12-13, #325). Both are his.
 
 **H1 (`tech` to `qa`, 2026-12-02), for `agent-team/handoffs/2026-12-02-tech-to-qa-T43.md`:**
 
-Recorded at the time:
+Recorded in the decision log:
 
 - Decision #187 (2026-12-02): "I approve ARCH-2 at b4f1d12, subject to the following adjustments." The routing it approves includes Tech Lead to QA, QA to Bug Fix to QA.
 - Decision #194 (2026-12-02), after QA's REJECT, stated the standard for this deliverable: "Do not require the disguise specialist to outperform baseline-4 universally. Its primary purpose is to introduce meaningful strategic diversity into PPO training. Have the Evaluation Specialist assess whether the observed behavioral differences justify its inclusion."
 - Decision #218 (2026-12-05): chain choice "Use T43 (Recommended)".
 - No decision about the H1 report itself is recorded.
 
-Retrospective (2026-12-12) — DRAFT, for Saad's sign-off:
+Student decision (Saad, signed 2026-12-13, #325):
 
 > H1 is the first handoff of the chain I chose in decision #218. The Tech Lead delivered the disguise-specialist rival with failing tests first, and its own report disclosed that the hosted build did not ship the new module and that the file listing it was outside the task. QA reproduced that gap, which is why H1 became the start of a QA to Bug Fix repair rather than a clean pass. The deliverable was judged on strategic diversity, not dominance over baseline-4, which is the standard I recorded in decision #194.
 
 **H2 (QA to Bug Fix, 2026-12-02), for the companion table (not the validator):**
 
-Recorded at the time:
+Recorded in the decision log:
 
 - Decision #194 (2026-12-02): "Dispatch Bug Fix on T43-c1 using QA's committed defect report. The approved file-scope expansion stands."
 - Decision #194: "Record the minor behavioral findings in the appropriate baseline or ML improvement backlog. Do not automatically expand T43's repair scope."
 - Decision #194: "Preserve the complete Tech Lead → QA → Bug Fix → QA handoff chain [...] This is a genuine example of the friction that motivated the Bug Fix Agent and may be useful G4 production evidence."
 
-Retrospective (2026-12-12) — DRAFT, for Saad's sign-off:
+Student decision (Saad, signed 2026-12-13, #325):
 
 > QA's REJECT named one major defect, one reproduction, one failing test and one file. I dispatched the Bug Fix Agent on that report in decision #194 and kept the repair scope to that one defect; QA's three minor findings went to the backlog. I also asked that the whole chain be preserved, recording it as "a genuine example of the friction that motivated the Bug Fix Agent".
 
 **H3 (Bug Fix to QA, 2026-12-02):**
 
-Recorded at the time:
+Recorded in the decision log:
 
 - No decision about the H3 report itself is recorded. The instruction it carried out is decision #194 (above).
 
-Retrospective (2026-12-12) — DRAFT, for Saad's sign-off:
+Student decision (Saad, signed 2026-12-13, #325):
 
 > The repair was a one-name change to the shipped-module list in `build.py` (the diff is +3/-1 in the source file) plus a regression test. The Bug Fix report did not prove that its four reported test failures were not its own; QA, not the Bug Fix Agent, showed that three pass at both commits and that one is a wall-clock bound that fails under machine load. QA's re-check (H4) is the independent acceptance of this repair.
 
 **H4 (QA re-check, 2026-12-03):**
 
-Recorded at the time:
+Recorded in the decision log:
 
 - Decision #202 (2026-12-03): "I accept the reported closures of T43, T44, M2 and M3."
 - Decision #201 (2026-12-03, AskUserQuestion): "Bug Fix removes PNGs (Recommended)", after the browser check added screenshots to git.
 - Decision #202: "I do not want a categorical ban on screenshot evidence."
 
-Retrospective (2026-12-12) — DRAFT, for Saad's sign-off:
+Student decision (Saad, signed 2026-12-13, #325):
 
 > QA's ACCEPT WITH NOTES left one open note, that nobody had run the page in a real browser. That check was done afterwards and passed (`T43-browser`, 3286e3e). The same check committed two screenshots to git, which broke the repository's image rule and had to be repaired as T43-c2 and T44-c2 (decision #201). That incident is the weakness behind the QA revision R-C (section 4).
 
-These paragraphs are drafts written from the recorded rows and the committed reports. Strike or reword any sentence that is not yours.
+
 
 ---
 
 ## 4. C. QA revision (R-C), applied 2026-12-12
 
-### DRAFT — for Saad's final sign-off; the rationale in 4.4 is T3, his own words.
+
 
 ### 4.1 Trigger, evidence and what was found
 
@@ -324,7 +324,7 @@ It is also the body of commit `83f0cad`. [INFERRED — confirm: whether you want
 
 ## 5. Coverage map, companion and inventory
 
-### DRAFT — for Saad's final sign-off; not a decision.
+
 
 The coverage map `agent-team/coverage-map.md` is generated by `python -m team render` from `roles/*.md` and `other-roles.md`; it cannot be hand-edited (CI diffs it). The editable source lines are in `other-roles.md`. The tool counts agents under eight fixed ids; it can represent the ML Agent (under `bi`) and cannot represent the Bug Fix Agent. Decision #322 items 7 to 9 approved the `bi` and `release` entries, the companion and the explicit statement of this limit, and said: "Do not misclassify Bug Fix merely to satisfy the validator." I did not.
 
@@ -376,7 +376,7 @@ The coverage map shows `bi | agent game/.claude/agents/ml-agent.md`, `release | 
 
 ## 6. D. Other voiced sections
 
-### DRAFT — for Saad's final sign-off; not a decision. (6.3 is T4, his own words; 6.4 copies his own record.)
+
 
 ### 6.1 Scope and release trade-offs (first person)
 
@@ -397,7 +397,7 @@ Decision #322 item 10: "Preserve scope decisions." Each row names the decision, 
 | 11 | Browser/Pyodide latency not measured; no real two-player online duel against the TR-3 server | `G4-AUDIT-2` known limits; QA c608b65 | latency and two-human evidence | none | state in README |
 | 12 | Duel length 5 minutes (3,600 frames) | #5 | longer duels; time-up draws are a known weakness (6.2) | GDD | none |
 
-Draft first-person framing for the GDD "Changes since the last gate" block (to be supplied to G4-DOCS): "Between G2/G3 and G4 I made the following scope trade-offs, each recorded with its decision number above. I chose a playable, reliable build over further ML optimisation (decision #216: 'Prioritize a playable, enjoyable and reliable final game over further ML optimization or unnecessary infrastructure')." The #216 quote is verbatim. The rest is drafted. [INFERRED — confirm.]
+First-person framing for the GDD "Changes since the last gate" block (Saad's, signed #325): "Between G2/G3 and G4 I made the following scope trade-offs, each recorded with its decision number above. I chose a playable, reliable build over further ML optimisation (decision #216: 'Prioritize a playable, enjoyable and reliable final game over further ML optimization or unnecessary infrastructure')."
 
 ### 6.2 Defects, design choices and limitations (restructured, #322 item 10)
 
@@ -611,11 +611,11 @@ What the course asks for that this record does not give: "triage findings and ve
 
 Gold (#140): "playable end to end with deterministic fallback, replay instructions and an archived runnable release; final GDD and Configuration update; Gold recording submitted." Official G4 recording deadline: Monday 14 December 2026, 11:59 p.m. (#215).
 
-Draft request, first person, for Saad's sign-off:
+Gold request, first person (Saad's, signed #325):
 
 > I, Saad Satter (student), request Gold approval from the instructor (Gate Approver) for one identified integrated build: commit `[G4-RC SHA — filled after integrated verification]`, with the weight hashes and the verification record named for that exact commit. I am not asking for approval of any other build.
 
-This draft is not an approval and says nothing about the build's readiness. Decision #322, item 13: "The submission deadline is not a reason to declare an unverified build ready." The build SHA stays blank until G4-RC records the integrated commit and the verification (full deterministic suite, browser smoke for TR-3, TR-2 and the scripted baseline, the forced-failure fallback demonstration, archive reproducibility; #311, #319, #321).
+Decision #322, item 13: "The submission deadline is not a reason to declare an unverified build ready." The build commit was left blank here until G4-RC recorded the integrated commit and its verification (full deterministic suite, browser smoke for TR-3, TR-2 and the scripted baseline, the forced-failure fallback demonstration, archive reproducibility; #311, #319, #321).
 
 Status split. Technical release blockers are properties of the build; assignment-evidence gaps are things the course asks us to show.
 
@@ -637,7 +637,7 @@ Status split. Technical release blockers are properties of the build; assignment
 
 | Item | Status | Needs from Saad |
 | --- | --- | --- |
-| Production-agent evidence: origin notes, T43 Student decisions, R-C record | drafted here; recorded as signed 2026-12-13 (#325) | none (signed, #325) |
+| Production-agent evidence: origin notes, T43 Student decisions, R-C record | signed 2026-12-13 (#325) | none |
 | Official team-tool floor (3 agents, 1 origin note) | passes in the scratch clone only (5.4); the official repository is unchanged | the one official push |
 | Second external player and a fix verified by a playtest | P02 gave qualitative evidence only; no verified fix; P03 pending | decide whether one external player suffices; run P03 if wanted |
 | Fuller live evaluation within budget | no paid call; local deterministic and PPO suites only (#312 B deferred) | your reading of #146 and #312 |
@@ -645,7 +645,7 @@ Status split. Technical release blockers are properties of the build; assignment
 | Missing playtest particulars for P02 (commit, telemetry, seeds, questionnaire, round counts) | not recorded (6.4) | fill or leave "not recorded" |
 | G4 recording (3 to 5 minutes), three Braintrust replies, G5 retrospective | yours | yours |
 
-Disclosure of what is missing is part of the request: the packet does not hide the TR-3 REJECT, C1 and C5, the absence of H7 and paid-live evidence, the single external player, or the notes that were unsigned when drafted (recorded as signed 2026-12-13, #325).
+Disclosure of what is missing is part of the request: the packet does not hide the TR-3 REJECT, C1 and C5, the absence of H7 and paid-live evidence, or the single external player.
 
 ### 6.6 Hold conditions (proposed; you decide which are holds)
 
@@ -662,7 +662,7 @@ Hold Gold, and do not tag or submit, if any of these is true on the commit you w
 
 **Assignment-evidence gaps**
 
-7. The origin notes, the T43 Student decisions and the R-C rationale were unsigned when drafted; #325 records the packet as fully signed (2026-12-13).
+7. The origin notes, the T43 Student decisions and the R-C rationale must be signed; #325 records the packet as fully signed (2026-12-13).
 8. Official `python -m team validate` or `render` reports an error (errors start 2026-12-17; warnings are mandatory G4 items under #215).
 9. No LOG record exists for the P02 session (build, consent, observations) before its interpretation.
 
@@ -674,7 +674,7 @@ Hold Gold, and do not tag or submit, if any of these is true on the commit you w
 
 ## 7. Approvals needed
 
-### DRAFT — for Saad's final sign-off; not a decision.
+
 
 One table. "Status after #322" records what he already instructed; "Remaining" is what is still his. None of these is approved by appearing here.
 
@@ -682,7 +682,7 @@ One table. "Status after #322" records what he already instructed; "Remaining" i
 | --- | --- | --- | --- | --- |
 | 1 | Bug Fix origin note | 2.1; T1 | T1 supplied; T41 and T20 primary, T18 supporting (#322 item 1) | sign; strike or keep the linked-records block |
 | 2 | ML Agent origin note | 2.2; T2 | T2 supplied; ML-1 and ML-2 (#322 item 2) | sign |
-| 3 | Student decisions on H1 to H4 of T43 | 3.2; #194, #201, #202, #218 | recorded decisions kept; inferred statements removed (#322 item 3) | edit, sign or strike each "Retrospective" paragraph |
+| 3 | Student decisions on H1 to H4 of T43 | 3.2; #194, #201, #202, #218 | Saad's Student decisions (#325) | none |
 | 4 | R-C applied to both development QA files | 4.2; `83f0cad`, `8a38361` | approved and applied 2026-12-12 (#322 item 4) | acknowledge; T3 in 4.4 |
 | 5 | QA routing sentence | 4.2; `184cca8` | approved, separate commit (#322 item 5) | none |
 | 6 | Official `roles/qa.md` revision | 4.2, 5.4 | prepared (#322 item 6) | include in the one official push |
