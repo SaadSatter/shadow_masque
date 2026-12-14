@@ -55,6 +55,21 @@
   #help .help-note { color: #9a968c; font-size: 12px; }
   #help .help-pending { border-left: 3px solid #e08040; padding-left: 8px; }
   @media (min-width: 1420px) { #help { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; } }
+  header { display: flex; align-items: center; gap: 24px; margin-bottom: 12px; }
+  #controls-button { position: relative; z-index: 11; }
+  #controls-button, #controls-close { min-width: 0; font-size: 14px; padding: 12px 18px; }
+  #controls-panel { box-sizing: border-box; width: min(620px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px); overflow-y: auto; background: #151720; color: #d8d4c8;
+    border: 2px solid #8a93a8; padding: 16px; font-size: 13px; }
+  #controls-panel::backdrop { background: rgb(0 0 0 / 35%); }
+  .controls-heading { position: sticky; top: -16px; padding: 8px 0; background: #151720; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #controls-panel h2 { color: #f0c040; margin: 0; }
+  #controls-content h2, #controls-content > p:first-of-type { display: none; }
+  #controls-content table { width: 100%; border-collapse: collapse; }
+  #controls-content th, #controls-content td { text-align: left; vertical-align: top; padding: 4px; overflow-wrap: anywhere; }
+  #controls-content .help-group th { color: #a0b0ff; padding-top: 12px; }
+  #controls-content .help-note { font-size: 12px; color: #b8b4a8; }
+  #controls-content td:not(:first-child) { font-family: monospace; }
 </style>
 <!-- Phaser is pinned in web/versions.json; tools/web/build.py fills it in. -->
 <script src="{{PHASER_URL}}"></script>
@@ -63,7 +78,14 @@
 <script src="ui.js"></script>
 </head>
 <body>
-<h1>Shadow Masque</h1>
+<header><h1>Shadow Masque</h1>
+<button type="button" id="controls-button" class="sm-rematch-btn" aria-haspopup="dialog" aria-controls="controls-panel">Controls</button></header>
+<dialog id="controls-panel" aria-labelledby="controls-title">
+<div class="controls-heading"><h2 id="controls-title">Controls</h2>
+<button type="button" id="controls-close" class="sm-rematch-btn">Close</button></div>
+<p>Your match keeps running while you read. Your controls are released; your rival can keep playing.</p>
+<div id="controls-content"></div>
+</dialog>
 <div id="layout">
 <div id="stage">
 <div id="status" data-state="loading">loading</div>
