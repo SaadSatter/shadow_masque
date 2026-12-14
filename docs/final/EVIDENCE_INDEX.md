@@ -64,7 +64,7 @@ Orchestrator sessions from T23 through the TR-3 finalization (PR #81). Commits
 are listed by time window from `git log`; overlapping sessions are marked. Worker
 gate reports are on their `gate/*` branches; none of these records is an
 independent review. Session [29](../agent-sessions/29-orchestrator-rc4-dk-art.md)
-records the RC4-DK-ART dive-kick art (PixelLab, QA, PR #82, 2026-12-12).
+records the RC4-DK-ART dive-kick art (PixelLab, QA, PR #82, 2026-12-12). A relative-link audit of the historical orchestration reports (2026-12-14) is [`orchestration/LINK-AUDIT-2026-12-14.md`](orchestration/LINK-AUDIT-2026-12-14.md).
 
 ## Online Controls panel — 2026-12-13
 
