@@ -5,6 +5,7 @@
 > format, writes or approves the hypotheses, and writes every interpretation.
 > Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
 > Status 2026-12-13 (version 1.1, approved by Saad in decision #339, Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
+> Status 2026-12-13 (version 1.2): section 11 now follows Saad's consolidated P02 record (session details, consent and procedure, questionnaire responses, two further triage rows). P01 and sections 1 to 9 are unchanged.
 
 This log is the course's playtest log (FINAL_REQUIREMENTS section 5,
 [R]: hypotheses, consent, anonymous observations before interpretation,
@@ -125,31 +126,43 @@ Written by: Saad · Date: 2026-11-27
 |---|---|---|---|---|
 | 0 (T11) | 2026-11-23 | Initial kit | 2026-11-27 (decision #126) | none |
 | 1.1 (G4-FINAL-FIX) | 2026-12-13 | Section 11 added (P02); one row each in sections 3 and 10; draft labels in section 1 corrected. P01 and sections 4 to 9 untouched | 2026-12-13 (decision #339) | P02 |
+| 1.2 | 2026-12-13 | Section 11 updated to Saad's consolidated P02 record (session, consent and procedure, questionnaire, additional findings, triage rows 5 and 6) | 2026-12-13 (Saad) | P02 |
 
 ---
 
 ## 11. Version 1.1 update (G4, 2026-12-13): session P02
 
-Added by the Tech Lead worker (task G4-FINAL-FIX) on Saad's approval in decision #339 (Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."). Sections 1 to 10 above are unchanged except the edits listed in the version 1.1 row of section 10 (the header status line, the hypotheses label in section 1, one P02 row in section 3, and the new row in section 10). Authorship: sections 11.1 and 11.2 facts are copied from the sources named; 11.3 to 11.6 are Saad's text, copied verbatim and unedited from `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (his record, pasted 2026-12-12 under decision #307; observations and interpretation signed 2026-12-13 under decision #324). No agent text is written in his voice here.
+Added by the Tech Lead worker (task G4-FINAL-FIX) on Saad's approval in decision #339 (Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."). Sections 1 to 10 above are unchanged except the edits listed in the version 1.1 row of section 10 (the header status line, the hypotheses label in section 1, one P02 row in section 3, and the new row in section 10). Authorship: sections 11.1 and 11.2 facts are copied from the sources named; 11.3 to 11.6 are Saad's text, copied verbatim and unedited from `docs/final/orchestration/PLAYTEST-P02-2026-12-11.md` (his record, pasted 2026-12-12 under decision #307; observations and interpretation signed 2026-12-13 under decision #324). No agent text is written in his voice here. Version 1.2 (2026-12-13): 11.1 and 11.3 to 11.6 now follow Saad's consolidated record, completed 2026-12-13 at the same path.
 
-### 11.1 Session and consent (Saad's record, section 1, verbatim)
+### 11.1 Session, consent and procedure (Saad's record, sections 1 and 2, verbatim)
 
-- **Date:** December 11, 2026
-- **Milestone:** Post-Alpha release playtest
-- **Participant:** P02 — external player, a friend of the developer
-- **Build:** TR-3 playtest build
-- **Consent:** Participant consented to the documentation of anonymized playtest observations.
-- **Objective:** Evaluate combat learnability, environmental hazards, and the gameplay experience against the TR-3 rival.
+| Field | Details |
+|---|---|
+| Date | December 11, 2026 |
+| Milestone | G4 — Post-Alpha release playtest |
+| Participant | P02 — external player, a friend of the developer |
+| Prior experience | First-time Shadow Masque player |
+| Session format | Remote online playtest |
+| Location | Developer and participant connected from their respective homes |
+| Duration | Approximately 30 minutes |
+| Build | TR-3 playtest build |
+| Feedback collection | Verbal feedback and follow-up questions |
 
-Session row, in the format of section 3: 2026-12-11 | G4 (post-Alpha release playtest) | single core-loop session against TR-3 (decision #301) | P02 | external: yes (a friend of the developer) | consent read (time, by role): not recorded; option (a) or (b): not recorded | recording: not recorded | notes publishable: not recorded (the consent line as recorded: "Participant consented to the documentation of anonymized playtest observations.") | completed / stopped at: not recorded.
+> Before the session, I verbally explained consent Option A. The participant consented to the documentation of anonymized observations, gameplay recording and telemetry collection.
+>
+> I provided the full set of controls and demonstrated a playthrough before the participant began playing.
+>
+> The participant subsequently played independently against TR-3 without assistance during gameplay. They played multiple rounds, losing their first few attempts before eventually defeating the rival once.
 
-### 11.2 Build and configuration (verified launch facts; agent-prepared)
+Session row, in the format of section 3: 2026-12-11 | G4 (post-Alpha release playtest) | remote online session against TR-3, about 30 minutes (decision #301) | P02 | external: yes (a friend of the developer) | consent: Option A, read verbally by Saad before the session | completed: yes (multiple rounds; the player won once).
 
-From `P02-LAUNCH-RECORD.md` (prepared 2026-12-13 from local launch records; a record of files and hashes, not an interpretation and not a student statement; accepted as supporting evidence in #324 and #325): build commit `e7a3145a1ced376304ccfddbfc2f6643ce5a8ce5`; rival weights `rival_weights/tr3-run-1.json`, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`; rival selection `SM_RIVAL=tr3`; engine seed 0; 3,600-frame duel limit (12 ticks per second); server banner build `d4d9b110`; Pyodide 0.27.7, Phaser 3.88.2, Playwright 1.49.1. Two telemetry duels exist (room `TLTB`, duels 1 and 2), both losses for seat A; **no record ties either file to P02, so no telemetry file is attributed to P02.**
+### 11.2 Build and configuration
 
-Not recorded (stays "not recorded"; from the same file): whether either telemetry duel belongs to P02; the full launch command line as typed and who launched it; P02 session start and end times, number of rounds and round outcomes; which file, if any, is P02's winning duel; consent option read (a or b), who read it and when; questionnaire R1 to R5 and the E-part; observer notes on encounter frequency, time to first encounter, pursuit, non-engagement and stalling; player start cells; whether the session ran over the tunnel or the local network.
+Build commit `e7a3145a1ced376304ccfddbfc2f6643ce5a8ce5`; rival weights `rival_weights/tr3-run-1.json`, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`; rival selection `SM_RIVAL=tr3`; engine seed 0; 3,600-frame duel limit (12 ticks per second); server banner build `d4d9b110`; Pyodide 0.27.7, Phaser 3.88.2, Playwright 1.49.1.
 
-### 11.3 Observations (before interpretation; Saad's record, section 2 and section 3, verbatim)
+Telemetry: duel TLTB-001 (seat A, 813 frames, a loss for seat A) is P02's (Saad, 2026-12-13). The questionnaire answers in 11.3 are session-level verbal responses.
+
+### 11.3 Observations (before interpretation; Saad's record, sections 3 and 4, verbatim)
 
 - The player died to environmental spikes early in the playtest.
 - As the player became more familiar with the combat mechanics, they successfully defeated a guard.
@@ -164,8 +177,26 @@ Player feedback (Saad's section 3):
 > The player found that adopting a longer-term strategy involving sword throws and movement around the environment helped against the rival.
 >
 > They also felt that the inclusion of traps and guards made the experience more interesting than a conventional one-on-one duel.
+>
+> The participant particularly appreciated the quick gameplay and interesting mechanics.
 
-### 11.4 Interpretation (Saad's record, section 4, verbatim)
+Questionnaire (Saad's record, section 5, verbatim; collected through verbal feedback and follow-up questions, describing the overall session rather than single rounds):
+
+| ID | Question | Player response |
+|---|---|---|
+| R1 | How tense was the gameplay? | 6/10, using the player's stated scale. |
+| R2 | Were you able to identify the rival when disguised? | It did not really matter because all guards could be considered enemies. |
+| R3 | Why did you attack the guards? | To steal their uniforms or weapons. |
+| R4 | How fair did the gameplay feel? | 7/7 — completely fair. |
+| R5 | Would you like to play again? | Yes. |
+| E1 | How did your strategy change from the first round to the last? | Shifted from direct combat toward throwing swords and repositioning to counter the rival's avoidance tactics. |
+| E2 | What surprised you during gameplay? | The intricacies of playing around traps that could instantly kill a player. |
+| E3 | How did the different rival types compare? | Not applicable — TR-3-only session. |
+| E4 | Was the rival difficult to identify when disguised? | The rival gained little perceived advantage from disguising because all guards were considered enemies. |
+| E5 | Was anything about the controls or screen confusing? | The dive kick was difficult to time and took some getting used to. |
+| E6 | Additional feedback | Enjoyable quick gameplay, interesting mechanics, and environmental hazards that made combat more engaging. |
+
+### 11.4 Interpretation (Saad's record, section 6, verbatim)
 
 > The player's progression from dying to spikes and struggling against the rival to eventually defeating it suggests that the game rewards learning and strategic adaptation.
 >
@@ -174,19 +205,29 @@ Player feedback (Saad's section 3):
 > Although TR-3 demonstrated avoidance-oriented behavior, I do not consider avoidance inherently undesirable. Both defensive and aggressive strategies are valid approaches within Shadow Masque. What matters is whether the rival presents a meaningful challenge while remaining beatable.
 >
 > The positive feedback regarding traps and guards also supports my design decision to make the environment an active component of combat rather than simply a backdrop for a duel.
+>
+> **Strategic adaptation:** The participant developed an effective counterstrategy without assistance during gameplay. Their fairness rating of 7/7 and willingness to play again suggest that the difficulty provided an engaging challenge.
+>
+> **Disguise effectiveness:** The participant treated guards as potential enemies rather than attempting to distinguish them from the rival. This suggests that the effectiveness of disguising depends on the player's approach to guard encounters.
+>
+> **Combat learnability:** The participant found the dive kick difficult to time. This highlights the learning curve associated with advanced combat mechanics.
+>
+> **Environmental strategy:** The participant's surprise at the instant-kill traps and positive feedback about environmental hazards support their role in creating a more strategically interesting combat experience.
 
-### 11.5 Triage (Saad's record, section 5, verbatim)
+### 11.5 Triage (Saad's record, section 7, verbatim)
 
-| Finding | Player consequence | Classification | Owner | Decision |
+| Finding | Player consequence | Classification | Owner | Disposition |
 |---|---|---|---|---|
 | Early deaths from spikes | Initial difficulty navigating hazards | Learnability observation | Design Lead | Retain and monitor |
 | Difficulty defeating TR-3 | Multiple unsuccessful attempts before victory | Balance observation | Design Lead / Evaluation Specialist | Accept for release |
 | Avoidance-oriented rival behavior | Encourages alternative combat strategies but may prolong encounters | AI behavior / balance observation | Evaluation Specialist | Accept with monitoring |
 | Guards and traps | Adds variety and environmental strategy | Positive design validation | Design Lead | Retain |
+| Reduced perceived disguise advantage | Less incentive to distinguish the rival from guards | Strategic depth | Design Lead | Proposed future investigation |
+| Dive-kick timing | Requires practice to execute effectively | Combat learnability | Design Lead | Proposed future monitoring |
 
 > No reproducible software defects were identified during this session. Consequently, no defect-specific reproduction procedure, corrective implementation, or post-fix verification was performed.
 
-### 11.6 Student decision, verification and limitations (Saad's record, sections 6 and 7, verbatim)
+### 11.6 Student decision, verification and release recommendation (Saad's record, sections 8 and 9, verbatim)
 
 > I recommend retaining the current TR-3 behavior based on this playtest. The player's eventual victory and adaptation to the rival's tactics provide qualitative evidence that the AI creates a challenging but achievable experience.
 >
@@ -207,4 +248,4 @@ Player feedback (Saad's section 3):
 - **Changes made because of P02 (section 7 of this log):** none.
 - **External playtest verification of any fix (section 8 of this log):** none; a P03 or verification session was not held (decision #338: no verification session is presented that did not happen).
 - **Internal QA verification, a different kind of evidence and not external playtest verification:** the dive-kick, spike and throw fixes made after Saad's own playtests were verified by QA reports (PT-DK-qa5, PT-6-impl-qa, RC4-THROW-fix2-qa) under `docs/final/orchestration/reports/`. Those reports test code, not a second external player.
-- **Future recommendation (section 9 of this log):** Saad's own: monitor excessive avoidance and match pacing against the quantitative TR-3 evaluation results (11.6).
+- **Future recommendation (section 9 of this log):** Saad's own: monitor excessive avoidance and match pacing against the quantitative TR-3 evaluation results (11.6); investigate the reduced disguise advantage and monitor dive-kick timing (11.5).

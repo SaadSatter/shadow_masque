@@ -65,8 +65,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49096658737
 > 7. **Updated Playtest Log, revised encounter, release triage and verification evidence:**
 >    Playtest Log (with the P02 section) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/LOG.md ;
->    the second external playtest, P02 (Saad's own record, including the release triage in its section 5) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P02-2026-12-11.md
->    and its launch record https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/P02-LAUNCH-RECORD.md ;
+>    the second external playtest, P02, a post-Alpha release playtest (Saad's complete record: session, consent, observations, questionnaire, interpretation, release triage in section 7 and release recommendation) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P02-2026-12-11.md ;
 >    no revised-encounter finding was linked to a change by an external player: P02 requested no change. There was no external fix verification and P03 was not held; the fixes were verified only by internal QA reports
 >    (dive-kick input https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/PT-DK-qa5.md, lethal spikes https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/PT-6-impl-qa.md,
 >    sword-throw timing https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/RC4-THROW-fix2-qa.md; all reports: https://github.com/columbia-university-ai-games/final-saadsatter/tree/main/game/docs/final/orchestration/reports).
