@@ -107,7 +107,7 @@ TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exce
 
 ## Saad's (agents do not write these)
 
-The G4 recording and its link; the T18 handoff Student decision in the official `agent-team/handoffs/2026-11-24-qa-eval-to-tech-T18.md`; the weekly PPP for the weeks of Nov 29 to Dec 13; the three Braintrust replies; posting this request and the discussion post; any decision to move or replace a tag, sync `game/` or push (#339); the G5 retrospective.
+The G4 recording and its link; the T18 handoff Student decision in the official `agent-team/handoffs/2026-11-24-qa-eval-to-tech-T18.md`; the three Braintrust replies; posting this request and the discussion post; any decision to move or replace a tag, sync `game/` or push (#339); the G5 retrospective.
 
 ## Open points for Saad before posting
 
