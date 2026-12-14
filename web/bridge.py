@@ -20,7 +20,7 @@ Modes:
   left Shift and arrows, `.`, `/`, `'`, right Shift, combined as one seat's held keys;
   the other seat is driven by `rival(observation, legal_actions)`, which sees
   only its own seat. The page's default rival is the scripted baseline
-  (`SeatControllerRival` around `agents/versus_baseline.make_baseline()`, made
+  (`SeatControllerRival` around the spike-aware baseline-4-spk1, made
   by `make_game`); `WebGame` itself defaults to the labelled `IdleRival`. The
   trained rival (T07) plugs in the same way: a `SeatController` in the adapter.
 * `local_two_players`: both seats on one keyboard (A = WASD set, B = arrows set),
@@ -232,6 +232,22 @@ NEUTRAL_LABEL = "Rival"
 RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise", "baseline-weapon")
 
 
+def make_controller(mode_id: str):
+    """Playable baseline is spike-aware; frozen agents.modes factories stay historical."""
+    from agents import modes
+    selected = "baseline-4-spk1" if mode_id == "baseline" else mode_id
+    return modes.make_controller(selected)
+
+
+def make_seat_rival(mode_id: str):
+    """Keep the shared label/cadence/fallback wrapper; select its runtime controller."""
+    from agents import modes
+    rival = modes.make_seat_rival(mode_id)
+    if mode_id == "baseline":
+        rival.controller = make_controller(mode_id)
+    return rival
+
+
 def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
               rival: str = "baseline", neutral: bool = False, honest: bool = False) -> "WebGame":
     """What the page calls (web/main.js). `rival` is ai (the shipped PPO rival, by hash; a
@@ -245,12 +261,10 @@ def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
     elif rival == "idle":
         r = IdleRival()
     elif rival in ("ai", "baseline-disguise", "baseline-weapon") or (honest and rival == "baseline"):
-        from agents import modes                            # shipped in game.zip
-        r = modes.make_seat_rival(rival)
+        r = make_seat_rival(rival)
         label = r.mode_label
     else:
-        from agents.versus_baseline import make_baseline    # shipped in game.zip
-        r = SeatControllerRival(make_baseline())
+        r = SeatControllerRival(make_controller("baseline"))
     g = WebGame(mode=mode, seed=seed, human_seat=seat, rival=r)
     g.neutral = bool(neutral)
     g.rival_label = label

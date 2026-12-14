@@ -80,6 +80,18 @@ The first test forces a 6 s decision against the 5.0 s limit and checks every an
 
 ---
 
+## Runtime baseline update — 2026-12-14, unmerged branch
+
+On `fix/default-spike-safe-baseline`, the playable `baseline` choice selects
+existing `baseline-4-spk1` through the shared browser/desktop runtime selector.
+It rejects known spike landings, including careful steps and climbs; it is not
+invulnerable to combat knockback. Mode labels, per-seat observations, six-frame
+cadence, fallback handling and online answer budget are unchanged.
+The historical evaluation factory, PPO policies and active five-hour training
+configuration are untouched. This update is isolated in `sm-spike-safe-baseline`,
+not merged or deployed over an existing service. Details: `GAME_MODES.md` and
+`../agent-sessions/32-spike-safe-default.md`. Historical text below remains.
+
 ## Changes since the last gate (G1 → G2/G3, as of 2026-11-26)
 
 **Update 2026-11-28: PR #12 (and PRs #13 to #18) are merged into `main`; labels below that say "reviewed, not yet on `main`" are superseded.**
