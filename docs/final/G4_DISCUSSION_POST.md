@@ -69,7 +69,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    sword-throw timing https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/RC4-THROW-fix2-qa.md; all reports: https://github.com/columbia-university-ai-games/final-saadsatter/tree/main/game/docs/final/orchestration/reports).
 >    No held-out evaluation and no repeated live runs were made.
 > 8. **Tracker, updated Risk Register and accepted defects:**
->    tracker https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/TRACKER.md ;
+>    tracker, with the weekly PPP https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/TRACKER.md#weekly-ppp-progress-plans-problems ;
 >    Risk Register (risk notes in the project plan) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/PROJECT_PLAN.md ;
 >    accepted defects are in "Known limitations (G4)" in https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/GDD.md
 >
@@ -86,5 +86,5 @@ development release, which the post links. Do not post until the placeholder is 
 | 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Done 2026-12-14: the official sync is merged (d6cb1ec, PR #10) and tagged `gold-controls-panel`; official CI passed | |
-| 6 | Saad's separate to-do list: the recording, the T18 Student decision, the weekly PPP, the three Braintrust replies | |
+| 6 | Saad's separate to-do list: the recording, the T18 Student decision, the three Braintrust replies (the weekly PPP is in the tracker, approved 2026-12-14) | |
 | 7 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |

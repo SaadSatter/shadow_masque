@@ -130,7 +130,7 @@ These are proposed production decisions. None is in force until Saad approves it
 
 ## Weekly PPP (Progress, Plans, Problems)
 
-**Gap, 2026-12-13 (G4-FINAL-FIX): only the week of November 23-28 is below. No PPP exists for the weeks of Nov 29 to Dec 13. The PPP is Saad's own text (#141); no agent writes it. Saad's.**
+**Status 2026-12-14:** the weeks of November 23–28 (approved 2026-11-28, #141) and November 29 to December 14 (approved 2026-12-14) are below. The PPP is Saad's own text; no agent writes it.
 
 Written and approved by Saad, 2026-11-28 (decision #141, `orchestration/DECISIONS-2026-11-28.md`). The text below is his, copied verbatim; no agent draft is used and nothing is added to it.
 
@@ -141,6 +141,34 @@ Written and approved by Saad, 2026-11-28 (decision #141, `orchestration/DECISION
 > **Plans:** Complete Alpha, Beta and Gold according to the approved acceptance checks. Conduct further external playtesting, investigate combat balance, expand the evaluation and establish a third formal production agent based on documented production friction.
 >
 > **Problems:** The trained PPO rival fell short of its pre-registered evaluation threshold, winning 13 of 16 duels against a target of 14. The external playtest raised concerns about combat balance. Human comparisons between the PPO rival and scripted baseline remain untested, and the official repository's CI has experienced delays on the course runner.
+
+### Weekly PPP, November 29 to December 14, 2026
+
+Saad's own text, consolidated and approved by Saad on 2026-12-14 and added to this tracker on that date (it was not written week by week). Copied verbatim; no agent text is added to it.
+
+> **Week: November 29 – December 5, 2026**
+>
+> **Progress:** Expanded Shadow Masque's production workflow by coordinating implementation, QA and targeted bug-fix responsibilities. Continued improving the combat system, AI rival behavior and browser deployment. Established independent verification for gameplay changes and evaluated alternative rival strategies.
+>
+> **Plans:** Complete external playtesting, refine combat accessibility and select the final trained rival using consistent evaluation criteria.
+>
+> **Problems:** Gameplay changes introduced interactions between combat, traps, disguises and AI behavior that required additional verification. Maintaining consistency across desktop and browser implementations also increased the testing workload.
+
+> **Week: December 6–12, 2026**
+>
+> **Progress:** Refined human visibility, spike behavior, knockdown protection, sword throwing and dive-kick execution. Completed the frozen TR-3 evaluation and conducted the P02 external playtest. Selected TR-3 based on its improvements over TR-2 while documenting its failure to satisfy two evaluation criteria. Revised the QA agent's instructions based on weaknesses identified during production.
+>
+> **Plans:** Integrate and verify the final release candidate, complete release documentation and ensure that the deployed game matches the evaluated implementation.
+>
+> **Problems:** TR-3 demonstrated stronger performance in several areas but produced more time-up draws. Some visual and input issues required multiple rounds of independent verification. These trade-offs reinforced the importance of distinguishing improvements in AI performance from improvements in the player experience.
+
+> **Week: December 13–14, 2026 (partial week)**
+>
+> **Progress:** Published the original Gold candidate, consolidated the playtest evidence and introduced an in-game Controls panel following P02's feedback. Conducted P03, during which a new external player used the controls and defeated TR-3 on their first attempt. Published the successor Gold candidate and synchronized the official course repository. The full deterministic suite passed with 4,746 tests on both supported Python versions.
+>
+> **Plans:** Freeze development, complete the narrated G4 recording, submit the final deliverables and prepare for the remaining course activities.
+>
+> **Problems:** The Controls-panel improvement required another release alignment check to ensure that the official repository, hosted game and release artifacts remained consistent. The different outcomes across P02 and P03 also demonstrated that player performance should not be attributed to AI difficulty alone.
 
 ## Risk Register
 

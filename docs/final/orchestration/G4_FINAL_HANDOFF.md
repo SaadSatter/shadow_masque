@@ -112,7 +112,7 @@ All paths without a repository prefix are under `docs/final/orchestration/` on d
 2. **Fill in and post the discussion post.** Source: `docs/final/G4_DISCUSSION_POST.md`. It has eight categories: recording; official repository and gold tag; deployed link and how to play; final GDD and Configuration; handoffs, origin notes and the revision commit; evaluation and CI; playtest log and triage; tracker, risk register and accepted defects. It has not been posted.
 3. **Submit the Gold request.** Source: `docs/final/G4_GOLD_REQUEST_DRAFT.md`, posted to the official repository's "Gate decisions" issue. Check that issue for Holds first. The instructor approves Gold.
 4. **Post three Braintrust replies.** None are drafted; never fabricate them.
-5. **Review the weekly progress drafts.** Branch `drafts/G4-SAAD-2` @ `5fe54c8`, file `docs/final/orchestration/drafts/G4-PPP-DRAFTS.md`, covering Nov 29–Dec 5, Dec 6–12, and Dec 13–14 (partial). Saad may edit, accept or discard them.
+5. **Review the weekly progress drafts.** Branch `drafts/G4-SAAD-2` @ `5fe54c8`, file `docs/final/orchestration/drafts/G4-PPP-DRAFTS.md`, covering Nov 29–Dec 5, Dec 6–12, and Dec 13–14 (partial). Saad may edit, accept or discard them. *Done 2026-12-14: Saad's approved PPP for Nov 29 to Dec 14 is in `docs/final/TRACKER.md`, "Weekly PPP".*
 6. **Write the personal reflections.** These are Saad's to write.
 7. **Final writing**, including G5 AAR and retrospective preparation, per FINAL_REQUIREMENTS section 6.
 
