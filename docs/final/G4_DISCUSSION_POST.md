@@ -56,7 +56,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    draws of 704, cap 71), 7 of 9 criteria passed, no threshold changed; it ships by my documented exception, decision
 >    #300. Separately, Evaluation A, the local regression and integrity run (2x72 games, 21-21 wins each way, 30 time-up
 >    draws, legacy-command caveat), is regression and integrity evidence, not strength evidence, and is not part of the
->    C1 and C5 figures. **Live evaluation: no live-model or paid evaluation was run, and no live-evaluation record exists.** CI evidence: development CI on the Gold candidate commit c19f500 (push), Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
+>    C1 and C5 figures. **Live evaluation:** the TR-3 rival is a local PPO policy, and the 8,448 TR3-EVAL games ran its actual inference (0 policy errors, 0 aborted, 0 fallbacks); summary with latency, $0 API cost and limits: https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/evaluation/G4_EVALUATION_SUMMARY.md . No external LLM or paid model evaluation was run. CI evidence: development CI on the Gold candidate commit c19f500 (push), Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
 >    https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; official CI on the `gold-controls-panel` sync (PR #10, passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 ; official CI on the push to `main` d6cb1ec (passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654
 > 7. **Updated Playtest Log, revised encounter, release triage and verification evidence:**
 >    Playtest Log (P01, P02 and P03) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/LOG.md ;
@@ -64,6 +64,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    the third external playtest, P03, a release verification playtest of the Controls-panel build (Saad's record) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P03-2026-12-13.md ;
 >    finding linked to a change and verified: P02's onboarding and dive-kick timing feedback → the in-game Controls panel (PR #87, https://github.com/SaadSatter/shadow_masque/pull/87) → P03, a new player, used the panel,
 >    had no dive-kick difficulty and beat TR-3 in the first match (Playtest Log sections 7, 8 and 12). P02 and P03 are different players, so the difference is not attributed to the panel alone.
+>    Release triage (defects with reproduction tests, fix commits and QA verification; usability findings; accepted issues with reasons): https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/G4_RELEASE_TRIAGE.md .
 >    Earlier fixes were verified by internal QA reports and checked by P03 at session level only
 >    (dive-kick input https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/PT-DK-qa5.md, lethal spikes https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/PT-6-impl-qa.md,
 >    sword-throw timing https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/reports/RC4-THROW-fix2-qa.md; all reports: https://github.com/columbia-university-ai-games/final-saadsatter/tree/main/game/docs/final/orchestration/reports).
@@ -86,5 +87,5 @@ development release, which the post links. Do not post until the placeholder is 
 | 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Done 2026-12-14: the official sync is merged (d6cb1ec, PR #10) and tagged `gold-controls-panel`; official CI passed | |
-| 6 | Saad's separate to-do list: the recording, the T18 Student decision, the three Braintrust replies (the weekly PPP is in the tracker, approved 2026-12-14) | |
+| 6 | Saad's separate to-do list: the recording and the three Braintrust replies (the weekly PPP is in the tracker, approved 2026-12-14; the three-role chain requirement is met by T43) | |
 | 7 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |
