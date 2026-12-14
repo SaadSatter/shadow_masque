@@ -48,3 +48,9 @@ evaluation tests, opening a review PR and opening a browser to try the build.
   safeguard or configuration was changed.
 - This follow-up updates the historical uncommitted status above; the earlier
   full-suite result remains the actual result of that run.
+- Evidence follow-up committed as `8161ba6`; feature branch pushed without rewriting history.
+- Opened review PR [#87](https://github.com/SaadSatter/shadow_masque/pull/87)
+  targeting development `main`. No merge or deployment.
+- Started a localhost-only preview at `http://127.0.0.1:8880/`, verified build
+  `1023d542` in the live Chrome lobby, and kept the browser tab open for Saad.
+  Preview server remains running for the tryout; no public tunnel was opened.
