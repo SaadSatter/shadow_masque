@@ -66,8 +66,8 @@ The packet states that disclosure of what is missing is part of the request. Fro
 - **Repeated or fuller live runs:** none. No paid model call was made; local deterministic and PPO suites only (#312 B deferred).
 - **Braintrust replies:** not recorded here. They are Saad's.
 - **G4 recording and G5 retrospective:** Saad's; the recording link is not yet available.
-- **P02 particulars:** the launch record gives the build commit (`e7a3145`), weights, seed and server build, but no telemetry file is tied to P02; questionnaire, round counts, consent option and session times are not recorded (`P02-LAUNCH-RECORD.md`, "Not recorded").
-- **Playtest log:** `LOG.md` at tag `gold`, in both repositories, has no P02 row. The P02 section (log version 1.1, from Saad's signed record and the launch record) is added by the documentation PRs of task G4-PUB (decision #341), which Saad has not yet merged; once merged it is on development and official `main`, not inside either frozen tag. P02's record is at the links in the discussion post (item 7).
+- **P02 record:** Saad's complete record (`docs/final/orchestration/PLAYTEST-P02-2026-12-11.md`, completed 2026-12-13) gives the session, consent (Option A), procedure, observations, verbal questionnaire responses, interpretation, triage and release recommendation, with the build commit (`e7a3145`), weights and seed.
+- **Playtest log:** `LOG.md` at tag `gold` has no P02 row; the P02 section (log version 1.2) is on development and official `main` as a documentation-only change, not inside either frozen tag. P02's record is at the links in the discussion post (item 7).
 - **External players:** two distinct external players across G2 to G4 (P01, P02); P02 is a friend of the developer. Whether that suffices is Saad's call.
 
 ## Hold conditions (packet section 6.6, quoted verbatim)
@@ -106,7 +106,7 @@ Decision #340 (`docs/final/orchestration/DECISION-340-G4-PUBLICATION-2026-12-13.
 > Preserve the original signed wording and record this clarification as a new dated decision.
 
 The section 6.6 text quoted above is verbatim from the packet at `gold` and is not edited here; the clarification is recorded in this section and in decision #340, dated 2026-12-13. The
-TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. The disclosure of the P02 gap in the Playtest Log (hold 9) is the list item "Playtest log" in the section above, and it changes when the official documentation PR is merged.
+TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. Hold 9 (a LOG record for P02) is met on `main`: the Playtest Log section 11 records P02's build, consent and observations before interpretation; it is not inside the frozen `gold` tags (list item "Playtest log" above).
 
 ## Saad's (agents do not write these)
 
