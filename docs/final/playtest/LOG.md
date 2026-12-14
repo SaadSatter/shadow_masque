@@ -5,6 +5,7 @@
 > format, writes or approves the hypotheses, and writes every interpretation.
 > Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
 > Status 2026-12-13 (version 1.1, approved by Saad in decision #339, Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
+> Status 2026-12-14 (version 1.3): section 12 adds the third external session, P03 (2026-12-13), a release verification playtest of the Controls-panel build `1023d542` (tag `gold-controls-panel`, commit `c19f500`); the P02 finding, the change and the P03 verification are linked in sections 7 and 8. P01 and P02 are unchanged.
 > Status 2026-12-13 (version 1.2): section 11 now follows Saad's consolidated P02 record (session details, consent and procedure, questionnaire responses, two further triage rows). P01 and sections 1 to 9 are unchanged.
 
 This log is the course's playtest log (FINAL_REQUIREMENTS section 5,
@@ -71,6 +72,7 @@ Note on session 2026-11-27 XGJT: Session type A1 — tests H3 (core loop without
 |---|---|---|---|
 | P01 | 2026-11-27 XGJT | | yes |
 | P02 | 2026-12-11 (see section 11) | none recorded | yes (a friend of the developer, per Saad's record) |
+| P03 | 2026-12-13 (see section 12) | none recorded | yes (a new external player, per Saad's record) |
 
 ## 4. Observations (before interpretation)
 
@@ -107,12 +109,14 @@ Written by: Saad · Date: 2026-11-27
 | Finding (section 4/6 reference) | Decision (Saad, date) | Change | Commit / PR | Task |
 |---|---|---|---|---|
 | Combat balance (section 6, 2026-11-27 XGJT) | #147 (2026-11-28) | No change yet; the finding is an open question (§9) | | |
+| P02 onboarding (controls explained and a playthrough demonstrated before play) and dive-kick timing (P02 E5, "difficult to time"); section 11 | Saad, 2026-12-13 (P03 record, section 2) | In-game Controls panel, available before and during online matches; gameplay, AI, weights and evaluation configuration unchanged | PR #87, merge `c19f500`, build `1023d542`, tag `gold-controls-panel` | Controls panel |
 
 ## 8. Verification of changes
 
 | Change | How verified (test, trace, re-playtest session) | Evidence (commit, test output, session id) | Result |
 |---|---|---|---|
-| | | | |
+| Controls panel (PR #87) | Internal: focused tests and two-seat browser check; full suite in CI on `c19f500` | `tests/test_online_controls_panel.py`; CI run 49211981243 (Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed) | pass (internal QA, not external verification) |
+| Controls panel (PR #87) | External re-playtest with a new player on build `1023d542` | Session P03, 2026-12-13 (section 12) | Saad's assessment: pass (the player used the panel, reported no dive-kick difficulty and won the first match). P02 and P03 are different players, so the difference is not attributed to the panel alone (Saad's record, section 7) |
 
 ## 9. Future recommendations
 
@@ -127,6 +131,7 @@ Written by: Saad · Date: 2026-11-27
 | 0 (T11) | 2026-11-23 | Initial kit | 2026-11-27 (decision #126) | none |
 | 1.1 (G4-FINAL-FIX) | 2026-12-13 | Section 11 added (P02); one row each in sections 3 and 10; draft labels in section 1 corrected. P01 and sections 4 to 9 untouched | 2026-12-13 (decision #339) | P02 |
 | 1.2 | 2026-12-13 | Section 11 updated to Saad's consolidated P02 record (session, consent and procedure, questionnaire, additional findings, triage rows 5 and 6) | 2026-12-13 (Saad) | P02 |
+| 1.3 | 2026-12-14 | Section 12 added (P03); one row each in sections 3, 7 and 10, two rows in section 8; 11.7 points to section 12 | 2026-12-14 (Saad) | P03 |
 
 ---
 
@@ -246,6 +251,94 @@ Questionnaire (Saad's record, section 5, verbatim; collected through verbal feed
 ### 11.7 Changes and verification (facts; kept separate)
 
 - **Changes made because of P02 (section 7 of this log):** none.
-- **External playtest verification of any fix (section 8 of this log):** none; a P03 or verification session was not held (decision #338: no verification session is presented that did not happen).
+- **External playtest verification (section 8 of this log):** P03 (2026-12-13, section 12) verified the Controls panel made after P02's onboarding and dive-kick feedback. The fixes listed in the next point were checked by P03 only at session level (Saad's record, section 5).
 - **Internal QA verification, a different kind of evidence and not external playtest verification:** the dive-kick, spike and throw fixes made after Saad's own playtests were verified by QA reports (PT-DK-qa5, PT-6-impl-qa, RC4-THROW-fix2-qa) under `docs/final/orchestration/reports/`. Those reports test code, not a second external player.
 - **Future recommendation (section 9 of this log):** Saad's own: monitor excessive avoidance and match pacing against the quantitative TR-3 evaluation results (11.6); investigate the reduced disguise advantage and monitor dive-kick timing (11.5).
+
+---
+
+## 12. Version 1.3 update (G4, 2026-12-14): session P03
+
+Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P03-2026-12-13.md`](../orchestration/PLAYTEST-P03-2026-12-13.md). Observations (12.2) are kept apart from his assessment (12.3) and interpretation (12.4).
+
+### 12.1 Session and build (Saad's record, section 1)
+
+| Field | Details |
+|---|---|
+| Date | December 13, 2026 |
+| Milestone | G4 — Post-Alpha release verification |
+| Participant | P03 — new external player |
+| Duration | Approximately 15–25 minutes |
+| Build | `1023d542` |
+| Release tag | `gold-controls-panel` |
+| Development commit | `c19f5004f76c183b127e99c331769c67a5fbc2c2` |
+| AI rival | TR-3 (weights SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`, unchanged) |
+| Feedback collection | Gameplay observations and verbal feedback |
+
+Change under evaluation (Saad's record, section 2): the in-game Controls panel, PR #87, added after P02's onboarding and dive-kick feedback. Gameplay mechanics, combat rules, AI behavior, model weights and evaluation configuration remain unchanged.
+
+### 12.2 Observations and feedback (before interpretation; sections 3 and 4, verbatim)
+
+- The player referenced the newly available Controls panel while learning the game.
+- The player adapted to the gameplay mechanics more quickly than observed during P02.
+- The player successfully defeated the trained TR-3 rival on their first attempt.
+- The player did not encounter the dive-kick difficulties reported during P02.
+- The player did not experience the same difficulty defeating the AI rival as the previous participant.
+- No specific software bugs were observed during the session.
+
+> The participant found the game interesting and felt that the trained AI provided an engaging starting point for learning and experiencing the game.
+>
+> They also felt that the gameplay mechanics made the two-player experience more interesting.
+>
+> The participant did not report specific issues with the controls, dive-kick execution or AI difficulty. No additional suggestions were raised.
+
+### 12.3 External verification results (Saad's assessment; section 5, verbatim)
+
+| Verification area | Result | Observed evidence |
+|---|---|---|
+| Controls panel usability | Pass | The player referenced the panel and adapted to the gameplay. |
+| Spike hazards and traversal | Pass | Reported as passing during the session; no specific issue observed. |
+| Dive-kick execution and timing | Pass | The player did not encounter the dive-kick difficulties reported during P02. |
+| Knockdown and disarm protection | Pass | Reported as passing during the session; no specific issue observed. |
+| Sword throws and finishing animation | Pass | Reported as passing during the session; no specific issue observed. |
+| Human visibility and navigation | Pass | Reported as passing during the session; no specific issue observed. |
+| Complete match against TR-3 | Pass | The player defeated TR-3 on their first attempt. |
+
+> The strongest direct observations concern the Controls panel, dive-kick usability and successful completion of a match. The other gameplay areas passed the session-level checks without a reported defect; detailed action-by-action reproduction results were not recorded.
+
+### 12.4 Interpretation, revised experience and triage (sections 6 to 8)
+
+See Saad's record, sections 6 to 8, for his full interpretation. The evidence chain (section 7 of his record, verbatim):
+
+| Earlier finding | Change | P03 outcome |
+|---|---|---|
+| P02 required an initial controls explanation and gameplay demonstration. | Added an accessible in-game Controls panel. | The player referenced the panel and adapted quickly. |
+| P02 reported difficulty timing dive kicks. | Made the existing context-dependent combat controls readily accessible during online play. | P03 reported no dive-kick difficulties. |
+| P02 required multiple attempts to defeat TR-3. | Improved access to gameplay instructions while retaining the same trained AI. | P03 defeated TR-3 on their first attempt. |
+
+> These observations support retaining the Controls panel. Because P02 and P03 involved different participants, the improvement cannot be attributed exclusively to the panel.
+
+| Finding | Player consequence | Classification | Owner | Proposed disposition |
+|---|---|---|---|---|
+| Controls panel improves access to instructions | Players can reference controls during gameplay | Usability improvement | Design Lead / Tech Lead | Retain |
+| Previously reported dive-kick difficulty was not encountered | Advanced combat actions appear more accessible | Combat learnability | Design Lead | Retain current implementation |
+| Different outcomes against TR-3 across P02 and P03 | Difficulty varies between players | AI balance observation | Evaluation Specialist | Retain and monitor |
+| No reported issues across tested gameplay areas | No new interruption to the gameplay experience | Release verification | QA | Accept tested build |
+| Positive feedback regarding AI and multiplayer gameplay | Supports the intended gameplay experience | Positive design validation | Design Lead | Retain |
+
+> No new reproducible defects were identified during P03. No additional corrective implementation is proposed.
+
+### 12.5 Student decision and release recommendation (sections 9 and 10, verbatim)
+
+> I recommend retaining the Controls panel and the existing gameplay mechanics.
+>
+> The difference between P02 and P03 demonstrates why I wanted to improve the accessibility of the controls rather than immediately simplify the combat system or change the trained AI. Players should have the opportunity to understand the available mechanics before their performance is used to justify balance changes.
+>
+> I also recommend retaining TR-3. The different experiences of P02 and P03 suggest that the rival can provide different levels of challenge depending on the player's approach to the game.
+
+> **No new release-blocking defects identified during P03.**
+>
+> The Controls-panel build is recommended for release consideration based on the observed onboarding experience, successful completion of a match against TR-3, and absence of newly reported defects.
+>
+> The existing quantitative evaluation results and previously accepted TR-3 limitations remain unchanged.
+

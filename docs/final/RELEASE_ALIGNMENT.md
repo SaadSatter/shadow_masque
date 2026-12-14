@@ -1,6 +1,6 @@
 # Release alignment plan (G4)
 
-Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
+Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **Current candidate (2026-12-14): `gold-controls-panel`, next section.** Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
 
 **Purpose.** Today five places claim to be "the game" and none of them is the build Saad approved
 (G4-AUDIT-2 section 5.8 and section 7). This plan makes all five name **one commit**:
@@ -29,6 +29,37 @@ that are printed together in the release note and checked against each other:
 Owner key: **A** = an agent does it (named); **S** = Saad does it. Steps marked **APPROVAL** need Saad's explicit approval
 under decision #305 ("Not without explicit approval: merge to main, official push, gold tag, production deploy, paid
 evaluation, declaring Gold approved, converting drafts into Student decisions"). Nothing below was done yet on 2026-12-12; see "Outcome 2026-12-13" at the end of this file for what happened to each step.
+
+## Successor Gold candidate `gold-controls-panel` (2026-12-14, Saad's Option B)
+
+Saad chose the Controls-panel build as the successor G4 Gold candidate (2026-12-14). The original `gold` tags (development `eb997e6`, official `f5c2cc0`) and their release files are unchanged and kept as history. The instructor has not approved Gold.
+
+| Item | Value |
+| --- | --- |
+| Development commit | `c19f5004f76c183b127e99c331769c67a5fbc2c2` (merge of PR #87), tag `gold-controls-panel` (tag object `a6dce1a`) |
+| Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-controls-panel |
+| Web build | `1023d542` (`manifest.json` SHA-256 `420ae225c95ff28e2e03cebfb26ee21ff4a9de2ed3b79f0e60c7ed1a2fd74082`) |
+| `game.zip` (engine and AI bundle) | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67`, identical to the original Gold |
+| Web build archive | `shadow-masque-controls-web-1023d542.zip`, SHA-256 `7af8a72db8dabed5f79170ffb7905157ceca95105bc025675365d8461e392721` |
+| Source archive | `shadow-masque-gold-controls-panel-source.tar.gz`, SHA-256 `ea3b4b755262cfb06e729980f4d365199b29a7621e4c9bcb93d31b0f68ccb4ad` |
+| TR-3 weights | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`, unchanged |
+| Full suite on the exact commit | CI run https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 (push on `c19f500`): Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed |
+| Pages deploy | run 49211981290 on `c19f500`, success |
+
+**What changed against the original Gold (`eb997e6..c19f500`, files outside documentation):** `web/online.html`, `web/online.js`, `web/keys.js` (the Controls panel), `tests/test_online_controls_panel.py`, `tools/web/controls-smoke.cjs`, the one approved line in `tests/test_TR3_WIRE.py` (#342) and descriptive fields of `agent-config.json`. No file changed under `pop/`, `agents/`, `server/`, `rival_weights/`, `evaluation/` or `tools/rl/`: gameplay mechanics, AI behavior, weights, evaluation configuration and server protocols are unchanged.
+
+**The six failures in PR #87's local run.** Three needed the optional `pygame` extra and passed once it was installed; three were the clean-tree evaluation guard, which fails on a working tree with uncommitted files and passed on the committed implementation. The CI run above, on a clean checkout of `c19f500`, has no failures.
+
+**Build-identity check, 2026-12-14** (the commands in "Build-identity check" above, run in a clean worktree at `c19f500` with `SM_RIVAL` unset):
+
+- local build `1023d542`, `manifest.json` and `game.zip` byte-identical to the release assets; the unpacked web archive equals the local build (`diff -rq` empty);
+- hosted https://saadsatter.github.io/shadow_masque/ `manifest.json` byte-identical to the release (build `1023d542`); hosted `game.zip` `c5e16318…`;
+- `sm_playtest.install()` returns `tr3`, local weights `7723bcee…7ab`;
+- the source archive equals `git archive c19f500` (`diff -rq` empty); all four assets match `SHA256SUMS`.
+
+Result: **ALIGNED.**
+
+External verification: P03 (2026-12-13) played this build; see `playtest/LOG.md` section 12.
 
 ## Steps
 

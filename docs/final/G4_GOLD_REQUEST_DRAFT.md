@@ -13,21 +13,22 @@ drafting for his review.
 
 ## Identity filled in
 
+**Updated 2026-12-14 (Saad's Option B):** the request names the successor Gold candidate `gold-controls-panel`. The original `gold` tags (development `eb997e6`, official `f5c2cc0`) and their release files are unchanged and are not the build requested.
+
 | Item | Value |
 | --- | --- |
-| Gold candidate commit (development repository) | `eb997e601fb676e5cc77caccb87e4e5129586c1c`, tag `gold` |
-| Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold (`game.zip`, `SHA256SUMS`, source archive) |
-| Official repository merge commit | `f5c2cc064372c4e64ae502b97bb06498396e8bf8` (PR #7, https://github.com/columbia-university-ai-games/final-saadsatter/pull/7) |
-| Official tag | https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold (tag page; no official GitHub release object) |
-| Identity check | ALIGNED at the official tag `gold`: official `game/` there is byte-identical to the Gold candidate commit. Official `main` after the documentation PR differs from `gold` only in allowlisted documentation files (`RELEASE_ALIGNMENT.md`, three-part identity section); runtime, assets, weights, results and the build are unchanged |
+| Gold candidate commit (development repository) | `c19f5004f76c183b127e99c331769c67a5fbc2c2`, tag `gold-controls-panel` (PR #87 merge) |
+| Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-controls-panel (`game.zip`, web build, `manifest.json`, `SHA256SUMS`, source archive) |
+| Official repository | tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel (tag page; no official GitHub release object); merge commit `<filled after the official merge>` |
+| Identity check | ALIGNED, 2026-12-14: a clean build of `c19f500` gives web build `1023d542`, byte-identical to the release and to the hosted page; source archive equals `git archive c19f500` (`RELEASE_ALIGNMENT.md`, "Successor Gold candidate") |
+| Web build | `1023d542` |
 | `game.zip` SHA-256 | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` |
-| Source archive SHA-256 | `0a50ce3cf6cb4946b8a7d6168784ec31fd721c44be7ebee3a8808670e0756cba` |
+| Source archive SHA-256 | `ea3b4b755262cfb06e729980f4d365199b29a7621e4c9bcb93d31b0f68ccb4ad` |
 | TR-3 rival weights SHA-256 | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` |
-| Development CI (release PR #83, Python 3.11 and 3.12) | 4745 passed, 72 skipped, 49 xfailed: https://github.com/SaadSatter/shadow_masque/actions/runs/49090498296 |
-| Development CI (Gold commit, push on eb997e6) | 4745 passed, 72 skipped, 49 xfailed on Python 3.11 and 3.12: https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543 |
-| Official CI (PR #7) | passed: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49096167836 |
-| Official CI (push to `main`, f5c2cc0) | passed: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49096658737 |
-| Public game | https://saadsatter.github.io/shadow_masque/ |
+| Development CI (Gold candidate commit, push on c19f500) | Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed: https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 |
+| Development CI (PR #87) | pytest 3.11 and 3.12 and smoke passed: https://github.com/SaadSatter/shadow_masque/actions/runs/49210354583 |
+| Official CI | `<filled after the official merge>` |
+| Public game | https://saadsatter.github.io/shadow_masque/ (build `1023d542`) |
 
 ## Request text (post this; Saad's signed wording, commit filled in)
 
@@ -35,19 +36,17 @@ Gold (#140): "playable end to end with deterministic fallback, replay instructio
 Configuration update; Gold recording submitted." The official G4 recording deadline is Monday 14 December 2026, 11:59 p.m. (#215).
 
 > I, Saad Satter (student), request Gold approval from the instructor (Gate Approver) for one identified integrated build: commit
-> `eb997e601fb676e5cc77caccb87e4e5129586c1c` (tag `gold`), with the weight hashes and the verification record named for that exact
+> `c19f5004f76c183b127e99c331769c67a5fbc2c2` (tag `gold-controls-panel`), with the weight hashes and the verification record named for that exact
 > commit. I am not asking for approval of any other build.
 
 Named for that exact commit (links only; no new claim):
 
-- Official tag `gold` (merge commit `f5c2cc064372c4e64ae502b97bb06498396e8bf8`): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold
+- Official tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel
 - Weight hash, TR-3 (the default rival): `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`.
-- Verification record: development CI on the Gold commit itself, push event on `eb997e6`, Python 3.11 and 3.12, each 4745 passed, 72 skipped, 49 xfailed:
-  https://github.com/SaadSatter/shadow_masque/actions/runs/49094967543 ; the two CI runs in the table above, the build-identity check in
-  https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/RELEASE_ALIGNMENT.md, and the integrated-release report
-  https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/G4-RC-tech-lead.md
-  (that report's verification ran on code commit `374d9111915f3552ceabe3966071fffc235840b7`, an earlier commit than the Gold candidate; see
-  open point 1).
+- Verification record: development CI on the Gold candidate commit itself, push event on `c19f500`, Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
+  https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; the build-identity check in
+  https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/RELEASE_ALIGNMENT.md ("Successor Gold candidate"); external verification of the change: P03,
+  https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P03-2026-12-13.md
 
 This request is not an approval and says nothing about the build's readiness. Decision #322, item 13: "The submission deadline is not a
 reason to declare an unverified build ready."
@@ -59,16 +58,14 @@ The packet states that disclosure of what is missing is part of the request. Fro
 - **TR-3 REJECT.** TR-3 failed C1 (146 wins of 256, threshold 148) and C5 (186 time-up draws of 704, cap 71); 7 of 9 criteria passed; no
   threshold changed. It ships by Saad's documented exception (#300). Report:
   https://github.com/columbia-university-ai-games/final-saadsatter/blob/gold/game/docs/final/orchestration/reports/TR3-EVAL.md
-- **P03:** not done. No P03 session is on record, and nothing here claims one.
-- **External fix verification:** none. P02 gave qualitative release-playtest evidence only; his record says no fix was requested from it, so
-  there is no externally verified fix. No verification session was run.
+- **P03 and external verification:** P03 (2026-12-13), a new external player, played the Controls-panel build. The panel was added after P02's onboarding and dive-kick feedback; Saad's record reports the player used it, had no dive-kick difficulty and beat TR-3 in the first match. P02 and P03 are different players, so the difference is not attributed to the panel alone. Areas other than the panel, dive kick and match completion were checked at session level only; action-by-action reproduction was not recorded (Saad's P03 record, section 5).
 - **Held-out (H7) runs:** none (held, #312 C).
 - **Repeated or fuller live runs:** none. No paid model call was made; local deterministic and PPO suites only (#312 B deferred).
 - **Braintrust replies:** not recorded here. They are Saad's.
 - **G4 recording and G5 retrospective:** Saad's; the recording link is not yet available.
 - **P02 record:** Saad's complete record (`docs/final/orchestration/PLAYTEST-P02-2026-12-11.md`, completed 2026-12-13) gives the session, consent (Option A), procedure, observations, verbal questionnaire responses, interpretation, triage and release recommendation, with the build commit (`e7a3145`), weights and seed.
-- **Playtest log:** `LOG.md` at tag `gold` has no P02 row; the P02 section (log version 1.2) is on development and official `main` as a documentation-only change, not inside either frozen tag. P02's record is at the links in the discussion post (item 7).
-- **External players:** two distinct external players across G2 to G4 (P01, P02); P02 is a friend of the developer. Whether that suffices is Saad's call.
+- **Playtest log:** version 1.3 on official `main` holds P01, P02 and P03 (sections 3, 7, 8, 11 and 12).
+- **External players:** three distinct external players across G2 to G4 (P01, P02, P03); P02 is a friend of the developer.
 
 ## Hold conditions (packet section 6.6, quoted verbatim)
 
@@ -106,7 +103,7 @@ Decision #340 (`docs/final/orchestration/DECISION-340-G4-PUBLICATION-2026-12-13.
 > Preserve the original signed wording and record this clarification as a new dated decision.
 
 The section 6.6 text quoted above is verbatim from the packet at `gold` and is not edited here; the clarification is recorded in this section and in decision #340, dated 2026-12-13. The
-TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. Hold 9 (a LOG record for P02) is met on `main`: the Playtest Log section 11 records P02's build, consent and observations before interpretation; it is not inside the frozen `gold` tags (list item "Playtest log" above).
+TR3-EVAL REJECT (C1 and C5) is disclosed in this request; it is an accepted exception under #300. Hold 9 (a LOG record for P02) is met: the Playtest Log section 11 records P02's build, consent and observations before interpretation. Hold 1 (one named commit with a clean full-suite result) is met for `c19f500` by CI run 49211981243 on that commit.
 
 ## Saad's (agents do not write these)
 
@@ -114,10 +111,6 @@ The G4 recording and its link; the T18 handoff Student decision in the official 
 
 ## Open points for Saad before posting
 
-1. **Which record names "that exact commit".** The integrated verification in the G4-RC report ran on `374d911`, not on the Gold commit
-   `eb997e6`. The Gold commit's own evidence in this draft is the development CI run on `eb997e6` itself (run 49094967543, push event), the
-   development CI on PR #83, the official CI (PR #7) and the ALIGNED identity check. Decide whether that is enough for "the verification record named for that exact commit", or add the record you want named. This draft
-   does not claim a clean-worktree full-suite run on `eb997e6` beyond those CI runs. The decision stays Saad's.
-2. Items 1 and 4 to 6 above are not re-verified by this draft. Tick them yourself or hold.
-3. Whether to post the request in issue #1 at all (the discussion-post checklist, item 3, asks the same question).
-4. Posted by you, before Monday 2026-12-14 23:59 ET (#215).
+1. Fill in the official merge commit and official CI run (two `<filled after the official merge>` placeholders) once the official sync is merged and tagged.
+2. Whether to post the request in issue #1 (the discussion-post checklist, item 3, asks the same question).
+3. Posted by you, before Monday 2026-12-14 23:59 ET (#215).
