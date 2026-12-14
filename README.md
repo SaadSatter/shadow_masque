@@ -115,6 +115,7 @@ Links to documentation in this table name files on `main`, which carry the corre
 | G4 evaluation summary and release triage | [`docs/final/evaluation/G4_EVALUATION_SUMMARY.md`](docs/final/evaluation/G4_EVALUATION_SUMMARY.md), [`docs/final/G4_RELEASE_TRIAGE.md`](docs/final/G4_RELEASE_TRIAGE.md) |
 | Tracker, weekly PPP, project plan, risk register | [`docs/final/TRACKER.md`](docs/final/TRACKER.md) ([weekly PPP](docs/final/TRACKER.md#weekly-ppp-progress-plans-problems)), [`docs/final/PROJECT_PLAN.md`](docs/final/PROJECT_PLAN.md) |
 | Production agents, coverage map, origin notes, handoff chain, R-C revision | [`AGENT-TEAM.md`](AGENT-TEAM.md); the signed review packet (#324, #325) `docs/final/orchestration/drafts/G4-SAAD-REVIEW-PACKET.md`; R-C applied 2026-12-12 in commits [83f0cad](https://github.com/SaadSatter/shadow_masque/commit/83f0cad) and [8a38361](https://github.com/SaadSatter/shadow_masque/commit/8a38361); the T43 chain in [`docs/final/orchestration/reports/`](docs/final/orchestration/reports/) (`T43-*.md`) |
+| G4 recording (3 to 5 minutes) | https://drive.google.com/file/d/1_gwvtK0WjOVG-nEIIx6-ocDjHIHoKfNI/view?usp=drive_link |
 | Recording script and shot list | [`docs/final/G4_RECORDING_SCRIPT.md`](docs/final/G4_RECORDING_SCRIPT.md) |
 | Discussion post draft (the eight links) | [`docs/final/G4_DISCUSSION_POST.md`](docs/final/G4_DISCUSSION_POST.md) |
 | Accepted defects and limits | the "Known limitations" parts of the dated G4 block in [`docs/final/GDD.md`](docs/final/GDD.md) |
