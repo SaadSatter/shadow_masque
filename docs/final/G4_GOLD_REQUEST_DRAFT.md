@@ -19,7 +19,7 @@ drafting for his review.
 | --- | --- |
 | Gold candidate commit (development repository) | `c19f5004f76c183b127e99c331769c67a5fbc2c2`, tag `gold-controls-panel` (PR #87 merge) |
 | Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-controls-panel (`game.zip`, web build, `manifest.json`, `SHA256SUMS`, source archive) |
-| Official repository | tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel (tag page; no official GitHub release object); merge commit `<filled after the official merge>` |
+| Official repository | tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel (tag page; no official GitHub release object); merge commit `d6cb1ec51746511c0bfabf8a669ea7126a4568bc` (PR #10, https://github.com/columbia-university-ai-games/final-saadsatter/pull/10); annotated tag `gold-controls-panel` on it |
 | Identity check | ALIGNED, 2026-12-14: a clean build of `c19f500` gives web build `1023d542`, byte-identical to the release and to the hosted page; source archive equals `git archive c19f500` (`RELEASE_ALIGNMENT.md`, "Successor Gold candidate") |
 | Web build | `1023d542` |
 | `game.zip` SHA-256 | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` |
@@ -27,7 +27,7 @@ drafting for his review.
 | TR-3 rival weights SHA-256 | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` |
 | Development CI (Gold candidate commit, push on c19f500) | Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed: https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 |
 | Development CI (PR #87) | pytest 3.11 and 3.12 and smoke passed: https://github.com/SaadSatter/shadow_masque/actions/runs/49210354583 |
-| Official CI | `<filled after the official merge>` |
+| Official CI | PR #10: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 (passed); push to `main` d6cb1ec: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654 (passed) |
 | Public game | https://saadsatter.github.io/shadow_masque/ (build `1023d542`) |
 
 ## Request text (post this; Saad's signed wording, commit filled in)
@@ -111,6 +111,5 @@ The G4 recording and its link; the T18 handoff Student decision in the official 
 
 ## Open points for Saad before posting
 
-1. Fill in the official merge commit and official CI run (two `<filled after the official merge>` placeholders) once the official sync is merged and tagged.
-2. Whether to post the request in issue #1 (the discussion-post checklist, item 3, asks the same question).
-3. Posted by you, before Monday 2026-12-14 23:59 ET (#215).
+1. Whether to post the request in issue #1 (the discussion-post checklist, item 3, asks the same question).
+2. Posted by you, before Monday 2026-12-14 23:59 ET (#215).

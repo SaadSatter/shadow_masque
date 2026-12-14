@@ -16,7 +16,7 @@ development release, which the post links. Do not post until the placeholder is 
 > **Shadow Masque, G4 (Gold candidate) deliverables**
 >
 > Build identity: Gold candidate commit `c19f5004f76c183b127e99c331769c67a5fbc2c2` (development repository, tag `gold-controls-panel`;
-> official repository tag `gold-controls-panel`), web build `1023d542`, `game.zip` SHA-256
+> official repository merge commit `d6cb1ec51746511c0bfabf8a669ea7126a4568bc`, tag `gold-controls-panel`), web build `1023d542`, `game.zip` SHA-256
 > `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67`, source archive SHA-256
 > `ea3b4b755262cfb06e729980f4d365199b29a7621e4c9bcb93d31b0f68ccb4ad`, rival weights SHA-256
 > `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (TR-3).
@@ -57,7 +57,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    #300. Separately, Evaluation A, the local regression and integrity run (2x72 games, 21-21 wins each way, 30 time-up
 >    draws, legacy-command caveat), is regression and integrity evidence, not strength evidence, and is not part of the
 >    C1 and C5 figures. **Live evaluation: no live-model or paid evaluation was run, and no live-evaluation record exists.** CI evidence: development CI on the Gold candidate commit c19f500 (push), Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
->    https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; official CI on the `gold-controls-panel` sync: <LINK: official CI run, filled after the official merge>
+>    https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; official CI on the `gold-controls-panel` sync (PR #10, passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 ; official CI on the push to `main` d6cb1ec (passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654
 > 7. **Updated Playtest Log, revised encounter, release triage and verification evidence:**
 >    Playtest Log (P01, P02 and P03) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/LOG.md ;
 >    the second external playtest, P02, a post-Alpha release playtest (Saad's complete record: session, consent, observations, questionnaire, interpretation, release triage in section 7 and release recommendation) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P02-2026-12-11.md ;
@@ -85,6 +85,6 @@ development release, which the post links. Do not post until the placeholder is 
 | 2 | The Gold-candidate commit sha (`c19f500`), tag `gold-controls-panel`, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Successor Gold candidate": `ALIGNED`) | |
 | 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
-| 5 | The official `gold-controls-panel` sync is merged and tagged **before posting**, and the official CI link above is filled in | |
+| 5 | Done 2026-12-14: the official sync is merged (d6cb1ec, PR #10) and tagged `gold-controls-panel`; official CI passed | |
 | 6 | Saad's separate to-do list: the recording, the T18 Student decision, the weekly PPP, the three Braintrust replies | |
 | 7 | Posted by Saad before the deadline, Monday 2026-12-14 23:59 ET (#215), and the issue reply (if any) is his | |
