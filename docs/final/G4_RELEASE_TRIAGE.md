@@ -28,6 +28,7 @@ These came from people playing, so they have no reproduction script. The evidenc
 | --- | --- | --- | --- | --- |
 | P02 (2026-12-11): the controls had to be explained before play, and the dive kick was "difficult to time" (P02 record, E5 and triage) | slower onboarding; advanced moves hard to use | Design Lead (Saad) | a Controls button and dialog on the online match page, usable before and during a match, PR #87, `c19f500`, build `1023d542`. P02's build (`e7a3145`) already showed the PT-9 instructions sidebar on that page (#258); the dialog reuses that content and keeps it reachable while playing | P03 (2026-12-13), Saad's record: the panel was used, no dive-kick difficulty, TR-3 beaten in the first match. P02 and P03 are different players, so the difference is not attributed to the panel alone (`orchestration/PLAYTEST-P03-2026-12-13.md`, section 7) |
 | P02: reduced perceived disguise advantage | less reason to tell the rival from guards | Design Lead | none | proposed future investigation (P02 record, triage) |
+| P04 (comparative): the scripted baseline is easy to exploit with sword throws and traps; TR-3 has to be pursued and fought, is harder to predict, and the player preferred it | a different, more engaging duel against the trained rival | Design Lead / ML Agent | none; TR-3 retained, baseline kept as a comparison mode | qualitative, one participant (`orchestration/PLAYTEST-P04-COMPARATIVE.md`); not a defect |
 
 ## 4. Accepted issues (not fixed), with the reason for acceptance
 
@@ -37,6 +38,7 @@ These came from people playing, so they have no reproduction script. The evidenc
 | Humans see more than the AI (11 x 3 view and opponent hearts; AI 4 columns x 1 row) | a human has an information edge | a deliberate, disclosed design choice for readability | #226, #227 |
 | No held-out (H7) evaluation | no claim about unseen starts | not authorised without Saad's explicit approval | #300, #312 C |
 | Dive-kick timing test failed once, unexplained (F2, minor) | none observed in play | passed 20 of 20 under load and in every later full suite; kept as history, not resolved | G4 approval packet item 7; REVIEW_LOG 2026-12-12 |
+| Disguises mostly recover weapons rather than deceive (P02, P04) | the intended deception experience is only partly realised | Saad: an acceptable G4 design limitation because the core competitive combat stays playable and engaging; investigate in future development | P04 record, sections 5 and 7 |
 | `tests/test_t22_server.py:148` coverage depends on the environment | one test path is not exercised everywhere | accepted as a testing limitation; no further repairs authorised | #331 |
 | TR-3 browser latency unmeasured; online two-machine play not verified | performance in the browser is not established for TR-3 | not measured before release; TR-2 browser latency was measured (`G4_EVALUATION_SUMMARY.md`) | disclosed in `GDD.md` "Known limitations" |
 

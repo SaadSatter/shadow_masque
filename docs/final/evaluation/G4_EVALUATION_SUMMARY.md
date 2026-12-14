@@ -52,7 +52,13 @@ Full report: [`../orchestration/reports/TR3-EVAL.md`](../orchestration/reports/T
 | Deterministic test suite (CI: 4,746 passed, 72 skipped, 49 xfailed on Python 3.11 and 3.12, `c19f500`) | rules, hidden information, fallback path, determinism | not model evaluation; most tests use scripted or stub controllers |
 | Forced-fallback tests (`README.md`, seven test ids) | a failed TR-3 decision becomes one labelled `WAIT`, play continues | the fallback was never triggered in the 8,448 evaluation games (0 errors) |
 
-## 5. Not performed or unavailable
+## 5. Comparative human evidence: P04 (qualitative, separate from the automated evaluation)
+
+P04 was one participant in five participant-reported matches. Against the scripted baseline the player won 2 of 2; against TR-3 the player won 1 of 3. The player said the baseline could be beaten by sword throws or by running until it fell into a trap, while TR-3 "avoids all traps, and must be chased and fought to win". The player found TR-3 harder to predict and preferred to play it again ([`../orchestration/PLAYTEST-P04-COMPARATIVE.md`](../orchestration/PLAYTEST-P04-COMPARATIVE.md); [`../playtest/LOG.md`](../playtest/LOG.md) section 13).
+
+The trap observation is consistent with TR3-EVAL, where TR-3 had **0 spike deaths in 704 greedy games** (the TR-2 control had 128) against scripted opponents (section 2). That evaluation does not show TR-3 is immune to every trap. It also did not measure how often the scripted baseline falls into traps when it plays as the rival. P04 is not part of the automated evaluation and is not statistically significant; its limits are in the record, section 6.
+
+## 6. Not performed or unavailable
 
 - **No held-out (H7) evaluation.** Every evaluation start is a training start; no claim about unseen starts.
 - **One training seed and one checkpoint**; C1 missed by 2 wins, which one seed cannot separate from noise.
