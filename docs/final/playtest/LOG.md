@@ -5,7 +5,7 @@
 > format, writes or approves the hypotheses, and writes every interpretation.
 > Status 2026-11-28: one external session has been run (2026-11-27, session XGJT, player P01; sections 2 to 4, 6, 7 and 9 are filled). The other tables stay empty on purpose until later sessions.
 > Status 2026-12-13 (version 1.1, approved by Saad in decision #339, Item 2 (verbatim): "Incorporate P02 into the consolidated Playtest Log using my approved observations, interpretation, triage, and verified launch record. Preserve P01 and distinguish internal QA verification from external playtest verification."): section 11 adds the second external session, P02. Sections 1 to 10 are unchanged except the one-row additions in sections 3 and 10 and the draft labels in section 1 (the hypotheses are Saad's and were approved with the kit, #126).
-> Status 2026-12-14 (version 1.4): section 13 adds P04, a comparative release playtest (scripted baseline, then TR-3) on the G4 Gold candidate. P04 is not counted as an additional distinct external player (previous participation unconfirmed). P01 to P03 are unchanged.
+> Status 2026-12-14 (version 1.4): section 13 adds P04, a comparative playtest: the spike-aware scripted baseline `baseline-4-spk1` (present in Gold but not its default playable baseline), then TR-3; build and date not confirmed. P04 is not counted as an additional distinct external player (previous participation unconfirmed). P01 to P03 are unchanged.
 > Status 2026-12-14 (version 1.3): section 12 adds the third external session, P03 (2026-12-13), a release verification playtest of the Controls-panel build `1023d542` (tag `gold-controls-panel`, commit `c19f500`); the P02 finding, the change and the P03 verification are linked in sections 7 and 8. P01 and P02 are unchanged.
 > Status 2026-12-13 (version 1.2): section 11 now follows Saad's consolidated P02 record (session details, consent and procedure, questionnaire responses, two further triage rows). P01 and sections 1 to 9 are unchanged.
 
@@ -348,9 +348,12 @@ See Saad's record, sections 6 to 8, for his full interpretation. The evidence ch
 
 ---
 
-## 13. Version 1.4 update (G4, 2026-12-14): P04, comparative release playtest
+## 13. Version 1.4 update (G4, 2026-12-14): P04, comparative human playtest
 
-Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P04-COMPARATIVE.md`](../orchestration/PLAYTEST-P04-COMPARATIVE.md). The session date, build identity, seeds and starting conditions were not supplied and are not filled in.
+Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P04-COMPARATIVE.md`](../orchestration/PLAYTEST-P04-COMPARATIVE.md), except that in 13.1 the Release row is annotated and a Scripted opponent row is added, per the correction note below. The session date, build identity, launch configuration, seeds and starting conditions are not confirmed and are not filled in.
+
+> **Correction note (2026-12-14, added with Saad's approval; Saad's record and the responses below are unchanged).** The scripted opponent in P04 was the spike-aware baseline **`baseline-4-spk1`** ("Baseline-4, spike-aware v1 (scripted)", `agents/spike_aware.py`), **not** `versus-baseline`. `baseline-4-spk1` already exists, unchanged, in both Gold tags (`gold` eb997e6 and `gold-controls-panel` c19f500), and it was one of the opponents in the TR3-EVAL suite. It is **not** Gold's default playable baseline: in Gold, the "baseline" mode plays `versus-baseline`, and the hosted Gold archive does not include `spike_aware.py`. The session's build, commit, date and launch configuration are not confirmed. The record's "Release" line ("confirm session build") is therefore unresolved, and P04 is not presented as a test of the released default baseline. The baseline's spike avoidance is a scripted planner rule; the TR-3 behaviour the participant describes (approach and retreat, keeping up in combat, having to be chased) is consistent with TR-3's learned policy; P04 by itself does not show that this behaviour was learned. "The scripted baseline" in sections 1 to 8 means `baseline-4-spk1`.
+
 
 ### 13.1 Session and consent
 
@@ -358,7 +361,8 @@ Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P04-COMPARATIVE.
 |---|---|
 | Milestone | G4 — Gold Candidate |
 | Session type | Comparative trained-versus-scripted rival playtest |
-| Release | gold-controls-panel (candidate release; confirm session build) |
+| Release | gold-controls-panel (candidate release; confirm session build), as written in Saad's record; **not confirmed**, see the correction note |
+| Scripted opponent | `baseline-4-spk1` (spike-aware; in Gold, but not Gold's default `versus-baseline`) |
 | Duration | 20 minutes |
 | Participant | Anonymous; previous participation status unconfirmed (not counted as a distinct external player) |
 | Consent | Anonymized observations only |
@@ -386,7 +390,7 @@ Saad's record, copied verbatim from [`../orchestration/PLAYTEST-P04-COMPARATIVE.
 
 ### 13.4 Interpretation, findings and decision
 
-Saad's interpretation (tactical adaptation, predictability and engagement, environmental interactions, disguise limitations), findings table and student decision are in his record, sections 4, 5 and 7. In summary, against the scripted baseline the player relied on sword throws and luring it into traps; against TR-3 the player had to pursue and fight it, found it harder to predict, and preferred to play it again. Disguises mostly served to recover weapons, not to deceive; Saad accepts this as a G4 design limitation. No software defect was identified, and no change was made.
+Saad's interpretation (tactical adaptation, predictability and engagement, environmental interactions, disguise limitations), findings table and student decision are in his record, sections 4, 5 and 7. In summary, against the spike-aware scripted baseline `baseline-4-spk1` the player still relied on sword throws and luring it into traps; against TR-3 the player had to pursue and fight it, found it harder to predict, and preferred to play it again. Disguises mostly served to recover weapons, not to deceive; Saad accepts this as a G4 design limitation. No software defect was identified, and no change was made.
 
 ### 13.5 Limitations (Saad's record, section 6)
 

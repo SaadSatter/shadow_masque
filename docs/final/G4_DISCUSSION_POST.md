@@ -64,8 +64,8 @@ development release, which the post links. Do not post until the placeholder is 
 >    the third external playtest, P03, a release verification playtest of the Controls-panel build (Saad's record) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P03-2026-12-13.md ;
 >    finding linked to a change and verified: P02's onboarding and dive-kick timing feedback → the in-game Controls panel (PR #87, https://github.com/SaadSatter/shadow_masque/pull/87) → P03, a new player, used the panel,
 >    had no dive-kick difficulty and beat TR-3 in the first match (Playtest Log sections 7, 8 and 12). P02 and P03 are different players, so the difference is not attributed to the panel alone.
->    comparative release playtest P04 (scripted baseline, then TR-3; Saad's record) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P04-COMPARATIVE.md :
->    the player beat the baseline with sword throws and traps, but had to pursue and fight TR-3, found it harder to predict, and chose TR-3 to play again
+>    comparative playtest P04 (the spike-aware scripted baseline `baseline-4-spk1`, then TR-3; Saad's record; qualitative, build not confirmed) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P04-COMPARATIVE.md :
+>    even against a spike-aware scripted baseline the player won with sword throws and traps, but had to pursue and fight TR-3, found it harder to predict, and chose TR-3 to play again
 >    "because it was more challenging and interesting" (one participant, qualitative; disguises mostly recovered weapons, an accepted limitation);
 >    Release triage (defects with reproduction tests, fix commits and QA verification; usability findings; accepted issues with reasons): https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/G4_RELEASE_TRIAGE.md .
 >    Earlier fixes were verified by internal QA reports and checked by P03 at session level only

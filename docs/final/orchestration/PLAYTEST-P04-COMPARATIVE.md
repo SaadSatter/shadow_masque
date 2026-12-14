@@ -1,6 +1,8 @@
 <!-- Saad's own record, supplied and approved 2026-12-14. Verbatim; agents must not edit. The session date and build were not supplied and are not filled in. -->
 
-# P04 — Comparative Release Playtest
+> **Correction note (2026-12-14, added with Saad's approval; Saad's record below is unchanged, except that Saad renamed its title from "Comparative Release Playtest" to "Comparative Human Playtest").** The scripted opponent in P04 was the spike-aware baseline **`baseline-4-spk1`** ("Baseline-4, spike-aware v1 (scripted)", `agents/spike_aware.py`), **not** `versus-baseline`. `baseline-4-spk1` already exists, unchanged, in both Gold tags (`gold` eb997e6 and `gold-controls-panel` c19f500), and it was one of the opponents in the TR3-EVAL suite. It is **not** Gold's default playable baseline: in Gold, the "baseline" mode plays `versus-baseline`, and the hosted Gold archive does not include `spike_aware.py`. The session's build, commit, date and launch configuration are not confirmed. The record's "Release" line ("confirm session build") is therefore unresolved, and P04 is not presented as a test of the released default baseline. The baseline's spike avoidance is a scripted planner rule; the TR-3 behaviour the participant describes (approach and retreat, keeping up in combat, having to be chased) is consistent with TR-3's learned policy; P04 by itself does not show that this behaviour was learned. "The scripted baseline" in sections 1 to 8 means `baseline-4-spk1`.
+
+# P04 — Comparative Human Playtest
 
 **Milestone:** G4 — Gold Candidate  
 **Session type:** Comparative trained-versus-scripted rival playtest  
