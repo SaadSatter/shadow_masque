@@ -36,3 +36,15 @@ Saad requested: “Implement an accessible Controls button in the online gamepla
 Browser verification used two isolated players on one machine, not two physical machines or an external P03 participant. No screen-reader session or measured network-latency study. The panel releases held intents but does not cancel an action already running on the server. Native dialog requires a modern browser. The match keeps running, so a player reading can still be attacked.
 
 Keep this candidate separate from Gold. Review the dedicated branch and build `1023d542`; after Saad's explicit approval, publish a separately named P03 preview and immutable artifact with its manifest/checksums, retaining the existing Gold URLs, tags and release assets as rollback. Approve any merge/production deployment separately, since development main may deploy automatically. Do not replace either repository's Gold tag or release artifact, and do not copy this candidate to the official course repository without explicit approval.
+
+## Follow-up — commit and review handoff
+
+Saad explicitly requested committing the feature, rerunning the three clean-tree
+evaluation tests, opening a review PR and opening a browser to try the build.
+
+- Implementation committed as `7203e02` (`Add accessible online Controls panel`).
+- Verified `git status --short` was empty, then reran the three previously
+  clean-tree-blocked evaluation tests: **3 passed in 1.17 s**. No evaluation
+  safeguard or configuration was changed.
+- This follow-up updates the historical uncommitted status above; the earlier
+  full-suite result remains the actual result of that run.
