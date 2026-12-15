@@ -7,7 +7,7 @@ planned is marked *planned*.
 
 Updated 2026-11-16, branch `final/g1-shadow-masque` (G1 snapshot; superseded for G4 by the dated status paragraph below, 2026-12-13).
 
-**Cold start notes (2026-12-14):** Noah's cold-start session and his two recommendations (end screen: done in `gold-end-screen`; separate tutorial: open, planned before G5): [`playtest/COLD_START_NOTES.md`](playtest/COLD_START_NOTES.md).
+**Cold start notes (2026-12-14):** Noah's cold-start session and his two recommendations (end screen: done in `gold-end-screen`; separate tutorial: open, planned as a bug fix or polish before G5): [`playtest/COLD_START_NOTES.md`](playtest/COLD_START_NOTES.md).
 
 **Status 2026-12-14 (later):** the current Gold candidate is `gold-end-screen` (`2841d2a`, build `37566ffd`; `RELEASE_ALIGNMENT.md` "Gold candidate: gold-end-screen"). Before it, the candidate was `gold-controls-panel` (`c19f500`, build `1023d542`), recorded in [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md) "Successor Gold candidate"; the P03 release verification playtest is [`orchestration/PLAYTEST-P03-2026-12-13.md`](orchestration/PLAYTEST-P03-2026-12-13.md) and [`playtest/LOG.md`](playtest/LOG.md) v1.3 section 12, with the P02 finding → Controls panel (PR #87) → P03 verification chain in log sections 7 and 8; the comparative playtest P04 (trained rival vs the spike-aware scripted baseline `baseline-4-spk1`) is [`orchestration/PLAYTEST-P04-COMPARATIVE.md`](orchestration/PLAYTEST-P04-COMPARATIVE.md) and log section 13.
 

@@ -16,12 +16,14 @@
 
 > "I had a playtester, Noah, where he cold started and tried playing the game. 2 recommendations, 1. is the end screen to easily go back. 2. He recommended a separate tutorial because there are many differnt mechanics. Its fine for a slow start, but not a quick cold start. The first one I finished and added into the gold release, but the second will be a bug addition I will try to add before the G5 date."
 
+Saad's clarification of "bug addition": "I mean like as a bug fix or polish before G5".
+
 ## Recommendations
 
 | # | Noah's recommendation | Status |
 | --- | --- | --- |
 | 1 | An end screen that makes it easy to go back | **Done.** In the Gold candidate `gold-end-screen` (development commit `2841d2a`, PR #99, web build `37566ffd`): when a duel ends, a popup shows You Won, You Lost or Draw, with equal-size **Rematch** and **Main menu** buttons, on the online and hosted pages. Record: [`../RELEASE_ALIGNMENT.md`](../RELEASE_ALIGNMENT.md), "Gold candidate: gold-end-screen". |
-| 2 | A separate tutorial, because the game has many different mechanics. The current onboarding works for a slow start but not for a quick cold start. | **Open.** Not in the Gold candidate. Saad plans to add it before the G5 date. |
+| 2 | A separate tutorial, because the game has many different mechanics. The current onboarding works for a slow start but not for a quick cold start. | **Open.** Not in the Gold candidate. Saad plans to add it as a bug fix or polish before G5. |
 
 ## Scope
 
