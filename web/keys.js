@@ -138,7 +138,8 @@
   // Human only.
   function lobbyView(modeId) {
     const human = modeId === "human";
-    return { startsAtOnce: modeId === "ai" || modeId === "baseline",
+    // TUT-1: the tutorial is a private solo room too: it starts at once and has no code.
+    return { startsAtOnce: modeId === "ai" || modeId === "baseline" || modeId === "tutorial",
              showCreateJoin: human, showCode: human };
   }
 
@@ -307,11 +308,44 @@
     return out.join("\n");
   }
 
+  // TUT-1: one lesson's prompt, looked up from CONTROLS by the row's name (the server names the
+  // row; it never sends keys or key text). Both control sets are shown. Null for an unknown name.
+  function lessonPrompt(name) {
+    const row = CONTROLS.find(function (r) { return r.name === name; });
+    if (!row) { return null; }
+    const note = row.diveKick ? diveKickText("A") + " " + diveKickText("B") : (row.note || "");
+    return { name: row.name, group: row.group, wasd: rowKeys(row, "A"), arrows: rowKeys(row, "B"),
+      note: note };
+  }
+
+  // TUT-1-c1: which lesson buttons are usable. Back is off on lesson 1; Skip is off on the recap
+  // (there is nothing after it). The server clamps the step either way; this only greys the button.
+  function lessonButtons(t) {
+    return { backDisabled: t.phase !== "recap" && t.index <= 1, skipDisabled: t.phase === "recap" };
+  }
+
+  // TUT-1: the short rules recap that closes the tutorial. It reuses the Rules text above (the
+  // same words as the help panel) and adds only the way to win, which Hearts already states.
+  function recapHtml() {
+    const pick = ["hearts", "disguise"];
+    const out = ["<h3>Recap</h3>",
+      "<p>To win, bring the other rival's hearts to 0 before time runs out.</p>"];
+    RULES.forEach(function (r) {
+      if (pick.indexOf(r.id) >= 0) {
+        out.push('<section class="help-rule"><h4>' + esc(r.title) + "</h4><p>" + esc(r.text) + "</p></section>");
+      }
+    });
+    return out.join("\n");
+  }
+
   const HELP = Object.freeze({ schemes: SCHEMES, labels: KEY_LABELS, controls: CONTROLS, rules: RULES });
 
   return Object.freeze({
     HELP: HELP,
     helpHtml: helpHtml,
+    lessonPrompt: lessonPrompt,
+    lessonButtons: lessonButtons,
+    recapHtml: recapHtml,
     lobbyView: lobbyView,
     keyHints: keyHints,
     currentPlay: currentPlay,

@@ -13,6 +13,7 @@
   const RETRY_MS = 1000;
   const TOKEN_KEY = "sm-seat-token"; // sessionStorage: one seat per tab
   const CODE_KEY = "sm-room-code";   // sessionStorage: the room that seat belongs to
+  const TUTORIAL_KEY = "sm-start-tutorial"; // sessionStorage: start the tutorial on the next load
   const MODE_KEY = "sm-room-mode";   // sessionStorage: the mode of that room (a refresh keeps the code hidden in AI rooms)
 
   // Decision #55: either control set steers the player's own seat; the server accepts
@@ -31,6 +32,18 @@
   const joinBtn = document.getElementById("join-room");
   const roomEl = document.getElementById("room");
   const roomCodeEl = document.getElementById("room-code");
+  // TUT-1: the guided practice room. The server runs it (a private room, mode "tutorial") and
+  // sends each state message a fixed lesson view; the page only draws it and sends key presses
+  // and the Skip and Back lesson buttons. It never says a step is done.
+  const tutorialBtn = document.getElementById("tutorial-button");
+  const tutorialPanel = document.getElementById("tutorial-panel");
+  const tutEl = {
+    progress: document.getElementById("tut-progress"), title: document.getElementById("tut-title"),
+    keys: document.getElementById("tut-keys"), note: document.getElementById("tut-note"),
+    tip: document.getElementById("tut-tip"), done: document.getElementById("tut-done"),
+    recap: document.getElementById("tut-recap"), exit: document.getElementById("tut-exit"),
+    back: document.getElementById("tut-back"), skip: document.getElementById("tut-skip"),
+  };
 
   let ws = null;
   let seat = null;
@@ -106,6 +119,7 @@
   }
 
   function leaveRoom(message) {
+    tutorialPanel.hidden = true;
     store(TOKEN_KEY, null);
     store(CODE_KEY, null);
     store(MODE_KEY, null);
@@ -131,6 +145,34 @@
     }
   }
 
+  // Start the tutorial from the menu; from a running match, leave it and reload into the tutorial.
+  function startTutorial() {
+    if (starting || (seat !== null && roomMode === "tutorial")) { return; }
+    if (seat !== null) {
+      if (!window.confirm("Leave this match and start the tutorial?")) { return; }
+      store(TOKEN_KEY, null);
+      store(CODE_KEY, null);
+      store(MODE_KEY, null);
+      store(TUTORIAL_KEY, "1");                 // not a query option: the page passes none (E1)
+      window.location.href = window.location.pathname;
+      return;
+    }
+    chosenMode = "tutorial";
+    starting = true;
+    begin({ type: "join", create: true, mode: "tutorial" });
+  }
+  tutorialBtn.addEventListener("click", startTutorial);
+  // Back and Skip ask the server to move one lesson; the server decides and clamps (it never
+  // takes a step number from the page).
+  tutEl.back.addEventListener("click", function () { send({ type: "tutorial", op: "back" }); });
+  tutEl.skip.addEventListener("click", function () { send({ type: "tutorial", op: "skip" }); });
+  tutEl.exit.addEventListener("click", function () {
+    store(TOKEN_KEY, null);
+    store(CODE_KEY, null);
+    store(MODE_KEY, null);
+    window.location.href = window.location.pathname;      // the main menu, as the end screen's button
+  });
+
   const controlsPanel = document.getElementById("controls-panel");
   const controlsButton = document.getElementById("controls-button");
   document.getElementById("controls-content").innerHTML = SMKeys.helpHtml(true);
@@ -138,7 +180,14 @@
     held = {};
     sendKeys();
   }
+  const controlsTutorial = document.getElementById("controls-tutorial");
+  const controlsTutorialRow = document.getElementById("controls-tutorial-row");
+  controlsTutorial.addEventListener("click", function () {
+    controlsPanel.close();
+    startTutorial();
+  });
   controlsButton.addEventListener("click", function () {
+    controlsTutorialRow.style.display = roomMode === "tutorial" ? "none" : "";   // already in it
     releaseControls();
     controlsPanel.showModal();
     document.getElementById("controls-close").focus();
@@ -181,7 +230,37 @@
   const END_WORDS = { won: "You win", lost: "You lose", draw: "Draw" };
   const END_REASONS = { rival_disconnected: "Rival disconnected", you_disconnected: "You disconnected" };
 
+  // The lesson view is fixed text from the server: a step number, a CONTROLS row name, a tip and
+  // a done flag. The keys shown come from CONTROLS in keys.js (SMKeys.lessonPrompt), not the server.
+  function renderTutorial(t) {
+    tutorialPanel.hidden = false;
+    const recap = t.phase === "recap";
+    tutEl.progress.textContent = recap ? "Recap" : "Lesson " + t.index + " of " + t.total;
+    const prompt = recap ? null : SMKeys.lessonPrompt(t.row);
+    tutEl.title.textContent = recap ? "You have tried every control" : (prompt ? prompt.name : String(t.row));
+    tutEl.keys.textContent = prompt ? "WASD set: " + prompt.wasd + "    Arrow set: " + prompt.arrows : "";
+    tutEl.note.textContent = prompt ? prompt.note : "";
+    tutEl.tip.textContent = t.tip;
+    tutEl.done.textContent = t.done ? "Done! Next lesson in a moment." : "";
+    tutEl.recap.innerHTML = recap ? SMKeys.recapHtml() : "";
+    const b = SMKeys.lessonButtons(t);
+    tutEl.back.disabled = b.backDisabled;
+    tutEl.skip.disabled = b.skipDisabled;
+    tutEl.exit.textContent = recap ? "Finish" : "Exit tutorial";
+  }
+
   function show(p) {
+    if (p.tutorial) {
+      renderTutorial(p.tutorial);
+      hudEl.textContent = p.hud.text;
+      rivalEl.textContent = "";
+      outcomeEl.textContent = "";
+      if (drawer !== null) {
+        drawer.frame([p]);
+      }
+      return;
+    }
+    tutorialPanel.hidden = true;
     hudEl.textContent = p.hud.text;
     rivalEl.textContent = p.rival || "Rival";
     if (p.outcome.status === "terminal") {
@@ -340,6 +419,10 @@
       if (e.key === "Enter") { joinBtn.click(); }
     });
     showLobby("");
+    if (load(TUTORIAL_KEY) === "1" && !load(TOKEN_KEY)) {
+      store(TUTORIAL_KEY, null);
+      startTutorial();                      // the Controls link, from inside a match
+    }
     new Phaser.Game({
       type: Phaser.AUTO,
       parent: "game",

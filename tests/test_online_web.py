@@ -58,7 +58,7 @@ def test_online_js_holds_no_game_logic_and_sends_no_outcomes():
 def test_the_page_sends_only_keys_a_join_and_a_rematch_request():
     src = (WEB / "online.js").read_text()
     types = set(re.findall(r'type:\s*"(\w+)"', src))
-    assert types == {"join", "keys", "rematch"}
+    assert types == {"join", "keys", "rematch", "tutorial"}
 
 
 def test_the_rematch_button_is_drawn_in_the_games_style_not_a_default_button():

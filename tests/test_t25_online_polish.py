@@ -84,7 +84,7 @@ def test_the_page_uses_the_lobby_rules_and_wraps_create_join_in_one_block():
 
 def test_the_page_still_sends_only_join_keys_and_rematch():
     types = set(re.findall(r'type:\s*"(\w+)"', (WEB / "online.js").read_text()))
-    assert types == {"join", "keys", "rematch"}
+    assert types == {"join", "keys", "rematch", "tutorial"}
 
 
 # --- item 2, decision #96: the loading screen is centred --------------------------------

@@ -70,6 +70,25 @@
   #controls-content .help-group th { color: #a0b0ff; padding-top: 12px; }
   #controls-content .help-note { font-size: 12px; color: #b8b4a8; }
   #controls-content td:not(:first-child) { font-family: monospace; }
+  /* TUT-1: the tutorial's lesson panel sits above the game; the menu button and the Controls link
+     reuse the stone button look. */
+  #tutorial-button { margin-top: 24px; }
+  #controls-tutorial { min-width: 0; font-size: 14px; padding: 12px 18px; margin: 8px 0 12px; }
+  #tutorial-panel { box-sizing: border-box; max-width: 1056px; margin: 0 0 8px; padding: 8px 12px;
+    background: #151720; border-left: 4px solid #f0c040; }
+  #tutorial-panel[hidden] { display: none; }
+  #tutorial-panel #tut-progress { color: #9a968c; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  #tutorial-panel h2 { font-size: 18px; margin: 2px 0 4px; color: #f0c040; }
+  #tutorial-panel p { margin: 2px 0; }
+  #tut-keys { font-family: monospace; color: #a0b0ff; }
+  #tut-note { color: #b8b4a8; font-size: 12px; }
+  #tut-done { color: #70d070; font-weight: bold; min-height: 1.4em; }
+  #tut-recap h3 { color: #f0c040; font-size: 14px; margin: 8px 0 2px; }
+  #tut-recap h4 { font-size: 13px; margin: 6px 0 2px; }
+  .tut-buttons { display: flex; gap: 8px; margin-top: 6px; }
+  .tut-buttons button { cursor: pointer; background: #1a1d28; color: #d8d4c8; border: 2px solid #8a93a8;
+    padding: 4px 12px; font: 13px system-ui, sans-serif; }
+  .tut-buttons button:disabled { color: #5a574f; border-color: #3a4256; cursor: default; }
 </style>
 <!-- Phaser is pinned in web/versions.json; tools/web/build.py fills it in. -->
 <script src="{{PHASER_URL}}"></script>
@@ -84,6 +103,7 @@
 <div class="controls-heading"><h2 id="controls-title">Controls</h2>
 <button type="button" id="controls-close" class="sm-rematch-btn">Close</button></div>
 <p>Your match keeps running while you read. Your controls are released; your rival can keep playing.</p>
+<p id="controls-tutorial-row">New here? <button type="button" id="controls-tutorial" class="sm-rematch-btn">Try the tutorial</button></p>
 <div id="controls-content"></div>
 </dialog>
 <div id="layout">
@@ -91,6 +111,7 @@
 <div id="status" data-state="loading">loading</div>
 <div id="lobby">
   <div id="mode-pick" role="group" aria-label="Game mode"></div>
+  <button type="button" id="tutorial-button" class="sm-rematch-btn">Tutorial</button>
   <div id="human-lobby" style="display: none">
     <button type="button" id="create-room" class="sm-rematch-btn">Create room</button>
     <div class="or">or</div>
@@ -102,6 +123,20 @@
 </div>
 <div id="room">Room code <span id="room-code"></span> (read it out to your rival)</div>
 <div id="rival"></div>
+<div id="tutorial-panel" hidden aria-live="polite" aria-label="Tutorial">
+  <div id="tut-progress"></div>
+  <h2 id="tut-title"></h2>
+  <p id="tut-keys"></p>
+  <p id="tut-note"></p>
+  <p id="tut-tip"></p>
+  <p id="tut-done"></p>
+  <div id="tut-recap"></div>
+  <div class="tut-buttons">
+    <button type="button" id="tut-back">Back</button>
+    <button type="button" id="tut-skip">Skip</button>
+    <button type="button" id="tut-exit">Exit tutorial</button>
+  </div>
+</div>
 <div id="game"></div>
 <div id="hud"></div>
 <div id="outcome"></div>

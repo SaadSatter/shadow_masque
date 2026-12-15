@@ -31,7 +31,7 @@ from websockets.datastructures import Headers
 from websockets.exceptions import InvalidMessage
 from websockets.http11 import Response
 
-from agents.modes import MODE_IDS
+from .modes import ROOM_MODE_IDS
 
 from .match import TICK_S, Match
 from .rooms import (MAX_FAILED_JOINS, MAX_ROOMS, FailedJoins, Room, RoomFactory,
@@ -309,7 +309,7 @@ class OnlineServer:
         server's own default. The factory is asked for it only when one was sent."""
         if self.match_factory is None:
             return None, {"ok": False, "code": "no_rooms"}
-        if mode is not None and mode not in MODE_IDS:
+        if mode is not None and mode not in ROOM_MODE_IDS:
             return None, {"ok": False, "code": "bad_mode"}
         self._reap(now)
         if len(self.rooms) >= self.max_rooms:
@@ -318,7 +318,7 @@ class OnlineServer:
         while code in self.rooms:                    # a code is reused only after its room expired
             code = self.code_factory()
         match = self.match_factory(code) if mode is None else self.match_factory(code, mode)
-        room = self.rooms[code] = Room(code, match, created=now, second_joined=match.rival is not None)
+        room = self.rooms[code] = Room(code, match, created=now, second_joined=match.rival is not None or match.solo)
         return room, match.join(None, now)           # the creator takes seat A
 
     def _join_code(self, msg: dict, now: float) -> tuple[Room | None, dict]:
