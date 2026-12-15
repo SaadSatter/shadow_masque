@@ -45,8 +45,14 @@
 
   // Hard-edged and stepped, so nothing looks like a stock widget.
   const CSS = [
-    ".sm-rematch { display: none; margin: 12px 0; text-align: center; }",
-    ".sm-rematch.sm-on { display: block; }",
+    ".sm-rematch { display: none; }",
+    ".sm-rematch.sm-on { display: flex; position: fixed; inset: 0; z-index: 1000;",
+    "  align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.72); }",
+    ".sm-end-panel { text-align: center; padding: 28px 36px; background: #1a1d28;",
+    "  box-shadow: 4px 0 0 #0d0e12, -4px 0 0 #0d0e12, 0 4px 0 #0d0e12, 0 -4px 0 #0d0e12,",
+    "    inset 4px 4px 0 #3a4256, inset -4px -4px 0 #0d0e12; }",
+    ".sm-end-row { display: flex; gap: 16px; justify-content: center; align-items: stretch; }",
+    ".sm-end-row .sm-rematch-btn { width: 260px; min-width: 260px; }",
     ".sm-rematch-note { color: #f0c040; font: bold 14px monospace; margin-bottom: 8px;",
     "  text-shadow: 2px 2px 0 #000; -webkit-font-smoothing: none; font-smooth: never; }",
     ".sm-rematch-btn { -webkit-appearance: none; appearance: none; cursor: pointer;",
@@ -66,7 +72,6 @@
     "  text-transform: uppercase; text-shadow: 4px 4px 0 #000; margin: 8px 0 16px;",
     "  -webkit-font-smoothing: none; font-smooth: never; }",
     ".sm-end-title.sm-lost { color: #e05050; }",
-    ".sm-rematch .sm-menu-btn { margin-left: 16px; }",
     ".sm-rematch-hint { display: block; font-size: 11px; color: #d8d4c8; letter-spacing: 1px;",
     "  margin-top: 4px; text-shadow: 1px 1px 0 #000; }",
   ].join("\n");
@@ -85,18 +90,24 @@
     btn.type = "button";
     btn.className = "sm-rematch-btn";
     btn.addEventListener("click", function () { onPress(); });
+    const panel = doc.createElement("div");
+    panel.className = "sm-end-panel";
     const title = doc.createElement("div");
     title.className = "sm-end-title";
-    box.appendChild(title);
-    box.appendChild(note);
-    box.appendChild(btn);
+    const row = doc.createElement("div");
+    row.className = "sm-end-row";
+    panel.appendChild(title);
+    panel.appendChild(note);
+    panel.appendChild(row);
+    row.appendChild(btn);
+    box.appendChild(panel);
     if (typeof onMenu === "function") {
       const menu = doc.createElement("button");
       menu.type = "button";
       menu.className = "sm-rematch-btn sm-menu-btn";
       menu.textContent = "Main menu";
       menu.addEventListener("click", function () { onMenu(); });
-      box.appendChild(menu);
+      row.appendChild(menu);
     }
     parent.appendChild(box);
     let current = rematchView(null, "none");
