@@ -12,17 +12,19 @@ Fallbacks stay on the server (trace and log, `"source": "fallback"`, #49).
 
 from __future__ import annotations
 
-from agents.modes import MODE_IDS, ModeError, get
+from agents.modes import BASELINE_CHOICES, MODE_IDS, ModeError, get
 
 from .match import Match
 
-__all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "rival_for", "make_match"]
+__all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "BASELINE_CHOICES", "rival_for", "make_match"]
 
 # TUT-1: the solo practice room is a room mode the main menu's Tutorial button asks for. It is
 # not one of the three shared game modes (agents/modes.py stays the three of T22): it has no
 # rival, no duel result and no label on the mode list.
 TUTORIAL = "tutorial"
-ROOM_MODE_IDS: tuple[str, ...] = MODE_IDS + (TUTORIAL,)
+# BL3: the Baseline button opens a choice of three scripted rivals. The client sends one of these
+# ids as the room's `mode`; anything else is refused by the allow-list below ("bad_mode").
+ROOM_MODE_IDS: tuple[str, ...] = MODE_IDS + (TUTORIAL,) + BASELINE_CHOICES
 
 
 def rival_for(mode_id: str) -> str | None:

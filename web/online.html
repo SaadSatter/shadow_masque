@@ -29,6 +29,8 @@
       inset 4px 4px 0 #0d0e12, inset -4px -4px 0 #3a4256; }
   #code-input:focus { outline: 4px solid #f0c040; outline-offset: 4px; }
   #mode-pick .sm-rematch-btn[aria-pressed="true"] { color: #fff; outline: 4px solid #f0c040; outline-offset: 4px; }
+  #baseline-pick .sm-rematch-btn { display: block; margin: 8px auto; }
+  #baseline-pick .blurb { display: block; font-size: 12px; font-weight: normal; opacity: 0.8; }
   #lobby-msg { color: #e08040; min-height: 1.4em; text-align: center; }
   #room { display: none; margin: 4px 0; }
   #room-code { font: bold 28px monospace; letter-spacing: 8px; color: #f0c040; }
@@ -111,6 +113,7 @@
 <div id="status" data-state="loading">loading</div>
 <div id="lobby">
   <div id="mode-pick" role="group" aria-label="Game mode"></div>
+  <div id="baseline-pick" role="group" aria-label="Baseline rival" style="display: none"></div>
   <button type="button" id="tutorial-button" class="sm-rematch-btn">Tutorial</button>
   <div id="human-lobby" style="display: none">
     <button type="button" id="create-room" class="sm-rematch-btn">Create room</button>

@@ -61,7 +61,13 @@ EXTRA_RIVALS: tuple[Mode, ...] = (
     Mode("baseline-weapon-spk4", "Baseline, weapon specialist, lunge-a-risen-guard v4 (scripted)", True),
     # TR3 kick bot (#291): spk4 plus a flip and dive kick at a rival in reach. TR-3 training pool only.
     Mode("baseline-kick-v1", "Baseline, kicking opponent v1 (scripted, TR-3 training)", True),
+    # BL3 (Saad, 2026-12-15): the three rivals the Baseline button offers (agents/baseline_trio.py).
+    Mode("baseline-hunter", "Hunter (scripted)", True),
+    Mode("baseline-skirmisher", "Skirmisher (scripted)", True),
+    Mode("baseline-disarmer", "Disarmer (scripted)", True),
 )
+# BL3: the fixed allow-list a client may ask for under Baseline. Anything else is refused.
+BASELINE_CHOICES: tuple[str, ...] = ("baseline-hunter", "baseline-skirmisher", "baseline-disarmer")
 RIVAL_IDS: tuple[str, ...] = tuple(m.id for m in MODES if m.ai) + tuple(m.id for m in EXTRA_RIVALS)
 LABELS: dict[str, str] = {m.id: m.label for m in MODES}
 
@@ -154,6 +160,9 @@ def make_controller(mode_id: str, weights=None, sha256: str | None = None):
     if m.id == "baseline-weapon":
         from agents.weapon_baseline import make_weapon_baseline
         return make_weapon_baseline()
+    if m.id in BASELINE_CHOICES:
+        from agents.baseline_trio import FACTORIES as FACTORIES_BL3
+        return FACTORIES_BL3[m.id]()
     if m.id == "baseline-kick-v1":
         from agents.kick_bot import FACTORIES as FACTORIES_KB
         return FACTORIES_KB[m.id]()
