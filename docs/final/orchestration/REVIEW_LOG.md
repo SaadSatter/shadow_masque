@@ -478,3 +478,4 @@ Gate 3 note, T05-fix1 (2026-11-24, orchestrator session 8edb65a6, started as the
 
 | 2026-12-15 | TUT-1 | Gate 3 (orchestrator) | ACCEPT WITH NOTES | ece217b; QA c735322 ACCEPT w/ notes; Eval ad6f628 ACCEPT w/ notes; 4783 passed. Not opened in a browser. |
 | 2026-12-15 | TUT-1-c1 | Gate 3 (orchestrator) | ACCEPT, closed | Bug fix 6d6c426 (practice wording, no minutes_left) and Skip/Back 7e360f3; QA 0d59365 ACCEPT; Eval d05440b ACCEPT; 4790 passed, 72 skipped, 49 xfailed. Not clicked in a browser. Saad 2026-12-15: Skip/Back allowed, no climb lesson, bug fix approved, all course work stays on task/TUT-1. |
+| 2026-12-15 | TUT-1 | Saad browser play-through | Saad: "Tutorial looks good!" | Browser check by Saad on origin/task/TUT-1 @ 37b94fa. Merge remains his. |

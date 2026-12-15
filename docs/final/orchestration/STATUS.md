@@ -2,7 +2,7 @@
 
 - **TUT-1 and TUT-1-c1 closed at Gate 3** on `task/TUT-1` (web tutorial, a guided practice room, with Skip and Back). PR #103 is open; Saad merges later.
 - **Saad, 2026-12-15:** all course development stays on `task/TUT-1` until he merges. `main` is branch-protected, so orchestration records go on this branch. PR #102 (the brief alone) is superseded.
-- **Waiting on Saad:** a browser play-through of the tutorial (it has not been opened in a browser); local `main` has 2 unpushed commits (94083ec, e1c2de7) and is 23 behind origin; the G5 date (PROJECT_PLAN says 14 Dec).
+- **Saad played the tutorial in a browser: "Tutorial looks good!"** **Waiting on Saad:** local `main` has 2 unpushed commits (94083ec, e1c2de7) and is 23 behind origin; the G5 date (PROJECT_PLAN says 14 Dec).
 - No worker running. No training.
 
 ---
