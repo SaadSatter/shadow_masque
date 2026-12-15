@@ -515,3 +515,13 @@ def test_the_hosted_static_page_and_play_py_are_untouched_by_the_tutorial():
     assert "tutorial" not in (WEB / "index.html").read_text().lower()
     assert "tutorial" not in (WEB / "main.js").read_text().lower()
     assert "tutorial" not in (ROOT / "play.py").read_text().lower()
+
+
+def test_seat_view_has_practice_wording_and_no_duel_clock():
+    m = new_match()
+    send(m, 0.0, ["d"])
+    tick(m, 0.0, 30)
+    sv = latest_state(m)["seat_view"]
+    assert "duel" not in sv["task"].lower()
+    assert "practice" in sv["task"].lower()
+    assert "minutes_left" not in sv

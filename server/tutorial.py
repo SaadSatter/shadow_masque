@@ -123,6 +123,10 @@ STEPS: tuple[Step, ...] = (
 RECAP_TIP = "Free practice. Try anything again, and read the recap, then press Finish."
 
 
+PRACTICE_TASK = ("Practice: learn the controls, one lesson at a time. "
+                 "There is no rival and no clock.")
+
+
 class TutorialGame(WebGame):
     """`WebGame` whose payload has no second rival: no opponent hearts and no clock."""
 
@@ -141,6 +145,11 @@ class TutorialGame(WebGame):
             parts.append("in a guard's uniform")
         p["hud"] = {**p["hud"], "text": " · ".join(parts)}
         p["outcome"] = self._outcome(seat)
+        # Practice room: no duel sentence and no duel clock on the wire.
+        sv = dict(p["seat_view"])
+        sv["task"] = PRACTICE_TASK
+        sv.pop("minutes_left", None)
+        p["seat_view"] = sv
         return p
 
 
