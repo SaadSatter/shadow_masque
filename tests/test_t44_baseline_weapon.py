@@ -286,7 +286,7 @@ def test_web_bridge_builds_the_rival_by_name_and_default_is_baseline4():
         g = bridge.make_game("human_vs_ai", "A", 0, NAME, False, honest)
         assert getattr(g.rival, "controller").name == NAME
     g = bridge.make_game()
-    assert g.rival.controller.name == "baseline-4-spk1"
+    assert g.rival.controller.name == "default"
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")

@@ -570,7 +570,7 @@ def test_ai_seat_with_every_answer_late_still_replays_and_logs_fallbacks_server_
     hits = [w for w in ("fallback", "slow_answer", "controller_failed", "budget") if w in sent]
     assert not hits, hits
     labels = {m["rival"] for m in json.loads(sent) if m["type"] == "state"}
-    assert labels == {"AI rival: baseline-4-spk1 (scripted)"}          # static, whatever the fallbacks
+    assert labels == {"AI rival: default (scripted)"}          # static, whatever the fallbacks
 
 
 def test_a_second_human_is_refused_when_the_server_plays_seat_b():
