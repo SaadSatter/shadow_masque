@@ -13,3 +13,10 @@ Saad's decision (2026-12-15, quoted), answering whether the fixed playable basel
 - Saad approves updating the assertions in tests/test_runtime_spike_default.py that pin the playable name and class
   to `baseline-4-spk1` / `SpikeAwareExecutor`. Change only those assertions to the new name.
 - Run the full suite on a clean tree and commit a report.
+
+## Saad's follow-up decisions (2026-12-15, answered in the orchestrator session)
+- Q: may the 4 assertions that pin `baseline-4-spk1` change to the new name (test_t43_baseline_disguise,
+  test_t44_baseline_weapon, test_gate_t13_qa_online, test_web_rival)? A: "Yes, edit them".
+  The change is one line each, name only.
+- Q: what should the lobby/HUD show? A: "Keep \"Baseline\"". Players still see "Baseline (scripted)";
+  only the internal name becomes `default`. agents/modes.py and the tests that pin the label stay unchanged.
