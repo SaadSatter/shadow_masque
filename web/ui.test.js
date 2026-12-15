@@ -28,4 +28,14 @@ assert.strictEqual(b.press(), true);
 b.update(waiting);
 assert.strictEqual(b.press(), false);
 assert.strictEqual(presses, 1);
+// End banner: the player's result, or "Game Over" at one keyboard.
+assert.strictEqual(U.rematchView({ status: "terminal", result: "won" }, "none").title, "You Won");
+assert.strictEqual(U.rematchView({ status: "terminal", result: "lost" }, "none").title, "You Lost");
+assert.strictEqual(U.rematchView({ status: "terminal", result: "draw" }, "waiting").title, "Draw");
+assert.strictEqual(U.rematchView({ status: "terminal", result: "won" }, "none", { local: true }).title, "Game Over");
+assert.strictEqual(U.rematchView({ status: "ongoing" }, "none").title, "");
+let menus = 0;
+const m = U.createRematch(doc, el(), function () {}, function () { menus += 1; });
+m.update(ended);
+assert.strictEqual(menus, 0);
 console.log("ui.test.js ok");

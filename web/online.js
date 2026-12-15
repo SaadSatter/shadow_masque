@@ -49,6 +49,12 @@
 
   const rematchButton = SMUi.createRematch(document, document.body, function () {
     send({ type: "rematch" });
+  }, function () {
+    // Main menu: forget this seat and reload the page without a query, back to mode choice.
+    store(TOKEN_KEY, null);
+    store(CODE_KEY, null);
+    store(MODE_KEY, null);
+    window.location.href = window.location.pathname;
   });
   rematchButton.update(SMUi.rematchView(null, "none"));
 

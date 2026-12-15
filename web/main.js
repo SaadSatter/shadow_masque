@@ -38,6 +38,8 @@
       game.rematch();
       frames = 0;
       loggedFallbacks = 0;
+    }, function () {
+      window.location.href = window.location.pathname;   // Main menu: the page's mode choice
     }) : null;
 
   function setStatus(text, state) {
@@ -224,7 +226,7 @@
       outcomeEl.textContent = "";
     }
     if (rematchButton !== null) {
-      rematchButton.update(SMUi.rematchView(p.outcome, "none"));
+      rematchButton.update(SMUi.rematchView(p.outcome, "none", { local: local }));
     }
     return panels;
   }
