@@ -13,10 +13,8 @@ How it stays the same game:
   it started for the player's own seat on the last tick (`VersusEpisode.started_move`) and that
   seat's own observation (`observe("A")`: sword, stance, disguise, own traps). A client message
   can never complete, choose or reveal a step; it can only press keys, or ask to skip or go
-  back one step (`{"type": "tutorial", "op": "skip" | "back"}`). The page does not send these
-  yet: two pinned tests (tests/test_online_web.py, tests/test_t25_online_polish.py) allow the
-  page only the message types join, keys and rematch, and amending them needs Saad's approval
-  (see reports/TUT-1-tech-lead.md). The page's Exit button is its only way out of a lesson.
+  back one step (`{"type": "tutorial", "op": "skip" | "back"}`). The page's Skip and Back buttons send exactly these two
+  ops (Saad approved 2026-12-15, TUT-1-c1); its Exit button is the way out of a lesson.
 * The client gets its own seat's payload and a fixed lesson view (`lesson_view`): step number,
   the control's name (a row of `CONTROLS`, whose keys the page looks up itself), a fixed tip
   and a done flag. No lesson text is built from game state, so it cannot leak any.

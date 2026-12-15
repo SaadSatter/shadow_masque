@@ -318,6 +318,12 @@
       note: note };
   }
 
+  // TUT-1-c1: which lesson buttons are usable. Back is off on lesson 1; Skip is off on the recap
+  // (there is nothing after it). The server clamps the step either way; this only greys the button.
+  function lessonButtons(t) {
+    return { backDisabled: t.phase !== "recap" && t.index <= 1, skipDisabled: t.phase === "recap" };
+  }
+
   // TUT-1: the short rules recap that closes the tutorial. It reuses the Rules text above (the
   // same words as the help panel) and adds only the way to win, which Hearts already states.
   function recapHtml() {
@@ -338,6 +344,7 @@
     HELP: HELP,
     helpHtml: helpHtml,
     lessonPrompt: lessonPrompt,
+    lessonButtons: lessonButtons,
     recapHtml: recapHtml,
     lobbyView: lobbyView,
     keyHints: keyHints,

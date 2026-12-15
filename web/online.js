@@ -34,7 +34,7 @@
   const roomCodeEl = document.getElementById("room-code");
   // TUT-1: the guided practice room. The server runs it (a private room, mode "tutorial") and
   // sends each state message a fixed lesson view; the page only draws it and sends key presses
-  // and the two lesson buttons. It never says a step is done.
+  // and the Skip and Back lesson buttons. It never says a step is done.
   const tutorialBtn = document.getElementById("tutorial-button");
   const tutorialPanel = document.getElementById("tutorial-panel");
   const tutEl = {
@@ -42,6 +42,7 @@
     keys: document.getElementById("tut-keys"), note: document.getElementById("tut-note"),
     tip: document.getElementById("tut-tip"), done: document.getElementById("tut-done"),
     recap: document.getElementById("tut-recap"), exit: document.getElementById("tut-exit"),
+    back: document.getElementById("tut-back"), skip: document.getElementById("tut-skip"),
   };
 
   let ws = null;
@@ -161,6 +162,10 @@
     begin({ type: "join", create: true, mode: "tutorial" });
   }
   tutorialBtn.addEventListener("click", startTutorial);
+  // Back and Skip ask the server to move one lesson; the server decides and clamps (it never
+  // takes a step number from the page).
+  tutEl.back.addEventListener("click", function () { send({ type: "tutorial", op: "back" }); });
+  tutEl.skip.addEventListener("click", function () { send({ type: "tutorial", op: "skip" }); });
   tutEl.exit.addEventListener("click", function () {
     store(TOKEN_KEY, null);
     store(CODE_KEY, null);
@@ -238,6 +243,9 @@
     tutEl.tip.textContent = t.tip;
     tutEl.done.textContent = t.done ? "Done! Next lesson in a moment." : "";
     tutEl.recap.innerHTML = recap ? SMKeys.recapHtml() : "";
+    const b = SMKeys.lessonButtons(t);
+    tutEl.back.disabled = b.backDisabled;
+    tutEl.skip.disabled = b.skipDisabled;
     tutEl.exit.textContent = recap ? "Finish" : "Exit tutorial";
   }
 
