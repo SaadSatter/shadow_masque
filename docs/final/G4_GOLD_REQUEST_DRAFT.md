@@ -13,22 +13,22 @@ drafting for his review.
 
 ## Identity filled in
 
-**Updated 2026-12-14 (Saad's Option B):** the request names the successor Gold candidate `gold-controls-panel`. The original `gold` tags (development `eb997e6`, official `f5c2cc0`) and their release files are unchanged and are not the build requested.
+**Updated 2026-12-14 (later, Saad's decision):** the request names the current Gold candidate `gold-end-screen`: `gold-controls-panel` plus the end-of-duel popup (PR #99); gameplay, AI, weights and `game.zip` unchanged. The earlier tags `gold` and `gold-controls-panel` and their release files are unchanged and are not the build requested.
 
 | Item | Value |
 | --- | --- |
-| Gold candidate commit (development repository) | `c19f5004f76c183b127e99c331769c67a5fbc2c2`, tag `gold-controls-panel` (PR #87 merge) |
-| Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-controls-panel (`game.zip`, web build, `manifest.json`, `SHA256SUMS`, source archive) |
-| Official repository | tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel (tag page; no official GitHub release object); merge commit `d6cb1ec51746511c0bfabf8a669ea7126a4568bc` (PR #10, https://github.com/columbia-university-ai-games/final-saadsatter/pull/10); annotated tag `gold-controls-panel` on it |
-| Identity check | ALIGNED, 2026-12-14: a clean build of `c19f500` gives web build `1023d542`, byte-identical to the release and to the hosted page; source archive equals `git archive c19f500` (`RELEASE_ALIGNMENT.md`, "Successor Gold candidate") |
-| Web build | `1023d542` |
+| Gold candidate commit (development repository) | `2841d2a9f79fac4a93847b04fe07434448648bba`, tag `gold-end-screen` (PR #99 merge) |
+| Development release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-end-screen (`game.zip`, web build, `manifest.json`, `SHA256SUMS`, source archive) |
+| Official repository | tag `gold-end-screen`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-end-screen (tag page; no official GitHub release object), on the `game/` sync merge commit |
+| Identity check | ALIGNED, 2026-12-14: a clean build of `2841d2a` gives web build `37566ffd`, byte-identical to the release and to the hosted page (`RELEASE_ALIGNMENT.md`, "Gold candidate: gold-end-screen") |
+| Web build | `37566ffd` |
 | `game.zip` SHA-256 | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` |
-| Source archive SHA-256 | `ea3b4b755262cfb06e729980f4d365199b29a7621e4c9bcb93d31b0f68ccb4ad` |
+| Source archive SHA-256 | `ccf2a99e994dccd9341c85d92db315b666f08058150cbcdcd148a95664e27538` |
 | TR-3 rival weights SHA-256 | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` |
-| Development CI (Gold candidate commit, push on c19f500) | Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed: https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 |
+| Development CI (Gold candidate, PR #99 head a02058f) | Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed: https://github.com/SaadSatter/shadow_masque/actions/runs/49436636849 |
 | Development CI (PR #87) | pytest 3.11 and 3.12 and smoke passed: https://github.com/SaadSatter/shadow_masque/actions/runs/49210354583 |
 | Official CI | PR #10: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 (passed); push to `main` d6cb1ec: https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654 (passed) |
-| Public game | https://saadsatter.github.io/shadow_masque/ (build `1023d542`) |
+| Public game | https://saadsatter.github.io/shadow_masque/ (build `37566ffd`) |
 
 ## Request text (post this; Saad's signed wording, commit filled in)
 
@@ -36,16 +36,16 @@ Gold (#140): "playable end to end with deterministic fallback, replay instructio
 Configuration update; Gold recording submitted." The official G4 recording deadline is Monday 14 December 2026, 11:59 p.m. (#215).
 
 > I, Saad Satter (student), request Gold approval from the instructor (Gate Approver) for one identified integrated build: commit
-> `c19f5004f76c183b127e99c331769c67a5fbc2c2` (tag `gold-controls-panel`), with the weight hashes and the verification record named for that exact
+> `2841d2a9f79fac4a93847b04fe07434448648bba` (tag `gold-end-screen`), with the weight hashes and the verification record named for that exact
 > commit. I am not asking for approval of any other build.
 
 Named for that exact commit (links only; no new claim):
 
-- Official tag `gold-controls-panel`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel
+- Official tag `gold-end-screen`: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-end-screen
 - Weight hash, TR-3 (the default rival): `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab`.
-- Verification record: development CI on the Gold candidate commit itself, push event on `c19f500`, Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
-  https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; the build-identity check in
-  https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/RELEASE_ALIGNMENT.md ("Successor Gold candidate"); external verification of the change: P03,
+- Verification record: development CI on the Gold candidate change (PR #99 head a02058f), Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
+  https://github.com/SaadSatter/shadow_masque/actions/runs/49436636849 ; the build-identity check in
+  https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/RELEASE_ALIGNMENT.md ("Gold candidate: gold-end-screen"); external verification of the Controls panel: P03,
   https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P03-2026-12-13.md
 
 This request is not an approval and says nothing about the build's readiness. Decision #322, item 13: "The submission deadline is not a

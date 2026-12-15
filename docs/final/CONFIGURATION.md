@@ -7,7 +7,7 @@
 
 ## Update 2026-12-14: successor Gold candidate
 
-The configuration below is unchanged in the successor Gold candidate `gold-controls-panel` (commit `c19f500`, PR #87, web build `1023d542`): the only runtime change is the browser Controls panel (`web/online.html`, `web/online.js`, `web/keys.js`). No file changed under `pop/`, `agents/`, `server/`, `rival_weights/`, `evaluation/` or `tools/rl/`; TR-3 weights SHA-256 `7723bcee…7ab` and `game.zip` SHA-256 `c5e16318…` are identical to the original `gold` (`eb997e6`). Full suite on `c19f500`: CI run https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243, Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed. Identity: [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md), "Successor Gold candidate".
+The configuration below is also unchanged in the current Gold candidate `gold-end-screen` (commit `2841d2a`, PR #99, web build `37566ffd`), whose only runtime change is the end-of-duel popup (`web/ui.js`, `web/online.js`, `web/main.js`). It was unchanged in the successor Gold candidate `gold-controls-panel` (commit `c19f500`, PR #87, web build `1023d542`): the only runtime change is the browser Controls panel (`web/online.html`, `web/online.js`, `web/keys.js`). No file changed under `pop/`, `agents/`, `server/`, `rival_weights/`, `evaluation/` or `tools/rl/`; TR-3 weights SHA-256 `7723bcee…7ab` and `game.zip` SHA-256 `c5e16318…` are identical to the original `gold` (`eb997e6`). Full suite on `c19f500`: CI run https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243, Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed. Identity: [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md), "Successor Gold candidate".
 
 ## Changes since the last gate (G2/G3 → G4) — 2026-12-12
 

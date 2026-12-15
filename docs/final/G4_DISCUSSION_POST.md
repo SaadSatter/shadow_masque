@@ -8,32 +8,32 @@ that the instructor has approved or awarded Gold.
 titles. The earlier note that the list was not found in the repository, and the checklist item that asked for a comparison with the announcement, are removed.
 
 **Link state (2026-12-14).** Documentation links point at the **official `main`** (`.../blob/main/...`). The playable build links point at the successor Gold candidate,
-tag **`gold-controls-panel`** (the development release, the official tag); the original `gold` tag is kept unchanged as history. The recording link was added on 2026-12-14. The official tag has no GitHub release object; the downloadable files are on the
+tag **`gold-end-screen`** (the development release, the official tag; `gold-controls-panel` before it); the original `gold` tag is kept unchanged as history. The recording link was added on 2026-12-14. The official tag has no GitHub release object; the downloadable files are on the
 development release, which the post links. Do not post until the placeholder is replaced, and every link is opened in a private window.
 
 ## Post text
 
 > **Shadow Masque, G4 (Gold candidate) deliverables**
 >
-> Build identity: Gold candidate commit `c19f5004f76c183b127e99c331769c67a5fbc2c2` (development repository, tag `gold-controls-panel`;
-> official repository merge commit `d6cb1ec51746511c0bfabf8a669ea7126a4568bc`, tag `gold-controls-panel`), web build `1023d542`, `game.zip` SHA-256
+> Build identity: Gold candidate commit `2841d2a9f79fac4a93847b04fe07434448648bba` (development repository, tag `gold-end-screen`;
+> official repository tag `gold-end-screen`), web build `37566ffd`, `game.zip` SHA-256
 > `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67`, source archive SHA-256
-> `ea3b4b755262cfb06e729980f4d365199b29a7621e4c9bcb93d31b0f68ccb4ad`, rival weights SHA-256
+> `ccf2a99e994dccd9341c85d92db315b666f08058150cbcdcd148a95664e27538`, rival weights SHA-256
 > `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (TR-3).
 >
-> **Which link is which.** The Gold candidate is the Controls-panel build at tag `gold-controls-panel` in both repositories: the original Gold build plus an in-game
-> Controls panel, with gameplay, AI, weights and evaluation configuration unchanged. The original `gold` tag is kept unchanged as history. Documentation links point at
-> official `main`; build and release links point at the tag. `docs/final/RELEASE_ALIGNMENT.md` ("Successor Gold candidate") gives the identity check (ALIGNED).
+> **Which link is which.** The Gold candidate is tag `gold-end-screen` in both repositories: the Controls-panel build plus an end-of-duel popup
+> (You Won, You Lost or Draw, with Rematch and Main menu), with gameplay, AI, weights and evaluation configuration unchanged. The original `gold` tag is kept unchanged as history. Documentation links point at
+> official `main`; build and release links point at the tag. `docs/final/RELEASE_ALIGNMENT.md` ("Gold candidate: gold-end-screen") gives the identity check (ALIGNED).
 >
 > 1. **Recording.**
 >    3 to 5 minutes: https://drive.google.com/file/d/1_gwvtK0WjOVG-nEIIx6-ocDjHIHoKfNI/view?usp=drive_link
 > 2. **Official repository and gold tag, with README deliverable index:** official repository https://github.com/columbia-university-ai-games/final-saadsatter ;
 >    root README with the "G4 deliverables" index (official `main`): https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/README.md ;
->    official tag `gold-controls-panel` (a tag page; the official repository has no GitHub release object): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-controls-panel ;
+>    official tag `gold-end-screen` (a tag page; the official repository has no GitHub release object): https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/gold-end-screen ;
 >    Gate decisions issue (for the Gold request and any instructor reply): https://github.com/columbia-university-ai-games/final-saadsatter/issues/1
 > 3. **Deployed browser link, how to play, and local release instructions:**
 >    deployed game (browser build): https://saadsatter.github.io/shadow_masque/ ;
->    downloadable release with `game.zip`, the web build, source archive and `SHA256SUMS` (development repository, tag `gold-controls-panel`): https://github.com/SaadSatter/shadow_masque/releases/tag/gold-controls-panel ;
+>    downloadable release with `game.zip`, the web build, source archive and `SHA256SUMS` (development repository, tag `gold-end-screen`): https://github.com/SaadSatter/shadow_masque/releases/tag/gold-end-screen ;
 >    how to play, launch, replay, deterministic fallback with its one demonstration command: https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/README.md ;
 >    release plan, outcome and the build-identity check: https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/RELEASE_ALIGNMENT.md
 > 4. **Final GDD and Configuration Document, including the agent extension manifest and coverage map** (dated "Changes since the last gate" for G4 at the top of each):
@@ -57,7 +57,7 @@ development release, which the post links. Do not post until the placeholder is 
 >    #300. Separately, Evaluation A, the local regression and integrity run (2x72 games, 21-21 wins each way, 30 time-up
 >    draws, legacy-command caveat), is regression and integrity evidence, not strength evidence, and is not part of the
 >    C1 and C5 figures. **Live evaluation:** the TR-3 rival is a local PPO policy, and the 8,448 TR3-EVAL games ran its actual inference (0 policy errors, 0 aborted, 0 fallbacks); summary with latency, $0 API cost and limits: https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/evaluation/G4_EVALUATION_SUMMARY.md . No external LLM or paid model evaluation was run. CI evidence: development CI on the Gold candidate commit c19f500 (push), Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed:
->    https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 ; official CI on the `gold-controls-panel` sync (PR #10, passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 ; official CI on the push to `main` d6cb1ec (passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654
+>    https://github.com/SaadSatter/shadow_masque/actions/runs/49436636849 (gold-end-screen, PR #99) and https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243 (gold-controls-panel) ; official CI on the earlier `gold-controls-panel` sync (PR #10, passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49214997649 ; official CI on the push to `main` d6cb1ec (passed): https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49217038654
 > 7. **Updated Playtest Log, revised encounter, release triage and verification evidence:**
 >    Playtest Log (P01, P02 and P03) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/playtest/LOG.md ;
 >    the second external playtest, P02, a post-Alpha release playtest (Saad's complete record: session, consent, observations, questionnaire, interpretation, release triage in section 7 and release recommendation) https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/final/orchestration/PLAYTEST-P02-2026-12-11.md ;
@@ -86,7 +86,7 @@ development release, which the post links. Do not post until the placeholder is 
 | # | Check | Done |
 | --- | --- | --- |
 | 1 | The one `<LINK: ...>` placeholder (the recording) replaced; each opened in a private window (a private Drive link must be shared to the grader) | |
-| 2 | The Gold-candidate commit sha (`c19f500`), tag `gold-controls-panel`, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Successor Gold candidate": `ALIGNED`) | |
+| 2 | The Gold-candidate commit sha (`2841d2a`), tag `gold-end-screen`, `game.zip` hash and weights hash equal the release note (`RELEASE_ALIGNMENT.md` "Gold candidate: gold-end-screen": `ALIGNED`) | |
 | 3 | The two items that need a choice are made: whether the Gold request is posted in the issue, and whether R-C is shown (it is approved and applied) | |
 | 4 | The post says "TR-3 failed C1 and C5" and nowhere says it passed | |
 | 5 | Done 2026-12-14: the official sync is merged (d6cb1ec, PR #10) and tagged `gold-controls-panel`; official CI passed | |

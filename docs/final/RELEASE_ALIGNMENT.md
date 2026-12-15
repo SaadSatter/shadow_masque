@@ -1,6 +1,6 @@
 # Release alignment plan (G4)
 
-Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **Current candidate (2026-12-14): `gold-controls-panel`, next section.** Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
+Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **Current candidate (2026-12-14, later the same day): `gold-end-screen`, next section; `gold-controls-panel` before it.** Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
 
 **Purpose.** Today five places claim to be "the game" and none of them is the build Saad approved
 (G4-AUDIT-2 section 5.8 and section 7). This plan makes all five name **one commit**:
@@ -29,6 +29,28 @@ that are printed together in the release note and checked against each other:
 Owner key: **A** = an agent does it (named); **S** = Saad does it. Steps marked **APPROVAL** need Saad's explicit approval
 under decision #305 ("Not without explicit approval: merge to main, official push, gold tag, production deploy, paid
 evaluation, declaring Gold approved, converting drafts into Student decisions"). Nothing below was done yet on 2026-12-12; see "Outcome 2026-12-13" at the end of this file for what happened to each step.
+
+
+## Gold candidate: gold-end-screen (2026-12-14)
+
+Saad chose this build as the G4 Gold candidate on 2026-12-14. It is `gold-controls-panel` plus an end-of-duel popup (You Won, You Lost or Draw) with equal-size Rematch and Main menu buttons, on the online and hosted pages (PR #99); gameplay, AI, TR-3 weights, `game.zip` and evaluation configuration are unchanged.
+
+| Item | Value |
+| --- | --- |
+| Development commit and tag | `2841d2a9f79fac4a93847b04fe07434448648bba`, annotated tag `gold-end-screen` (PR #99 merge) |
+| Release | https://github.com/SaadSatter/shadow_masque/releases/tag/gold-end-screen |
+| Web build | `37566ffd`; `manifest.json` SHA-256 `fe8d96e21eb0b41449c2aa6004db655402745d440ef554f486b7defdb6c922ca` |
+| `game.zip` SHA-256 | `c5e1631847139efb1be53c1410120dede76adc9368cc2a993ae29fd78538ba67` (unchanged) |
+| Web build archive | `shadow-masque-end-screen-web-37566ffd.zip`, SHA-256 `d8b2e4eaa30e8ec9e213661f171a93f42e33b7b3932c7f174190655df13bee00` |
+| Source archive | `shadow-masque-gold-end-screen-source.tar.gz` (`git archive` of the tag commit), SHA-256 `ccf2a99e994dccd9341c85d92db315b666f08058150cbcdcd148a95664e27538` |
+| TR-3 weights SHA-256 | `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` (unchanged) |
+| Full suite | https://github.com/SaadSatter/shadow_masque/actions/runs/49436636849: Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed |
+| Runtime change from `gold-controls-panel` | `web/ui.js`, `web/online.js`, `web/main.js`, `web/ui.test.js` only |
+| Official repository | `game/` synced from the tag commit; official tag `gold-end-screen` on the sync merge commit |
+
+**Identity check: ALIGNED (2026-12-14).** A clean build of `2841d2a` gave web build `37566ffd`, and the hosted https://saadsatter.github.io/shadow_masque/ `manifest.json` is byte-identical to it.
+
+The P03 and P04 playtests and the TR-3 evaluation used `gold-controls-panel` or earlier builds. The end screen changes no gameplay or AI, so their findings apply unchanged.
 
 ## Successor Gold candidate `gold-controls-panel` (2026-12-14, Saad's Option B)
 
