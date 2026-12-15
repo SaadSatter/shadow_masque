@@ -17,11 +17,12 @@ the `kind` label is used only for a visible "rival", as in agents/macros.py. All
                        to turn and the fight with a lone guard, searches on, remembers where it last
                        saw the rival for longer than baseline-4, and does not leave a fight with a
                        rival it can reach.
-  baseline-skirmisher  Avoids melee. Armed, it keeps three to six cells from its target and throws
+  baseline-skirmisher  Avoids melee. Armed, it holds two to four cells from its target and throws
                        its sword (R-V08) when the throw cannot be blocked, changing stance first to
                        one the target does not hold when that is what blocks it; unarmed, it fetches
-                       the sword and keeps away from an armed target while it does. It lunges only a
-                       body already beside it and defenceless, or when cornered.
+                       the sword and runs from an armed figure within three cells while it does
+                       (the flee branch; BL3-EVAL-1). Once a rival is on it (a cell away) it fights
+                       like spk4: a one-cell step back only gave the closer free hits.
   baseline-disarmer    Goes for the disarm first. It sweeps (R-V11: a 1-in-4 roll to knock a drawn
                        sword away, R-V55) every armed rival it can reach and never trades lunges with
                        one; it throws nothing; once the rival has no sword in hand it attacks it.
@@ -190,7 +191,7 @@ def make_hunter(name: str = HUNTER, decision_every: int = 6) -> MacroController:
 
 # --- Skirmisher ----------------------------------------------------------------------------
 KEEP_MIN, KEEP_MAX = 2, 4        # the band a throw is made from (a rival is seen within four columns)
-THREAT = 2                                       # an armed figure this close: back away, do not fight
+THREAT = 3                                       # a disarmed seat runs from an armed figure this close
 
 
 class SkirmisherBaseline(LungeAwareWeaponBaseline):
@@ -208,7 +209,7 @@ class SkirmisherBaseline(LungeAwareWeaponBaseline):
         name = out if isinstance(out, str) else out[0]
         if (name == "FOLLOW" and isinstance(out, tuple) and out[1].get("fetch")) or not near:
             return out
-        if False and disarmed(me, legal) and self._ok("FLEE"):
+        if disarmed(me, legal) and self._ok("FLEE"):
             return "FLEE", {"suspects": [(f["row"], f["col"]) for f in near]}
         return out
 
@@ -262,27 +263,8 @@ class SkirmisherExecutor(WatchfulExecutor):
             self._struck = True
             return WAIT
         if dist < KEEP_MIN:
-            if dist <= 1 and t["posture"] == "standing" and not t["armed"]:
-                return super()._do_strike(ctx)         # it cannot hit back: finish it
-            a = self._back_away(ctx, want)
-            if a is not None:
-                self._struck = True
-                return a
-            return super()._do_strike(ctx)            # cornered: fight
+            return super()._do_strike(ctx)             # on me: finish it or fight (a one-cell step back loses hearts)
         return super()._do_strike(ctx)                 # farther than a throw: close to the band
-
-    def _back_away(self, ctx, want: int) -> str | None:
-        """A careful step away from the target, if the floor behind is solid and free."""
-        pose = ctx.pose
-        act = "STEP_LEFT" if want > 0 else "STEP_RIGHT"
-        if act not in ctx.legal:
-            return None
-        res, _ = ctx.view.predict(Pose(pose.row, pose.col, -want, pose.loose), act)
-        if not isinstance(res, Pose) or res.row != pose.row:
-            return None
-        if abs(res.col - ctx.me["col"]) > 1:
-            return None
-        return act
 
 
 def make_skirmisher(name: str = SKIRMISHER, decision_every: int = 6) -> MacroController:

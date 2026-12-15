@@ -221,3 +221,45 @@ def test_each_style_is_at_least_competitive_with_the_current_baseline(name):
     total = win + loss + draw
     assert total > 0
     assert win + 0.5 * draw >= 0.5 * total, (name, win, loss, draw)
+
+
+# --- BL3-EVAL-1 / BL3-QA-4: the Skirmisher is capable, and its flee branch is live ---------------------
+def _arena_wins(name: str, opponent: str, seeds) -> tuple[int, int]:
+    """Wins and duels for `name` in both seats on the arena starts (not the tuning scenarios)."""
+    win = total = 0
+    for seed in seeds:
+        for seat in "AB":
+            ctrls = ({"A": make_controller(name), "B": make_controller(opponent)} if seat == "A"
+                     else {"A": make_controller(opponent), "B": make_controller(name)})
+            res = arena_duel(ctrls["A"], ctrls["B"], seed, frames=1800)
+            total += 1
+            win += res["winner_seat"] == seat
+    return win, total
+
+
+# The fix was tuned on arena seeds 20 to 39; these seeds (40 to 59) were not used for it.
+@pytest.mark.parametrize("opponent", ("baseline", "baseline-weapon-spk4"))
+def test_skirmisher_wins_at_least_half_the_arena_duels_in_both_seats(opponent):
+    win, total = _arena_wins("baseline-skirmisher", opponent, range(40, 60))
+    assert total == 40 and win >= total // 2, (opponent, win, total)
+
+
+def test_skirmisher_flee_branch_is_live_and_no_dead_branch_remains():
+    src = (ROOT / "server" / "baseline_trio.py").read_text()
+    for node in ast.walk(ast.parse(src)):
+        if isinstance(node, (ast.If, ast.IfExp)):
+            tests = node.test.values if isinstance(node.test, ast.BoolOp) else [node.test]
+            assert not any(isinstance(t, ast.Constant) for t in tests), ast.get_source_segment(src, node.test)
+    seen = set()
+    for seed in range(20, 30):
+        ctrl = make_controller("baseline-skirmisher")
+        pol = ctrl.policy
+        orig = pol.choose
+
+        def spy(obs, legal, status, orig=orig):
+            out = orig(obs, legal, status)
+            seen.add(out if isinstance(out, str) else out[0])
+            return out
+        pol.choose = spy
+        arena_duel(ctrl, make_controller("baseline"), seed, frames=900)
+    assert "FLEE" in seen, seen
