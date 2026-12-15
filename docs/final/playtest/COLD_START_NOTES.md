@@ -9,7 +9,7 @@
 | Playtester | Noah |
 | Kind of session | Cold start: Noah started playing with no introduction to the game beforehand |
 | Build | A build from before the end-of-duel popup, so earlier than `gold-end-screen` (exact build not recorded) |
-| Date | Not recorded in these notes |
+| Date | 2026-12-14 |
 | Recording, questionnaire, telemetry | None recorded for this session |
 
 ## Saad's account
