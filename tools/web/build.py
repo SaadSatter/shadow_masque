@@ -52,7 +52,7 @@ DEFAULT_OUT = WEB / "dist"
 # tests/test_web_build.py::test_the_archive_runs_on_its_own.
 RENDER_MODULES = ("__init__.py", "anim.py", "genart.py", "versus_view.py", "draw_list.py",
                   "webart.py")
-WEB_MODULES = ("__init__.py", "bridge.py")
+WEB_MODULES = ("__init__.py", "bridge.py", "spike_backed.py")
 # The scripted rival the page plays against; stdlib only (tests/test_web_rival.py).
 AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py", "modes.py",
                  "disguise_baseline.py", "weapon_baseline.py", "spike_aware.py")

@@ -235,8 +235,10 @@ RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise", "baseline-wea
 def make_controller(mode_id: str):
     """Playable baseline is spike-aware; frozen agents.modes factories stay historical."""
     from agents import modes
-    selected = "baseline-4-spk1" if mode_id == "baseline" else mode_id
-    return modes.make_controller(selected)
+    if mode_id == "baseline":
+        from web.spike_backed import make_spike_backed_baseline   # SPK-DEATH
+        return make_spike_backed_baseline()
+    return modes.make_controller(mode_id)
 
 
 def make_seat_rival(mode_id: str):
