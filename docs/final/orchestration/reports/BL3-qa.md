@@ -10,14 +10,14 @@ consumed: docs/final/orchestration/reports/BL3-tech-lead.md@a3753e3 (work commit
 reviewed_commit: 12f5c2b
 source_branch: gate/BL3-qa
 source_commit: see git log
-verdict: VERDICT_PLACEHOLDER
+verdict: ACCEPT WITH NOTES
 student_decision_required: no
 ---
 
 # BL3 QA (Gate 1)
 
 ## Full suite (clean worktree at 12f5c2b, command as briefed)
-RESULT_PLACEHOLDER
+`4836 passed, 72 skipped, 49 xfailed, 30 warnings in 841.96s (0:14:01)`
 
 The worktree was clean at start. My own untracked `tests/test_bl3_qa.py` appeared after collection began, so it is not in that count. Alone: `tests/test_bl3_qa.py` gives `70 passed, 2 xfailed in 44.28s`.
 
