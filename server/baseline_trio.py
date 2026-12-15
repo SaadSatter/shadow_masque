@@ -1,5 +1,10 @@
 """Three selectable scripted rivals (task BL3, Saad 2026-12-15): Hunter, Skirmisher and Disarmer.
 
+This file lives in server/, not agents/: tests/test_TR3_FINAL.py pins a hash of every file in agents/
+(the frozen TR-3 protocol manifest), so a new file there, or a new line in agents/modes.py, breaks
+the pin. Nothing in agents/ is changed. The server builds these for seat B; the hosted page does not
+ship them.
+
 The Baseline button offers these three. All sit on the newest scripted stack (`baseline-weapon-spk4`,
 agents/lunge_aware.py: spike-aware planner, no strike at a protected body, hold-back after a rise,
 lunge at a risen guard) and add only a play style on top. Nothing here changes a rule, a number, the
@@ -322,3 +327,26 @@ def make_disarmer(name: str = DISARMER, decision_every: int = 6) -> MacroControl
 
 
 FACTORIES = {HUNTER: make_hunter, SKIRMISHER: make_skirmisher, DISARMER: make_disarmer}
+CHOICES: tuple[str, ...] = NAMES          # the fixed allow-list a client may ask for under Baseline
+
+
+def make_controller(choice: str) -> MacroController:
+    """A fresh controller for one of the three ids; any other id is an error (no fallback)."""
+    if choice not in FACTORIES:
+        raise ValueError(f"unknown baseline choice {choice!r}; choose one of {', '.join(CHOICES)}")
+    return FACTORIES[choice]()
+
+
+def make_seat_rival(choice: str):
+    """The hook `WebGame` calls each tick, as `agents.modes.make_seat_rival` builds it (same cadence,
+    WAIT handling and labelled-fallback log), with this style's honest label."""
+    from agents import modes
+    rival = modes._rival_class()(make_controller(choice), "baseline")
+
+    class Labelled(type(rival)):
+        @property
+        def mode_label(self) -> str:
+            return LABELS[choice]
+
+    rival.__class__ = Labelled
+    return rival

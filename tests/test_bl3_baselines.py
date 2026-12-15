@@ -15,7 +15,9 @@ from pathlib import Path
 import pytest
 
 from agents import modes
-from agents.modes import BASELINE_CHOICES, make_controller
+from agents.modes import make_controller as _agents_controller
+from server import baseline_trio
+from server.baseline_trio import CHOICES as BASELINE_CHOICES
 from pop import arena
 from pop.seats import WaitController
 from pop.versus import VersusEpisode
@@ -23,6 +25,11 @@ from pop.versus_runner import VersusLimits, VersusRunner
 
 ROOT = Path(__file__).resolve().parent.parent
 NAMES = ("baseline-hunter", "baseline-skirmisher", "baseline-disarmer")
+
+
+def make_controller(name):
+    """The new styles come from server/baseline_trio.py, every other id from agents/modes.py."""
+    return baseline_trio.make_controller(name) if name in NAMES else _agents_controller(name)
 
 
 def _runner(factory, ctrls, frames):
@@ -42,8 +49,16 @@ def test_the_three_ids_are_the_allow_list_and_are_not_menu_modes():
     assert modes.MODE_IDS == ("ai", "baseline", "human")             # the menu keeps its three modes
     assert [m["id"] for m in modes.manifest_modes()] == ["ai", "baseline", "human"]
     for n in NAMES:
-        assert n in modes.RIVAL_IDS and modes.get(n).ai is True
-        assert modes.label(n).endswith("(scripted)")
+        assert n not in modes.RIVAL_IDS                                # agents/ is untouched (TR-3 pin)
+        assert baseline_trio.LABELS[n].endswith("(scripted)")
+
+
+def test_agents_tree_is_untouched():
+    """tests/test_TR3_FINAL.py pins a hash of every agents/*.py file: this task adds none there."""
+    import subprocess
+    out = subprocess.run(["git", "diff", "--name-only", "ddb6320", "--", "agents", "pop"],
+                         cwd=ROOT, capture_output=True, text=True).stdout.split()
+    assert out == [], out
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -78,11 +93,14 @@ def test_the_page_list_matches_the_python_list():
     assert tuple(re.findall(r'id: "([^"]+)"', block)) == NAMES
 
 
-def test_the_bridge_labels_the_rival_with_its_honest_name():
-    from web.bridge import make_game
+def test_the_match_labels_the_rival_with_its_honest_name_and_uses_the_chosen_style():
+    from server.modes import make_match
     for n in NAMES:
-        g = make_game("human_vs_ai", "A", 0, n, honest=True)
-        assert g.rival_label == modes.label(n)
+        m = make_match(n, seed=0)
+        g = m._new_game()
+        assert g.rival_label == baseline_trio.LABELS[n]
+        assert g.rival.inner.controller.name == n
+        m.close()
 
 
 # --- the default baseline and the pins are untouched ------------------------------------------
@@ -93,13 +111,11 @@ def test_the_default_baseline_is_still_baseline_4():
     assert type(c.policy) is VersusBaseline and type(c.executor) is MacroExecutor
 
 
-def test_no_other_agent_file_imports_the_new_one_and_it_stays_clean():
-    for path in (ROOT / "agents").rglob("*.py"):
-        if path.name in ("baseline_trio.py", "modes.py"):
-            continue                                                  # the registry imports it lazily
+def test_no_other_file_imports_the_new_one_and_it_stays_clean():
+    for path in list((ROOT / "agents").rglob("*.py")) + list((ROOT / "pop").glob("*.py")):
         assert "baseline_trio" not in path.read_text(), path
-    src = (ROOT / "agents" / "baseline_trio.py").read_text()
-    assert "KICK" not in src                                          # no scripted bot but two may name it
+    src = (ROOT / "server" / "baseline_trio.py").read_text()
+    assert "KICK" not in src                                          # only two files may name it (#292.1)
     tree = ast.parse(src)
     mods = []
     for n in ast.walk(tree):
@@ -108,8 +124,7 @@ def test_no_other_agent_file_imports_the_new_one_and_it_stays_clean():
         elif isinstance(n, ast.ImportFrom):
             mods.append(n.module or "")
     banned = [m for m in mods if m.startswith(("pop.versus", "pop.engine", "pop.game", "pop.observation",
-                                               "pop.interface", "render", "web", "pygame", "time", "random"))
-              and m != "pop.seats"]
+                                               "pop.interface", "render", "pygame", "time", "random"))]
     assert not banned, banned
 
 

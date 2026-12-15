@@ -12,8 +12,9 @@ Fallbacks stay on the server (trace and log, `"source": "fallback"`, #49).
 
 from __future__ import annotations
 
-from agents.modes import BASELINE_CHOICES, MODE_IDS, ModeError, get
+from agents.modes import MODE_IDS, ModeError, get
 
+from .baseline_trio import CHOICES as BASELINE_CHOICES
 from .match import Match
 
 __all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "BASELINE_CHOICES", "rival_for", "make_match"]
@@ -29,6 +30,8 @@ ROOM_MODE_IDS: tuple[str, ...] = MODE_IDS + (TUTORIAL,) + BASELINE_CHOICES
 
 def rival_for(mode_id: str) -> str | None:
     """The `Match.rival` value of a mode: "ai", "baseline" or None (two humans)."""
+    if mode_id in BASELINE_CHOICES:
+        return mode_id
     return get(mode_id).id if get(mode_id).ai else None
 
 

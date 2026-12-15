@@ -229,8 +229,7 @@ class SeatControllerRival:
 
 
 NEUTRAL_LABEL = "Rival"
-RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise", "baseline-weapon",
-          "baseline-hunter", "baseline-skirmisher", "baseline-disarmer")     # BL3: the last three
+RIVALS = ("baseline", "idle", "random", "ai", "baseline-disguise", "baseline-weapon")
 
 
 def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
@@ -245,8 +244,7 @@ def make_game(mode: str = "human_vs_ai", seat: str = "A", seed: int = 0,
         r = RandomRival(seed)
     elif rival == "idle":
         r = IdleRival()
-    elif rival in ("ai", "baseline-disguise", "baseline-weapon", "baseline-hunter",
-                   "baseline-skirmisher", "baseline-disarmer") or (honest and rival == "baseline"):
+    elif rival in ("ai", "baseline-disguise", "baseline-weapon") or (honest and rival == "baseline"):
         from agents import modes                            # shipped in game.zip
         r = modes.make_seat_rival(rival)
         label = r.mode_label
