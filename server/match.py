@@ -51,6 +51,8 @@ STATE_FIELDS = ("rival", "seat_view", "draw", "hud", "outcome")
 
 
 class Match:
+    solo = False                 # TUT-1: True for a room with nobody to wait for (the tutorial)
+
     def __init__(self, seed: int = 0, rival: str | None = None,
                  episode: VersusEpisode | None = None,
                  token_factory: Callable[[], str] = lambda: secrets.token_urlsafe(24),

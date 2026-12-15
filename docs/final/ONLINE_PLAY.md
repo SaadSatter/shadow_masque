@@ -107,6 +107,20 @@ Limits as built are approved (#57): 10 failed joins per connection per minute,
 (`web/versions.json`, decision #25), so the host's players and the page's
 browsers need internet access. With `--lan` the game channel itself stays on the LAN; by default it goes through the tunnel.
 
+### The tutorial (TUT-1)
+
+The menu has a **Tutorial** button (and the Controls panel a "Try the tutorial" link). It
+asks the server for a private solo room with `{"type":"join","create":true,"mode":"tutorial"}`:
+the room starts on that one join, shows no code, never waits for a second player and is never
+recorded as a duel. The page shows one lesson at a time, one for every row of the Controls
+table (`CONTROLS` in `web/keys.js`), then a rules recap. The server decides when a lesson is
+done, from the engine's own report of the move it started for that seat and from that seat's
+own observation; a client can only press keys or send `{"type":"tutorial","op":"skip"|"back"}`.
+Each state message carries the usual seat payload plus `tutorial`: `phase`, `index`, `total`,
+`row` (a Controls row name), a fixed `tip` and `done`. The page looks the keys up in `CONTROLS`
+itself. The practice hall is our own layout (`server/tutorial_room.py`); the engine's second rival
+waits, idle, in a room no view can reach. Rules: `docs/RULE_SOURCE_MAP.md` R-T01.
+
 ### Find the Mac's IP
 
 The server prints it. By hand: System Settings, Wi-Fi, Details, "IP address";

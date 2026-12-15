@@ -157,6 +157,21 @@ def script_for(row: dict, scheme: str, swap: bool):
     return [(keys, 30)]
 
 
+def walk_onto_the_sword(m, now: float, scheme: str) -> float:
+    """Careful steps right until the rival stands on the sword's cell, then release."""
+    s = bridge.KEY_MAP[scheme]
+    cell = m.episode._duel.swords[0]
+    for _ in range(8):
+        if m.episode._duel.rivals["A"].kid.cell == cell:
+            break
+        send(m, now, [s["right"], s["shift"]])       # one tap: one careful step
+        now = tick(m, now)
+        send(m, now, [])
+        now = tick(m, now, 12)
+    assert m.episode._duel.rivals["A"].kid.cell == cell
+    return now
+
+
 @needs_node
 @pytest.mark.parametrize("scheme", ["A", "B"])
 @pytest.mark.parametrize("swap", [False, True])
@@ -170,6 +185,8 @@ def test_each_step_is_completed_by_the_keys_of_its_controls_row(scheme, swap):
         m = new_match()
         now = to_step(m, 0.0, number)
         assert m.lesson_view()["row"] == step.row and not m.lesson_view()["done"]
+        if step.row == "Pick up a dropped sword":
+            now = walk_onto_the_sword(m, now, scheme)
         for names, ticks in script_for(row, scheme, swap):
             send(m, now, names)
             now = tick(m, now, ticks)
@@ -341,20 +358,23 @@ def test_the_same_seed_and_keys_give_the_same_state():
 
 
 def test_the_practice_room_is_our_own_layout_and_the_engine_stays_headless():
-    from pop import tiles, tutorial
+    from pop import tiles
+    from server import tutorial_room as tutorial
     for room, rows in tutorial.ROOMS.items():
         assert len(rows) == 3 and all(len(r) == 10 for r in rows), room
         assert set("".join(rows)) <= tiles.ALL
         assert tiles.SWORD not in "".join(rows) and tiles.BONES not in "".join(rows)
-    text = (ROOT / "pop" / "tutorial.py").read_text()
-    assert "pygame" not in text and "import time" not in text and "import random" not in text
+    assert not (ROOT / "pop" / "tutorial.py").exists()      # the frozen TR-3 protocol pins pop/
+    text = (ROOT / "server" / "tutorial_room.py").read_text()
+    assert "import pygame" not in text and "from pygame" not in text and "import time" not in text and "import random" not in text
     assert tutorial.TUTORIAL_FRAMES > 5 * 60 * 12   # its own length; the 5-minute duel limit is unchanged
     from pop.versus import DUEL_FRAMES
     assert DUEL_FRAMES == 3600
 
 
 def test_the_practice_room_has_no_hazard_and_the_other_rival_is_far_away():
-    from pop import tiles, tutorial
+    from pop import tiles
+    from server import tutorial_room as tutorial
     joined = "".join("".join(tutorial.ROOMS[r]) for r in (1, 2))
     for bad in (tiles.SPIKES, tiles.GATE, tiles.LOOSE, tiles.DROP_PLATE, tiles.RAISE_PLATE):
         assert bad not in joined
