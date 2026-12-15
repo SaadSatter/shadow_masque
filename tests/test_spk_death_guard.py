@@ -85,6 +85,9 @@ def test_a_guard_with_open_floor_behind_the_landing_is_still_fought():
     assert isinstance(ctx.view.predict(me, "JUMP_LEFT")[0], Pose)
 
 
-def test_the_playable_baseline_keeps_its_name_and_the_spike_aware_executor_class():
+def test_the_playable_baseline_is_named_default_and_the_tr3_opponent_keeps_its_name():
+    from agents import spike_aware
     ctrl = make_controller("baseline")
-    assert ctrl.name == BASELINE_4 and type(ctrl.executor) is SpikeAwareExecutor
+    assert ctrl.name == "default" and ctrl.name != BASELINE_4 and ctrl.kind == "scripted"
+    assert isinstance(ctrl.executor, SpikeAwareExecutor)
+    assert spike_aware.make_spike_aware_baseline().name == BASELINE_4      # evaluation/TR-3 opponent unchanged

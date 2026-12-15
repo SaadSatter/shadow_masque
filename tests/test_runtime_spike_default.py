@@ -9,6 +9,7 @@ import pytest
 from agents import modes
 from agents.macros import MacroExecutor
 from agents.spike_aware import BASELINE_4, SpikeAwareExecutor
+from web.spike_backed import DEFAULT_NAME
 from pop import arena
 from pop.versus import VersusEpisode
 from web.bridge import make_controller, make_seat_rival
@@ -17,8 +18,8 @@ from tests.test_pt6b_spike_aware import SPIKE_ROUTES, _me, obs_at
 
 def test_playable_baseline_uses_the_existing_versioned_spike_aware_executor():
     controller = make_controller("baseline")
-    assert controller.name == BASELINE_4
-    assert type(controller.executor) is SpikeAwareExecutor
+    assert controller.name == DEFAULT_NAME == "default" != BASELINE_4   # SPK-DEATH-c1: its own name
+    assert isinstance(controller.executor, SpikeAwareExecutor)
     assert controller.kind == "scripted"
     assert type(modes.make_controller("baseline").executor) is MacroExecutor
     assert make_seat_rival("baseline").mode_label == "Baseline (scripted)"
@@ -38,8 +39,8 @@ def test_default_planner_refuses_known_spikes_even_with_a_careful_step(action):
 def test_both_browser_default_paths_select_the_safe_controller(honest):
     from web.bridge import make_game
     game = make_game(honest=honest)
-    assert game.rival.controller.name == BASELINE_4
-    assert type(game.rival.controller.executor) is SpikeAwareExecutor
+    assert game.rival.controller.name == DEFAULT_NAME
+    assert isinstance(game.rival.controller.executor, SpikeAwareExecutor)
     if honest:
         assert game.tick()["rival"] == "Baseline (scripted)"
 
@@ -69,14 +70,14 @@ def test_desktop_mode_uses_the_same_runtime_default(monkeypatch):
         return 0
     monkeypatch.setattr(play, "versus_main", capture)
     assert play.main(["--mode", "baseline"]) == 0
-    assert seen[0].controller.name == BASELINE_4
+    assert seen[0].controller.name == DEFAULT_NAME
 
 
 def test_server_baseline_room_uses_the_same_runtime_default():
     from server.modes import make_match
     match = make_match("baseline")
     try:
-        assert match.game.rival.inner.controller.name == BASELINE_4
+        assert match.game.rival.inner.controller.name == DEFAULT_NAME
     finally:
         match.close()
 
@@ -102,8 +103,8 @@ def test_bundled_default_is_spike_safe_without_repository_imports(tmp_path, riva
         "from web.bridge import make_game; "
         "from agents.spike_aware import SpikeAwareExecutor; "
         "g=make_game(honest=True); "
-        "assert type(g.rival.controller.executor) is SpikeAwareExecutor; "
-        "assert g.rival.controller.name == 'baseline-4-spk1'; "
+        "assert isinstance(g.rival.controller.executor, SpikeAwareExecutor); "
+        "assert g.rival.controller.name == 'default'; "
         "[g.tick() for _ in range(30)]; "
         "assert not {'numpy','pygame','anthropic'} & set(sys.modules); print('ok')"
     )

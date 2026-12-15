@@ -15,8 +15,8 @@ cell or lies just outside the window (unseen: in the trace the spikes were one c
 window's edge when the bot chose the jump that dropped it there). `plan_path` then routes around it exactly as it does for spikes. No new strategy, macro, cost
 or timing. Only the playable default (web/bridge.py) uses it (this file lives in web/ because the TR-3 code
 manifest hashes every file in agents/): agents/spike_aware.py, the historical
-bots and the TR-3 opponent `baseline-4-spk1` (tools/rl/env.py) are untouched. The controller keeps
-the name and the `SpikeAwareExecutor` class of baseline-4-spk1; only the planning view differs, as in
+bots and the TR-3 opponent `baseline-4-spk1` (tools/rl/env.py) are untouched. The controller is named
+`default` (SPK-DEATH-c1) and keeps the `SpikeAwareExecutor` class of baseline-4-spk1; only the planning view differs, as in
 spike_aware.py. It reads only the seat's own observation.
 """
 
@@ -24,8 +24,11 @@ from __future__ import annotations
 
 from agents.baseline import DEAD, SPIKES, Pose
 from agents.macros import MacroController
-from agents.spike_aware import BASELINE_4, SpikeAwareExecutor, SpikeAwareFieldView
+from agents.spike_aware import SpikeAwareExecutor, SpikeAwareFieldView
 from agents.versus_baseline import VersusBaseline
+
+DEFAULT_NAME = "default"        # SPK-DEATH-c1 (Saad, 2026-12-15): the playable baseline is called Default;
+                                 # `baseline-4-spk1` now means only the TR-3 / evaluation opponent
 
 NEAR = 2                         # a guard this many columns away reaches me before I can leave
 
@@ -68,8 +71,8 @@ def _wary_context(executor):
     return context
 
 
-def make_spike_backed_baseline(name: str = BASELINE_4, decision_every: int = 6) -> MacroController:
-    """baseline-4-spk1 (same executor class and name) planning with `GuardWaryFieldView`."""
+def make_spike_backed_baseline(name: str = DEFAULT_NAME, decision_every: int = 6) -> MacroController:
+    """The playable "Default" bot: baseline-4-spk1's executor class planning with `GuardWaryFieldView`."""
     ctrl = MacroController(VersusBaseline(decision_every), name=name, kind="scripted",
                            decision_every=decision_every)
     ctrl.executor = SpikeAwareExecutor(decision_every)
