@@ -14,10 +14,11 @@ from __future__ import annotations
 
 from agents.modes import MODE_IDS, ModeError, get
 
+from .ai_trio import CHOICES as AI_CHOICES
 from .baseline_trio import CHOICES as BASELINE_CHOICES
 from .match import Match
 
-__all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "BASELINE_CHOICES", "rival_for", "make_match"]
+__all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "BASELINE_CHOICES", "AI_CHOICES", "rival_for", "make_match"]
 
 # TUT-1: the solo practice room is a room mode the main menu's Tutorial button asks for. It is
 # not one of the three shared game modes (agents/modes.py stays the three of T22): it has no
@@ -25,12 +26,14 @@ __all__ = ["MODE_IDS", "TUTORIAL", "ROOM_MODE_IDS", "BASELINE_CHOICES", "rival_f
 TUTORIAL = "tutorial"
 # BL3: the Baseline button opens a choice of three scripted rivals. The client sends one of these
 # ids as the room's `mode`; anything else is refused by the allow-list below ("bad_mode").
-ROOM_MODE_IDS: tuple[str, ...] = MODE_IDS + (TUTORIAL,) + BASELINE_CHOICES
+# AI3: the AI button opens a choice of three trained policies (Aggressive, Average, Easy), same rule.
+# The plain `ai` id stays (the process-wide rival, sm_playtest / SM_RIVAL).
+ROOM_MODE_IDS: tuple[str, ...] = MODE_IDS + (TUTORIAL,) + BASELINE_CHOICES + AI_CHOICES
 
 
 def rival_for(mode_id: str) -> str | None:
     """The `Match.rival` value of a mode: "ai", "baseline" or None (two humans)."""
-    if mode_id in BASELINE_CHOICES:
+    if mode_id in BASELINE_CHOICES or mode_id in AI_CHOICES:
         return mode_id
     return get(mode_id).id if get(mode_id).ai else None
 

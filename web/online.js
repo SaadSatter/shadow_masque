@@ -389,7 +389,8 @@
         applyLobbyView();
         lobbyMsgEl.textContent = "";
         showBaselineChoice(SMKeys.opensBaselineChoice(chosenMode));
-        if (SMKeys.opensBaselineChoice(chosenMode)) { return; }     // BL3: pick one of three first
+        showAiChoice(SMKeys.opensAiChoice(chosenMode));
+        if (SMKeys.opensBaselineChoice(chosenMode) || SMKeys.opensAiChoice(chosenMode)) { return; }     // BL3, AI3: pick one of three first
         if (SMKeys.lobbyView(chosenMode).startsAtOnce) {
           starting = true;
           begin({ type: "join", create: true, mode: chosenMode });
@@ -418,6 +419,33 @@
       b.appendChild(note);
       b.addEventListener("click", function () {
         const id = SMKeys.baselineChoiceId(c.id);
+        if (starting || seat !== null || id === null) { return; }
+        chosenMode = id;
+        starting = true;
+        begin({ type: "join", create: true, mode: id });
+      });
+      box.appendChild(b);
+    });
+  }
+
+  // AI3: the three trained rivals under AI. Same pattern as the Baseline choice: a click sends only
+  // the id of one of them, from the fixed list in keys.js; the server builds the policy for seat B.
+  function showAiChoice(open) {
+    const box = document.getElementById("ai-pick");
+    box.style.display = open ? "block" : "none";
+    if (!open || box.children.length > 0) { return; }
+    SMKeys.AI_CHOICES.forEach(function (c) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sm-rematch-btn";
+      b.dataset.ai = c.id;
+      b.textContent = c.label;
+      const note = document.createElement("span");
+      note.className = "blurb";
+      note.textContent = c.blurb;
+      b.appendChild(note);
+      b.addEventListener("click", function () {
+        const id = SMKeys.aiChoiceId(c.id);
         if (starting || seat !== null || id === null) { return; }
         chosenMode = id;
         starting = true;

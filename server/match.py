@@ -27,7 +27,7 @@ from typing import Callable
 
 from web.fallback_count import count_failed_decisions
 from agents.modes import RIVAL_IDS
-from . import baseline_trio
+from . import ai_trio, baseline_trio
 from pop.versus import SEATS, TICKS_PER_SECOND, VersusEpisode
 from web.bridge import (ALL_KEY_NAMES, air_attack, WebGame, make_game, running_dir, seat_input,
                         to_seat_keys)
@@ -60,8 +60,9 @@ class Match:
                  on_finish: Callable[[dict], None] | None = None,
                  neutral: bool = False, rival_budget_s: float = DEFAULT_BUDGET_S,
                  honest: bool = False, telemetry: Telemetry | None = None):
-        if rival is not None and rival not in RIVAL_IDS and rival not in baseline_trio.CHOICES:
-            raise ValueError("rival must be None, " + ", ".join(repr(r) for r in RIVAL_IDS + baseline_trio.CHOICES))
+        if rival is not None and rival not in RIVAL_IDS and rival not in baseline_trio.CHOICES \
+                and rival not in ai_trio.CHOICES:
+            raise ValueError("rival must be None, " + ", ".join(repr(r) for r in RIVAL_IDS + baseline_trio.CHOICES + ai_trio.CHOICES))
         self.rival = rival
         self.honest = honest                       # T22 (#88): honest mode names (agents/modes.py), not "AI rival: ..."
         self.neutral = neutral                     # label the AI seat just "Rival"
@@ -81,6 +82,11 @@ class Match:
         if self.rival in baseline_trio.CHOICES:        # BL3: one of the three scripted styles, by fixed id
             g = make_game("human_vs_ai", "A", self.seed, "baseline", neutral=self.neutral)
             g.rival = baseline_trio.make_seat_rival(self.rival)
+            g.rival_label = g.rival.mode_label if self.honest else None
+            g.rival = TimeLimitedRival(g.rival, self._rival_budget_s)
+        elif self.rival in ai_trio.CHOICES:            # AI3: one of the three trained policies, built for this room
+            g = make_game("human_vs_ai", "A", self.seed, "baseline", neutral=self.neutral)
+            g.rival = ai_trio.make_seat_rival(self.rival)
             g.rival_label = g.rival.mode_label if self.honest else None
             g.rival = TimeLimitedRival(g.rival, self._rival_budget_s)
         elif self.rival in RIVAL_IDS:
