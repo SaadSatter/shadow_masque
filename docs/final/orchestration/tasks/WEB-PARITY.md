@@ -38,3 +38,11 @@ Build (browser-only page, no server):
   (`uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider`), wait for it to
   finish, then commit `docs/final/orchestration/reports/WEB-PARITY-tech-lead.md` and push (no force).
 - Do not deploy. Pages deploys only when Saad merges to main.
+
+## Saad's decisions after the tech-lead's blocker report (2026-12-16)
+
+- Test edit, quoted answer: "Yes, edit the test". In `tests/test_tut1_tutorial.py`, drop the `index.html`
+  and `main.js` assertions, keep the `play.py` assertion, rename the test to
+  `test_play_py_is_untouched_by_the_tutorial`. No other existing test edits are approved.
+- Browser AI time limit, quoted answer: "Yes, that's fine". In the browser, a move that takes over 0.04 s is
+  finished and then replaced by a labelled WAIT fallback (`"source": "fallback"`); no pre-emption.
