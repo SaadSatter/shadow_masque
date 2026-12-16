@@ -6,19 +6,19 @@ from: tech-lead
 to: qa
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: docs/final/orchestration/tasks/SPK-DEATH-c1.md@5ade226
+consumed: docs/final/orchestration/tasks/SPK-DEATH-c1.md@7709dce
 source_branch: fix/SPK-DEATH
 source_commit: 7c95daa88b5ae4d63d0d0f77d85ad06ccd8810fc
 reviewed_commit: n/a
 verdict: n/a
-scope: playable baseline renamed to "default" (controller name); label rename and 4 more pinned tests blocked on Saad
-next_action: Saad approves editing 4 more pinned assertions (and decides the lobby label), then a short follow-up; QA and Evaluation Specialist after
-student_decision_required: yes
+scope: playable baseline renamed to "default" (controller name); lobby/HUD text stays "Baseline (scripted)" per Saad
+next_action: QA, then Evaluation Specialist, then orchestrator
+student_decision_required: no
 ---
 
 # SPK-DEATH-c1: tech-lead report
 
-Status: partial (blocked on approval, see Findings)
+Status: done
 
 ## Work completed
 - Tests first: changed only the pinned name/class assertions in `tests/test_runtime_spike_default.py` (name now `DEFAULT_NAME`; class check relaxed to `isinstance`) and the name test in my own `tests/test_spk_death_guard.py` (default is "default", differs from `baseline-4-spk1`; `agents.spike_aware.make_spike_aware_baseline().name` still `baseline-4-spk1`). They failed on ImportError before the change.
@@ -59,3 +59,14 @@ What changed: the playable baseline's controller name is `default`; behaviour un
 How to check it: `uv run --extra train --extra online --extra play pytest -q tests/test_runtime_spike_default.py tests/test_spk_death_guard.py` (28 pass).
 What I am unsure about: F-1 and F-2.
 Touches the knowledge boundary or AI seat: no (name only; no observation or action change). Evaluation numbers for `baseline-4-spk1` are unaffected.
+
+## Follow-up (Saad, 2026-12-15, recorded at 7709dce)
+Superseded sections above (F-1, F-2, the 4 failures) are resolved by this follow-up.
+- F-2 approved ("Yes, edit them"): one line each, name only, in `tests/test_t43_baseline_disguise.py`, `tests/test_t44_baseline_weapon.py`, `tests/test_gate_t13_qa_online.py` (label `AI rival: default (scripted)`) and `tests/test_web_rival.py` (`"default"` in label).
+- F-1 decided: keep "Baseline (scripted)" in lobby and HUD. `agents/modes.py` and the label-pinning tests are unchanged, so only the internal name changes.
+- Final full suite, clean tree, all work committed:
+```
+uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider   (with --extra train --extra online --extra play)
+4818 passed, 72 skipped, 49 xfailed, 13 warnings in 857.96s (0:14:17)
+```
+Work commit: 7c95daa on fix/SPK-DEATH.
