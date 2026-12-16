@@ -80,13 +80,22 @@ def python_files(rival: str = "tr3") -> list[tuple[str, bytes]]:
     files += [(f"web/{n}", (WEB / n).read_bytes()) for n in WEB_MODULES]
     files += [(f"agents/{n}", (ROOT / "agents" / n).read_bytes()) for n in AGENT_MODULES]
     rl_files = RL_FILES
-    if rival == "tr3":
+    if rival in ("tr3", "tr4", "tr4-tactics", "tr4-pressure"):
         rl_files = tuple(n for n in RL_FILES if not n.startswith("weights/")) + TR3_FILES
-        files.append(("rival.json", b'{"rival": "tr3"}'))
-        files.append(("rival_weights/tr3-run-1.json", (ROOT / "rival_weights" / "tr3-run-1.json").read_bytes()))
+        files.append(("rival.json", json.dumps({"rival": rival}).encode()))
+        weights = f"rival_weights/{'tr3' if rival == 'tr3' else 'tr4'}-run-1.json"
+        files.append((weights, (ROOT / weights).read_bytes()))
+        if rival != "tr3":
+            files.append(("sm_tr4.py", (ROOT / "sm_tr4.py").read_bytes()))
+        if rival in ("tr4-tactics", "tr4-pressure"):
+            melee = "rival_weights/tr4-melee.json" if rival == "tr4-tactics" else "rival_weights/tr4-pressure.json"
+            for name in ("sm_tactics.py", melee, "rival_weights/tr4-throw.json"):
+                files.append((name, (ROOT / name).read_bytes()))
+        if rival == "tr4-pressure":
+            files.append(("sm_pressure.py", (ROOT / "sm_pressure.py").read_bytes()))
         files.append(("sm_playtest.py", (ROOT / "sm_playtest.py").read_bytes()))
     elif rival != "tr2":
-        raise SystemExit(f"unknown rival {rival!r}: tr2 or tr3")
+        raise SystemExit(f"unknown rival {rival!r}: tr2, tr3, tr4, tr4-tactics or tr4-pressure")
     files += [(f"agents/rl/{n}", (ROOT / "agents" / "rl" / n).read_bytes()) for n in rl_files]
     art = json.dumps(webart.art_meta(PACK), sort_keys=True, separators=(",", ":"))
     files.append(("web/art.json", art.encode()))
@@ -154,16 +163,18 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
     import sm_playtest
-    if rival == "tr3":                              # check the pin the page will load
+    if rival in ("tr3", "tr4", "tr4-tactics", "tr4-pressure"):                              # check the pin the page will load
         from agents.rl.policy import WeightsError
-        weights_sha = hashlib.sha256(Path(sm_playtest.TR3_WEIGHTS).read_bytes()).hexdigest()
-        if weights_sha != sm_playtest.TR3_SHA256:
-            raise WeightsError(f"TR-3 weights hash mismatch: file {weights_sha}, expected {sm_playtest.TR3_SHA256}")
+        path, expected = ((sm_playtest.TR4_WEIGHTS, sm_playtest.TR4_SHA256) if rival != "tr3"
+                          else (sm_playtest.TR3_WEIGHTS, sm_playtest.TR3_SHA256))
+        weights_sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        if weights_sha != expected:
+            raise WeightsError(f"{rival.upper()} weights hash mismatch: file {weights_sha}, expected {expected}")
     else:
-        # TR-2 build: `verify_shipped` checks the process's rival pin. If this process already installed the
-        # TR-3 default (play.py, server, `import web`), look at TR-2's pin for this check, then put it back.
+        # An imported game may already have selected a different rival.
+        # Check the TR-2 weights that this build actually bundles.
         from agents.rl import policy
-        flipped = policy.RIVAL_SHA256 == sm_playtest.TR3_SHA256
+        flipped = policy.RIVAL_SHA256 in (sm_playtest.TR3_SHA256, sm_playtest.TR4_SHA256)
         saved = (policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256)
         if flipped:
             policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = sm_playtest.TR2_WEIGHTS, sm_playtest.TR2_SHA256
@@ -171,6 +182,15 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
             weights_sha = modes.verify_shipped()   # refuses to build around a wrong file
         finally:
             policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = saved
+    if rival in ("tr4-tactics", "tr4-pressure"):
+        from sm_tactics import load_actor
+
+        melee_path, melee_sha = (
+            (sm_playtest.TR4_MELEE_WEIGHTS, sm_playtest.TR4_MELEE_SHA256) if rival == "tr4-tactics"
+            else (sm_playtest.TR4_PRESSURE_WEIGHTS, sm_playtest.TR4_PRESSURE_SHA256)
+        )
+        load_actor(melee_path, melee_sha)
+        load_actor(sm_playtest.TR4_THROW_WEIGHTS, sm_playtest.TR4_THROW_SHA256)
     sheets = sorted(n[len("art/"):-len(".png")] for n, _ in files if n.startswith("art/"))
     hashes = {n: hashlib.sha256(d).hexdigest() for n, d in sorted(files)}
     manifest = {
@@ -181,6 +201,9 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
         "modes": modes.manifest_modes(),           # the one mode list both pages read (T22)
         "weights_sha256": weights_sha,
     }
+    if rival in ("tr4-tactics", "tr4-pressure"):
+        manifest["melee_weights_sha256"] = melee_sha
+        manifest["throw_weights_sha256"] = sm_playtest.TR4_THROW_SHA256
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
     return manifest
 
@@ -188,7 +211,7 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--rival", choices=("tr2", "tr3"), default="tr3",
+    ap.add_argument("--rival", choices=("tr2", "tr3", "tr4", "tr4-tactics", "tr4-pressure"), default="tr3",
                     help="the AI rival bundled in game.zip (default tr3, decision #306; tr2 is the previous rival)")
     args = ap.parse_args(argv)
     m = build(args.out, args.rival)

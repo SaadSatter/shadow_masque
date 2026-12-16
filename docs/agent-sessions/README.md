@@ -1,5 +1,8 @@
 # Agent session evidence
 
+- [Session 33 — TR-4 five-opponent RL rival](33-tr4-five-opponent-rl.md):
+  local PPO fine-tuning, desktop and LAN opt-in, and a six-opponent benchmark that includes Lurk.
+
 - [Session 32 — Spike-aware playable Baseline](32-spike-safe-default.md):
   runtime default selects existing baseline-4-spk1; isolated from the active
   learner, with desktop/server/archive and careful-step regressions.

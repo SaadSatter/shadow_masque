@@ -163,6 +163,27 @@
     return BASELINE_CHOICES.some(function (c) { return c.id === id; }) ? id : null;
   }
 
+  // AI3 (Saad, 2026-12-16): clicking AI opens a choice of three trained rivals. The ids are the fixed
+  // allow-list the server accepts as a room's mode (server/ai_trio.py, server/modes.py);
+  // tests/test_ai3_difficulty.py checks the two lists agree. lobbyView("ai") is unchanged: the page
+  // opens the choice before it asks lobbyView whether to start.
+  const AI_CHOICES = Object.freeze([
+    Object.freeze({ id: "ai-aggressive", label: "Aggressive",
+      blurb: "Presses the fight and closes the gap" }),
+    Object.freeze({ id: "ai-average", label: "Average",
+      blurb: "Fights and throws its sword with judgement" }),
+    Object.freeze({ id: "ai-easy", label: "Easy",
+      blurb: "The earlier, gentler rival" }),
+  ]);
+
+  // True when a click on this mode id opens the AI choice instead of starting a match.
+  function opensAiChoice(modeId) { return modeId === "ai"; }
+
+  // The id to send for a clicked AI choice, or null if it is not one of the three.
+  function aiChoiceId(id) {
+    return AI_CHOICES.some(function (c) { return c.id === id; }) ? id : null;
+  }
+
   // PT-9 (#258): the instructions panel. Data only; every key is looked up from SCHEMES, and
   // tests/test_pt9_help_panel.py checks SCHEMES against web/bridge.py (KEY_MAP, RIG_KEYS) and
   // play.VERSUS_KEYS, and every control row against web/bridge.py seat_input (`held` are
@@ -370,6 +391,9 @@
     BASELINE_CHOICES: BASELINE_CHOICES,
     opensBaselineChoice: opensBaselineChoice,
     baselineChoiceId: baselineChoiceId,
+    AI_CHOICES: AI_CHOICES,
+    opensAiChoice: opensAiChoice,
+    aiChoiceId: aiChoiceId,
     keyHints: keyHints,
     currentPlay: currentPlay,
     needsChooser: needsChooser,
