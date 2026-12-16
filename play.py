@@ -44,7 +44,7 @@ from pop import levels
 from pop.interface import PLAYER_ID, SITUATION_DEFAULT, Episode
 from pop.situations import SITUATIONS
 from render import anim
-from web.bridge import KickLatch, air_attack
+from web.bridge import KickLatch, air_attack, make_seat_rival
 
 FPS = 12
 TUNING_SITUATIONS = {"S1", "S2", "S3"}
@@ -446,7 +446,7 @@ def mode_main(ap, args) -> int:
     if modes.get(args.mode).ai:
         from agents.rl.policy import WeightsError
         try:
-            rival = modes.make_seat_rival(args.mode)     # by hash; a wrong file is an error
+            rival = make_seat_rival(args.mode)           # spike-aware baseline; AI still checked by hash
         except WeightsError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2

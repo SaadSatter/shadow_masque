@@ -140,7 +140,7 @@ def test_one_controller_per_game():
 def test_make_game_default_rival_is_the_baseline():
     g = make_game("human_vs_ai", "A", 0)
     assert isinstance(g.rival, SeatControllerRival)
-    assert "baseline" in g.tick()["rival"].lower()
+    assert "default" in g.tick()["rival"].lower()
 
 
 def test_make_game_keeps_idle_and_random_as_labelled_options():
