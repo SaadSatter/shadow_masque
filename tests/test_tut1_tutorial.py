@@ -511,9 +511,9 @@ def test_the_lobby_starts_a_tutorial_at_once_without_a_room_code():
     assert node_json('K.lobbyView("ai")')["startsAtOnce"] is True
 
 
-def test_the_hosted_static_page_and_play_py_are_untouched_by_the_tutorial():
-    assert "tutorial" not in (WEB / "index.html").read_text().lower()
-    assert "tutorial" not in (WEB / "main.js").read_text().lower()
+def test_play_py_is_untouched_by_the_tutorial():
+    # WEB-PARITY (Saad, 2026-12-16: "Yes, edit the test"): the hosted page now has the tutorial too;
+    # only the pygame frontend stays free of it.
     assert "tutorial" not in (ROOT / "play.py").read_text().lower()
 
 

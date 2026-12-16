@@ -25,9 +25,17 @@ async function main() {
   if (modeCount !== 3) {
     errors.push(`the mode chooser lists ${modeCount} modes, expected 3`);
   }
+  // WEB-PARITY: Baseline opens the style choice (Default, Hunter, Skirmisher, Disarmer); Default is the
+  // plain ?play=baseline game this test has always played. The start link of every pick is in the page.
+  await page.click('#modes a.mode[href="?play=baseline"]');
+  await page.waitForSelector("#baseline-pick a", { state: "visible", timeout: 60000 });
+  const pickCount = await page.locator("#baseline-pick a").count();
+  if (pickCount !== 4) {
+    errors.push(`the baseline choice lists ${pickCount} styles, expected 4`);
+  }
   await Promise.all([
     page.waitForURL(/[?&]play=baseline/),
-    page.click('#modes a.mode[href="?play=baseline"]'),
+    page.click('#baseline-pick a[href="?play=baseline"]'),
   ]);
   await page.waitForSelector('#status[data-state="ready"], #status[data-state="error"]',
     { timeout: 180000 });

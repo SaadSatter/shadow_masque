@@ -31,7 +31,9 @@ jobs:
         run: |
           node --check web/main.js
           node --check web/keys.js
+          node --check web/lobby.js
           node web/keys.test.js
+          node web/parity.test.js
       - name: Install Playwright (version pinned in web/versions.json)
         run: |
           PW=$(python3 -c "import json; print(json.load(open('web/versions.json'))['playwright'])")
