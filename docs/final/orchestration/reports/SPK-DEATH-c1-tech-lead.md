@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/SPK-DEATH-c1.md@5ade226
 source_branch: fix/SPK-DEATH
-source_commit: 080f6cf809de8ca7dace1ffd125cf3cc7c9fea7d
+source_commit: 7c95daa88b5ae4d63d0d0f77d85ad06ccd8810fc
 reviewed_commit: n/a
 verdict: n/a
 scope: playable baseline renamed to "default" (controller name); label rename and 4 more pinned tests blocked on Saad
