@@ -143,6 +143,26 @@
              showCreateJoin: human, showCode: human };
   }
 
+  // BL3 (Saad, 2026-12-15): clicking Baseline opens a choice of three scripted rivals. The ids are
+  // the fixed allow-list the server accepts as a room's mode (agents/modes.py BASELINE_CHOICES,
+  // server/modes.py); tests/test_bl3_baselines.py checks the two lists agree.
+  const BASELINE_CHOICES = Object.freeze([
+    Object.freeze({ id: "baseline-hunter", label: "Hunter (scripted)",
+      blurb: "Seeks you out across the rooms and presses the fight" }),
+    Object.freeze({ id: "baseline-skirmisher", label: "Skirmisher (scripted)",
+      blurb: "Avoids melee: throws its sword, then runs round to fetch it" }),
+    Object.freeze({ id: "baseline-disarmer", label: "Disarmer (scripted)",
+      blurb: "Goes for your sword first, then attacks" }),
+  ]);
+
+  // True when a click on this mode id opens the choice instead of starting a match.
+  function opensBaselineChoice(modeId) { return modeId === "baseline"; }
+
+  // The id to send for a clicked choice, or null if it is not one of the three.
+  function baselineChoiceId(id) {
+    return BASELINE_CHOICES.some(function (c) { return c.id === id; }) ? id : null;
+  }
+
   // PT-9 (#258): the instructions panel. Data only; every key is looked up from SCHEMES, and
   // tests/test_pt9_help_panel.py checks SCHEMES against web/bridge.py (KEY_MAP, RIG_KEYS) and
   // play.VERSUS_KEYS, and every control row against web/bridge.py seat_input (`held` are
@@ -347,6 +367,9 @@
     lessonButtons: lessonButtons,
     recapHtml: recapHtml,
     lobbyView: lobbyView,
+    BASELINE_CHOICES: BASELINE_CHOICES,
+    opensBaselineChoice: opensBaselineChoice,
+    baselineChoiceId: baselineChoiceId,
     keyHints: keyHints,
     currentPlay: currentPlay,
     needsChooser: needsChooser,

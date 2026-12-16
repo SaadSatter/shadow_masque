@@ -388,6 +388,8 @@
         mark();
         applyLobbyView();
         lobbyMsgEl.textContent = "";
+        showBaselineChoice(SMKeys.opensBaselineChoice(chosenMode));
+        if (SMKeys.opensBaselineChoice(chosenMode)) { return; }     // BL3: pick one of three first
         if (SMKeys.lobbyView(chosenMode).startsAtOnce) {
           starting = true;
           begin({ type: "join", create: true, mode: chosenMode });
@@ -396,6 +398,33 @@
       box.appendChild(b);
     });
     mark();
+  }
+
+  // BL3: the three scripted rivals under Baseline. A click sends only the id of one of them,
+  // from the fixed list in keys.js; the server builds the controller for seat B.
+  function showBaselineChoice(open) {
+    const box = document.getElementById("baseline-pick");
+    box.style.display = open ? "block" : "none";
+    if (!open || box.children.length > 0) { return; }
+    SMKeys.BASELINE_CHOICES.forEach(function (c) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "sm-rematch-btn";
+      b.dataset.baseline = c.id;
+      b.textContent = c.label;
+      const note = document.createElement("span");
+      note.className = "blurb";
+      note.textContent = c.blurb;
+      b.appendChild(note);
+      b.addEventListener("click", function () {
+        const id = SMKeys.baselineChoiceId(c.id);
+        if (starting || seat !== null || id === null) { return; }
+        chosenMode = id;
+        starting = true;
+        begin({ type: "join", create: true, mode: id });
+      });
+      box.appendChild(b);
+    });
   }
 
   async function main() {
