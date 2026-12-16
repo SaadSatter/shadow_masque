@@ -3,106 +3,83 @@ handoff_id: HO-WEB-PARITY-tech-lead
 task_id: WEB-PARITY
 date: 2026-12-16 ET
 from: tech-lead
-to: orchestrator
+to: qa
 configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
-consumed: docs/final/orchestration/tasks/WEB-PARITY.md@a9c58fb
+consumed: docs/final/orchestration/tasks/WEB-PARITY.md@1a8757a
 source_branch: task/WEB-PARITY
-source_commit: a9c58fb
+source_commit: dd82207
 reviewed_commit: n/a
 verdict: n/a
 scope: browser-only page parity with the online lobby
-next_action: Saad approves one existing-test edit (below); orchestrator re-dispatches the build
+next_action: QA, then Evaluation Specialist (Gate 2), then orchestrator Gate 3
 student_decision_required: no
 ---
 
 # WEB-PARITY: tech-lead report
 
-Status: blocked (no code written; stopped before building, as the brief requires when an existing test blocks)
+Status: done, with one existing test that fails by design (below)
 
 ## Work completed
-Read the brief, the page (`web/index.html`, `web/main.js`, `web/keys.js`), the online lobby
-(`web/online.html`, `web/online.js`), `tools/web/build.py`, `server/ai_trio.py`,
-`server/baseline_trio.py`, `server/tutorial.py`, `server/tutorial_room.py`, `server/match.py`, and the
-tests that pin the hosted page. Found one hard conflict with an existing test. Nothing was changed
-except this report.
+Unblocked by Saad (brief at 1a8757a): "Yes, edit the test" and "Yes, that's fine" (time limit measured after the fact).
+Built the online lobby on the browser-only page, tests first (`tests/test_web_parity.py`, `web/parity.test.js`):
+- Stone-button look, "Pick a game mode", CONTROLS dialog (`web/index.html`, CSS copied from `online.html`, art unchanged).
+- AI button opens Aggressive (TR-4 Pressure) / Average (TR-4 Tactics) / Easy (TR-3). Baseline button opens Default, Hunter, Skirmisher, Disarmer. Human vs Human unchanged. Tutorial button runs the guided practice room in the page.
+- A pick is an address (`?play=ai&choice=ai-aggressive`, `?play=baseline&choice=baseline-hunter`, `?play=tutorial`), so Python and weights load only after a pick. Mode buttons stay links (`#modes a.mode`, 3 of them), so the no-JS and smoke paths still work.
+- The controller code is the server's own bytes: the build copies `server/{ai_trio,baseline_trio,match,rival,telemetry,trace,tutorial,tutorial_room,__init__}.py` into `game.zip` as `web/srv/*` (the archive may hold no `server/` path, tests/test_qa_T22_probes.py; a test checks the bytes equal the server's). `web/browser_play.py` (new) builds the pick: `make_pick_game(kind, choice, seed)`, `MeasuredRival`, `TutorialRoom` (drives the server's `TutorialMatch`, one tick per call, same lessons and detectors).
+- Weights: `tr4-run-1.json`, `tr4-melee.json`, `tr4-pressure.json`, `tr4-throw.json` are separate files beside the page, listed in `manifest.json` (`picker`, `lazy_files`, SHA-256 in `files`), fetched by `main.js` only for the picked rival, written into Pyodide's file system, and checked against the pins by the server's own loader (wrong or missing file raises, never a substitute). The build refuses to build around a file that is not the pinned one. TR-3 (Easy) is already in `game.zip`.
+- Time limit: `MeasuredRival` times the answer; over 0.04 s it becomes no input for that decision and a `"source": "fallback"` entry (`slow_answer_replaced_by_wait`); failures likewise. The log goes to the browser console only (`main.js` reportFallbacks), never the page text.
+- `--rival` kept: it still selects what plain `?play=ai` uses. `--rival tr2` builds the old archive with no picker (manifest `picker` is `{}` and the page hides the Tutorial button and keeps the plain mode buttons).
+- `?mode=ai&rival=idle|random` and the online-play link are unchanged.
+- `tools/web/smoke.cjs`: Baseline now opens its choice, then clicks Default (`?play=baseline`), the game the smoke always played; also checks 4 styles are listed. `web-smoke.yml` runs `node --check web/lobby.js` and `node web/parity.test.js`.
 
 ## Paths
-`docs/final/orchestration/reports/WEB-PARITY-tech-lead.md` (this file) only.
+Changed: `web/index.html`, `web/main.js`, `web/keys.js`, `tools/web/build.py`, `tools/web/smoke.cjs`, `.github/workflows/web-smoke.yml`, `tests/test_tut1_tutorial.py` (approved edit only).
+New: `web/lobby.js`, `web/browser_play.py`, `web/parity.test.js`, `tests/test_web_parity.py`.
+Not touched: `agents/`, `pop/`, `server/`, `sm_*.py`, `rival_weights/`, pins, other tests.
 
-## Findings
-[blocker] `tests/test_tut1_tutorial.py:514-516`, `test_the_hosted_static_page_and_play_py_are_untouched_by_the_tutorial`:
-
-    assert "tutorial" not in (WEB / "index.html").read_text().lower()
-    assert "tutorial" not in (WEB / "main.js").read_text().lower()
-
-The brief asks for a Tutorial button and lesson panel on the hosted page, which must put the word in
-`web/index.html` and `web/main.js`. The test asserts the opposite, by design (TUT-1 was "web only,
-online server only"). I did not hide the word (a different file name, string splitting, an injected
-page) because that would pass the test while defeating what it protects. Saad must approve editing it.
-
-Proposed edit, for Saad to approve or change: drop the two `index.html` / `main.js` lines and keep the
-`play.py` line (the pygame frontend stays tutorial-free), renaming the test to
-`test_play_py_is_untouched_by_the_tutorial`.
-
-Other constraints found, none blocking (the build would satisfy them):
-- `tests/test_qa_T22_probes.py:~250`: the zip must hold no path starting with `server`, `evaluation` or
-  `tools/rl`. So the picker modules (`server/ai_trio.py`, `server/baseline_trio.py`,
-  `server/tutorial.py`, `server/tutorial_room.py`) would be copied into the zip verbatim under `web/`
-  (same code, new path; `server/match.py` is not needed). Needs a small import shim.
-- `tests/test_qa_T22fix1_probes.py`: `main.js` must keep `needsChooser` returning before `startPython`;
-  `smoke.cjs` must keep `modeCount !== 3` and `href="?play=baseline"`. A reload-per-choice design keeps this.
-- `tests/test_online_web.py`: `main.js` must keep the drawer fragments and `SMUi`/`rematch`; the
-  online page must not mention pyodide or game.zip.
-- `tests/test_gate_t14_qa_main_contract.py` runs `main.js` in a Node vm with stubs; new fields must be
-  guarded.
-- `tests/test_tr3_default.py`, `test_p02_tr3_build.py`, `test_tr4_tactics.py`: `build(rival=...)` and
-  `python_files(rival)` must keep their output for every `--rival` value, so the lazy files are extra.
-- The server's 0.04 s budget uses a worker thread (`server/rival.py`), and Pyodide cannot start
-  threads. In the browser the budget would be a measured one (time the answer, drop it to a labelled
-  WAIT fallback if over 0.04 s), not a pre-empting thread. This is a behaviour difference to confirm.
-
-## Plan (so approval is one step)
-1. Tests first: build test (zip/page hold picker, baseline trio, tutorial, lazy weight files with
-   their SHA-256s in the manifest); `web/*.test.js` for the choice lists; bridge test for the three AI
-   ids, three baselines, tutorial, fallback labelling and no leak.
-2. `index.html`: online.html's stone-button CSS, "Pick a game mode", CONTROLS dialog, AI and Baseline
-   pickers, Tutorial button and panel. `main.js` picks `?play=<mode>&choice=<id>` (reload per choice,
-   so Python and weights load only after a pick). Keep `?mode=ai&rival=idle|random` and the online link.
-3. Lazy weights: `tr4-run-1.json` (2.79 MB), `tr4-melee.json`, `tr4-pressure.json`, `tr4-throw.json`
-   (46 KB, 46 KB, 1.5 KB) go out as separate files next to the page, fetched by `main.js` only for the
-   picked rival and written into Pyodide's file system; Python checks each SHA-256 before use. Easy and
-   plain `ai` use the TR-3 file already in `game.zip`. `--rival` is kept as the choice for plain `?play=ai`.
-4. Tutorial: reuse `TutorialMatch`'s step list and detectors through a thin in-page room, same engine.
-
-## Page download size
-Before (measured from `python3 tools/web/build.py`, the page's own files, CDN Pyodide and Phaser excluded):
-`game.zip` 355,349 B, `main.js` 11,191 B, `keys.js` 22,452 B, `online.js` 19,773 B, `ui.js` 6,504 B,
-`index.html` 3,971 B, `online.html` 9,707 B, `draw.js` 3,133 B, `art/` about 316 KB on disk.
-The page itself loads about 400 KB of its own files plus art. After: not built. Estimate for a
-visitor who never picks Aggressive or Average: about the same plus a few KB of code. Aggressive or
-Average adds about 2.88 MB, Easy adds nothing.
+## Download size (own files, art included, Pyodide and Phaser CDN excluded; `online.*` and `draw.js` excluded)
+| | before | after |
+| --- | --- | --- |
+| first load of the page | 567,591 B | 625,695 B (+58,104) |
+| `game.zip` | 355,349 B | 398,962 B |
+| `index.html` / `main.js` / `keys.js` | 3,971 / 11,191 / 22,452 | 8,775 / 13,824 / 23,963 |
+| `manifest.json` | 9,352 | 10,433 |
+| Easy pick, extra download | none | 0 (TR-3 is in `game.zip`) |
+| Aggressive pick, extra download | none | 2,838,803 B (tr4-run-1 2,791,208 + tr4-pressure 46,083 + tr4-throw 1,512) |
+| Average pick, extra download | none | 2,838,880 B (tr4-run-1 + tr4-melee 46,160 + tr4-throw) |
+Before: the same weights were not offered at all.
 
 ## Tests run
-None. No code changed, so no suite result is claimed.
+```
+uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider      (clean tree, commit dd82207)
+FAILED tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_unchanged
+1 failed, 4932 passed, 72 skipped, 49 xfailed, 30 warnings in 911.28s (0:15:11)
+```
+New tests alone: `pytest -q tests/test_web_parity.py` gave 33 passed. `node web/parity.test.js` ok.
+Not run: the Playwright smoke (no browser or Pyodide here; it needs the CDN). In-browser speed against the 0.04 s budget is therefore unmeasured: the in-CPython check (`tests/test_ai3_difficulty.py::test_decisions_stay_well_inside_the_budget`) passes, but Pyodide is slower, so a visitor may see more labelled slow-answer fallbacks (console only). `.github/workflows/web-smoke.yml` is the real check.
+
+## Findings
+[blocker for a clean suite] `tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_unchanged` fails, for two reasons it pins against base `d0c6623`:
+1. `tools/web/build.py` must be unchanged. The picker needs the build to ship the new code and weights; I could not avoid editing it.
+2. `git diff --name-status d0c6623 -- tests` must list additions only. The one edit Saad approved (`tests/test_tut1_tutorial.py`) is a modification.
+I did not edit that test (no approval). Proposed, for Saad: move its `BASE` to the WEB-PARITY base (24a0452), or drop `tools/web/build.py` from its list and let it ignore the approved tutorial test edit. Every other test passes.
 
 ## Known limitations
-Not built (see blocker).
+- Browser time limit is measured after the fact (approved): a slow answer is dropped after it ran, so a very slow device may stall a frame for the rival's think time; the server pre-empts, the page cannot.
+- `web/browser_play.py` imports `server` modules copied as `web/srv/`: they pull in `match.py`, `telemetry.py` (pure Python, unused in the browser) because `tutorial.py` builds on `Match`. A thread is never started (no `TimeLimitedRival`).
+- On a static page the engine runs in the browser, so a player with devtools can read the whole state (already true of the existing page, `web/bridge.py` docstring).
+- The Tutorial and the pickers need a non-`tr2` build.
 
 ## Unresolved findings
-The test conflict above.
+The AI3 frozen-files test above.
 
 ## Requested next action
-Commit to review: a9c58fb on task/WEB-PARITY (no code commit; this report only)
-What changed: nothing in code
-How to check it: `grep -n tutorial tests/test_tut1_tutorial.py | sed -n '/hosted_static/,+3p'`
-What I am unsure about: the browser time budget (measured, not pre-empting); whether Saad wants the
-`play.py` assertion kept as proposed.
-Touches the knowledge boundary or AI seat: yes (Gate 2 applies once built: AI and baseline controllers
-reach the seat on a new, in-browser path)
-
-Orchestrator: ask Saad to approve the one test edit, then re-dispatch WEB-PARITY with that approval
-quoted in the brief.
+Commit to review: dd82207 on task/WEB-PARITY (this report is committed after it)
+What changed: the browser-only page now has the online lobby: stone buttons, Controls dialog, AI picker (Aggressive/Average/Easy), Baseline picker (Default/Hunter/Skirmisher/Disarmer), Human vs Human, Tutorial; picks load pinned weights lazily and run the server's own controller code in Pyodide.
+How to check it: `python3 tools/web/build.py --out /tmp/site && cd /tmp/site && python3 -m http.server 8000`, open `?play=ai&choice=ai-aggressive` (network tab shows tr4-run-1.json fetched only then), `?play=tutorial`, `?play=baseline&choice=baseline-hunter`, `?mode=ai&rival=idle`; tests: `pytest -q tests/test_web_parity.py`.
+What I am unsure about: in-browser speed against 0.04 s; the Controls dialog and picker layout were not seen in a browser (CSS copied from `online.html`); the leftover failing AI3 test.
+Touches the knowledge boundary or AI seat: yes (Gate 2 applies: AI and baseline controllers reach the seat on a new in-browser path)
 
 ## Student decision required
 none
