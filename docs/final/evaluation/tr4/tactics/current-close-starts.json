@@ -1,0 +1,2745 @@
+{
+  "tactics_sha256": null,
+  "tr4_sha256": "d46adba18ac7cc4669c66afb0555cd6ff54df9e400ee38920215505f82951f10",
+  "starts": {
+    "0": [
+      [
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        1,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "1": [
+      [
+        1,
+        2,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        6,
+        -1
+      ]
+    ],
+    "2": [
+      [
+        2,
+        0,
+        3,
+        1
+      ],
+      [
+        2,
+        0,
+        7,
+        -1
+      ]
+    ],
+    "3": [
+      [
+        2,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        2,
+        3,
+        -1
+      ]
+    ],
+    "4": [
+      [
+        3,
+        0,
+        3,
+        1
+      ],
+      [
+        3,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "5": [
+      [
+        3,
+        2,
+        4,
+        1
+      ],
+      [
+        3,
+        2,
+        8,
+        -1
+      ]
+    ],
+    "6": [
+      [
+        4,
+        2,
+        4,
+        1
+      ],
+      [
+        4,
+        2,
+        8,
+        -1
+      ]
+    ],
+    "7": [
+      [
+        5,
+        2,
+        1,
+        1
+      ],
+      [
+        5,
+        2,
+        5,
+        -1
+      ]
+    ],
+    "8": [
+      [
+        6,
+        0,
+        2,
+        1
+      ],
+      [
+        6,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "9": [
+      [
+        6,
+        2,
+        5,
+        1
+      ],
+      [
+        6,
+        2,
+        9,
+        -1
+      ]
+    ]
+  },
+  "summary": {
+    "current": {
+      "draws": 24,
+      "wins": 8,
+      "losses": 8,
+      "combat_damage": 6,
+      "throw_hits": 0,
+      "damage_taken": 14
+    },
+    "baseline-hunter": {
+      "losses": 12,
+      "combat_damage": 92,
+      "throw_hits": 10,
+      "damage_taken": 54,
+      "wins": 28,
+      "throws": 10,
+      "rearmed": 2
+    },
+    "baseline-skirmisher": {
+      "wins": 31,
+      "damage_taken": 46,
+      "combat_damage": 70,
+      "throw_hits": 8,
+      "throws": 12,
+      "losses": 7,
+      "draws": 2
+    },
+    "baseline-disarmer": {
+      "wins": 34,
+      "combat_damage": 104,
+      "throw_hits": 10,
+      "damage_taken": 22,
+      "throws": 10,
+      "rearmed": 2,
+      "losses": 6
+    }
+  },
+  "games": [
+    {
+      "opponent": "current",
+      "start": 0,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "889bfa458f2050c3ac15f83af1cde055d076f2460b8948f2eaba607f7abca5eb",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 0,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "004279fcc15a523f598d6610d17ea4dfbc964a5530fb71b5637ea25a05583912",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 0,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "004279fcc15a523f598d6610d17ea4dfbc964a5530fb71b5637ea25a05583912",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 0,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "889bfa458f2050c3ac15f83af1cde055d076f2460b8948f2eaba607f7abca5eb",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 1,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "e741bd917087a5505ec88e59713f60cea839b5e3441e017ff3df3b51269e4caa",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 1,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "381e97a46cabb770d597e7d2549ff929cadc55425e36f3181ce6330d2a259df2",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 1,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "381e97a46cabb770d597e7d2549ff929cadc55425e36f3181ce6330d2a259df2",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 1,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "e741bd917087a5505ec88e59713f60cea839b5e3441e017ff3df3b51269e4caa",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 2,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "877e2d2f38b503a6b3bc1e07833f735174378fd089a82c05524f040cb553704b",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 2,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a386ee57189e4dbe0b83f35f28903f3a551cc50c77b2835eab424e3ba2f264d3",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 2,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a386ee57189e4dbe0b83f35f28903f3a551cc50c77b2835eab424e3ba2f264d3",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 2,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "877e2d2f38b503a6b3bc1e07833f735174378fd089a82c05524f040cb553704b",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 3,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 21,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "f6a462fc2297d43e33b439d81aaac7073d481427cef5b5f6395fc1e3d18c1b46",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 3,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 21,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d1891e04f72c965358acd8bdbefbe32135c77204a5705f66f45838eaff447328",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 3,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 21,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d1891e04f72c965358acd8bdbefbe32135c77204a5705f66f45838eaff447328",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 3,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 21,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "f6a462fc2297d43e33b439d81aaac7073d481427cef5b5f6395fc1e3d18c1b46",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 4,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 201,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "7f375beba47085597639c7ef1bb48087db7353de31010e538c39505acf7e3f19",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 4,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 127,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "324198afbee7cd78d528134b44edc2cd75a12f546c3d5b95c9ca595e63def4be",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 4,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 127,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "324198afbee7cd78d528134b44edc2cd75a12f546c3d5b95c9ca595e63def4be",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 4,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 201,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "7f375beba47085597639c7ef1bb48087db7353de31010e538c39505acf7e3f19",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 5,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "98e597ef8a547f1f9e80fec0ba5f4f38dec7850eae29657d863892c4ca363d9f",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 5,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c6de80daaf03e7ebea5722bd30e6efb4e3ae8631e0b27c3a8be305f473a5df70",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 5,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c6de80daaf03e7ebea5722bd30e6efb4e3ae8631e0b27c3a8be305f473a5df70",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 5,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "98e597ef8a547f1f9e80fec0ba5f4f38dec7850eae29657d863892c4ca363d9f",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 6,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d82c37637f519e5fde2f3bf7e3ce796ec301c6139ce01ad0621f0c2fd8b6036a",
+      "metrics": {
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 6,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c6c0d9f6e4f574822d0a69380d2366752d8e1018a9cca8b17883a5a6840f131b",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 6,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c6c0d9f6e4f574822d0a69380d2366752d8e1018a9cca8b17883a5a6840f131b",
+      "metrics": {
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 6,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d82c37637f519e5fde2f3bf7e3ce796ec301c6139ce01ad0621f0c2fd8b6036a",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 7,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "10d5051b98a4668cdf41bd5d810b597a51b3031ba621f93fc494a6937f99243f",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 7,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "29df861f9746981caf9a118fe8fb23ef9f78c37c5978f7b9729e5320f623479a",
+      "metrics": {
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 7,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "29df861f9746981caf9a118fe8fb23ef9f78c37c5978f7b9729e5320f623479a",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 7,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "10d5051b98a4668cdf41bd5d810b597a51b3031ba621f93fc494a6937f99243f",
+      "metrics": {
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "current",
+      "start": 8,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0d9e47b11efe316a17c980dc3e1f0072a850f13239021d6bda6e6e2d10247043",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 8,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "3315e091c2d530e7e8e83ceac9884c8f9403397dd48934f91852fa2aa50f86b3",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 8,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "3315e091c2d530e7e8e83ceac9884c8f9403397dd48934f91852fa2aa50f86b3",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 8,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0d9e47b11efe316a17c980dc3e1f0072a850f13239021d6bda6e6e2d10247043",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 9,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a4169e61d5e4e1614fcc4f7e35f8ac5996786f49f151bb041edc1973d34e3cb4",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 9,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ee78aa54f420a37968d9ff8eef1872562cf05afb4d1ae211c9df9c4da793ca36",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 9,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ee78aa54f420a37968d9ff8eef1872562cf05afb4d1ae211c9df9c4da793ca36",
+      "metrics": {}
+    },
+    {
+      "opponent": "current",
+      "start": 9,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a4169e61d5e4e1614fcc4f7e35f8ac5996786f49f151bb041edc1973d34e3cb4",
+      "metrics": {}
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 0,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 117,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b240f0b8efe48bca5f8a42de6db411ad03f345d6026e5c184ee58c96dbc81829",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 0,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 159,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "30f4eae7cd021a30012a78f83f83e603442e5fe2d33da32662810edc8dd798a4",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 0,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 117,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "7e54d26a33a0e7009431efb58d2db3bb42c268a9bab4b8c63ba70e964ce94cf9",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 0,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 159,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "010ee99ef1e2d54a3fa0d9c08e4ee42c7eeb53e8f6ecdc9d744a24b787d4b505",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 1,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1155,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "80516f6a97503cf9222a1a27f2aede752c63e6180b8e02b279573730d7dd794c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 1,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "85924ae2b07bdd8e2fb524b09d66d155334cbbda2a1eb30e346ee18880a7387f",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 1,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1155,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ccbec5e1d936cdad23d9ef5dc0bc9a959f1be3da1ae9384a43f7ec78a6516fde",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 1,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "e418c78ab2cec55e9d834788d3d14a1960a5b1792a34e9a9169d1cc00029329c",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 2,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 117,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "8b540e0ae9a780a913c14f07adf5a80b89793b62b0f2286608e886c93c7ad62a",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 2,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 123,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "cf9131ef8d47b11e4fdcab65dfb48981fc976ead90408a5dab24ce277dfc33bd",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 2,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 117,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "3e5003b5f83b95467379bd8ec7994c1fa6bac6da13735c479f12113b00a06ddb",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 2,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 123,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4f92054629902b564e8072f8571e82a79c8f9794cc8b22f2b013c13ccd1657a8",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 3,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 27,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b286f6082077d855674fb8057d3559d104ab641dd612e0e03979d8ee47483fec",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 3,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 75,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "67c5dc4ea4f83002ce05e2f1ef3b4d4c3cc691f1cedbc76c155aa276133348a0",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 3,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 27,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c1a1264b11cf735c389498ee5e8c29a513c9c6f9fddd5a044fa7b90ef222c832",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 3,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 75,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "25183ca648a753068fe7e6339fb6d9053489c1a7647a1245493edbda9e674ef1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 4,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 89,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "cdf9528e6028c2b7f37c53fdb826e1b540074d63fe6985ed607833a9890d52ba",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 4,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 105,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "15c5ced4533aea639cade42c1b691781d331028562d3f672827b03c38092e61d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 4,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 89,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "7b4ac807a13dde61bc725df1d59d6c29223710fe599b925991090c732027fe1a",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 4,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 105,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "35a05f75f8f77d296bcaab2ab558bdcd2b7ad32d9a79840565965b845cc1ad49",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 5,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 51,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0754dc7277e1df3e3dee751789bae7097e51659af0a9a3a6f90411e291fd8fae",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 5,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 261,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "71399e59110a5ef5c3e39a1b582f4ac657d05b138f33504012fb769f751979f0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 5,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 51,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "14a6fd1d9bcdbec329d4d7c79c4654818a608c379c6233c18be01904581169db",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 5,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 261,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a1d28366c17e0d822edca34cacfb574c54615740711d9628c2f336b8f0669151",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 6,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "25e70ad923f67bbfe73efaccc7ad16fd51c4a3a88ab863cd6cedb4029ae8c4c2",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 6,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "1e20385edd9d1e565476172e19bc2f0a37566de1ced2e6ce13274dfa8caeddb2",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 6,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4cd4229d7d17a15ae6cb84b305e5febf302fbf94d4136805f3fb99fb11cd976b",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 6,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b3e2a4029968fcb3f8f054943c3b817af3fdeb0251a6ce4a4486669023e33a14",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 7,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "15756d9a97307aeabd22aa8d8aeaa070d07ed9abeb95689913c18c3f8c308dc5",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 7,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 33,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "732f98b3a96985539b6c3e0d613b9c72f9f23765a26dc812d1e122e02a832b11",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 7,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4789af8b5e6d7ac65d48b890d21651a2256fa3d7503fad8d0bf129ecb27c9bcf",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 7,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 33,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "92f25dd657591368c30145015e50daf2325ce957dc5310462350e99eb16dffd1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 8,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 357,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "91475e861c52251c4ebd4d8dac1b13e2546b8f14555ccd4d62036f8e117df2a3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 8,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 129,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "8372b723ae96c92a6a9a838796744faf73526604e14857cb7b9fc2aebf8d3900",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 8,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 357,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "f630f599b04b325e289d07b41cc2d2a2eb63db3f74d9d4a69389131a9b73709e",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 8,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 129,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "9230942947b8893804283e0a05b915a258392d67469cf8d14fecabf8179a5f27",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 9,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 69,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "3e148b47feb250dd1b3cb88548e330e36ab3e50f309477e30e45e1658dc2c62c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 9,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 93,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c37e3d8029b47b8bd3ca85fb7b8f37fec11d1532529f1a7dd22b814ef7ee3e4e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 9,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 69,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d11f97e4d6c486b13716948ab2afa628d67fea7693654abc074d98748663f46c",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-hunter",
+      "start": 9,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 93,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a0655dfc666a9d40db947a2b211e59a97fc510d701cfaf764cc5c696e57e23d4",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 0,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b6d8874e5731f5f582c64e54c93eb6760c04d05741a0daa74c69923df5b79c68",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 0,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 250,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d023ad6f89bb4a280fc6ec3be25930816213ebd7eb540af220071606e3acc492",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 0,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c4541b3a4d30ae3573b72c7f7c6c4c48e99053f8a8ebb8808853587ee3487c4a",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 0,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 250,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "48dd56bbfd83b41795b3e0137a6b46fb333151c3287cffb12987c298aeed4160",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 1,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "68d99bb1f069839d2b7da6e452b60236e39ff54c30ebeeda5d3174c0cda18482",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 1,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 741,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4c5d9ffc75960edb95310c84f1fb1c24af3fcdef32df3c4ccaf7f083caf3c84e",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 1,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "de79a33ed635253d1267278bc96b59a6f50880ee8719decc40e0266dbcbfcd07",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 1,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 741,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ca42fb22195dcd283b56f13adf2b5c931ead246f5639fb295290a1a63406e29b",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 2,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 483,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "25a0a3c863244a8eaed052bccc5b4039a30b4fc910714ae09f2ac9538227075f",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 2,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 665,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "52b6caa3931f42683b41e4a0397f620ac41a8e0c34f902edc70c57fe3eb4b844",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 2,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 477,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "97d88f75b74a1f72f66584f416fba8d9cd39f3a5f4ea728c2584fc2857f7a5e5",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 1,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 2,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 665,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "05b469af7e419744ccb771bc8d83529e4b8a6987cd0c647862841f467bf44b46",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 3,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b9eb02f0967d5496a3c605799b1517f332d894d9b9f7131d7f5fb49844a95169",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 3,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 45,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "36191bd5b33831e194f0b012c1e7bf0602f2efa053660e8c491bffc76f00479b",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 3,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 0,
+      "frames": 3600,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "470dc77914cf4f897b7de502e4b1a7cee2522130ea2096387c131dc873689831",
+      "metrics": {
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 3,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 45,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "62c0f227a864670dc6682884f50577b675385b64d9c7586c6f83783cb626c992",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 4,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 183,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "387f3da1b501be80af254b3222722fc282e55bb12c9e50cca10de4f6ae14da0a",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 4,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 73,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "9b5e9a00e78623d78a800406c9a48020afbfe6c231d22f9ed2791213b6e966f3",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 4,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 183,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "686cdb095bee4df508a93557ac7e2df4be08800cc9a695da7eeba94672d550db",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 4,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 73,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "6dda013b28c20047a3d39c98f9763aeed08ee295c25dbb4581e417926763c11d",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 5,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 237,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "497013eaa03111225000889491ba36ec6214c94296232b7dab5afbe19d8dd884",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 5,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "abf25457217bef759f408125c350295462af96882e2c20fabdd387906cc84393",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 5,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 237,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0e4eee3826bcd7d9a0a7a185da4f61d90f0cb2b55ebb5cd820c8576ec12321c4",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 5,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4228332ec3fe387fa7a2e05890c392fd88c711b0e3d9b54b9404e487746fcda5",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 6,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "8675fc81b79b3fb3d6eef48a8f337f74cab6d0b1bd50b20c0409333d957b735c",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 6,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "65eb8cca707ef1f560bdc3237882c3a130ac987ed6e9212b908174157b3f7df2",
+      "metrics": {
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 6,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "2e6c67dcbc7e969e22d5eddcf33bc5beca2bda4bb33aa313ea2ee49a8bbb76fb",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 6,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "6d8af96ce9ce854ccea5e871a1d71a390d2f10358dac76e041cbb6489624bcd8",
+      "metrics": {
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 7,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 172,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0af7b5f5855076acb6354361a5710ff4361c589e77067d52c9bdb4e7f61b8ff6",
+      "metrics": {
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 7,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "bb8d1e80cba4d1d69ac73af1f92ffa5eeaba5bbe30f8cd434f8aa103036d4cda",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 7,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 172,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "57a92a2006f136c08678c75ac84097862c87471b4f6fb3be877b5e0305af4b8a",
+      "metrics": {
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 7,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ce5a14364549c6f2b8ceee06d9ee67681082662ec7219ffa17edb8407c33705c",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 8,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1644,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "df2a907eeb88fe6d28c12bf096b99cf54b4848922937e657c6325bb8d80c6182",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 1,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 8,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 537,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "790ba5064257991f4dc49b33ed75783caac2205559240fab6751c290e67b367b",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 8,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1644,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c897bb9666f4199a595f79c4a3454c9da9370ec2f9c5b1ad3acf965749acc76f",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 1,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 8,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 537,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "43d321405a2e66ecef3e69c28235c57b1d74b67b776b6f02d26c8fa269cb2f4d",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 9,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 109,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ae71477892f604cbf6c48e1d6b02b813c67e897a5b9a51998709928ae9197e19",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 9,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "2aa5b9455d00f699da44ab62d642aa7a30778304f653134869b799b5831f21dd",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 9,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 109,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "45ca82db2bb6858f7dcccfb0adef5d630a56f2fcb99d4fba9075aa26ae0dc852",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-skirmisher",
+      "start": 9,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 83,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "af35b4a386c67f9d92cb0703669e52fa9e9974e688fa9103646d112d98ca5d4e",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 0,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 345,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "e8c38ebad45946d126d72c6d428710f2b051e1ac370ab152ff53d1e6b1589f94",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 0,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 189,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "96adee3447db50c792d777f0e3de8dc5500ec0f92de8b59509e1018988d871ed",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 0,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 345,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "0e18554ebd607687ec273c329445534032cce706e811b22c16220ddeab16147b",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 0,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 189,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "f2915e1a2043b042caff443ced9495bdb3c3cd753fa79ea588dda1c94070485c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 1,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1251,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "df940854b062c8bdb37f72bd0a243fa70a0df319663346c05779287f4a77a298",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 1,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 111,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "42eb92f42334515b22dc830a8da1a0737b58812f19fca4cd9f3f1465ebb7b8de",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 1,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 1251,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "f591f3cdf2381181ba2987f5aaa34c0453f9c181b35e6dd406902a2e93623e91",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 1,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 111,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "803feddb35882f914c6be5a8db5cdea85e4286243c9a517ff6b2bbdfd48c53e3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 2,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 231,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d570218aa694cb626dfcdaa8eee4f3b54dd590f1edd7cda8fd942a43011eb40f",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 2,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 129,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "151a45934ec7afd0fce66a720cafcda0d1e773f650912f4626c033d3354e012b",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 2,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 231,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "3f4e3e181b9b6b5036aaabffcef07ce59733e23d3cd29eacb542bdfffb7653e0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 2,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 129,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "9ddcca7b88e9e28266050f347c7771cd4517b501aba1849a1c5bb6bdbd80a309",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 3,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 267,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "8fb2e719aca0b9c121c8e1634b1428061394af441ee4a1e7737dc14fdac1f4ea",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 3,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 225,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "a485f79cc772e1630e3f074622f7bd16d80acc22113a1c6e828d16bb2087a2db",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 3,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 267,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "005db8400e377c265f3a6cfd74901da4810c314b2b97a487770efaf992452d77",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 3,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 225,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4c4335c1e65b363936e9cf21cfda35796f6ce5a2b03d836800886f9b3babe602",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 4,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 89,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "cdf9528e6028c2b7f37c53fdb826e1b540074d63fe6985ed607833a9890d52ba",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 4,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 105,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "15c5ced4533aea639cade42c1b691781d331028562d3f672827b03c38092e61d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 4,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 89,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "7b4ac807a13dde61bc725df1d59d6c29223710fe599b925991090c732027fe1a",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 4,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 105,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "35a05f75f8f77d296bcaab2ab558bdcd2b7ad32d9a79840565965b845cc1ad49",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 5,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 55,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "367f2edca246905cba0ffa233fef6c9cc08bf604d122f4450e4145142bf99453",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 5,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 201,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "71d7fa74b13c580534358114be73d53fa2f1f0802466b81c4fc35ac6581cb20a",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 5,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 55,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4314efb4beca3de1dfe1534c03c82a9663797f0f82c313a733e504c7b9ec947e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 5,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 201,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "396686bfc7ec1c80670e6f13c998b3109704b6baf537bc44cc0392fa1100e66d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 6,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "25e70ad923f67bbfe73efaccc7ad16fd51c4a3a88ab863cd6cedb4029ae8c4c2",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 6,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "1e20385edd9d1e565476172e19bc2f0a37566de1ced2e6ce13274dfa8caeddb2",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 6,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 30,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "4cd4229d7d17a15ae6cb84b305e5febf302fbf94d4136805f3fb99fb11cd976b",
+      "metrics": {
+        "damage_taken": 2,
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 6,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 79,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b3e2a4029968fcb3f8f054943c3b817af3fdeb0251a6ce4a4486669023e33a14",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 7,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 73,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "33b9b4ca424a8110b28ea42538ad3dbdff3b0f0548deef7cb836c189a52b3b3b",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 7,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 33,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "732f98b3a96985539b6c3e0d613b9c72f9f23765a26dc812d1e122e02a832b11",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 7,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": -1,
+      "frames": 73,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "676a379fab1910c8bdf45521c7fa4015bf981cc5a4b1a2f6f7509028d102c6ec",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 7,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": -1,
+      "frames": 33,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "92f25dd657591368c30145015e50daf2325ce957dc5310462350e99eb16dffd1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 8,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 177,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "491f8999f2fc4e85117b584a2e652a082eeb53de3a75071a69daceaf402dd722",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 8,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 183,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "b97aee7734f963e49b1543ad93b827d04b576139a7c77bab08165b936f0aa9bf",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 8,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 177,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "d644e6e45474659dd4016d402785562a66d789e798f9d43b46cedb47642cb00e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 8,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 183,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "c3a0a30f5d083855ae405c09ce1e127ee199946ad4c57626b2a68618fba958ad",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 9,
+      "seat": "A",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 81,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "ad2389bade06a6d10ac0fc1cf34eb0b8a7504a64826f3ed4909370c24da95df1",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 9,
+      "seat": "A",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 381,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "190efca5688284e095c418e61190488f2f6a67ab3d9741b14919731c1222bb7b",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 9,
+      "seat": "B",
+      "first": true,
+      "seed": 802771,
+      "score": 1,
+      "frames": 81,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "6f9e04f7a9e997ee46c8d9c1eb8afa7d6ce0880f870fc09a9bb2812cad2554c7",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "baseline-disarmer",
+      "start": 9,
+      "seat": "B",
+      "first": false,
+      "seed": 802771,
+      "score": 1,
+      "frames": 381,
+      "aborts": 0,
+      "fallbacks": 0,
+      "trace_sha256": "6c53452e81470f2577615103ccd8ace9efe7384307794b659584baf5967ae111",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    }
+  ]
+}

@@ -1,8 +1,7 @@
-"""Choose the playable AI rival. TR-3 is the default (TR3-DEFAULT, decision #306; P02-TR3-BUILD, #300, added the switch).
+"""Choose the playable AI rival. TR-3 is the default (decision #306).
 
-TR-2 (`agents.rl.policy.RIVAL_*`) stays byte-identical and selectable:
-
-* local (play.py, the online server): TR-3 unless `SM_RIVAL=tr2` (scripted baseline: pick that mode in the menu);
+* local (play.py, the online server): select TR-2 or experimental TR-4 with
+  `SM_RIVAL=tr2` or `SM_RIVAL=tr4`;
 * hosted page: `python tools/web/build.py` bundles TR-3 (this module, the weights and a `rival.json` marker);
   `--rival tr2` ships neither this module nor a marker, so the page keeps the untouched TR-2 pin.
   `web/__init__.py` calls `install()` when the page imports the bridge.
@@ -26,8 +25,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 TR3_WEIGHTS = HERE / "rival_weights" / "tr3-run-1.json"
 TR3_SHA256 = "7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab"
+TR4_WEIGHTS = HERE / "rival_weights" / "tr4-run-1.json"
+TR4_SHA256 = "d46adba18ac7cc4669c66afb0555cd6ff54df9e400ee38920215505f82951f10"
+TR4_MELEE_WEIGHTS = HERE / "rival_weights" / "tr4-melee.json"
+TR4_MELEE_SHA256 = "54233901ef08d6abf9954bd75a4b86a516077fd5631a5f54a695a9dec6092bd6"
+TR4_THROW_WEIGHTS = HERE / "rival_weights" / "tr4-throw.json"
+TR4_THROW_SHA256 = "2e4b569c36beaea49741cb602a2676538bb88e977f85d59f1654ac5189c2a3fe"
+TR4_PRESSURE_WEIGHTS = HERE / "rival_weights" / "tr4-pressure.json"
+TR4_PRESSURE_SHA256 = "9522cb4ba0eddbab913278efbd7cf187b4b078dc15c8b8177a12e96fd525bd22"
 MARKER = HERE / "rival.json"
-CHOICES = ("tr2", "tr3")
+CHOICES = ("tr2", "tr3", "tr4", "tr4-tactics", "tr4-pressure")
 DEFAULT = "tr3"                                           # decision #306
 
 TR2_WEIGHTS = HERE / "agents" / "rl" / "weights" / "ppo-scroll-run-3.json"       # agents/rl/policy.py RIVAL_*, unchanged
@@ -38,8 +45,7 @@ _ORIG_RL_RIVAL = None                       # `agents.modes._rl_rival` before th
 
 
 def active_rival() -> str:
-    """"tr3" (default) or "tr2": `SM_RIVAL`, else the build's `rival.json`. Anything else is an error,
-    so a typo can never quietly give the other rival."""
+    """Read `SM_RIVAL` or the build's `rival.json`. Refuse unknown rivals."""
     want = os.environ.get("SM_RIVAL")
     if want is None:
         want = json.loads(MARKER.read_text()).get("rival") if MARKER.is_file() else DEFAULT
@@ -68,6 +74,35 @@ def _tr3_rival(policy, path, sha256):
     return ctrl
 
 
+def _tr4_rival(policy, path, sha256):
+    from sm_tr4 import Pursuit
+
+    rival = Pursuit(_tr3_rival(policy, path, sha256))
+    rival.name = f"ppo-tr4-{sha256[:8]}"
+    return rival
+
+
+def _tr4_tactics_rival(policy, path, sha256):
+    from sm_tactics import TacticalPursuit, load_actor
+
+    melee = load_actor(TR4_MELEE_WEIGHTS, TR4_MELEE_SHA256)
+    throw = load_actor(TR4_THROW_WEIGHTS, TR4_THROW_SHA256)
+    rival = TacticalPursuit(_tr3_rival(policy, path, sha256), melee, throw_actor=throw)
+    rival.name = f"ppo-tr4-tactics-{TR4_MELEE_SHA256[:8]}-{TR4_THROW_SHA256[:8]}"
+    return rival
+
+
+def _tr4_pressure_rival(policy, path, sha256):
+    from sm_pressure import PressurePursuit
+    from sm_tactics import load_actor
+
+    melee = load_actor(TR4_PRESSURE_WEIGHTS, TR4_PRESSURE_SHA256)
+    throw = load_actor(TR4_THROW_WEIGHTS, TR4_THROW_SHA256)
+    rival = PressurePursuit(_tr3_rival(policy, path, sha256), melee, throw_actor=throw)
+    rival.name = f"ppo-tr4-pressure-{TR4_PRESSURE_SHA256[:8]}"
+    return rival
+
+
 class PolicyInferenceError(RuntimeError):
     """The TR-3 policy caught an inference error of its own and answered WAIT (agents/rl/tr3.py)."""
 
@@ -90,22 +125,22 @@ def _surface_policy_errors(ctrl, pm) -> None:
 
 
 def install() -> str:
-    """Apply the selection in this process; returns "tr2" or "tr3". Idempotent. With "tr3" (the default)
-    the playable-rival pin (`policy.RIVAL_WEIGHTS`, `RIVAL_SHA256`) names the TR-3 file and hash, so
-    `modes.verify_shipped`, `modes.verify_rival` and `modes.make_controller("ai")` check and load TR-3 by
-    hash, and the controller is the TR-3 one. With "tr2" nothing is touched, except that a pin an earlier
-    `install()` moved to TR-3 goes back to TR-2's (so `SM_RIVAL=tr2` works after the page import's default)."""
+    """Apply the selected weights pin and controller factory for this process."""
     global _ORIG_RL_RIVAL
     which = active_rival()
     from agents import modes
     from agents.rl import policy
-    if which == "tr3":
-        if _ORIG_RL_RIVAL is None and modes._rl_rival is not _tr3_rival:
+    if which != "tr2":
+        if _ORIG_RL_RIVAL is None:
             _ORIG_RL_RIVAL = modes._rl_rival
-        policy.RIVAL_WEIGHTS = TR3_WEIGHTS
-        policy.RIVAL_SHA256 = TR3_SHA256
-        modes._rl_rival = _tr3_rival
-    elif _ORIG_RL_RIVAL is not None and policy.RIVAL_SHA256 == TR3_SHA256:
+        if which == "tr3":
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = TR3_WEIGHTS, TR3_SHA256
+            modes._rl_rival = _tr3_rival
+        else:
+            policy.RIVAL_WEIGHTS, policy.RIVAL_SHA256 = TR4_WEIGHTS, TR4_SHA256
+            modes._rl_rival = {"tr4": _tr4_rival, "tr4-tactics": _tr4_tactics_rival,
+                               "tr4-pressure": _tr4_pressure_rival}[which]
+    elif _ORIG_RL_RIVAL is not None and policy.RIVAL_SHA256 in (TR3_SHA256, TR4_SHA256):
         policy.RIVAL_WEIGHTS = TR2_WEIGHTS
         policy.RIVAL_SHA256 = TR2_SHA256
         modes._rl_rival = _ORIG_RL_RIVAL

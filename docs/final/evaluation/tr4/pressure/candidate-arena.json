@@ -1,0 +1,3667 @@
+{
+  "checkpoint": "9522cb4ba0eddbab913278efbd7cf187b4b078dc15c8b8177a12e96fd525bd22",
+  "routes": true,
+  "summary": {
+    "tactics": {
+      "wins": 44,
+      "time_ups": 4,
+      "frames": 56242,
+      "losses": 16,
+      "damage_taken": 188,
+      "throws": 12,
+      "combat_damage": 246,
+      "throw_hits": 10,
+      "draws": 36
+    },
+    "evader-3": {
+      "wins": 76,
+      "time_ups": 0,
+      "frames": 56204,
+      "losses": 16,
+      "damage_taken": 94,
+      "throws": 86,
+      "combat_damage": 244,
+      "throw_hits": 84,
+      "rearmed": 76,
+      "draws": 4
+    }
+  },
+  "starts": {
+    "upper-01": [
+      [
+        2,
+        1,
+        0,
+        1
+      ],
+      [
+        3,
+        2,
+        0,
+        -1
+      ]
+    ],
+    "upper-02": [
+      [
+        2,
+        1,
+        9,
+        1
+      ],
+      [
+        3,
+        2,
+        8,
+        -1
+      ]
+    ],
+    "upper-03": [
+      [
+        2,
+        0,
+        6,
+        1
+      ],
+      [
+        3,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "upper-04": [
+      [
+        1,
+        0,
+        9,
+        1
+      ],
+      [
+        3,
+        2,
+        8,
+        -1
+      ]
+    ],
+    "upper-05": [
+      [
+        2,
+        1,
+        4,
+        1
+      ],
+      [
+        3,
+        2,
+        4,
+        -1
+      ]
+    ],
+    "upper-06": [
+      [
+        1,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        0,
+        3,
+        -1
+      ]
+    ],
+    "upper-07": [
+      [
+        1,
+        0,
+        7,
+        1
+      ],
+      [
+        2,
+        0,
+        9,
+        -1
+      ]
+    ],
+    "upper-08": [
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "lower-01": [
+      [
+        6,
+        0,
+        7,
+        1
+      ],
+      [
+        5,
+        0,
+        8,
+        -1
+      ]
+    ],
+    "lower-02": [
+      [
+        6,
+        2,
+        3,
+        1
+      ],
+      [
+        5,
+        0,
+        7,
+        -1
+      ]
+    ],
+    "lower-03": [
+      [
+        4,
+        0,
+        6,
+        1
+      ],
+      [
+        5,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "lower-04": [
+      [
+        4,
+        0,
+        1,
+        1
+      ],
+      [
+        6,
+        0,
+        5,
+        -1
+      ]
+    ],
+    "lower-05": [
+      [
+        6,
+        2,
+        5,
+        1
+      ],
+      [
+        5,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "lower-06": [
+      [
+        6,
+        2,
+        3,
+        1
+      ],
+      [
+        5,
+        0,
+        2,
+        -1
+      ]
+    ],
+    "lower-07": [
+      [
+        4,
+        0,
+        3,
+        1
+      ],
+      [
+        6,
+        0,
+        5,
+        -1
+      ]
+    ],
+    "lower-08": [
+      [
+        4,
+        0,
+        9,
+        1
+      ],
+      [
+        5,
+        0,
+        7,
+        -1
+      ]
+    ],
+    "mixed-01": [
+      [
+        1,
+        2,
+        1,
+        1
+      ],
+      [
+        6,
+        1,
+        5,
+        -1
+      ]
+    ],
+    "mixed-02": [
+      [
+        1,
+        1,
+        3,
+        1
+      ],
+      [
+        6,
+        2,
+        6,
+        -1
+      ]
+    ],
+    "mixed-03": [
+      [
+        6,
+        0,
+        2,
+        1
+      ],
+      [
+        3,
+        0,
+        2,
+        -1
+      ]
+    ],
+    "mixed-04": [
+      [
+        1,
+        2,
+        3,
+        1
+      ],
+      [
+        5,
+        0,
+        2,
+        -1
+      ]
+    ],
+    "mixed-05": [
+      [
+        4,
+        0,
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        6,
+        -1
+      ]
+    ],
+    "mixed-06": [
+      [
+        1,
+        2,
+        5,
+        1
+      ],
+      [
+        5,
+        0,
+        6,
+        -1
+      ]
+    ],
+    "mixed-07": [
+      [
+        1,
+        0,
+        3,
+        1
+      ],
+      [
+        5,
+        0,
+        3,
+        -1
+      ]
+    ],
+    "mixed-08": [
+      [
+        4,
+        0,
+        3,
+        1
+      ],
+      [
+        3,
+        2,
+        5,
+        -1
+      ]
+    ]
+  },
+  "games": [
+    {
+      "opponent": "tactics",
+      "start": "upper-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "ab5cd608510f6064820a279029688912069b61c420ac1b4796cb4185691aee10",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "5fc2e16385b7c2d6a62efd192bad0df94b2e52bffba4b47d032a6e47a522ec43",
+      "metrics": {
+        "damage_taken": 3,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "5fc2e16385b7c2d6a62efd192bad0df94b2e52bffba4b47d032a6e47a522ec43",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "ab5cd608510f6064820a279029688912069b61c420ac1b4796cb4185691aee10",
+      "metrics": {
+        "damage_taken": 3,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 180,
+      "fallbacks": 0,
+      "trace_sha256": "ef307431422abe36095ab981b1f436ab01c38186d7b8a28a0694b36e7cd0c40b",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "damage_taken": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "6ae002f0890e7bf7a6ebfaf9996c2f6b1a22425a8b173f95e71e4d5f92f74cd0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 180,
+      "fallbacks": 0,
+      "trace_sha256": "f11feaea452b339acb6c864da88b762522e64b8aee5592f5f98a3a6578fc65e3",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "62875b159e82d2bc237a0331b85dab49077676433fcd581ac21e48666c106cc0",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 99,
+      "fallbacks": 0,
+      "trace_sha256": "e1a15d26ae323e3a538b1bf3f1d67c5358b6ce1c854a7dfcf6b6dbb06c0c5d25",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 99,
+      "fallbacks": 0,
+      "trace_sha256": "7576308db0fa1526575936b368cc42be3b906dcb8e071037bd694cd86ca8c380",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 99,
+      "fallbacks": 0,
+      "trace_sha256": "f11cf9efb6208caac31ea4820f95e1671499811bb546a14aa91c3f078c19f1b1",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 99,
+      "fallbacks": 0,
+      "trace_sha256": "80baff6c1f1ad553320300b888fa625d566cf9bf0dc77e0f193e327608c1b45a",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 909,
+      "fallbacks": 0,
+      "trace_sha256": "9fa17e0e2137974cedd5143dc01f827e0a765e0a0677d2dbb42ca4265c8aa7d3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "b7b64ac9aa4a78906e1db2ba22787acb7347f8b5fee82386cbe7b38eb280bf08",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 909,
+      "fallbacks": 0,
+      "trace_sha256": "cc64c61c94a26e21dd9003d83cacb7c4574206a2ad37372ab9a926be46af0ebe",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "bcca288054359efa7511c8538d78604e88920ac5b9a51b676cc6a1b6feaaaad4",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 389,
+      "fallbacks": 0,
+      "trace_sha256": "ddcf2e5ab2e6ee14ab8c0dd9f1a9ca466e343b94a454196b92368250fdf361f2",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 375,
+      "fallbacks": 0,
+      "trace_sha256": "fc235fca24ff6f691d368fcc9a9a8f0bb98d31b8b1e76f97452f7abf3c533994",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 389,
+      "fallbacks": 0,
+      "trace_sha256": "ef97ace676a83f45d2931b087711786ac52ca36717eb79ed8eadb6258760dc29",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 375,
+      "fallbacks": 0,
+      "trace_sha256": "3513bff4f997e982e67578e8f5c82cf8639a7a0eebf0437948cbfa53c9713796",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 345,
+      "fallbacks": 0,
+      "trace_sha256": "523a019c8a21a2ff8ee6c7bc52efb3bc00ccff5618efdbd99b0146a68f619db3",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 303,
+      "fallbacks": 0,
+      "trace_sha256": "e38ff88fda9023565742a86028f42ed7654c64a48e7999b15eefff94c2ba789d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 345,
+      "fallbacks": 0,
+      "trace_sha256": "5e121f27432179b0737566afd2d484c2a7e4b132ffb4d1ad1de425a9bd074301",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 303,
+      "fallbacks": 0,
+      "trace_sha256": "9ad2dc704de34ad712e74f31e6451bed90830480ecfd6722520919b69b40bb1f",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 615,
+      "fallbacks": 0,
+      "trace_sha256": "4de298f65e57a67610c72c776e5761705c9cfe7edfc8755d876fe386dcaaf782",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 651,
+      "fallbacks": 0,
+      "trace_sha256": "3893e78c5f8960b612e2686f7a3bd552367cbf2072e488b2414a71d0b352d239",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 615,
+      "fallbacks": 0,
+      "trace_sha256": "03013fa37bdb0e77abefe78bb9256dd8af5ddee26a53467e772537a1b8e116e5",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 651,
+      "fallbacks": 0,
+      "trace_sha256": "272f4d75b6ed4716ad15aedbd2a9ae563f18f2152fda862f08f5ebb3280db650",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 408,
+      "fallbacks": 0,
+      "trace_sha256": "6f223146bc6f7b9338e1f9a1f51dee3a805d1e67ea015ce634c9305c13dde189",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "damage_taken": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "e04c44e3e50963846e8a407cfea89483bfba3f50fb63025f931cb87756624262",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 408,
+      "fallbacks": 0,
+      "trace_sha256": "0f3eac3f25138657c395f441c38b58a8b641ed090f1c36dcc7d071fafecdf6fc",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "upper-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "bfc2b74422cf56aa95a819cce9ac7d21c0a0bb3fa14d694e7aa514cda277c7c2",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "45b3d51de087956a4d18606250a30fb53e0bd0319d7e9038227e5c0f4a539233",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "f41311013be830ace681b463635c1cd41d812f89f18cee12cfcb01d58e714181",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "96801da6c9cc242f6be5b73c7089de742c8654cc92cc514b6100e0855aa5561c",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 219,
+      "fallbacks": 0,
+      "trace_sha256": "5b0f746c580de864009c933c94ed91c8c09ee5125293b43938da2a78f9291e4c",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 951,
+      "fallbacks": 0,
+      "trace_sha256": "db8d662783a6eb335d932ea8d5c4519cbc9131e252a465bb134253b31b27ba8e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 939,
+      "fallbacks": 0,
+      "trace_sha256": "1b7ecb98d6c7c149512e2c16edb78f0f0e07a3b2585ce5b1a32770938ddeb8ca",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 951,
+      "fallbacks": 0,
+      "trace_sha256": "a0aecb8b2b17672aa536571eb4d3d0e374f096802d1f82582e2172d4d0189326",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 939,
+      "fallbacks": 0,
+      "trace_sha256": "e55e3be67df1943f2506dc28bac55d08ed480bc15fe10cc2edef8b536626593d",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "e3922e0bc6a5ba93b9dd4f5cbe652ac993a1e3498ae75b3277ebc4c2bfb05e4c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "bd55dba9254763662a209cc384030848b963d9c23d84bccf1c324ffa4831f2a8",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "b102a5d3b10c9535b6ab7453d87003f77e4788900936791d0ea65a2bbf3756a0",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "13c543164a2ad8518013560736d4517ee26f7b4940752811b3385dd62b4e79ba",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 543,
+      "fallbacks": 0,
+      "trace_sha256": "e87ac1700cbbeaad64b2964857ec633299a5eedf2674df167cc849956cc604d9",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "03a7e75716e04620bdba0ca5172ee0b49a7876f70c00b8039fab7c71c4bbc480",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 543,
+      "fallbacks": 0,
+      "trace_sha256": "30421792f7673f4d2ed06bed3b1fbd674e5545cd74919a786bb24c926ef2444b",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "dba19ff3726fa6b6b09ae5dafd17ed493f31de3cb643f256d27d9800d1f3eab6",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 202,
+      "fallbacks": 0,
+      "trace_sha256": "f3d370e691210c12cc3f97010985d3a34631d8edeeb72411752b243742c6c1af",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 183,
+      "fallbacks": 0,
+      "trace_sha256": "46a2aad57b36768621b35632d95801e7cb43a3dcda2c63746f1384608542d59d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 202,
+      "fallbacks": 0,
+      "trace_sha256": "0f0464dd23313b365746fa36a8b19c2296878f9406af020249e590d183756c37",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 183,
+      "fallbacks": 0,
+      "trace_sha256": "0d2c2a49d2a9fdd65dd7c793e6444c294d058868273891398edfc25fac17e973",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 479,
+      "fallbacks": 0,
+      "trace_sha256": "56c232ca759efae7f7fc22c9fec81252da4a000a68d411d630af42d4032281af",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 429,
+      "fallbacks": 0,
+      "trace_sha256": "48101474b749ccf22f8b0a59f147d14ef442392971a908167ef9b4b96adf3931",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 479,
+      "fallbacks": 0,
+      "trace_sha256": "a9857807b244ebcf814f59d6b12b06afc316b9cca24b61d7cf84e13c8d8bb4da",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 429,
+      "fallbacks": 0,
+      "trace_sha256": "555580a9a5335ba411c031d7572f3f42688ef7cc0d1e1341986249e11d2ac168",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 411,
+      "fallbacks": 0,
+      "trace_sha256": "f498e2b4c72b0ce7b180d089d30b30a7b17ace18a935cb8a5585e2042ee532a0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "e2b9ef66b075b363bb6dee72965fe69a7b81c2ce080a3ca138ec4bbb6ae736be",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 411,
+      "fallbacks": 0,
+      "trace_sha256": "5c83e2a7cd0c4153185e2c17a29afdeec861f73362e7d441aa6f1ac9b2937ce3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "3e974adc23d964c57b35cc4bcb79d7f830530dbb8010770f0da6c797f7a702a7",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "9a62543ab3641e7858982310216a511645649ca8ddf56c0e8a607a18be15bec3",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "f05cfef8ac6359fc2701b8c0f6225ea0a69083ac10601894dcd8f630057d3c1c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "a1bb23f6ec088cc08d864847e8e7a65cb56d62128b9d70293914e2c9159362dd",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "lower-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "3168059bac7d2acece19c3e9bcc46d2f8b07f50c5497f988efeea94d6d88979d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 617,
+      "fallbacks": 0,
+      "trace_sha256": "5c7112b91ff6c7888bb35b204f2eb68fca94a6a734077e736df3a28f8ebc51bd",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 621,
+      "fallbacks": 0,
+      "trace_sha256": "d425fe70151bbc33bc03d7b852c4bcdef94c489ee7a26606bd9dc040880017d5",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 617,
+      "fallbacks": 0,
+      "trace_sha256": "c929fcb814186995a2204350126c95e50a828b520cb1e3d1a86e15dea7b899ce",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 621,
+      "fallbacks": 0,
+      "trace_sha256": "f7d107533f99d28831acd3f870e1b0a71b23227b77f88f9a11f5cd4b37e87518",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 693,
+      "fallbacks": 0,
+      "trace_sha256": "e2b9888c04524cfcb19a84f9bb6487bfa4caef2a2b86ab7d68605a4c6441f509",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 699,
+      "fallbacks": 0,
+      "trace_sha256": "d504bdfabcf79295777713ddd972d011fda869899de23b78b5704d175b341395",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 693,
+      "fallbacks": 0,
+      "trace_sha256": "07602a8b4f81f7dec8a0b472da80cb8c739c80d007046d73317a74aed2661ac4",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 699,
+      "fallbacks": 0,
+      "trace_sha256": "317ca67a0d4cc9fdcd859e1b186cdad2553740e132ded203a75af6fac19bf640",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:time_up",
+      "frames": 3600,
+      "fallbacks": 0,
+      "trace_sha256": "aa0fefe86bf324531fc18185e2756ea7b36377506aed14ab2c29b59c49827589",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:time_up",
+      "frames": 3600,
+      "fallbacks": 0,
+      "trace_sha256": "f00c105a17ba68edd5bad2a6d7655ec468e514b7ab1550f0e142a7a9f11cb8e4",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:time_up",
+      "frames": 3600,
+      "fallbacks": 0,
+      "trace_sha256": "f00c105a17ba68edd5bad2a6d7655ec468e514b7ab1550f0e142a7a9f11cb8e4",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:time_up",
+      "frames": 3600,
+      "fallbacks": 0,
+      "trace_sha256": "aa0fefe86bf324531fc18185e2756ea7b36377506aed14ab2c29b59c49827589",
+      "metrics": {}
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "599e971839c7338dad50019d6147b3dae28a7054f208d0452a9e66debf5fcb5c",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "4f19bebd29a6b7acf0c369fe4b2adebf6873421cfe20fe3fad43144df88ad1b3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "164584115589cf6563233c0f65f01e1f7be41fc8149533eb86eb70b198def882",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 435,
+      "fallbacks": 0,
+      "trace_sha256": "db0ccc9cbee25540f56b6ef89339f8fe5bdec477bb969401f8e406ce2af98bfb",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "3dc3a3ebf4bb9fb8b398ca5ca421ae2156d84efb5b0bc34f9b939f2fe3a8bc68",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "855de5ea158227a153acff02f94b7879545779e0056e9300ea2cfd918e81184e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "855de5ea158227a153acff02f94b7879545779e0056e9300ea2cfd918e81184e",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "3dc3a3ebf4bb9fb8b398ca5ca421ae2156d84efb5b0bc34f9b939f2fe3a8bc68",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 333,
+      "fallbacks": 0,
+      "trace_sha256": "29f3c32960291127994e9203303a2c7c845ff8559bdb266e251630146d468d75",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 291,
+      "fallbacks": 0,
+      "trace_sha256": "20116606831f0147d35b51f4fb30da64cac8bc810a0fc5114777996028f1cb37",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 333,
+      "fallbacks": 0,
+      "trace_sha256": "5ba1d61e748a3f8aaa153671f24a23ec1a3de7a857d144cdc5ea508b96dd07cd",
+      "metrics": {
+        "damage_taken": 2,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 291,
+      "fallbacks": 0,
+      "trace_sha256": "ba4ee02449c87e723cc9896e63af3c02612f495e09e1be8d73966c91e2100323",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "6998d828972f781f4dd5cc4d7f011365825d95a40919700967df2dfbae67c9f7",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "66873d9c1d8a40c38f6992e713685744cff56189f69920e2829471a4cb703d4f",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "b17330b069509087ff852bd12fb20930f93c862382eebfc95f1b398c37c3a31f",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "6cc761ba33dac427a2df2a764aa81b0239144e1612d4d20e93f15420d829ca16",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 2,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "2fce04e69612618e10168d7bc787917661977931dfee85ad0948697098846be0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "5d5fbab60b22d4dc8e946af679c44f0fc8260ec9a3a2861e0cbf658f11c8d207",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "7039e6b573a724ba9b52c87f87ecf6f85a0c676e7109d89fe6dbccd0f3bd4b32",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "tactics",
+      "start": "mixed-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 387,
+      "fallbacks": 0,
+      "trace_sha256": "af4c26b5ac7bd67da48029431e8827152ee0672dc89d37598db281012ae717d5",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "ab5cd608510f6064820a279029688912069b61c420ac1b4796cb4185691aee10",
+      "metrics": {}
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "5fc2e16385b7c2d6a62efd192bad0df94b2e52bffba4b47d032a6e47a522ec43",
+      "metrics": {
+        "damage_taken": 3,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "5fc2e16385b7c2d6a62efd192bad0df94b2e52bffba4b47d032a6e47a522ec43",
+      "metrics": {}
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 378,
+      "fallbacks": 0,
+      "trace_sha256": "ab5cd608510f6064820a279029688912069b61c420ac1b4796cb4185691aee10",
+      "metrics": {
+        "damage_taken": 3,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 159,
+      "fallbacks": 0,
+      "trace_sha256": "70123edb000cd36b6b82397d28ccc7bf923a1b56e8cd7648da6aa4fccb916a5f",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 195,
+      "fallbacks": 0,
+      "trace_sha256": "60813673e85c5d7d28dfafaefb0509a5f6179bab49cf46bcf55dbdad9ed83bc8",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 159,
+      "fallbacks": 0,
+      "trace_sha256": "9cef05a6f63d67b56ed7b2c1480761afc666713139498031dffd52bad101ff0b",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 195,
+      "fallbacks": 0,
+      "trace_sha256": "00e7047c446fcbb02127aca36cbfcb4db0e97a9560da74cad069bf41c2bdb382",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 201,
+      "fallbacks": 0,
+      "trace_sha256": "34e9fc7c53d0d539c7b9c7777f878b263578832310dbdf4749c6c9947a20a9c5",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 147,
+      "fallbacks": 0,
+      "trace_sha256": "39b1c82ec04feafb8bf2c713a6054288fccf8fa8f0a2d2fda4253e2c3f447aaf",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 201,
+      "fallbacks": 0,
+      "trace_sha256": "8c5708a593336a5a1e086175a323a8ec1330e14b5f713388368edfff7d9f0c88",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 147,
+      "fallbacks": 0,
+      "trace_sha256": "f2e75c8502234f8b27e5fddca4140a045503163cb5c277d8734e5326187c8413",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 837,
+      "fallbacks": 0,
+      "trace_sha256": "ea744c2ef04d53507186e1394db1f133bec31cc46eeed8d47adaa1d4f03b0ea3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 411,
+      "fallbacks": 0,
+      "trace_sha256": "94454b6fdf6a12120a9f15ff4ed822bdc66c59a5aa7be50b7b2fa5153dee3961",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 837,
+      "fallbacks": 0,
+      "trace_sha256": "5cb63b58c2544b41b9073f11a63b0e867dcc9fb0377b9eef13902c637b0ab367",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 411,
+      "fallbacks": 0,
+      "trace_sha256": "b1407bb298db94769d270b6ff937e53b1838df3f3092f6bc5a94824f7ec24a26",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1132,
+      "fallbacks": 0,
+      "trace_sha256": "9c67f024f5d6621919e20c22a6189be4794a65443e283f0ce6ad83b71e1043ee",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 366,
+      "fallbacks": 0,
+      "trace_sha256": "4256a6918e6ab6643dcbdd0cd5adc7d734b2f05e8e9319260fb323479c0053e3",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1132,
+      "fallbacks": 0,
+      "trace_sha256": "d2e7871356d7ad5a9b048c780205748ee59bcbc063330ee60f16b3deb104defe",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 366,
+      "fallbacks": 0,
+      "trace_sha256": "1a911d6bcae256b0e97dbd041d7d64c5bfd8785eeba5cf63f4e4fdf6c3cbc3c0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "fa86ee4cae736cbb993c77328b433d4551c8b5ce329c436e64a00a64e5dc38df",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 321,
+      "fallbacks": 0,
+      "trace_sha256": "dce7c9e38c41ed6ed65d51d71d97824a3ccc132d704ad6459075b0e8a9ef33ed",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 309,
+      "fallbacks": 0,
+      "trace_sha256": "7fd951efb2fa811b0151b4c04ce21a8c9e456696feaf698cf89235b22752d18a",
+      "metrics": {
+        "damage_taken": 1,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 321,
+      "fallbacks": 0,
+      "trace_sha256": "dae6a0e0ee5ffe51ef5fcf48319b5199b039a6efa3a6c5b42bb2e3b49a18e964",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 909,
+      "fallbacks": 0,
+      "trace_sha256": "498341758be4269448332aef53b1ab0de6779c67be3e6d7bc4a862a4a1c297c8",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1156,
+      "fallbacks": 0,
+      "trace_sha256": "72d01dee9e1a249b492b91bb2e67b3958e29671a9222ed7a89f42f780d04d433",
+      "metrics": {
+        "throws": 3,
+        "combat_damage": 3,
+        "throw_hits": 3,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 909,
+      "fallbacks": 0,
+      "trace_sha256": "ebb6f4fef3afb8b88c9a314210d9a14b8429c925af0c773541ce0f9c84e8ac4f",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1156,
+      "fallbacks": 0,
+      "trace_sha256": "a77e65e0d523f173b239283a6eb4c0e8bd5b5a9f172b5e982226e3141b449df5",
+      "metrics": {
+        "throws": 3,
+        "combat_damage": 3,
+        "throw_hits": 3,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 489,
+      "fallbacks": 0,
+      "trace_sha256": "89f529cfaf2a7552ee8782a4fd2c6c5671436072b53e81fe0fbf95f7365520cd",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "19f7ea6bda58403e4babdd7b95015f56088426f6aa4008dddb7efaf1d61025f4",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 489,
+      "fallbacks": 0,
+      "trace_sha256": "e61a99eb47e0059fc60c13b76066fb0f0bcb5b389e7baf8c6d5102da97c74177",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "upper-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 447,
+      "fallbacks": 0,
+      "trace_sha256": "844e0316dd6d7af5feb55c0eaf1426dbda73ab27170de9087d8e13cbec2d7ba2",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 541,
+      "fallbacks": 0,
+      "trace_sha256": "cb8d79446c85c9fb89c1430868caf13f1a1aa306463dfb9266b0d9570700739f",
+      "metrics": {}
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 480,
+      "fallbacks": 0,
+      "trace_sha256": "d61d997a13871d5beab85373571c3a3a81cdc146f45064d94a101a4aaecb7ef1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 541,
+      "fallbacks": 0,
+      "trace_sha256": "1527a52be8d33f66f63833dd537ebb4318c999cd6453c74108f330d2944ceab8",
+      "metrics": {}
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 480,
+      "fallbacks": 0,
+      "trace_sha256": "64a34a685f13ece9f1806091b64da0f1c750407a4f0fcf615d90d520164fcd17",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "898f72f41785900302817576745dacfaa5f592aec9751f61557dde8fae061a90",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 969,
+      "fallbacks": 0,
+      "trace_sha256": "65568549d99491f1b60363ee5cda7cb27e6122966fc01d4e1a13d8958d9591e7",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1005,
+      "fallbacks": 0,
+      "trace_sha256": "243690c553f6f0d43e700590af1d1db0cfb73f26e3d762ca9b22991b0c8304c3",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 969,
+      "fallbacks": 0,
+      "trace_sha256": "f4a0e7a3a5fb5bd603844841b28411e0b4c7e422a9720039f65d48c664e24eb0",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 508,
+      "fallbacks": 0,
+      "trace_sha256": "e1a3bb7e34ec8d968cc2a812ac314a3c386c9956e329098d48fe67624d270c4b",
+      "metrics": {
+        "throws": 3,
+        "combat_damage": 3,
+        "throw_hits": 3,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "5db4ef97f8520a0e3f4e7d16633ed30bda1f7841ebf1f612ba307294217dfa00",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 508,
+      "fallbacks": 0,
+      "trace_sha256": "8ed7223bf8dc80955e6c3c4bcd5296f142f998646fd9d6f738538e7b84c3a878",
+      "metrics": {
+        "throws": 3,
+        "combat_damage": 3,
+        "throw_hits": 3,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "64dfedc2b64c0560e0821278e81514e5a595dcf13387143c15f3a2541dfe97d5",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 568,
+      "fallbacks": 0,
+      "trace_sha256": "cffbe470e79073128cde0865546b88e55e80acb0e5ab0172dc1eabe04755aef7",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 441,
+      "fallbacks": 0,
+      "trace_sha256": "95c37e75620e3ac9b785641950f6e76588a16dd20ed0fdd120c10344b951aaa6",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 568,
+      "fallbacks": 0,
+      "trace_sha256": "25d4207be62fd9121748417afcd3d7c8967aed2e2bb13761a0a8d80054129cad",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 441,
+      "fallbacks": 0,
+      "trace_sha256": "772005cf943b9476fbd1bddc6bb0f0b1a972ae0101e4cd1bb61bd6c25945a070",
+      "metrics": {
+        "damage_taken": 3,
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 183,
+      "fallbacks": 0,
+      "trace_sha256": "14a1792db51f16ea844a9a53b8c84090f7235cd3d66eb58394c07d893d0b313d",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 160,
+      "fallbacks": 0,
+      "trace_sha256": "cf4f64ef39db56b2c8351e155c6eb8752d147da1e9d986447cefee02c129bb62",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 183,
+      "fallbacks": 0,
+      "trace_sha256": "51a86520449c0652809e81d7a75c6ab16e36f1feab04c2cf250f3612262f1747",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 160,
+      "fallbacks": 0,
+      "trace_sha256": "3ce5ffce9dd81a73c5ec576d72c137275fe3ad5c1b13902b93b5f36cdf38e540",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 458,
+      "fallbacks": 0,
+      "trace_sha256": "7ea62199e78d58377e1e0e33cf83a1d11ae61101db6283fcd77914532930e275",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 918,
+      "fallbacks": 0,
+      "trace_sha256": "920ffd3e5ca27dd6cbce7fbf863cfb3e602def86349afa9187ffd6f64724c065",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 458,
+      "fallbacks": 0,
+      "trace_sha256": "72f18574c0e63fc1057e0717c5b92fca6d21b58d8170c0c432546167dab5bf6e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 918,
+      "fallbacks": 0,
+      "trace_sha256": "972ebe4e95e422f06fe6fdb6d5232372ecb99cb483910df394f3d983ebb52049",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 989,
+      "fallbacks": 0,
+      "trace_sha256": "920dec1a01553a6fc169f78079e3e6ae599541a65b717edceab61dd86ffdab53",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 424,
+      "fallbacks": 0,
+      "trace_sha256": "5b25947f33dff10f82a34c2129e36b6766148b4aa29294d7bbe93378a8d7c55d",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 989,
+      "fallbacks": 0,
+      "trace_sha256": "6b05f1fc2ea938cc65394ffb7407925e785c137335ebdc14903530f8c7bfb197",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 1,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 424,
+      "fallbacks": 0,
+      "trace_sha256": "1b907bad5ddad49178bfaf1d224dae2493c38c398fca2b2b32f0ad12768466cf",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 353,
+      "fallbacks": 0,
+      "trace_sha256": "b8adb81329e3f2755cc2dedf51247d762ab7b711b27ada4408d1b88faeb427a1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 784,
+      "fallbacks": 0,
+      "trace_sha256": "a73e6aa2bfc766063d48301dc6c96c2363debf189d3b2550e7c5d0284226b8f6",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 353,
+      "fallbacks": 0,
+      "trace_sha256": "0bd61d90e2d065eb9b8a52b14325c46c8c35dee713300029f9c698d46cf2d949",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "lower-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 784,
+      "fallbacks": 0,
+      "trace_sha256": "cc2a6910cc49506f08ab23f2522cfa3d4f1f61867f7499cf21040bdfe1b91ba8",
+      "metrics": {
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-01",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1239,
+      "fallbacks": 0,
+      "trace_sha256": "9c6f324aee5798d12a22b5ad5bcaf32be3cafe2916b9cb75c87aa49d51f21fbb",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-01",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 735,
+      "fallbacks": 0,
+      "trace_sha256": "7644218899eec2ffdd674a88f08ac7836476faee797930a0341ad8fc4d2eb974",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-01",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1239,
+      "fallbacks": 0,
+      "trace_sha256": "31f40651b4e72935448aaca7623ddbe0d34ae5257821594abdf256b2913c6257",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-01",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 735,
+      "fallbacks": 0,
+      "trace_sha256": "b545b4bdc344bb856508a9660d3c184075113db530cfea9016eb9e33a1f48fe1",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-02",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 729,
+      "fallbacks": 0,
+      "trace_sha256": "e9f7b92e4faa934b627fae9efe56b2206fecce6524bf099e350f3f0ff1551f20",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-02",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "f71851ea12deda45a51b8678858e66211820479626bb2f26d5fa0d75e77cd181",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-02",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 729,
+      "fallbacks": 0,
+      "trace_sha256": "d053f77332e740ef128678907dd16eca8f5330ebf451c8b879938d6cb7d69b86",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-02",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "42f421e97135b0f22dcc74c84a383bf612c01ee24cf3d99e23c7b45d31278843",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-03",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 568,
+      "fallbacks": 0,
+      "trace_sha256": "18f6e9b3c48ba5dc4c18b110bf0be308c8895569313ce028c8dd4c5e66d4dbc3",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-03",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1065,
+      "fallbacks": 0,
+      "trace_sha256": "2939dfda0009b65f86d7be8e4a6ee72d55508736c6910bd089252a069f9dfffa",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-03",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 568,
+      "fallbacks": 0,
+      "trace_sha256": "ffbd5a4515f668cb70f905dbcc43f641b31e96e09f0444370a170dc4295d39aa",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-03",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1065,
+      "fallbacks": 0,
+      "trace_sha256": "d4e42c8532384bfa8c3aa28dad279045d2b3432c95c040da366e5fca92137f86",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-04",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 483,
+      "fallbacks": 0,
+      "trace_sha256": "aa1aef2361a736ac443f6c9dd5f364e8a3eb78e36e97a3dec5532f31345db48d",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-04",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 477,
+      "fallbacks": 0,
+      "trace_sha256": "cb03ce98afd7dbf9171e17bb555e88527ff35e500fa0b114fbbb64aee02fc52b",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-04",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 483,
+      "fallbacks": 0,
+      "trace_sha256": "d2b45185afa6d3ff45e2fef4ad340d2fca7ce629293c4ce0337f45c83ef50f8d",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-04",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 477,
+      "fallbacks": 0,
+      "trace_sha256": "7dc9751bd1e0a6d46a96425a0d5381e9351e2f470662b36b5f0d972065d815f2",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-05",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 437,
+      "fallbacks": 0,
+      "trace_sha256": "c2f327a69c0c575a3fc7f15bd6ebc69158e60ed0a164d98ce97797b2bb65ba38",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-05",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "855de5ea158227a153acff02f94b7879545779e0056e9300ea2cfd918e81184e",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-05",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 437,
+      "fallbacks": 0,
+      "trace_sha256": "66fbd63c45b34f2ad8b0421abe8f656af6b2510b021c360bb2de77f19d5edbf9",
+      "metrics": {
+        "damage_taken": 3
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-05",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 443,
+      "fallbacks": 0,
+      "trace_sha256": "3dc3a3ebf4bb9fb8b398ca5ca421ae2156d84efb5b0bc34f9b939f2fe3a8bc68",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 0
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-06",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 345,
+      "fallbacks": 0,
+      "trace_sha256": "83f50b7bc6361b9059c4271956a850dd670c6dbbc99f435349cf68837131c2d4",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-06",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 453,
+      "fallbacks": 0,
+      "trace_sha256": "e13741c149282547c611fddb84ff35181fd4d3bf645e52c36fc203170b6c2b92",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-06",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 0,
+      "status": "draw:both_died",
+      "frames": 345,
+      "fallbacks": 0,
+      "trace_sha256": "5b9dea4c9a6e445c5c218b61bf62a1574dc6bbff5a814d8ec9bef74080535142",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-06",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 453,
+      "fallbacks": 0,
+      "trace_sha256": "e5a5d5705ef2d5f876a6e54505a068aa54d8c5f0a698ce60ffedd2c83813cde6",
+      "metrics": {
+        "throws": 2,
+        "combat_damage": 3,
+        "throw_hits": 2,
+        "rearmed": 2
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-07",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:B",
+      "frames": 1557,
+      "fallbacks": 0,
+      "trace_sha256": "1de5b6737cb3a26a2c3d56e31d0c1400be89f88a2beb0dbd189b7befc3d6c393",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-07",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 1119,
+      "fallbacks": 0,
+      "trace_sha256": "2bf49e70c2586e577e130a4c2d9a1ab7a3c9cc81dc7189ade7cc75e5f1a3806a",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-07",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": -1,
+      "status": "won:A",
+      "frames": 1557,
+      "fallbacks": 0,
+      "trace_sha256": "04123c6b8ddd552d18692b5f2abc119828071d76efac8e872c517a462922fa34",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 2,
+        "throw_hits": 1,
+        "damage_taken": 3,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-07",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 1119,
+      "fallbacks": 0,
+      "trace_sha256": "f28b091bc3bef52b53da51192f2db322d1c84ed5be14443e025e516d4ea1408b",
+      "metrics": {
+        "throws": 1,
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "rearmed": 1,
+        "damage_taken": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-08",
+      "seat": "A",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "65c36148b41c077740e420ef0fe6db169ca62d267cb39ec6409f0ded169b2c37",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-08",
+      "seat": "A",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:A",
+      "frames": 441,
+      "fallbacks": 0,
+      "trace_sha256": "f7de1a07b0ecd08399fa41dff48a3fcae370e5cfaf0026a69921cc8dc4a09049",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-08",
+      "seat": "B",
+      "first_slot": true,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 465,
+      "fallbacks": 0,
+      "trace_sha256": "63d56e797d00af726c48aa15c2bba2f020f3028283fd2d3f263c048666c1125a",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    },
+    {
+      "opponent": "evader-3",
+      "start": "mixed-08",
+      "seat": "B",
+      "first_slot": false,
+      "seed": 20000001,
+      "outcome": 1,
+      "status": "won:B",
+      "frames": 441,
+      "fallbacks": 0,
+      "trace_sha256": "b2cdcd58863ae7fbb121f3a47bae2808e726cf3f1845f4561902744b3d7c4803",
+      "metrics": {
+        "combat_damage": 3,
+        "throw_hits": 1,
+        "throws": 1,
+        "rearmed": 1
+      }
+    }
+  ]
+}

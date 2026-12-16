@@ -22,12 +22,14 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 | Arena (OQ-4) | `pop/arena.py`; `tests/test_arena.py`; full reachability `tools/check_arena.py` (run 2026-11-16: every row of all six rooms from both starts) | S12 | Two-seat starts and guard routes (*planned*, CQ-1) |
 | Two-seat engine, swordplay, guards, disguise (VERSUS_SPEC stages 1-4) | `pop/versus.py`, `pop/guards.py`; tests `tests/test_versus.py`, `test_swordplay.py`, `test_guards.py`, `test_disguise.py`; rule map R-V00 to R-V23; flip (R-V22) and step-in-and-settle (R-V23): `tests/test_flip.py`, `tests/test_flip_review.py`; branch `final/versus-engine` | S13 (flip audit, review, fixes); builder sessions not yet recorded | Independent review of stages 1-4 (*planned*, separate session); the flip's audit and review are done (table below), and a re-review of the fixes is *planned* |
 | Checkpoint: model call, isolation, timeout | — | — | *planned* |
+| Post-Gold TR-4 trained rival | [Six-opponent benchmark and weights](evaluation/tr4/README.md), [tactical playtest](evaluation/tr4/tactics/README.md), [draw-reduction playtest](evaluation/tr4/pressure/README.md) | [S33](../agent-sessions/33-tr4-five-opponent-rl.md) | Human playtest and frozen course evaluation |
 | First playable, playtest log, scope lock | — | — | *planned* |
 
 ## Skill and reviewer invocations for the final project
 
 | Date | Agent or skill | Session | Output | Independent of the builder? |
 | --- | --- | --- | --- | --- |
+| 2026-12-16 | `evaluate-rival`, `game-rules-audit`, `session-evidence` | S33 (`01a27c4d`) | [TR-4 session record](../agent-sessions/33-tr4-five-opponent-rl.md), [controller boundary review](../audits/AUDIT-2026-12-16-tr4.md) | No, builder's checks |
 | 2026-12-14 | `game-rules-audit`, `session-evidence` | S32 (`01a272e3`, same Oz run as training work) | [Spike-aware default](../agent-sessions/32-spike-safe-default.md), [scoped audit](../audits/AUDIT-2026-12-14-spike-safe-default.md) | No; builder's own checks |
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |
 | 2026-11-28 | `session-evidence` | S21 (`c612c020`) | `docs/agent-sessions/21-orchestrator-g23-submission.md` | Records the orchestrator's own session |
