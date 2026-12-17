@@ -33,3 +33,5 @@ G4-PUB-qa	ai-ready.png	2a0b8b842932102941912442f755d26bbab9fc023bb13b4aba631b8f0
 WEB-PARITY-qa	qa__play_ai_choice_ai_aggressive.png	f88d67ea92ecafd1f4f4c57fb1dc53cef5db54743eb272256a7d8c60a62af88c	4cd783e	-	Built page served locally, ?play=ai&choice=ai-aggressive running, chrome-headless-shell 1255 / Playwright 1.49.1 client, 1280x720
 WEB-PARITY-qa	qa__play_tutorial.png	ff1fb33f7aac6758beb90ea73a8b0fd30599e91018a26e3af62dd9b784efce40	4cd783e	-	Built page ?play=tutorial, lesson panel and room, 1280x720
 WEB-PARITY-qa	qa_lobby_controls.png	cf55345c570dad60ec94ca0112d6bc23577e6bfdedc3f9aea7662434c034586c	4cd783e	-	Built page lobby, Baseline choice open, CONTROLS dialog open, 1280x720
+G5-REL-qa	qa_pages_local.png	2a37d3d84446d4492b2236d92519d2517309bd811667be1693d2fc43f4ccfe25	fb1837e	-	Unpacked web zip served locally, ?play=baseline&choice=baseline-hunter after 3 s of D held, 1280x720
+G5-REL-qa	qa_server_ai.png	7f135ea2e5c98e4df778d14e1047506e579633eadce741afd0b82f53f7136750	fb1837e	-	Local server from unpacked archive, AI Model (Aggressive) match running, build 0378fa32, 1280x720
