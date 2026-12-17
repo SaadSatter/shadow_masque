@@ -442,3 +442,27 @@ I personally played all three classmates' games before writing my Braintrust rep
 2. The Braintrust replies were submitted on the G4 Braintrust discussion on Canvas (CourseWorks).
 3. You may use my words any way, no need to quote, or paraphrase if not necessary. Don't mention the braintrust replies by name. Feel free to use it verbatum or take note using it since its my own words"
   Orchestrator check 2026-12-17: tag `gold` of final-rogerwangdev resolves to e0bfc84d7a8304f31a496a21e4beba9040f66242 (2026-12-15T02:29:06Z).
+
+## Showcase feedback, consent, hypotheses, P05 traps (G5-SHOW), Saad's message, 2026-12-17
+
+Verbatim, except that commenters' names are replaced by codes SF-1 to SF-3
+(orchestrator redaction for privacy; the names are in Saad's message only).
+
+"1." [three showcase comments, pasted:]
+
+SF-1 (author not shown in the paste): "Hi Saad! During a rematch against the Aggressive AI, I opened the Controls panel to figure out how to perform a dive kick. I had all three hearts at the time, but when I closed the panel, I was already looking at the "You Lost" screen.
+
+The first time I opened the panel, I noticed the warning that the match would keep running. However, when I reopened it, the panel remembered my previous scrolling position, so the warning was no longer visible.
+
+This made me a little hesitant to check the controls during combat. I really appreciate the variety of moves available in the game, and I think making it easier for new players to explore those moves could make the learning experience even more enjoyable."
+
+SF-2 (Dec 17 4:25am): "Hi! I tried the browser build, and I think the idea of disguising yourself as a guard in a duel was really cool. What I noticed is that when I backtracked near a gap, the screen briefly flashed and the platform next to my character looked different. I couldn't tell whether I'd dropped to another floor or whether the platform itself had changed. A clearer camera transition around drops would help me keep track of where I am."
+
+SF-3 (Dec 17 3:23pm): "Hi Saad! At the start my eyes went straight to the game window so I missed the instructions at the top and for a moment I thought there wasn't anything telling me what to do. When I did look up I got a little confused by 'careful-step key' because I didn't realise it meant Shift. Perhaps you could show 'Hold Shift + D' near the character when the player needs it and leave the extra text on the right for later. I liked the little 'Done!' message when I got a move right.
+
+What I liked about the idea is that it's a duel where you don't always want the other person to know you're there. Being able to disguise yourself as a guard makes me think about when to blend in and when to make a move, which feels like a fun twist on a sword fight. Good work overall!"
+
+Saad: " - any issues here we will call out future work due to not enough time
+2. Verbal consent
+3. For P02, how quickly can someone beat a baseline vs AI, baseline was very easy in comparison and AI was too difficult. P03, can an easier AI and Controls Panel help guide a smoother transition into the game. P04 Compared a stronger baseline against the AI. P05 does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game. 
+4. I meant no other play tester except P05 tried placing traps before"
