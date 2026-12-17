@@ -49,3 +49,7 @@ Build (browser-only page, no server):
 - AI3 pin test, quoted answer (2026-12-16): "Yes, move its base". In `tests/test_ai3_difficulty.py`, change
   `test_frozen_files_and_existing_tests_are_unchanged` to compare against `24a0452` (main after PR #106)
   instead of `d0c6623`. No other change to that test.
+- AI3 pin test, second decision (2026-12-16). The 24a0452 base still failed, because the test counts this
+  task's own approved edits as violations. Saad's quoted choice: "Allow the approved edits (Recommended)".
+  Keep the guard and its 24a0452 base, and list exactly these as allowed changes: `tools/web/build.py`,
+  `tests/test_tut1_tutorial.py`, `tests/test_ai3_difficulty.py`. Nothing else is exempted.
