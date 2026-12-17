@@ -381,3 +381,12 @@ Saad's statement that he approved all post-Gold changes (#347).
 | 360 | Release identity: Gold, the delivered code commit and the final submission commit kept distinct | "Distinguish the original Gold build, the delivered game-code commit, and the final submission commit" |
 | 361 | G5 rubric: five criteria of 10 points each; the final review scores each on the 10 / 7.5 / 5 / 2.5 / 0 scale | "Update the final independent submission review to use the exact five rubric criteria." |
 | 362 | Stop before merging, tagging, publishing, posting or submitting | "Preserve the final student approval checkpoint before merging, tagging, publishing, or submitting." |
+
+## Final external playtest (G5-FPT), Saad's statements, 2026-12-17 (verbatim)
+
+- "I completed the final playtest on cloudflare, I got it to work."
+- "They never quit cause each duel reached the end"
+- "I verbally asked for consent, all the rooms the tester played, the human vs human rooms, I also played. He also used the github pages for more platesting before I figures out the logs."
+
+Recorded facts only. Consent was verbal; no written consent record exists.
+The GitHub Pages sessions left no logs (browser-only build, no server).
