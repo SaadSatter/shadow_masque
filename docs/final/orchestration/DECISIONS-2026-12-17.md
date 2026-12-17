@@ -395,3 +395,46 @@ The GitHub Pages sessions left no logs (browser-only build, no server).
 2. During the github pages he played the tutorial which got him a quick handle on things. The End screen allowed for a quick fall back to the main menu to try different play options. He couldn't beat the guards so didn't use disguises 
 3. He tried laying traps which was an interesting addition in the game that no one else tried"
 - (G5-FPT, earlier the same day, before the session) "The github pages doesn't allow for a room being used to play against someone, but the person I am playing with is on the same wifi"
+
+## Classmates' Gold builds (G5-PEER), Saad's message, 2026-12-17 (verbatim)
+
+Please complete Section 6 of FINAL_PLAYTEST_LOG.md using the following firsthand gameplay observations from my G4 Braintrust reviews.
+
+I personally played all three classmates' games before writing my Braintrust replies on December 14–15, 2026. I supported Gold approval for all three.
+
+### Peer A — The Ninth Life
+
+- Repository: `final-nicoh-yay`
+- Gold commit: `dc9fd3b`
+- Observations: The gameplay was smooth and interesting. However, I found the kneeling/lowering-guard mechanic unclear in the context of the battle controls.
+- Recommendation: Clarify the purpose and usage of this combat action.
+- Decision: Support Gold approval.
+
+### Peer B — The Last Source
+
+- Repository: `final-rogerwangdev`
+- Recording commit: `402485c`
+- Observations: The animations and sound design were polished. The gameplay was smooth and successfully created a scary atmosphere. However, some controls only became relevant later in the game, the pill-mixing mechanic was unclear, and placing the thermos was somewhat finicky.
+- Recommendation: Improve contextual instructions for item interactions and make placement interactions more intuitive.
+- Decision: Support Gold approval.
+
+### Peer C — Gnome Heist
+
+- Repository: `final-jarrettchen217`
+- Gold candidate commit: `7ae27c5`
+- Observations: The gameplay was smooth, and the tutorial introduced the mechanics particularly well. The actual gameplay had a considerably smaller field of view than the tutorial. Otherwise, I did not encounter significant issues.
+- Recommendation: Better prepare players for the field-of-view transition between the tutorial and actual gameplay.
+- Decision: Support Gold approval.
+
+### Documentation instructions
+
+- Record these as three completed peer playtests.
+- Preserve anonymous participant codes.
+- Verify the Gold release URLs and commit identifiers against the respective course repositories.
+- Distinguish the recording commit from the actual Gold release commit for The Last Source.
+- Separate gameplay observations from interpretations and recommendations.
+- Identify the G4 Braintrust replies as the feedback channel.
+- Mark exact session durations, configurations, and consent details as unrecorded where evidence is unavailable.
+- Do not claim these playtests directly caused changes to Shadow Masque unless there is evidence establishing that connection.
+- Do not invent additional gameplay observations or feedback.
+- Update the G5 readiness checklist and Section 11 accordingly, then report any remaining rubric-critical gaps.
