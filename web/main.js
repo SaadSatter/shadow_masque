@@ -294,7 +294,14 @@
     }
     const now = SMKeys.needsChooser(window.location.search) ? null : SMKeys.currentPlay(opts);
     const marked = pick !== null && pick.kind === "tutorial" ? null : now;
+    const roomConfig = document.getElementById("online-room-config");
+    const roomUrl = roomConfig?.content || "";
     box.innerHTML = list.map(function (m) {
+      if (m.id === "human") {
+        return roomUrl
+          ? '<a class="mode sm-rematch-btn" href="' + esc(roomUrl) + '">' + esc(m.label) + '</a>'
+          : '<p>Human vs Human is unavailable. No online server is configured.</p>';
+      }
       return '<a class="mode sm-rematch-btn' + (m.id === marked ? " current" : "") + '" href="?play=' +
         esc(m.id) + '">' + esc(m.label) + "</a>";
     }).join("");

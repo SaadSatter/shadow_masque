@@ -29,6 +29,7 @@ Updated 2026-11-16, branch `final/g1-shadow-masque`.
 
 | Date | Agent or skill | Session | Output | Independent of the builder? |
 | --- | --- | --- | --- | --- |
+| 2026-12-17 | `session-evidence` | S34 (`01a28592`) | [GitHub Pages online rooms](../agent-sessions/34-pages-online-rooms.md) | Builder's own checks |
 | 2026-12-16 | `evaluate-rival`, `game-rules-audit`, `session-evidence` | S33 (`01a27c4d`) | [TR-4 session record](../agent-sessions/33-tr4-five-opponent-rl.md), [controller boundary review](../audits/AUDIT-2026-12-16-tr4.md) | No, builder's checks |
 | 2026-12-14 | `game-rules-audit`, `session-evidence` | S32 (`01a272e3`, same Oz run as training work) | [Spike-aware default](../agent-sessions/32-spike-safe-default.md), [scoped audit](../audits/AUDIT-2026-12-14-spike-safe-default.md) | No; builder's own checks |
 | 2026-11-16 | `session-evidence` | S12 (`e2b80258`) | `docs/agent-sessions/12-pixellab-art-and-arena.md` | Records the builder's own session |

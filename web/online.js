@@ -54,7 +54,7 @@
   let latest = null;
   let stopped = false;
   let everJoined = false;
-  let chosenMode = null; // one of manifest.modes: picked on the landing state
+  let chosenMode = new URLSearchParams(window.location.search).get("mode") === "human" ? "human" : null;
   let roomMode = null; // the mode of the room this tab is in (decides whether its code is shown)
   let starting = false; // a one-click AI or Baseline start is on its way: ignore a second click
   const humanLobbyEl = document.getElementById("human-lobby");

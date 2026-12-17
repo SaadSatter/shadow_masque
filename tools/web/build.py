@@ -31,12 +31,14 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html
 import io
 import json
 import shutil
 import sys
 import zipfile
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT) not in sys.path:
@@ -154,13 +156,26 @@ def art_files() -> list[tuple[str, bytes]]:
     return sorted(out)
 
 
-def page(v: dict, name: str = "index.html") -> bytes:
+def online_room_url(origin: str) -> str:
+    """The authoritative lobby's HTTPS origin, supplied by the Pages build."""
+    if not origin:
+        return ""
+    url = urlsplit(origin)
+    if (url.scheme != "https" or not url.hostname or url.username is not None
+            or url.path not in ("", "/") or url.query or url.fragment
+            or any(c.isspace() or c == "\\" for c in origin)):
+        raise ValueError("online origin must be an HTTPS origin without a path or credentials")
+    return f"https://{url.netloc}/?mode=human"
+
+
+def page(v: dict, name: str = "index.html", room_url: str = "") -> bytes:
     src = (WEB / name).read_text()
-    html = (src.replace("{{PYODIDE_URL}}", v["pyodide_url"])
-            .replace("{{PHASER_URL}}", v["phaser_url"]))
-    if "{{" in html:
+    rendered = (src.replace("{{PYODIDE_URL}}", v["pyodide_url"])
+                .replace("{{PHASER_URL}}", v["phaser_url"])
+                .replace("{{ONLINE_ROOM_URL}}", html.escape(room_url, quote=True)))
+    if "{{" in rendered:
         raise SystemExit(f"web/{name}: unknown placeholder left")
-    return html.encode()
+    return rendered.encode()
 
 
 def lazy_files(archive_names: set[str], rival: str) -> tuple[dict[str, list[str]], list[str]]:
@@ -179,16 +194,17 @@ def build_hash(file_hashes: dict[str, str]) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:8]
 
 
-def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
+def build(out: Path = DEFAULT_OUT, rival: str | None = None, *, online_origin: str = "") -> dict:
     """`rival` None follows `SM_RIVAL` (so the online server's page bundles the rival its rooms use)."""
     import os
     rival = rival or os.environ.get("SM_RIVAL") or "tr3"
+    room_url = online_room_url(online_origin)
     out = Path(out)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
     v = versions()
-    files: list[tuple[str, bytes]] = [("index.html", page(v)),
+    files: list[tuple[str, bytes]] = [("index.html", page(v, room_url=room_url)),
                                       ("online.html", page(v, "online.html"))]
     files += [(n, (WEB / n).read_bytes()) for n in PAGE_FILES]
     pyfiles = python_files(rival)
@@ -262,8 +278,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--rival", choices=("tr2", "tr3", "tr4", "tr4-tactics", "tr4-pressure"), default="tr3",
                     help="the AI rival bundled in game.zip (default tr3, decision #306; tr2 is the previous rival)")
+    ap.add_argument("--online-origin", default="", help="HTTPS origin of the multiplayer server")
     args = ap.parse_args(argv)
-    m = build(args.out, args.rival)
+    m = build(args.out, args.rival, online_origin=args.online_origin)
     for name, digest in m["files"].items():
         print(f"{digest}  {name}")
     whole = hashlib.sha256((args.out / "manifest.json").read_bytes()).hexdigest()

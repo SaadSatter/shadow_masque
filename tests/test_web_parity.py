@@ -373,11 +373,12 @@ def test_the_workflow_runs_the_new_js_test():
 PICK_HARNESS = r"""
 "use strict";
 const fs = require("fs"), vm = require("vm");
-const [,, webDir, search, manifestJson] = process.argv;
+const [,, webDir, search, manifestJson, roomUrl] = process.argv;
 const SMKeys = require(webDir + "/keys.js");
 const manifest = JSON.parse(manifestJson);
 const els = {};
 const el = (id) => els[id] || (els[id] = { id, textContent: "", dataset: {}, hidden: false });
+el("online-room-config").content = roomUrl;
 const fetched = [], written = [], made = [];
 const pyodide = {
   unpackArchive() {},
@@ -404,7 +405,7 @@ const sandbox = {
 sandbox.window = { location: { search }, addEventListener() {}, SM_CONFIG: { pyodideUrl: "x/" } };
 sandbox.window.window = sandbox.window;
 vm.runInNewContext(fs.readFileSync(webDir + "/main.js", "utf8"), sandbox);
-setTimeout(() => console.log(JSON.stringify({ fetched, written, made })), 50);
+setTimeout(() => console.log(JSON.stringify({ fetched, written, made, modes: el("modes").innerHTML })), 50);
 """
 
 
@@ -447,3 +448,26 @@ def test_the_plain_modes_and_test_links_fetch_no_weights(site, tmp_path):
         got = json.loads(out.stdout.strip().splitlines()[-1])
         assert not [u for u in got["fetched"] if u.startswith("rival_weights/")], search
         assert got["made"] == [], search
+
+
+@needs_node
+@pytest.mark.parametrize("origin", ["", "https://rooms.example.com"])
+def test_hosted_human_button_opens_authoritative_lobby(site, tmp_path, origin):
+    import re
+
+    from tools.web import build
+
+    _, manifest = site
+    page = build.page(build.versions(), room_url=build.online_room_url(origin)).decode()
+    room_url = re.search(r'name="shadow-masque-online-room" content="([^"]*)"', page)[1]
+    harness = tmp_path / "lobby.cjs"
+    harness.write_text(PICK_HARNESS)
+    result = subprocess.check_output(
+        [NODE, str(harness), str(WEB), "", json.dumps({"modes": manifest["modes"]}), room_url], text=True,
+    )
+    modes = json.loads(result)["modes"]
+    assert 'href="?play=human"' not in modes
+    if origin:
+        assert f'href="{origin}/?mode=human">Human vs Human</a>' in modes
+    else:
+        assert "No online server is configured" in modes
