@@ -105,7 +105,7 @@ words. We will not create a backdated record.
 | P04 | LOG.md:355-379; correction note | correctly says `baseline-4-spk1` (2 matches, 2 wins), **then TR-3 (3 matches, 1 win)**; ran on the build before SPK-DEATH, so its "easy" result may partly reflect that bug; `G4_EVALUATION_SUMMARY.md:59` "both avoid spikes" needs a caveat |
 | Cold start, 14 Dec | `COLD_START_NOTES.md` | the participant is named by first name, not an anonymous code; no consent; not in LOG.md; it led to the end screen and TUT-1 |
 | 27 Nov rooms | 2 published (XGJT, XUKM) | 5 more local rooms are unexplained |
-| 3 classmates' Gold builds | **none** | everything comes from Saad |
+| 3 classmates' Gold builds | **recorded 2026-12-17** (FINAL_PLAYTEST_LOG section 6, G5-PEER) | content from Saad; commits and Gold tags verified in 6.1; gaps: reply URLs and timestamps, durations, configurations, which Last Source build was played, quotation permission (all not recorded) |
 | Showcase feedback | **none** | everything comes from Saad |
 | Saad's post-Gold play-throughs | Tutorial, 15 Dec; AI3, 16 Dec; SPK defect report, 15 Dec | the baselines and Default ("the three baselines are good, and the default") and WEB-PARITY ("running normal now") were said in this session but are not recorded |
 

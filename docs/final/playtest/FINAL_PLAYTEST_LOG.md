@@ -21,7 +21,7 @@ agent summarised, it says so.
 | Changes, and the link to the finding that prompted each | the **chain** table in every playtest, and section 8 |
 | Verification | "Verification" column of each chain |
 | Future recommendations | per playtest, and section 10 |
-| The three assigned classmates' Gold builds | section 6 (every field **Saad to provide**) |
+| The three assigned classmates' Gold builds | section 6 (three completed peer playtests, verified in 6.1; reply URLs, durations and configurations not recorded) |
 | Showcase feedback on Shadow Masque | section 7 (every field **Saad to provide**) |
 | Observable behaviour before interpretation | each playtest lists observations first, then findings |
 
@@ -66,7 +66,7 @@ section 11).
 | P05 | 2026-12-17 | external, hosted server (3 rooms, 10 duels) plus observed-only GitHub Pages sessions | anonymous | `baseline-skirmisher`, `ai-easy`, and Saad (human seat) | Cloudflare server, course commit `291978a`, build `0378fa32`; Pages build not recorded | verbal, asked by Saad; no written record | section 4.6 |
 | V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
 | S1 to S5 | 2026-12-05 to 2026-12-10 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
-| Classmates (3) | not recorded | peer playtests of their Gold builds | classmates | their games | **Saad to provide** | **Saad to provide** | section 6 |
+| Classmates (3) | 2026-12-14 to 12-15 (reply window) | peer playtests of their Gold builds, Saad as player | Saad | The Ninth Life, The Last Source, Gnome Heist | see section 6.1; configuration not recorded | not applicable (Saad); duration not recorded | section 6 |
 | Showcase | not recorded | feedback on Shadow Masque | attendees | n/a | **Saad to provide** | **Saad to provide** | section 7 |
 
 ## 4. External and participant playtests
@@ -322,28 +322,52 @@ the Pages page beyond V5, and whether V4 also covered the hosted build (it cover
 Other personal sessions exist in the decision records (online playtest 2026-11-25, decision #94; scrolling builds
 2026-11-30 and 12-01, #173, #178). They are not summarised here; **Saad to say** whether to include them.
 
-## 6. Three assigned classmates' Gold builds (decision #351: Saad provides the content)
+## 6. Three assigned classmates' Gold builds (decision #351; content from Saad, 2026-12-17)
 
-No record of these sessions exists in the repository, REVIEW_LOG, the decisions, the issues or the course-repository
-copy ([`g5/C-playtest-evidence.md`](../orchestration/g5/C-playtest-evidence.md), (b)). The structure below is ready.
-Every value is **Saad to provide**. Peer feedback to classmates was to be kept anonymous (midterm rule); say whether
-each may be quoted.
+Source of every observation, recommendation and decision below: Saad's message of 2026-12-17, copied verbatim in
+[`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md), "Classmates' Gold builds (G5-PEER)". Nothing is
+added to it. Saad says he personally played all three games before writing his Braintrust replies on 2026-12-14 to
+2026-12-15, and supported Gold approval for all three. These are **three completed peer playtests**; Saad is the
+player (and the reviewer), the classmates were not present as participants.
 
-Repeat this block for each of the three classmates (A, B, C):
+Conventions for this section: the three peers are public course submissions, so they are named by game and repository,
+not given anonymous codes (the existing participant codes P01 to P05 and CS-1 are unchanged). Feedback channel: Saad's
+**G4 Braintrust replies**. Session length, configuration (browser or local, device, settings) and consent are
+**not recorded** for all three; Saad is the player, so no participant consent applies, and whether each reply may be
+quoted is not recorded. Observation, interpretation and recommendation are kept in separate fields. No field below
+says that a peer playtest caused a change to Shadow Masque, and no record establishes one.
 
-| Field | Value |
+| Field | Peer A: The Ninth Life | Peer B: The Last Source | Peer C: Gnome Heist |
+| --- | --- | --- | --- |
+| Repository | `final-nicoh-yay` | `final-rogerwangdev` | `final-jarrettchen217` |
+| Commit Saad names | Gold commit `dc9fd3b` | **Recording** commit `402485c` (not the Gold release commit) | Gold candidate commit `7ae27c5` |
+| Verified Gold release and commit (section 6.1) | release `gold`, tag commit `dc9fd3b` (matches) | release `gold`, tag commit **`e0bfc84`** (differs from `402485c`) | tag `gold`, commit `7ae27c5` (matches); no Release object |
+| Date of play | 2026-12-14 to 12-15 (Saad's reply window; per-game date not recorded) | same | same |
+| Duration | not recorded | not recorded | not recorded |
+| Build and configuration actually played | not recorded | not recorded (Saad names the recording commit only) | not recorded |
+| Consent and anonymity | not applicable (Saad is the player); quotation permission not recorded | same | same |
+| Feedback channel | G4 Braintrust reply | G4 Braintrust reply | G4 Braintrust reply |
+| **Observation** (Saad's words, paraphrase-free) | The gameplay was smooth and interesting. He found the kneeling/lowering-guard mechanic unclear in the context of the battle controls. | The animations and sound design were polished. The gameplay was smooth and successfully created a scary atmosphere. Some controls only became relevant later in the game, the pill-mixing mechanic was unclear, and placing the thermos was somewhat finicky. | The gameplay was smooth, and the tutorial introduced the mechanics particularly well. The actual gameplay had a considerably smaller field of view than the tutorial. Otherwise he did not encounter significant issues. |
+| **Interpretation** | none supplied by Saad | none supplied by Saad | none supplied by Saad |
+| **Recommendation** | Clarify the purpose and usage of this combat action. | Improve contextual instructions for item interactions and make placement interactions more intuitive. | Better prepare players for the field-of-view transition between the tutorial and actual gameplay. |
+| **Decision** (Saad's, in the reply) | Support Gold approval. | Support Gold approval. | Support Gold approval. |
+| Change to Shadow Masque it caused | none established | none established | none established |
+
+### 6.1 Verification against the course repositories (read-only `gh`, 2026-12-17, by the Tech Lead)
+
+The three repositories are private to the course organisation `columbia-university-ai-games`; the checks used the
+GitHub API only and posted nothing. Commit dates are UTC committer dates.
+
+| Item | Result |
 | --- | --- |
-| Anonymous code (not the classmate's name) | **Saad to provide** |
-| Classmate game name; build tag, URL or commit | **Saad to provide** |
-| Assignment source and date (CourseWorks message or list) | **Saad to provide** |
-| Session date and length | **Saad to provide** |
-| Build and configuration used (browser or local, agents, settings) | **Saad to provide** |
-| Hypothesis or focus | **Saad to provide** |
-| Consent and anonymity treatment | **Saad to provide** |
-| Observations (behaviour, before interpretation) | **Saad to provide** |
-| Findings | **Saad to provide** |
-| What he took from it, and any change it caused to Shadow Masque (the chain Observation to Finding to Student decision to Implementation to Verification, or the resulting decision) | **Saad to provide** |
-| How feedback reached the classmate; whether it may be quoted | **Saad to provide** |
+| `final-nicoh-yay`, `dc9fd3b` | Exists on `main`: full sha `dc9fd3b9bd81e7ff7b603079cb57b41ee757ede6`, 2026-12-13T08:22:08Z, "Merge pull request #34 from ... tech/defect-fixes". |
+| `final-nicoh-yay`, Gold | Tag `gold` = `dc9fd3b9...`. Release "The Ninth Life, Gold", https://github.com/columbia-university-ai-games/final-nicoh-yay/releases/tag/gold (created 2026-12-13T08:32:58Z, **published 2026-12-17T19:44:47Z**, so after Saad's 12-14 to 12-15 play; it targets `main`, and the tag is what fixes the commit). The release notes say the tag does not move and that `main` carries later changes not in the release (PRs #45, #46, #49). They also say the controls screen lists "Lower guard" on S, "which has no effect in this build". That is the classmate's own statement about his build, quoted here as context; it is not Saad's observation and is not evidence of what Saad saw. |
+| `final-rogerwangdev`, `402485c` | Exists on `main`: `402485c816f8a8b1ca723d799bd66aabeb643bbd`, 2026-12-08T03:40:23Z, "README: the G4 section with the recording, the chain it shows, and one item per line (#62) (#250)". It is a README commit for the **recording**, not the Gold release. |
+| `final-rogerwangdev`, Gold | Tag `gold` = `e0bfc84d7a8304f31a496a21e4beba9040f66242` (2026-12-15T02:29:06Z, "Playtest hints: [Tab] to mix the pills into the thermos, and a fixed [T] phone line under the objective (#264) (#265)"). Release "The Last Source: Gold (e0bfc84)", https://github.com/columbia-university-ai-games/final-rogerwangdev/releases/tag/gold, published 2026-12-15T17:15:03Z. Between `402485c` and `e0bfc84` the repository added the pill-mixing hint and a phone-line hint (issue #264, PR #265). Which of the two builds Saad played is **not recorded**, so the log does not say whether his "pill-mixing mechanic was unclear" note applies to the recording build, to Gold, or to both. |
+| `final-jarrettchen217`, `7ae27c5` | Exists on `main`: `7ae27c5e88a28f3f3494ad0ad982511b35b3f763`, 2026-12-15T04:39:03Z, "Merge pull request #16 from ... dev" (G4 resubmission: teach the heist). It is not the tip of `main`. |
+| `final-jarrettchen217`, Gold | Tag `gold` = `7ae27c5e...` (tree: https://github.com/columbia-university-ai-games/final-jarrettchen217/tree/gold). **No GitHub Release object exists** for it ("release not found"), so there is no Release URL to cite. Saad's "Gold candidate" wording is consistent with the tag. |
+| Braintrust reply URLs and timestamps | **Not verified.** The G4 replies are not in any of the three repositories (Discussions are disabled in all three and in `game-dev-f26`; no issue or comment by Saad's account exists in them). The reply channel, URLs and posting times are therefore **Saad to provide** if the rubric needs links. |
+| Assignment source (CourseWorks list or message) | **Not verified**; not in any repository. |
 
 ## 7. Showcase feedback on Shadow Masque (decision #351: Saad provides the content)
 
@@ -421,7 +445,7 @@ earlier record has been edited. Items marked **pending Saad** change nothing unt
    session to the log and how to count it (not a distinct-player count); consent.
 5. **P01:** confirm the code; explain the five unpublished 2026-11-27 rooms (appendix A).
 6. **Hypotheses:** which of H1 to H3 and M1 to M3 each of P02 to P04 addressed.
-7. **Classmates (three):** every field in section 6.
+7. **Classmates (three):** the Braintrust reply URLs and timestamps, the assignment source, which build of The Last Source (recording `402485c` or Gold `e0bfc84`) he played, session lengths, configurations, and whether the replies may be quoted. Content is in section 6; none of these is invented.
 8. **Showcase:** every field in section 7.
 9. **Post-Gold:** whether he played the fixed Default, the three-baseline picker and the Pages page himself and when
    (V2 to V5 cover part); whether V4 also covered the hosted build; dates and comments to cite.
