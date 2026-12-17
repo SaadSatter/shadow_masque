@@ -6,6 +6,17 @@
 **Gate approver:** instructor
 **Published by:** Saad Satter
 
+## Update 2026-12-17 (G5-REL): what the delivered game now includes
+
+Dated note; the design values in the sections below did not change. The delivered build (development
+`851241a`, see [`RELEASE_NOTES_G5.md`](RELEASE_NOTES_G5.md)) adds, after `gold`: a **Tutorial** (a solo guided
+practice room, with Skip and Back), a **Baseline picker** (Default, Hunter, Skirmisher, Disarmer: scripted rivals with
+different styles), an **AI picker** (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3), a fix that stops
+the scripted Default dying on spikes beside a guard, and the same lobby on the browser-only page. The default AI rival
+is still TR-3. The TR-4 styles are additional opponents; the project makes no claim that they are stronger than TR-3
+and they were not evaluated on the held-out set. Saad stated on 2026-12-17 that he approved these changes "to improve
+onboarding, provide greater opponent variety, and address gameplay issues" (decision #347).
+
 ## Update 2026-12-14: comparative playtest P04 (trained rival vs the spike-aware scripted baseline)
 
 **What TR-3 gave the player that a spike-aware scripted baseline did not, in one comparative session.** P04's scripted opponent was `baseline-4-spk1`, which uses a scripted planner rule to avoid known spikes. It is in Gold and in the TR3-EVAL suite, but it is not Gold's default playable baseline (`versus-baseline`). Even so, the player beat it in 2 of 2 matches by throwing the sword or running until it fell into a trap. Against TR-3 the player won 1 of 3 and said the rival "avoids all traps, and must be chased and fought to win". TR-3 was "harder to predict because it sometimes run towards you and other times run away". Asked which to play again, the player chose TR-3 "because it was more challenging and interesting". Saad's reading: the trained policy changes how the player approaches the duel, not just how hard it is. The difference the player described is not spike avoidance, which both opponents have, but combat behaviour consistent with TR-3's learned policy (P04 alone does not show it was learned): alternating approach and retreat, keeping up in fights, and having to be chased. **Limitation:** disguises mostly helped the player recover weapons rather than deceive, so the intended deception experience is only partly realised; Saad accepts this for G4. This is one participant in five participant-reported matches, with the baseline always played first, no telemetry, and launch configuration and seeds not recorded (session 2026-12-14, about 01:00 ET, on Gold plus a local change selecting `baseline-4-spk1`, per Saad). It is qualitative evidence, not a controlled experiment or proof of general superiority. TR-3 is not immune to every trap, and the session does not claim behaviour that no scripted system could produce. Record: [`orchestration/PLAYTEST-P04-COMPARATIVE.md`](orchestration/PLAYTEST-P04-COMPARATIVE.md); [`playtest/LOG.md`](playtest/LOG.md) section 13.

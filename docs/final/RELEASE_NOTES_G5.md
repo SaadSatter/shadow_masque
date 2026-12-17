@@ -1,0 +1,194 @@
+# Shadow Masque G5 release notes (proposed release `g5-final`)
+
+Prepared 2026-12-17 by the Tech Lead worker for task G5-REL. **Nothing here is tagged or published.** The
+tag name `g5-final` is a proposal (decision #348: no tag and no publication until Saad approves the
+completed package). These notes describe; they do not approve. Decisions cited are in
+[`orchestration/DECISIONS-2026-12-17.md`](orchestration/DECISIONS-2026-12-17.md) (Saad's words win over
+any paraphrase here).
+
+## 1. Three identities (decision #360)
+
+| Identity | What it is | Commit | Status |
+| --- | --- | --- | --- |
+| **Gold** | The original G4 Gold build. Tag `gold` in the development repository, annotated tag object `579cd8f`; official tag `gold` (tag object `02f224a`) on official commit `f5c2cc0`. Never moved, never touched by G5. | development `eb997e601fb676e5cc77caccb87e4e5129586c1c`; official `f5c2cc064372c4e64ae502b97bb06498396e8bf8` | Preserved. Two later tags are also preserved: `gold-controls-panel` (`c19f500`) and `gold-end-screen` (`2841d2a`) |
+| **Delivered game-code commit** | The complete game as currently delivered to players: tutorial, additional baselines, the spike fix, the AI picker, TR-4 variants, the updated website. | development `851241a60ed4f6a1af862d3fec2298d1116ca3f2` (PR #107 merge, 2026-12-16 21:23 -0500); official `main` `game/` at `291978a` is byte-identical to it (2098 files each, checked 2026-12-17 by `tools/release/build_archive.py`) | Frozen. G5 documentation does not change it |
+| **Final submission commit** | The commit that merges the G5 documentation (AAR, Final Playtest Log, tracker export, these notes) on top of the delivered code. | **to be named** after Saad approves and merges the package | Pending. Proposed identity `g5-final` |
+
+The deployed website (<https://saadsatter.github.io/shadow_masque/>) served build `0378fa32` on 2026-12-17
+(Pages run `49958823059`, commit `851241a`). A clean build of `851241a` from the release archive gives the
+same hash, `0378fa32` (section 6).
+
+## 2. Post-Gold changelog (`gold` to `851241a`)
+
+Classification follows [`orchestration/g5/G5-READINESS.md`](orchestration/g5/G5-READINESS.md) section 3 and
+the audit [`orchestration/g5/A-release-audit.md`](orchestration/g5/A-release-audit.md) section 3.
+Saad stated on 2026-12-17 that he approved all post-Gold changes (#347), "to improve onboarding, provide
+greater opponent variety, and address gameplay issues". No instructor approval of Gold or of any
+post-Gold change is recorded in the Gate decisions issue (course issue #1 has no comments). Class labels
+below are the repository's own: only SPK-DEATH is a corrective fix.
+
+| Change | Class | Dev PR / merge | What the player sees | Gate evidence (stable paths, section 7) |
+| --- | --- | --- | --- | --- |
+| Controls panel (`gold-controls-panel`) | feature (onboarding) | #87, `c19f500`, 2026-12-13 | In-game Controls panel on the online page | No QA or Evaluation report exists for it; CI run `49211981243`; P03 playtest. A new targeted QA check is separate work (decision "Missing QA reports"), not part of these notes |
+| End-of-duel popup (`gold-end-screen`) | feature | #99, `2841d2a`, 2026-12-14 | You Won / You Lost / Draw popup with Rematch and Main menu | No QA or Evaluation report exists for it; CI run `49436636849` |
+| Tutorial (TUT-1, TUT-1-c1) | feature (onboarding) | #103, `ff4bd4a`, 2026-12-15 | Guided practice room; Skip and Back; no climb lesson | QA and Eval reports for both rounds |
+| Additional baselines (BL3, BL3-EVAL-1) | feature (opponent variety) | #104, `6b3f840`, 2026-12-15 | Baseline picker: Hunter, Skirmisher, Disarmer (plus Default) | QA and Eval, two rounds (the Skirmisher repair) |
+| Spike-death fix (SPK-DEATH, SPK-DEATH-c1) | **corrective** | #105, `f5b339b`, 2026-12-15 | The scripted Default no longer walks into spikes beside a guard. Controller renamed `default`; the lobby still says "Baseline (scripted)" | QA report; Evaluation waived (section 5) |
+| AI picker and TR-4 variants (AI3) | AI opponent addition | #106, `24a0452`, 2026-12-16 | AI picker: Aggressive (TR-4 Pressure), Average (TR-4 Tactics), Easy (TR-3) | QA and Eval reports; development-set evaluation records (section 4) |
+| Browser-only page parity (WEB-PARITY) | feature (hosting) | #107, `851241a`, 2026-12-16 | The GitHub Pages page gets the lobby, Controls, both pickers, Human vs Human and the Tutorial, all in the browser | QA and Eval reports |
+| G4 documentation, official references, Cold Start Notes | documentation | #85 to #101 and course #8 to #22 | none | n/a |
+
+The development repository's merged pull requests after Gold are #85 to #107; the course repository's
+post-Gold pull requests are #9 to #26 (code syncs: #10, #21, #23, #24, #25, #26 = `291978a`).
+
+Saad's statements that record approval of the implementations (REVIEW_LOG, 2026-12-17 row "Post-Gold
+play-throughs"; original context kept): after playing Hunter, Skirmisher, Disarmer and Default, "Okay the
+three baselines are good, and the default"; on the WEB-PARITY page, "it is running normal now"; after
+playing all three AI levels, "aggressive isn't necessarily the hardest, but different". These approve the
+implementations. They make no claim about comparative AI strength.
+
+## 3. Deployed agent configurations
+
+The "model" is a small PPO policy we trained, run in pure Python inside the game. It makes no paid call
+and needs no key. All weights files are loaded only after a SHA-256 check; a wrong or missing file is
+refused, never replaced by another policy.
+
+| Where the player gets it | Controller | Files loaded (path : SHA-256) |
+| --- | --- | --- |
+| **Default AI rival** (plain `ai` mode; menu "AI Model (trained)"; desktop `--mode ai`) | **TR-3** (decision #306; `sm_playtest.py:31` `DEFAULT = "tr3"`) | `rival_weights/tr3-run-1.json` : `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` |
+| AI picker, **Easy** (`ai-easy`) | TR-3 (same as the default) | as above |
+| AI picker, **Aggressive** (`ai-aggressive`) | **TR-4 Pressure** | `tr4-run-1.json` (navigation) : `d46adba18ac7cc4669c66afb0555cd6ff54df9e400ee38920215505f82951f10`; `tr4-pressure.json` : `9522cb4ba0eddbab913278efbd7cf187b4b078dc15c8b8177a12e96fd525bd22`; `tr4-throw.json` : `2e4b569c36beaea49741cb602a2676538bb88e977f85d59f1654ac5189c2a3fe` |
+| AI picker, **Average** (`ai-average`) | **TR-4 Tactics** | `tr4-run-1.json` : `d46adba1...0f10` (as above); `tr4-melee.json` : `54233901ef08d6abf9954bd75a4b86a516077fd5631a5f54a695a9dec6092bd6`; `tr4-throw.json` : `2e4b569c...3fe` (as above) |
+| Selectable earlier policy | TR-2 (`SM_RIVAL=tr2`) | `agents/rl/weights/ppo-scroll-run-3.json` : `254690a8e5ab4025a13e8ccb73994adebad12593a525765c10af3aca9ee6ebab` |
+
+All TR-4 files are under `rival_weights/`. Pins are in `sm_playtest.py` and `server/ai_trio.py`.
+The hashes above were recomputed from the files on `851241a` on 2026-12-17.
+
+Scripted baselines (all labelled `scripted`, deterministic, same controller interface as the AI seats; the
+lobby and HUD name the mode "Baseline (scripted)"):
+
+| Baseline | Id | Style |
+| --- | --- | --- |
+| **Default** | `default` (playable controller; was `baseline-4-spk1`) | Spike-aware planner with the guard-wary correction of SPK-DEATH |
+| Hunter | `baseline-hunter` | Seeks the other rival first |
+| Skirmisher | `baseline-skirmisher` | Avoids melee, keeps distance, throws the sword |
+| Disarmer | `baseline-disarmer` | Goes for the disarm first |
+
+The evaluation-time baseline factories, `baseline-4-spk1` as the TR-3 training and evaluation opponent,
+and the `agents/` and `pop/` code pinned by the TR-3 protocol manifest are unchanged since Gold.
+
+The TR-3 evaluation record is unchanged: TR-3 failed two of nine frozen criteria (C1 and C5) and ships by
+Saad's documented exception (decisions #300 and #302), not as a pass (README; `orchestration/reports/TR3-EVAL.md`).
+
+## 4. TR-4 limitations (decision #359, Saad's instruction)
+
+- TR-4 Pressure and TR-4 Tactics are **additional opponent styles**. **TR-3 remains the default rival.**
+- **No claim is made that TR-4 outperforms TR-3.**
+- **No claim is made that Aggressive is the hardest opponent.** Saad's own words after playing all three:
+  "aggressive isn't necessarily the hardest, but different".
+- **TR-4 was not evaluated on the held-out test set.** The TR-4 records under
+  [`evaluation/tr4/`](evaluation/tr4/README.md) and `evaluation/ai3/` are development-set and
+  separate-start records; the frozen H6 and H7 course suites were outside them
+  ([`evaluation/tr4/README.md`](evaluation/tr4/README.md)). No additional model training or evaluation
+  was run for G5.
+- The AI picker on the online server, and since WEB-PARITY on the hosted page, offers all three; the plain
+  `ai` mode stays TR-3.
+
+## 5. Corrective patch: SPK-DEATH (decision #349)
+
+Only SPK-DEATH is a corrective fix. No separate spike-only tag is created (Saad: unnecessary unless the
+course requires it); the fix ships in `g5-final`.
+
+| Element | Record |
+| --- | --- |
+| Defect | Saad, 2026-12-15: "There is an issue or bug with the existing baseline, it dies almost immediately by being pushed into spikes when fighting the guard" (`orchestration/tasks/SPK-DEATH.md`). Reproduced: with an idle seat A the playable baseline died at frame 86 on seeds 0 to 11 |
+| Cause | A controller fault, not a rule fault: the spike-aware planner did not know a guard's hit pushes the rival one cell, so it planned a landing beside a guard with spikes behind (`orchestration/reports/SPK-DEATH-bugfix.md`) |
+| Patch | `web/spike_backed.py` (`GuardWaryFieldView`), `web/bridge.py`, `tools/web/build.py`; then SPK-DEATH-c1: the playable controller renamed `default` (Saad: "It can just be the called  Default"; lobby text kept: "Keep \"Baseline\""). No change to `agents/`, `pop/`, weights or pins. Dev PR #105 (`f5b339b`); course PR #24 |
+| Regression tests | `tests/test_spk_death_guard.py` (10 tests; 7 failed before the fix), `tests/test_runtime_spike_default.py`; QA probes `tests/test_qa_SPK_DEATH_probes.py` |
+| QA | `orchestration/reports/SPK-DEATH-qa.md`, gate commit `903c27f`, ACCEPT WITH NOTES on `0a5c152`: with the patch 0 spike deaths in 90 runs (seeds 6 to 35, three seat-A behaviours); without it 90 of 90 died on spikes. Caveat: the bot can still lose to an active opponent's sword (13 of 30 seeds per opponent kind), which is an ordinary duel loss |
+| Suite after the patch | 4818 passed, 72 skipped, 49 xfailed on a clean tree (Bug Fix and QA reports) |
+| Saad's approval | Decision of 2026-12-15 in PR #105 and `tasks/SPK-DEATH-c1.md`; his 2026-12-17 statement that he approved all post-Gold changes (#347) |
+| Evaluation waiver | **Preserved, historical.** The Evaluation Specialist (Gate 2) did not review the guard-wary change and QA did not review the rename. Saad accepted skipping both (REVIEW_LOG 2026-12-17 row "SPK-DEATH (+c1)", documented 2026-12-17, not backdated; decision #349: "Preserve the historical decision to waive Evaluation for this fix") |
+
+The P04 playtest (2026-12-14) ran before this fix; see the dated note in
+[`evaluation/G4_EVALUATION_SUMMARY.md`](evaluation/G4_EVALUATION_SUMMARY.md) section 5.
+
+## 6. CI, release archive and fallback evidence
+
+### CI (all read from GitHub on 2026-12-17 by the audit unless marked)
+
+| What | Run | Result |
+| --- | --- | --- |
+| Development `main` `851241a`, "Deterministic checks (dev)" | `49958823017` | pytest 3.11 and 3.12 success; log shows `4942 passed, 72 skipped, 49 xfailed` on both |
+| Same commit, Pages deploy | `49958823059` | success; site build `0378fa32` |
+| Official `main` `291978a`, workflow "Final" | `49961055622` | success; fast subset `579 passed, 21 skipped, 1 xfailed` (the full suite runs in development CI only, README) |
+| Official PRs | `49959694461` (WEB-PARITY), `49927450990` (AI3) | success |
+| Earlier candidates | `49211981243` (`gold-controls-panel`), `49436636849` (`gold-end-screen`), `49094967543` (Gold) | success; 4745 or 4746 passed |
+| **CI on the final G5 documentation PR** | **pending** (to be filled in after the PR is opened) | |
+
+Development `main` requires `pytest (Python 3.11)`, `pytest (Python 3.12)` and `smoke` to pass before merge.
+The suite run for this task (clean tree, `uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider`) is in
+[`orchestration/reports/G5-REL-tech-lead.md`](orchestration/reports/G5-REL-tech-lead.md).
+
+### Release archive (`tools/release/build_archive.py`)
+
+Built 2026-12-17 from `851241a`; not tagged, not published, binaries not committed. The build is
+reproducible: two runs gave identical hashes.
+
+| File | SHA-256 |
+| --- | --- |
+| `shadow-masque-851241a-source.tar.gz` (`git archive` of `851241a`) | `ae08401c1a83f7bf52cad7c6d7e95cb4b115e875ab9d66ea73ec850e4af664e4` |
+| `shadow-masque-web-0378fa32.zip` (hosted page built from the archive's own contents) | `475e76bfe04767469bc99fc65c856c33dd28e85be996f50613e6ae7d5131e64b` |
+
+Content check against official `main` `291978a` `game/`: 2098 files in the archive, 2098 in `game/`, 0 differ,
+0 only on one side. Re-run the check after the G5 documentation lands in official `main`; use
+`--allow-doc-drift`, which still fails on any difference outside `docs/` and `README.md`.
+Instructions to run it: [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md).
+
+### Deterministic fallback
+
+When a controller fails, answers illegally or answers late, the decision becomes a labelled `WAIT` with
+`"source": "fallback"` and play continues. The seven-row taxonomy (row 3 is the runtime fallback) is in the
+[README](../../README.md) (fallback taxonomy). Evidence:
+
+- Tests that force the failure: `tests/test_versus_runner.py::test_slow_decision_on_injected_clock_is_a_labelled_timeout_fallback`,
+  `tests/test_t22_server.py::test_the_default_budget_is_forty_milliseconds_and_a_slow_ai_seat_is_a_logged_fallback`,
+  `tests/test_t22_modes.py::test_a_policy_error_is_a_labelled_fallback_too`, `tests/test_tr3_default.py::test_pygame_ai_seat_recovers_from_a_tr3_inference_error`,
+  and, post-Gold, `tests/test_ai3_difficulty.py:188` `test_a_failing_controller_is_a_labelled_fallback_not_a_replacement`
+  (every `fallback_log` entry has `source == "fallback"`). These five were run on 2026-12-17 from the unpacked archive: 5 passed.
+- Forced-failure run outputs: [`orchestration/evidence/G4-RC/forced_failure/`](orchestration/evidence/G4-RC/forced_failure/) and `orchestration/reports/G4-RC-tech-lead.md` section 4.
+- Browser page: `MeasuredRival` turns an answer over 0.04 s into no input plus a `"source": "fallback"`
+  entry (console only). The WEB-PARITY evaluation found 0 over-budget decisions at 1x and 4x CPU throttle
+  and 5.8% of TR-4 picks over budget at 8x ([`orchestration/reports/WEB-PARITY-eval.md`](orchestration/reports/WEB-PARITY-eval.md);
+  data in [`evaluation/web-parity/`](evaluation/web-parity/)).
+- Missing or wrong weights are a refusal, not a fallback (`tests/test_ai3_difficulty.py:155`).
+
+## 7. Index of QA and Evaluation reports (paths relative to `docs/final/orchestration/reports/`)
+
+These were produced on gate branches and merged into `g5/closure` (decision #358), so they live on `main`
+once the package merges. The submission does not depend on the branches. "Reviewed" is the code commit
+the report names.
+
+| Task | QA | Evaluation | Notes |
+| --- | --- | --- | --- |
+| TUT-1 | `TUT-1-qa.md` (ACCEPT WITH NOTES, reviewed `ece217b`) | `TUT-1-eval.md` (ACCEPT WITH NOTES) | build: `TUT-1-tech-lead.md` |
+| TUT-1-c1 (Skip, Back, wording) | `TUT-1-c1-qa.md` (ACCEPT, `010aaa3`) | `TUT-1-c1-eval.md` (ACCEPT) | build: `TUT-1-c1-bugfix.md`, `TUT-1-c1-tech-lead.md` |
+| BL3 | `BL3-qa.md` (reviewed `12f5c2b`) | `BL3-eval.md` (ACCEPT WITH NOTES; Skirmisher defect BL3-EVAL-1) | build: `BL3-tech-lead.md` |
+| BL3-EVAL-1 | `BL3-EVAL-1-qa.md` (ACCEPT WITH NOTES, `823b131`) | `BL3-eval-r2.md` (ACCEPT WITH NOTES) | repair: `BL3-EVAL-1-bugfix.md` |
+| SPK-DEATH (+c1) | `SPK-DEATH-qa.md` (ACCEPT WITH NOTES, `0a5c152`) | none: waived (section 5) | build: `SPK-DEATH-bugfix.md`, `SPK-DEATH-c1-tech-lead.md` |
+| AI3 (TR-4 and picker) | `AI3-qa.md` (reviewed `2c31b21`) | `AI3-eval.md` | build: `AI3-ml-agent.md`; audit `../../../audits/AUDIT-2026-12-16-tr4.md`; data `../../../../evaluation/ai3/` |
+| WEB-PARITY | `WEB-PARITY-qa.md` (ACCEPT, `4cd783e`) | `WEB-PARITY-eval.md` (ACCEPT WITH NOTES) | build: `WEB-PARITY-tech-lead.md` |
+| Controls panel, End screen | none exists | none exists | see section 2 |
+
+Gate 3 verdicts and Saad's quotes: [`orchestration/REVIEW_LOG.md`](orchestration/REVIEW_LOG.md) (rows dated 2026-12-15 to 2026-12-17).
+
+## 8. Links to the other G5 deliverables
+
+| Deliverable | Path | State at the time of writing |
+| --- | --- | --- |
+| After-Action Review | `docs/final/AAR.md` | **pending**; not in the repository |
+| Final Playtest Log | `docs/final/playtest/FINAL_PLAYTEST_LOG.md` | **pending**; not in the repository |
+| Tracker export | `tracker/` | **pending**; not in the repository |
+| Replay and installation instructions | [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md) | this change |
+| Gate decisions comment draft (for Saad to post) | [`orchestration/g5/ISSUE1-DRAFT.md`](orchestration/g5/ISSUE1-DRAFT.md) | this change; nothing posted |
+| Readiness report and audits | [`orchestration/g5/`](orchestration/g5/G5-READINESS.md) | committed |
