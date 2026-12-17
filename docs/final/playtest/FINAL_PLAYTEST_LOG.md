@@ -63,6 +63,7 @@ section 11).
 | P03 | 2026-12-13 | external, release verification | anonymous | TR-3 | `1023d542` | **pending Saad** | [LOG 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) |
 | P04 | 2026-12-14 about 01:00 ET | comparative, one participant | anonymous | `baseline-4-spk1`, then TR-3 | Gold plus one local change | anonymized observations only | [LOG 13](LOG.md#13-version-14-update-g4-2026-12-14-p04-comparative-human-playtest) |
 | CS-1 | 2026-12-14 | informal cold start | anonymous code proposed | none recorded | before `gold-end-screen`, exact build not recorded | **pending Saad** | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) |
+| P05 | 2026-12-17 | external, hosted server (3 rooms, 10 duels) plus observed-only GitHub Pages sessions | anonymous | `baseline-skirmisher`, `ai-easy`, and Saad (human seat) | Cloudflare server, course commit `291978a`, build `0378fa32`; Pages build not recorded | verbal, asked by Saad; no written record | section 4.6 |
 | V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
 | S1 to S5 | 2026-12-05 to 2026-12-10 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
 | Classmates (3) | not recorded | peer playtests of their Gold builds | classmates | their games | **Saad to provide** | **Saad to provide** | section 6 |
@@ -231,6 +232,61 @@ cold start."
 
 **Future recommendation:** none beyond the two items. **Pending Saad:** consent; anonymisation; exact build.
 
+### 4.6 P05, 2026-12-17, final external playtest (G5-FPT)
+
+Sources: the Telemetry Analyst's report [`G5-FPT-telemetry.md`](../orchestration/reports/G5-FPT-telemetry.md) (`6e5e882`)
+and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md)
+("Final external playtest (G5-FPT)"). Traces stay in Saad's git-ignored `traces/` and are not committed.
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | None recorded for this session. **Pending Saad.** |
+| Consent | Verbal, asked by Saad; no written record. Saad: "I verbally asked for consent, all the rooms the tester played, the human vs human rooms, I also played." Anonymisation is not treated as consent. |
+| Participant | Anonymous "P05" (next free code). The playtester opened the room and was seat A in VSVY, RNRH and GKTY (Saad). Saad played the human seat in VSVY. |
+| Build and configuration | Cloudflare-hosted server, course commit `291978a`, build `0378fa32` (from `server.log`, `verify.py` and `local-manifest.json`, not from the traces; not independently confirmed by the analyst). The server ran without `--playtest`: no per-seat telemetry, only 14 input traces. Seed 0 in all 14. GitHub Pages sessions (below): observed only, no logs, build not recorded (the release notes record a Pages deploy of `851241a`, but not which deploy was live at the time of these sessions). |
+| Excluded | Four zero-frame files (KLKJ, NMTZ, NHEL, PJNW) are excluded; Saad: "The four empty rooms you can ignore." |
+
+**Observations, counted from the traces (10 duels; replay of every file reproduced its recorded `state_hash`):**
+
+| Room | Duels | Opponent of seat A | Seat A wins | Seat B wins | Frames per duel (12 = 1 s) |
+| --- | ---: | --- | ---: | ---: | --- |
+| VSVY | 3 | seat B keyboard (Saad) | 2 (006, 007) | 1 (005) | 908, 68, 856 |
+| RNRH | 3 | `baseline-skirmisher` | 1 (010) | 2 (008, 009) | 603, 482, 527 |
+| GKTY | 4 | `ai-easy` | 0 | 4 (011 to 014) | 166, 459, 398, 282 |
+
+- All 10 duels ended with an engine result before the 3,600-frame limit (longest 908 frames); `forfeit` is null in all 10.
+  Seat A won 3 of 10 and seat B 7 of 10; against an automated rival seat A won 1 of 7.
+- Accepted inputs by seat A per duel: 25 to 413. No frame carries two accepted inputs for one seat.
+- Mechanics started by the engine (replay): `TAKE` 0 in all 14 files; no seat was disguised in any of the 10 duels;
+  `RIG` was started in 2 of 10 duels: VSVY-007 seat A (1 start) and VSVY-005 seat B (1 start); none in the 7 duels
+  against an automated rival. `SWEEP` by seat A in 2 duels (GKTY-013 14 starts, GKTY-014 3); `LUNGE` by seat A in 4;
+  `THROW` by seat A in 4; `KICK` by seat A in 4; `DRAW` by seat A in 8 of 10.
+- Gaps of 36 or more frames with no accepted input (a rough stall signal; it cannot tell stuck from waiting from a refused
+  input): 7 gaps in the 10 duels, 5 of them seat A (longest 62 frames, 5.2 s, GKTY-012) and 2 seat B in VSVY-007
+  (longest 76 frames, 6.3 s). Seat A spent 343 of 459 frames in one room in GKTY-012 and 348 of 398 in GKTY-013.
+- Not shown by the traces: why a seat stopped, who left or when, wall-clock time, who the persons were, rematch use,
+  per-duel build. Refused inputs are not recorded.
+
+**Facilitator observations (Saad, verbatim):**
+
+- "They never quit cause each duel reached the end"
+- "GKTY was him but he was trying to beat the guard"
+- "During the github pages he played the tutorial which got him a quick handle on things. The End screen allowed for a quick fall back to the main menu to try different play options. He couldn't beat the guards so didn't use disguises"
+- "He tried laying traps which was an interesting addition in the game that no one else tried"
+- "He also used the github pages for more platesting before I figures out the logs." The Pages sessions left no logs
+  (browser-only build, no server); Saad says GitHub Pages does not allow playing against another person in a room.
+
+**Difference to show, not resolve:** Saad's statement that the tester laid traps and "no one else tried" does not match
+the traces on one point: they show `RIG` started by seat A in VSVY-007 and by seat B (the seat Saad played) in VSVY-005,
+and none in the three RNRH or four GKTY duels the tester played against an automated rival. Which person laid which trap
+is not recorded in the traces. **Saad to reconcile.**
+
+**Findings, Student decision, implementation, verification:** none written. This log adds no finding or Student decision
+for P05. No changes were made to the game after this playtest, so there is no observation, finding, decision,
+implementation or verification chain for it.
+
+**Pending Saad:** hypotheses addressed; any findings and interpretation; the reconciliation above; the Pages build.
+
 ## 5. Saad's own play: post-Gold verification and earlier personal playtests
 
 These are single-player or developer sessions. They carry no consent field. Hypothesis: the records state **none** for
@@ -373,6 +429,8 @@ earlier record has been edited. Items marked **pending Saad** change nothing unt
     approve every interpretation (this draft adds none of its own: interpretations are Saad's quoted words, and the two
     inferences that are not his, the P04 caveat and the P04 to SPK-DEATH link, are labelled).
 11. **RC3 playtest date** (section 9, item 6).
+12. **P05:** hypotheses addressed; findings and interpretation (none written here); the trap statement versus the traces
+    (section 4.6); the GitHub Pages build; whether to add a written consent record.
 
 ## Appendix A: Unclassified telemetry (excluded from all findings, decision D8)
 
@@ -391,6 +449,6 @@ not stated in [`LOG.md`](LOG.md). **Saad to provide** the provenance if he wants
 [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) in `docs/final/orchestration/`;
 [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md); [`DECISIONS-2026-11-28.md`](../orchestration/DECISIONS-2026-11-28.md) and
 [`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md); task briefs `tasks/SPK-DEATH.md`,
-`SPK-DEATH-c1.md`, `TUT-1-c1.md`, `BL3.md`, `AI3.md`, `WEB-PARITY.md`; and the read-only audit
+`SPK-DEATH-c1.md`, `TUT-1-c1.md`, `BL3.md`, `AI3.md`, `WEB-PARITY.md`; the P05 telemetry report [`G5-FPT-telemetry.md`](../orchestration/reports/G5-FPT-telemetry.md); and the read-only audit
 [`g5/C-playtest-evidence.md`](../orchestration/g5/C-playtest-evidence.md) (2026-12-17), whose headline findings 1 to 9
 this document follows.
