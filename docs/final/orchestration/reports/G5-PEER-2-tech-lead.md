@@ -48,3 +48,6 @@ What changed: wording and record facts in two docs, per Saad's follow-up
 How to check it: `git diff bd9bc26..HEAD`; grep -i braintrust on both files
 What I am unsure about: the section 6.1 sentence about the gold tag having moved is left as written; it now sits beside Saad's statement that e0bfc84 is the build played.
 Touches the knowledge boundary or AI seat: no
+
+## Corrective round
+Per QA (6ea897b, ACCEPT WITH NOTES): N1 reverted the Peer A and Peer C "Build actually played" cells to "commit named by Saad as Gold; build played not separately recorded"; N2 replaced the 6.1 Last Source Gold-row caveat with QA's wording; N3 changed the table cell to "(Saad's statement; tag checked 2026-12-17)". Same two files; docs only, no suite run.
