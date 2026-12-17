@@ -8,7 +8,7 @@ configured_model: claude-sonnet-5-5
 runtime_model: not visible to the agent (orchestrator records the verified id in REVIEW_LOG.md)
 consumed: docs/final/orchestration/tasks/SWEEP-FACE.md@710ae34
 source_branch: task/SWEEP-FACE
-source_commit: 41a01db
+source_commit: 82af510
 reviewed_commit: n/a
 verdict: n/a
 scope: low-stance sweep block requires facing the sweeper (decision #347)
@@ -65,7 +65,7 @@ Gameplay shift (not measured): sweeps from behind now land on low-stance defende
 The 3 pin tests above; the 3 unidentified failures of the full run.
 
 ## Requested next action
-Commit to review: 41a01db on task/SWEEP-FACE (report committed after it)
+Commit to review: 82af510 on task/SWEEP-FACE (report committed after it)
 What changed: sweep is blocked by a low stance only when the defender faces the sweeper; applies to rivals and guards.
 How to check it: `uv run --extra train --extra online --extra play pytest -q tests/test_sweep_face.py tests/test_swordplay.py tests/test_pt7_p1_protected_body.py`
 What I am unsure about: the 3 unidentified failures; whether Saad wants the pins re-pinned (needs his approval).
