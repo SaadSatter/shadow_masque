@@ -466,3 +466,9 @@ Saad: " - any issues here we will call out future work due to not enough time
 2. Verbal consent
 3. For P02, how quickly can someone beat a baseline vs AI, baseline was very easy in comparison and AI was too difficult. P03, can an easier AI and Controls Panel help guide a smoother transition into the game. P04 Compared a stronger baseline against the AI. P05 does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game. 
 4. I meant no other play tester except P05 tried placing traps before"
+
+## Playtest-log remaining gaps (G5-PLG), Saad, 2026-12-17 (verbatim)
+
+"P02 some playtest were not on this device. Cold Start Player can have his own code (Cold G4 Playtest), and he played on the final G4 submission Gold build. Showcase wasn't a specific showcase, I posted the game and people played it between Dec16 to today. 
+Push the playtest log wording, I'll check it on git and send me the commits.
+Finish these first and then re-summarize remaining action items"
