@@ -81,3 +81,6 @@ Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
 
 ## Student decision required
 None. Saad posts the issue comment, approves the tag and the publication himself.
+
+## Update 2026-12-17 after Gate 1 QA (ACCEPT WITH NOTES, `gate/G5-REL-qa` fbefc3a)
+Merged `origin/g5/closure` (05899fe or later). Findings 1 to 4 fixed, docs only: `RELEASE_NOTES_G5.md` sections 2, 4, 6, 7 and `g5/ISSUE1-DRAFT.md` sections 3, 5 and the notes now cite G5-QA-UI (`fdbbf35`, ACCEPT WITH NOTES) as a new independent check dated 2026-12-17, not historical QA, with its notes, and keep that no independent QA existed at #87/#99; course range is #8 to #26 (Gold is course #7); documentation labels no longer include code syncs #10, #21 or features #87, #99; CI run 49436636849 is labelled as the PR #99 run on `a02058f`; one clause says why the TR-4 development majority is not claimed (#359). No code changed, so no full suite. Docs-touching tests re-run: `74 passed, 2 skipped` (test_ai3_difficulty, test_docs_pt9_sync, test_e1_i_docs, test_eval_t08fix1_docs, test_g5_qa_ui, test_pt2_doc_qa, test_qa_T09_evidence, test_t41_docs, test_t41_fix2_docs, test_t43_evidence, test_t44_evidence).

@@ -29,17 +29,17 @@ below are the repository's own: only SPK-DEATH is a corrective fix.
 
 | Change | Class | Dev PR / merge | What the player sees | Gate evidence (stable paths, section 7) |
 | --- | --- | --- | --- | --- |
-| Controls panel (`gold-controls-panel`) | feature (onboarding) | #87, `c19f500`, 2026-12-13 | In-game Controls panel on the online page | No QA or Evaluation report exists for it; CI run `49211981243`; P03 playtest. A new targeted QA check is separate work (decision "Missing QA reports"), not part of these notes |
-| End-of-duel popup (`gold-end-screen`) | feature | #99, `2841d2a`, 2026-12-14 | You Won / You Lost / Draw popup with Rematch and Main menu | No QA or Evaluation report exists for it; CI run `49436636849` |
+| Controls panel (`gold-controls-panel`) | feature (onboarding) | #87, `c19f500`, 2026-12-13 | In-game Controls panel on the online page | No independent QA or Evaluation report existed when it merged (#87); CI run `49211981243`; P03 playtest. **New independent check, 2026-12-17, not historical QA:** [`G5-QA-UI-qa.md`](orchestration/reports/G5-QA-UI-qa.md) (`fdbbf35`, ACCEPT WITH NOTES, reviewed `851241a`); its notes: no historical QA exists, a live "You Won" was not produced, the popup is a styled `div`, and the browser script is not in CI (about 11 minutes) |
+| End-of-duel popup (`gold-end-screen`) | feature | #99, `2841d2a`, 2026-12-14 | You Won / You Lost / Draw popup with Rematch and Main menu | No independent QA or Evaluation report existed when it merged (#99); CI run `49436636849` (the PR run on head `a02058f`). **New independent check, 2026-12-17, not historical QA:** same G5-QA-UI report and notes |
 | Tutorial (TUT-1, TUT-1-c1) | feature (onboarding) | #103, `ff4bd4a`, 2026-12-15 | Guided practice room; Skip and Back; no climb lesson | QA and Eval reports for both rounds |
 | Additional baselines (BL3, BL3-EVAL-1) | feature (opponent variety) | #104, `6b3f840`, 2026-12-15 | Baseline picker: Hunter, Skirmisher, Disarmer (plus Default) | QA and Eval, two rounds (the Skirmisher repair) |
 | Spike-death fix (SPK-DEATH, SPK-DEATH-c1) | **corrective** | #105, `f5b339b`, 2026-12-15 | The scripted Default no longer walks into spikes beside a guard. Controller renamed `default`; the lobby still says "Baseline (scripted)" | QA report; Evaluation waived (section 5) |
 | AI picker and TR-4 variants (AI3) | AI opponent addition | #106, `24a0452`, 2026-12-16 | AI picker: Aggressive (TR-4 Pressure), Average (TR-4 Tactics), Easy (TR-3) | QA and Eval reports; development-set evaluation records (section 4) |
 | Browser-only page parity (WEB-PARITY) | feature (hosting) | #107, `851241a`, 2026-12-16 | The GitHub Pages page gets the lobby, Controls, both pickers, Human vs Human and the Tutorial, all in the browser | QA and Eval reports |
-| G4 documentation, official references, Cold Start Notes | documentation | #85 to #101 and course #8 to #22 | none | n/a |
+| G4 documentation, official references, Cold Start Notes | documentation | dev #85, #86, #88 to #98, #100, #101 (not the feature PRs #87 and #99); course PRs #8 to #22 other than the code syncs #10 and #21 | none | n/a |
 
 The development repository's merged pull requests after Gold are #85 to #107; the course repository's
-post-Gold pull requests are #9 to #26 (code syncs: #10, #21, #23, #24, #25, #26 = `291978a`).
+post-Gold pull requests are #8 to #26 (Gold is course #7; code syncs: #10, #21, #23, #24, #25, #26 = `291978a`).
 
 Saad's statements that record approval of the implementations (REVIEW_LOG, 2026-12-17 row "Post-Gold
 play-throughs"; original context kept): after playing Hunter, Skirmisher, Disarmer and Default, "Okay the
@@ -91,6 +91,7 @@ Saad's documented exception (decisions #300 and #302), not as a pass (README; `o
   separate-start records; the frozen H6 and H7 course suites were outside them
   ([`evaluation/tr4/README.md`](evaluation/tr4/README.md)). No additional model training or evaluation
   was run for G5.
+- The TR-4 development records include a majority of wins against TR-3 (`evaluation/tr4/README.md`). That is not claimed here: it is development and separate-start data on starts the TR-4 work was selected on or near, not held-out data, and decision #359 forbids the claim.
 - The AI picker on the online server, and since WEB-PARITY on the hosted page, offers all three; the plain
   `ai` mode stays TR-3.
 
@@ -123,7 +124,7 @@ The P04 playtest (2026-12-14) ran before this fix; see the dated note in
 | Same commit, Pages deploy | `49958823059` | success; site build `0378fa32` |
 | Official `main` `291978a`, workflow "Final" | `49961055622` | success; fast subset `579 passed, 21 skipped, 1 xfailed` (the full suite runs in development CI only, README) |
 | Official PRs | `49959694461` (WEB-PARITY), `49927450990` (AI3) | success |
-| Earlier candidates | `49211981243` (`gold-controls-panel`), `49436636849` (`gold-end-screen`), `49094967543` (Gold) | success; 4745 or 4746 passed |
+| Earlier candidates | `49211981243` (push on `c19f500`, `gold-controls-panel`), `49436636849` (PR #99 run on head `a02058f`, an ancestor of the `gold-end-screen` merge `2841d2a`), `49094967543` (`eb997e6`, Gold) | success; 4745 or 4746 passed |
 | **CI on the final G5 documentation PR** | **pending** (to be filled in after the PR is opened) | |
 
 Development `main` requires `pytest (Python 3.11)`, `pytest (Python 3.12)` and `smoke` to pass before merge.
@@ -178,7 +179,7 @@ the report names.
 | SPK-DEATH (+c1) | `SPK-DEATH-qa.md` (ACCEPT WITH NOTES, `0a5c152`) | none: waived (section 5) | build: `SPK-DEATH-bugfix.md`, `SPK-DEATH-c1-tech-lead.md` |
 | AI3 (TR-4 and picker) | `AI3-qa.md` (reviewed `2c31b21`) | `AI3-eval.md` | build: `AI3-ml-agent.md`; audit `../../../audits/AUDIT-2026-12-16-tr4.md`; data `../../evaluation/ai3/` (moved there at c1ea325) |
 | WEB-PARITY | `WEB-PARITY-qa.md` (ACCEPT, `4cd783e`) | `WEB-PARITY-eval.md` (ACCEPT WITH NOTES) | build: `WEB-PARITY-tech-lead.md` |
-| Controls panel, End screen | none exists | none exists | see section 2 |
+| Controls panel, End screen (#87, #99) | no historical QA exists; **new check 2026-12-17:** `G5-QA-UI-qa.md` (`fdbbf35`, ACCEPT WITH NOTES, reviewed `851241a`; notes in section 2) | none exists | G5-QA-UI is an independent check made after the fact, not QA from the time of the merges |
 
 Gate 3 verdicts and Saad's quotes: [`orchestration/REVIEW_LOG.md`](orchestration/REVIEW_LOG.md) (rows dated 2026-12-15 to 2026-12-17).
 
