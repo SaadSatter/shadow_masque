@@ -44,7 +44,7 @@ final suite; no test or gameplay file touched.
 ## Tests run
 ```
 uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider
-RESULT_LINE
+5075 passed, 72 skipped, 55 xfailed, 16 xpassed, 30 warnings in 734.51s (0:12:14)
 ```
 (Plain `uv run pytest -q` fails at collection without the CI extras: numpy missing; CI uses the three extras.)
 A run before the merge gave `1 failed, 5074 passed, 72 skipped, 55 xfailed, 16 xpassed` (the known
