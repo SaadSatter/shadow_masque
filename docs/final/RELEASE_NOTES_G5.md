@@ -87,7 +87,7 @@ Saad's documented exception (decisions #300 and #302), not as a pass (README; `o
 - **No claim is made that Aggressive is the hardest opponent.** Saad's own words after playing all three:
   "aggressive isn't necessarily the hardest, but different".
 - **TR-4 was not evaluated on the held-out test set.** The TR-4 records under
-  [`evaluation/tr4/`](evaluation/tr4/README.md) and `evaluation/ai3/` are development-set and
+  [`evaluation/tr4/`](evaluation/tr4/README.md) and [`evaluation/ai3/`](evaluation/ai3/RELOCATED.md) are development-set and
   separate-start records; the frozen H6 and H7 course suites were outside them
   ([`evaluation/tr4/README.md`](evaluation/tr4/README.md)). No additional model training or evaluation
   was run for G5.
@@ -176,7 +176,7 @@ the report names.
 | BL3 | `BL3-qa.md` (reviewed `12f5c2b`) | `BL3-eval.md` (ACCEPT WITH NOTES; Skirmisher defect BL3-EVAL-1) | build: `BL3-tech-lead.md` |
 | BL3-EVAL-1 | `BL3-EVAL-1-qa.md` (ACCEPT WITH NOTES, `823b131`) | `BL3-eval-r2.md` (ACCEPT WITH NOTES) | repair: `BL3-EVAL-1-bugfix.md` |
 | SPK-DEATH (+c1) | `SPK-DEATH-qa.md` (ACCEPT WITH NOTES, `0a5c152`) | none: waived (section 5) | build: `SPK-DEATH-bugfix.md`, `SPK-DEATH-c1-tech-lead.md` |
-| AI3 (TR-4 and picker) | `AI3-qa.md` (reviewed `2c31b21`) | `AI3-eval.md` | build: `AI3-ml-agent.md`; audit `../../../audits/AUDIT-2026-12-16-tr4.md`; data `../../../../evaluation/ai3/` |
+| AI3 (TR-4 and picker) | `AI3-qa.md` (reviewed `2c31b21`) | `AI3-eval.md` | build: `AI3-ml-agent.md`; audit `../../../audits/AUDIT-2026-12-16-tr4.md`; data `../../evaluation/ai3/` (moved there at c1ea325) |
 | WEB-PARITY | `WEB-PARITY-qa.md` (ACCEPT, `4cd783e`) | `WEB-PARITY-eval.md` (ACCEPT WITH NOTES) | build: `WEB-PARITY-tech-lead.md` |
 | Controls panel, End screen | none exists | none exists | see section 2 |
 
