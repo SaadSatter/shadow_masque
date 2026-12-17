@@ -8,7 +8,29 @@ fallbacks are logged, never shown), #41 and #46 (rematch), #55 (control sets).
 
 There are three modes, listed once in `agents/modes.py`. Every front end reads that list.
 
-**Playable Baseline update, 2026-12-14 (`fix/default-spike-safe-baseline`, unmerged).**
+**Update 2026-12-17 (G5-REL; the current state, delivered at development `851241a`; it supersedes the older
+blocks and the table below wherever they differ, which stay as history).**
+
+- **Tutorial.** A Tutorial button opens a solo guided practice room (TUT-1, with Skip and Back from TUT-1-c1). It has no rival
+  and no duel result. Online: room mode `tutorial` (`server/tutorial.py`, `server/tutorial_room.py`); hosted page:
+  `?play=tutorial`.
+- **AI picker.** The AI button opens three choices: **Aggressive** (TR-4 Pressure, `ai-aggressive`), **Average**
+  (TR-4 Tactics, `ai-average`) and **Easy** (TR-3, `ai-easy`) (`server/ai_trio.py`). The plain `ai` mode, the desktop
+  `--mode ai` and the default AI rival are **TR-3** (decision #306), not TR-2; TR-2 is selectable with `SM_RIVAL=tr2`.
+  The TR-4 styles are additional opponent styles, not claimed stronger than TR-3, and were not evaluated on the held-out set
+  ([`RELEASE_NOTES_G5.md`](RELEASE_NOTES_G5.md) section 4).
+- **Baseline picker.** The Baseline button opens **Default**, **Hunter**, **Skirmisher** and **Disarmer**
+  (`server/baseline_trio.py`; ids `baseline-hunter`, `baseline-skirmisher`, `baseline-disarmer`). The lobby and HUD
+  still say "Baseline (scripted)".
+- **Default baseline.** The 2026-12-14 branch block below was merged (PR #105) but not as written: the playable
+  Default is the guard-wary spike-aware controller from SPK-DEATH (`web/spike_backed.py`), named `default`. It is no longer
+  `baseline-4-spk1`, which now names only the TR-3 and evaluation opponent.
+- **Hosted page.** Since WEB-PARITY (PR #107) the browser-only page has the same lobby, Controls, both pickers,
+  Human vs Human and the Tutorial, run in the browser with Pyodide; picks are addresses such as
+  `?play=ai&choice=ai-aggressive`. The TR-4 weights load only after a pick.
+- Replay and install instructions: [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md).
+
+**Playable Baseline update, 2026-12-14 (`fix/default-spike-safe-baseline`, unmerged at the time; superseded 2026-12-17, see above).**
 The desktop, online server and hosted page now select existing
 `baseline-4-spk1` for `baseline`. Its planner treats known spike cells as lethal
 even after careful steps or climbs, routing around them or refusing an unsafe
