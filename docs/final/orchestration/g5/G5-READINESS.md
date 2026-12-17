@@ -100,13 +100,13 @@ words. We will not create a backdated record.
 | Session | Existing record | Gaps |
 | --- | --- | --- |
 | P01 | LOG.md | (see C for per-field detail) |
-| P02 | LOG.md, telemetry room TLTB | consent: verbal, no written record (Saad, 12-17); the "Option A" wording still does not match the telemetry and recording collected; the recorded win does not match the logs (2 losses) |
+| P02 | LOG.md, telemetry room TLTB | consent: verbal, no written record (Saad, 12-17); the "Option A" wording still does not match the telemetry and recording collected; the recorded win does not match the logs (2 losses); Saad (12-17, G5-PLG): "some playtest were not on this device" is the recorded explanation for the partial telemetry and the missing logged win (the missing sessions' results are not claimed) |
 | P03 | LOG.md | consent: verbal, no written record (Saad, 12-17, G5-SHOW); no telemetry, server or Pages not recorded |
 | P04 | LOG.md:355-379; correction note | correctly says `baseline-4-spk1` (2 matches, 2 wins), **then TR-3 (3 matches, 1 win)**; ran on the build before SPK-DEATH, so its "easy" result may partly reflect that bug; `G4_EVALUATION_SUMMARY.md:59` "both avoid spikes" needs a caveat |
-| Cold start, 14 Dec | `COLD_START_NOTES.md` | the participant is named by first name, not an anonymous code; consent: verbal, no written record (Saad, 12-17); not in LOG.md; it led to the end screen and TUT-1 |
+| Cold start, 14 Dec | `COLD_START_NOTES.md`; FINAL_PLAYTEST_LOG 4.5 | code "Cold G4 Playtest" (Saad, 12-17), no first name in the log; consent: verbal, no written record; build: Saad's "final G4 submission Gold build" = tag `gold` `eb997e6` per the repo record, to be confirmed by Saad (the note says earlier than `gold-end-screen`, which agrees); not in LOG.md; it led to the end screen and TUT-1 |
 | 27 Nov rooms | 2 published (XGJT, XUKM) | 5 more local rooms are unexplained |
 | 3 classmates' Gold builds | **recorded 2026-12-17** (FINAL_PLAYTEST_LOG section 6, G5-PEER) | content from Saad; commits and Gold tags verified in 6.1; build played for The Last Source is `e0bfc84`, replies on CourseWorks (not publicly linkable), may quote: yes (Saad); gaps: reply timestamps, durations, configurations (not recorded) |
-| Showcase feedback | **recorded 2026-12-17** (FINAL_PLAYTEST_LOG section 7, G5-SHOW) | three written CourseWorks comments SF-1 to SF-3, verbatim, by code; Saad: future work, not addressed before G5; gaps: event date and format, SF-1 time, builds for SF-1 and SF-3 |
+| Showcase feedback | **recorded 2026-12-17** (FINAL_PLAYTEST_LOG section 7, G5-SHOW, G5-PLG) | three written CourseWorks comments SF-1 to SF-3, verbatim, by code; not a specific event: Saad posted the game, played 2026-12-16 to 2026-12-17; Saad: future work, not addressed before G5; gaps: SF-1 time, builds for SF-1 and SF-3, whether the three are all comments |
 | Saad's post-Gold play-throughs | Tutorial, 15 Dec; AI3, 16 Dec; SPK defect report, 15 Dec | the baselines and Default ("the three baselines are good, and the default") and WEB-PARITY ("running normal now") were said in this session but are not recorded |
 
 PT-1 to PT-7 and PT-9 issues are still open although their gates closed. There is no PT-8 issue.
@@ -174,27 +174,29 @@ See the orchestrator's message (questions D1 to D12).
 ## 10. G5-SHOW update (2026-12-17): Final Playtest Log criterion 5
 
 Section 7 (showcase), verbal consent, the P02 to P05 questions and the P05 trap clarification are now in
-`docs/final/playtest/FINAL_PLAYTEST_LOG.md` (draft v0.2, task G5-SHOW). Docs only, no suite run.
+`docs/final/playtest/FINAL_PLAYTEST_LOG.md` (draft v0.2, task G5-SHOW; updated to v0.3 by task G5-PLG). Docs only, no suite run.
 
 | Rubric element | Status | Where |
 | --- | --- | --- |
 | Hypotheses | met for P01; P02 to P05 carry Saad's stated questions (not mapped to H or M) | log 2.1 |
-| Consent | verbal, no written record for P02, P03, P05, CS-1; P04 anonymized observations only (reader and text not recorded); P01 option (b) | per-session rows |
+| Consent | verbal, no written record for P02, P03, P05, Cold G4 Playtest; P04 anonymized observations only (reader and text not recorded); P01 option (b) | per-session rows |
 | Anonymous observations | met | sections 4, 6, 7 |
-| Build and configuration | partial: P03 server or page, P04 launch config, CS-1 build, P05 Pages build, SF-1 and SF-3 builds not recorded | per-session rows, 7.4 |
+| Build and configuration | partial: P03 server or page, P04 launch config, Cold G4 Playtest build is Saad's label with tag `gold` as the repo identification (to confirm), P05 Pages build, SF-1 and SF-3 builds not recorded | per-session rows, 7.4 |
 | Changes linked to findings | met where changes exist; showcase items are future work with no change | section 7, 10 |
 | Verification | partial (internal CI and QA for panel and end screen; none for P02 balance items) | chains |
 | Future recommendations | met | section 10 |
 | Three classmates | met (content, URLs and commits verified) | section 6 |
-| Showcase feedback | met for the three comments; event date and format not recorded | section 7 |
+| Showcase feedback | **recorded 2026-12-17** (FINAL_PLAYTEST_LOG section 7, G5-SHOW, G5-PLG) | three written CourseWorks comments SF-1 to SF-3, verbatim, by code; not a specific event: Saad posted the game, played 2026-12-16 to 2026-12-17; Saad: future work, not addressed before G5; gaps: SF-1 time, builds for SF-1 and SF-3, whether the three are all comments |
 
 **Remaining criterion-5 gaps (all Saad's to supply or accept as "not recorded"):**
-1. P02 conflict (consent option, recorded win, 8 min 50 s of telemetry against about 30 min) is unresolved.
-2. Consent is verbal only for P02, P03, P05 and CS-1; no text or option recorded; P04 reader and text not recorded.
-3. CS-1 anonymous code, naming permission and exact build; P01 code confirmation; five unexplained 11-27 rooms.
+1. P02: Saad's "some playtest were not on this device" explains the 8 min 50 s of telemetry against about 30 min and the missing logged win, but the consent option read and the actual results of the sessions not on this device remain unrecorded (not claimed).
+2. Consent is verbal only for P02, P03, P05 and Cold G4 Playtest; no text or option recorded; P04 reader and text not recorded.
+3. Saad to confirm that tag `gold` is the "final G4 submission Gold build" for Cold G4 Playtest (the code and no-name wording are settled); P01 code confirmation; five unexplained 11-27 rooms.
 4. P03 server or page, start time; P04 launch configuration; P05 GitHub Pages build.
 5. Hypothesis mapping to H1 to H3 and M1 to M3 not given for P02 to P05.
 6. Classmate reply timestamps, assignment source, session lengths and configurations.
-7. Showcase: event date and format, SF-1 time, builds for SF-1 and SF-3; whether three comments are the full set.
+7. Showcase (no event; window settled): SF-1 time, builds for SF-1 and SF-3; whether three comments are the full set.
 8. No P05 findings or Student decision; P02 to P04 interpretation is as Saad recorded it.
-9. Saad's approval of the log wording (v0.2 remains a draft until he approves).
+9. Saad's approval of the log wording (v0.3 remains a draft until he approves).
+
+**G5-PLG (2026-12-17):** P02 explanation, the Cold G4 Playtest code and build, and the showcase window are recorded in the log (v0.3). Docs only, no suite run.
