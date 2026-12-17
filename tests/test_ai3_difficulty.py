@@ -245,6 +245,10 @@ def test_decisions_stay_well_inside_the_budget():
 
 
 # --- nothing frozen changed ---------------------------------------------------------------------
+# WEB-PARITY (Saad, 2026-12-16: "Allow the approved edits"): exactly these paths may differ from BASE.
+ALLOWED_EDITS = ("tools/web/build.py", "tests/test_tut1_tutorial.py", "tests/test_ai3_difficulty.py")
+
+
 def test_frozen_files_and_existing_tests_are_unchanged():
     ok = subprocess.run(["git", "cat-file", "-e", BASE], cwd=ROOT, capture_output=True).returncode == 0
     if not ok:
@@ -253,9 +257,11 @@ def test_frozen_files_and_existing_tests_are_unchanged():
                           "sm_tr4.py", "sm_tactics.py", "sm_pressure.py", "sm_playtest.py",
                           "tools/web/build.py", "evaluation"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
+    out = [n for n in out if n not in ALLOWED_EDITS]
     assert out == [], out
     out = subprocess.run(["git", "diff", "--name-status", BASE, "--", "tests"],
                          cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
+    out = [l for l in out if l.split("\t", 1)[-1] not in ALLOWED_EDITS]
     assert all(l.startswith("A\t") for l in out), out            # tests: additions only
 
 
