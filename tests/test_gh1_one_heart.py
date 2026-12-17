@@ -4,7 +4,32 @@ from __future__ import annotations
 
 from pop import guards as G
 from pop import versus as V
-from test_pt7_p2_guard_hearts import episode, lunge_from_behind, run
+from pop import arena
+from pop.versus import VersusEpisode
+
+AWAY = {"A": (1, 2, 2, +1), "B": (3, 2, 7, -1)}
+
+
+def episode(a=None, posts=None) -> VersusEpisode:
+    starts = dict(AWAY)
+    if a:
+        starts["A"] = a
+    return VersusEpisode(arena.situation("A"), starts, 0,
+                         guard_posts=arena.GUARD_POSTS if posts is None else posts)
+
+
+def run(ep, n):
+    for _ in range(n):
+        ep.tick()
+
+
+def lunge_from_behind():
+    ep = episode(posts={"g": (2, 0, (5, 5))}, a=(2, 0, 4, +1))
+    ep.step("A", "DRAW")
+    run(ep, V.DRAW_FRAMES + 1)
+    ep.step("A", "LUNGE")
+    run(ep, V.LUNGE_WINDUP + 2)
+    return ep, ep._duel.guards["g"]
 
 
 def test_one_heart_by_default():
