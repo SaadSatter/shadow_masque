@@ -1,0 +1,394 @@
+# Shadow Masque: Final Playtest Log (G5 draft, structure first)
+
+**Status: draft v0.1, 2026-12-17, prepared by the Tech Lead (task G5-TRK) for Saad's review. Not approved.**
+Base: `g5/closure` @ e2b5098. Delivered game-code commit: dev `851241a`. Gold: tag `gold` (`eb997e6`).
+
+This is the G5 version of the playtest log (rubric criterion 5, 10 points). It is **structure-first**: every field is in
+place; each value is either copied from a record that exists (with a link) or marked **pending Saad** or **Saad to
+provide**. It never fills a gap by guessing (decisions #351, #352, D8). It does not replace
+[`LOG.md`](LOG.md) (v1.4, frozen by version, kept as is); it links to it and shows where this log corrects it
+(section 9). Saad writes every interpretation; where this document says "Saad's words" it quotes a record, and where an
+agent summarised, it says so.
+
+## 0. Rubric map (criterion 5, decision "Final Playtest Log requirements")
+
+| Required | Where |
+| --- | --- |
+| Hypotheses | section 2 (written and frozen 2026-11-27) and the "Hypothesis" row of every playtest |
+| Consent | "Consent" row of every playtest; gaps are marked **pending Saad** |
+| Anonymous observations | "Observations" block of every playtest, before any interpretation |
+| Build and configuration versions | "Build and configuration" row of every playtest |
+| Changes, and the link to the finding that prompted each | the **chain** table in every playtest, and section 8 |
+| Verification | "Verification" column of each chain |
+| Future recommendations | per playtest, and section 10 |
+| The three assigned classmates' Gold builds | section 6 (every field **Saad to provide**) |
+| Showcase feedback on Shadow Masque | section 7 (every field **Saad to provide**) |
+| Observable behaviour before interpretation | each playtest lists observations first, then findings |
+
+## 1. Conventions and what is not in this log
+
+- **Anonymous codes.** P01 to P04 are the codes already in [`LOG.md`](LOG.md). The informal 2026-12-14 cold-start
+  session is given the anonymous code **CS-1** here (proposed; Saad to confirm). Its source note
+  ([`COLD_START_NOTES.md`](COLD_START_NOTES.md)) names the participant by first name; this log does not repeat the
+  name. Anonymising a participant is **not** evidence that they consented (decision D8, #352). Where consent is not
+  recorded, the row says **pending Saad**.
+- **Human playtests only.** Sections 4 and 5 hold sessions in which a human played the game. Automated QA, Evaluation
+  runs, CI and the headless browser checks are a different kind of evidence and are listed apart in section 8 and
+  never counted as playtests.
+- **Saad's own play.** His personal playtests and post-Gold verification sessions (section 5) are not participant
+  sessions: no consent record applies to himself, and his words are quoted from the records that hold them.
+- **Never invented.** No consent, date, participant, observation, build or count appears here unless a record supplies
+  it. "Not recorded" means the records say so or contain nothing; it is not a claim that nothing happened.
+- **Unclassified telemetry** (appendix A) is excluded from every finding.
+
+## 2. Hypotheses (frozen 2026-11-27, decision #126; commit `54445c2`)
+
+Test question (#150): can a first-time player understand and complete the core gameplay loop against the trained AI
+rival without external assistance? The full table is in [`LOG.md` section 1](LOG.md#1-hypotheses-written-and-committed-before-the-first-session).
+H1: players misidentify the disguised policy rival more often than the disguised scripted rival. H2: rounds against
+the policy rival are rated more tense. H3: players can follow the core loop without help after one round. M1
+(competition): rematch within 30 s. M2 (mastery): after a loss, a different approach. M3 (thrill): a spoken reveal
+reaction per round with an encounter.
+
+The later sessions (P02 to P04) record an **objective** rather than a mapping to H1 to H3 or M1 to M3. This log states
+each objective as the record gives it. Which H or M each session addressed is **Saad to provide** (item 6 of
+section 11).
+
+## 3. Index of playtests
+
+| Code | Date | Kind | Participant | Opponent | Build | Consent | Record |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P01 | 2026-11-27 | external, online server | anonymous | trained PPO (`ppo-run-1`) | `main` cca7002 | option (b), #130 | [LOG section 3 and 4](LOG.md#3-sessions-and-consent) |
+| P02 | 2026-12-11 | external, remote | anonymous | TR-3 | e7a3145 | **pending Saad (#352)**, conflict shown | [LOG 11](LOG.md#11-version-11-update-g4-2026-12-13-session-p02) |
+| P03 | 2026-12-13 | external, release verification | anonymous | TR-3 | `1023d542` | **pending Saad** | [LOG 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) |
+| P04 | 2026-12-14 about 01:00 ET | comparative, one participant | anonymous | `baseline-4-spk1`, then TR-3 | Gold plus one local change | anonymized observations only | [LOG 13](LOG.md#13-version-14-update-g4-2026-12-14-p04-comparative-human-playtest) |
+| CS-1 | 2026-12-14 | informal cold start | anonymous code proposed | none recorded | before `gold-end-screen`, exact build not recorded | **pending Saad** | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) |
+| V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
+| S1 to S5 | 2026-12-05 to 2026-12-09 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
+| Classmates (3) | not recorded | peer playtests of their Gold builds | classmates | their games | **Saad to provide** | **Saad to provide** | section 6 |
+| Showcase | not recorded | feedback on Shadow Masque | attendees | n/a | **Saad to provide** | **Saad to provide** | section 7 |
+
+## 4. External and participant playtests
+
+### 4.1 P01, 2026-11-27, session XGJT
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | Session type A1; tests H3. "H3 not assessed in this session." ([LOG section 3 note](LOG.md#3-sessions-and-consent)) |
+| Consent | Option (b) read and agreed (decision #130); notes publishable: yes. |
+| Participant | P01, external. Saad's own interpretation line reads "P01 (confirm)" (LOG section 6): **Saad to confirm** |
+| Build and configuration | `main` cca7002; `python -m server --playtest`, AI Model mode; PPO `ppo-run-1`, SHA-256 `80e4a110...ba5c`; seed 0; 3,600 frames; telemetry on; 1 duel, 0 fallbacks. Online server, not the hosted page. |
+
+**Observations (Saad's playtest entry, verbatim, LOG section 4; no sheet committed):** the human player identified the
+AI rival, and the AI located the human player. The AI showed strong combat, particularly in disarming and consecutive
+attacks, and was effective against scripted guards. The human struggled to counter its attacks and interrupt them.
+Telemetry (room XGJT, duel 1): seat A lost at 38.75 s, 1 disconnect, no rematch; counts flip 2, block 1, draw 1, lunge 3,
+throw 1 ([`telemetry/2026-11-27/summary.md`](telemetry/2026-11-27/summary.md)).
+
+**Findings (Saad, LOG section 6):** the PPO rival is effective in combat; repeated disarm and attack sequences may make
+combat frustrating; investigate counterstrategies or balancing.
+
+| Observation | Finding | Student decision | Implementation | Verification |
+| --- | --- | --- | --- | --- |
+| Human struggled against disarm and consecutive attacks (LOG 4) | Possible combat imbalance (LOG 6) | #147 (2026-11-28): no change yet, an open question | none at the time | none |
+
+**Resulting recommendation:** open question carried to later testing (LOG section 9). Saad's later combat changes
+(PT-7, knockdown protection, 2026-12-08 and 09) are his own, from his own playtests (section 5), not recorded as
+arising from P01.
+
+### 4.2 P02, 2026-12-11: **pending Saad (#352)**. The record is shown as it stands, with its conflicts.
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | Stated objective: "combat learnability, environmental hazards, and the gameplay experience against TR-3" ([P02 record](../orchestration/PLAYTEST-P02-2026-12-11.md)). No H or M mapping recorded. |
+| Consent | **Pending Saad.** Saad's record: "I verbally explained consent Option A. The participant consented to the documentation of anonymized observations, gameplay recording and telemetry collection." [`CONSENT.md`](CONSENT.md) has options (a) (nothing saved by the game) and (b) (a per-round file); "Option A" is ambiguous, and the launch record says the option read is "not recorded" ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). Telemetry was collected. A recording is not recorded as existing. |
+| Participant | P02, a friend of the developer, first-time player, remote. |
+| Build and configuration | commit `e7a3145a`; banner build `d4d9b110`; `SM_RIVAL=tr3`; TR-3 weights SHA-256 `7723bcee...f7ab`; seed 0; 3,600 frames; local server `--playtest --neutral`, reached through a tunnel (not the hosted page). |
+
+**Observations (Saad's record, LOG 11.3, verbatim summary of its list):** the player died to spikes early; defeated a
+guard as familiarity grew; lost the first few attempts against TR-3; adapted with sword throws and repositioning;
+"eventually defeated the TR-3 rival" (the record's session text: "losing their first few attempts before eventually
+defeating the rival once"). Questionnaire (session-level, verbal): tension 6/10; fairness 7/7; would play again yes;
+dive kick "difficult to time and took some getting used to"; guards and traps made it more interesting. About 30 minutes
+(Saad's figure).
+
+**The conflict in the evidence (not resolved here):**
+
+| Statement | Source | Conflicting evidence |
+| --- | --- | --- |
+| The player "eventually defeat[ed] the rival once" | Saad's record, LOG 11.1 and 11.3 | Local host logs for room TLTB show two duels, both lost by seat A (TLTB-001 813 frames; TLTB-002 257 frames, 1 disconnect, 1 rematch event). **No logged duel is a P02 win** (audit `g5/C-playtest-evidence.md`, headline 5). Whether the logs cover the whole session, or only part of it, is the open question the Telemetry Analyst (task G5-P02) is investigating. |
+| "Duel TLTB-001 ... is P02's (Saad, 2026-12-13)" | LOG 11.2 | The launch record, written earlier (12-13), says the duels are not attributed ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). |
+| "Changes made because of P02: none" | LOG 11.7 and 11.6 | LOG section 7 lists the Controls panel (PR #87) as a change prompted by P02's onboarding and dive-kick feedback, and LOG section 12 verifies it with P03. Both statements are in the log. See the chain below and section 9. |
+
+**Findings (Saad, LOG 11.5 triage):** early spike deaths, learnability, retain and monitor; difficulty defeating TR-3,
+balance observation, accept for release; avoidance-oriented rival behaviour, accept with monitoring; guards and traps,
+positive, retain; reduced perceived disguise advantage, proposed future investigation; dive-kick timing, proposed
+future monitoring. "No reproducible software defects were identified."
+
+| Observation | Finding | Student decision | Implementation | Verification |
+| --- | --- | --- | --- | --- |
+| Controls and a demonstration were needed before play; dive kick hard to time (LOG 11.1, 11.3) | Onboarding and combat-learnability (LOG 11.5) | Saad, 2026-12-13: add an accessible in-game Controls panel (LOG section 7, citing the [P03 record](../orchestration/PLAYTEST-P03-2026-12-13.md) section 2). Retain TR-3 (#307). | Controls panel, dev PR #87 `c19f500`, build `1023d542`, tag `gold-controls-panel` | Internal: CI run 49211981243 (4746 passed, 72 skipped, 49 xfailed, Python 3.11 and 3.12); external: P03 (section 4.3). A dedicated QA report for #87 was not found; task G5-QA-UI is a new check and will be labelled new. |
+| TR-3 hard to defeat; avoidance-oriented | Balance, AI behaviour | #307: retain TR-3; accept with monitoring | none | none (quantitative TR-3 evaluation unchanged) |
+| Early deaths to spikes | Learnability | Retain and monitor | none from P02 | none |
+
+**Future recommendations (Saad, LOG 11.7):** monitor excessive avoidance and match pacing; investigate reduced disguise
+advantage; monitor dive-kick timing.
+
+**Pending Saad:** which consent option was read; whether a recording exists; which logged duel (if any) is P02's and
+where the winning round is; whether the telemetry covers the whole session. The Telemetry Analyst's findings will be
+attached to this section when they arrive; this section does not change until Saad clarifies (#352).
+
+### 4.3 P03, 2026-12-13, Controls-panel verification: consent **pending Saad**
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | The change under evaluation is the Controls panel (PR #87); the record states which findings it addresses (table below). No H or M mapping recorded. |
+| Consent | **Pending Saad.** Neither [LOG section 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) nor [`PLAYTEST-P03-2026-12-13.md`](../orchestration/PLAYTEST-P03-2026-12-13.md) contains a consent line. |
+| Participant | P03, "new external player"; relationship to the developer not recorded. |
+| Build and configuration | `1023d542`, tag `gold-controls-panel`, dev commit `c19f500`; TR-3 weights unchanged (`7723bcee...`). Server or hosted page: not recorded. Session length about 15 to 25 minutes (Saad's figure). No telemetry found for this session. |
+
+**Observations (Saad's record, LOG 12.2):** the player referenced the Controls panel while learning; adapted to the
+mechanics faster than P02; defeated TR-3 on the first attempt; did not encounter the dive-kick difficulty reported in
+P02; no specific bugs observed. The player found the AI an engaging starting point and the two-player mechanics
+interesting; no control, dive-kick or difficulty issues, no further suggestions. Saad's session-level checks (LOG 12.3):
+all seven verification areas "Pass"; action-by-action results were not recorded.
+
+**Findings (Saad):** the panel improves access to instructions; improvement cannot be attributed only to the panel
+because P02 and P03 are different players (LOG 12.4).
+
+| Observation | Finding | Student decision | Implementation | Verification |
+| --- | --- | --- | --- | --- |
+| P02 needed an explanation and found dive kick hard; needed several attempts (section 4.2) | Panel should improve access to instructions | Retain the Controls panel and the existing mechanics; retain TR-3 (LOG 12.5) | PR #87 `c19f500` | P03 session (this section): pass at session level; not attributable to the panel alone |
+
+**Future recommendation (Saad):** retain and monitor difficulty variation across players (LOG 12.4). **Pending Saad:**
+consent, telemetry or recording, session host, start time, relationship to the developer.
+
+### 4.4 P04, 2026-12-14 about 01:00 ET, comparative playtest
+
+**Caveat that applies to every number below.** P04's scripted opponent was the spike-aware baseline `baseline-4-spk1`
+(not `versus-baseline`, and not Gold's default playable baseline), on `gold-controls-panel` `c19f500` plus one local,
+unreleased change that selected it (later committed as `94083ec`). The playable spike-aware baseline was later found to
+"die almost immediately by being pushed into spikes when fighting the guard" (Saad, 2026-12-15, SPK-DEATH). The records
+do not say P04 was affected, and P04 had no telemetry, so this cannot be checked. It is possible that the "baseline is
+easy, 2 of 2 wins" result partly reflects that defect; this is the Tech Lead's inference, labelled as such, **not**
+Saad's finding. Saad confirms or rejects the caveat (item 3 of section 11).
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | Stated objective: does the trained PPO rival offer a distinctive experience compared with the scripted baseline ([P04 record](../orchestration/PLAYTEST-P04-COMPARATIVE.md) section 1). No H or M mapping recorded. |
+| Consent | "Anonymized observations only." Who read the consent text and which version: not recorded. |
+| Participant | Anonymous "P04"; previous participation unconfirmed; not counted as a distinct external player. |
+| Build and configuration | as the caveat above. Launch configuration, seeds, starting conditions, server or hosted page: not recorded. Telemetry: none. Duration 20 minutes. Order fixed: baseline first, then TR-3. |
+
+**Observations (participant-reported, LOG 13.2 and 13.3; no telemetry):**
+
+| Opponent | Matches | Player wins | Player losses |
+| --- | ---: | ---: | ---: |
+| `baseline-4-spk1` | 2 | 2 | 0 |
+| TR-3 | 3 | 1 | 2 |
+| Total | 5 | 3 | 2 |
+
+Participant responses, verbatim (LOG 13.3): the baseline "isn't much of a challenge, while the AI can keep up"; against
+the baseline "just throw your sword or run around until they fall in a trap"; "AI avoids all traps, and must be chased
+and fought to win"; the AI "was harder to predict because it sometimes run towards you and other times run away"; the
+AI "treats guards and rival the same"; disguises "mostly helped to reclaim weapons rather than tricking"; preference:
+"The AI because it was more challenging and interesting."
+
+**Findings (Saad's record):** the scripted baseline was easily exploited with throws and traps; TR-3 had to be chased
+and was less predictable; the participant preferred TR-3; disguises mainly recovered weapons (disguise limitation
+accepted for G4).
+
+| Observation | Finding | Student decision | Implementation | Verification |
+| --- | --- | --- | --- | --- |
+| Baseline easy, TR-3 preferred | TR-3 is the more engaging rival; disguise gives limited deception | Retain TR-3; accept the disguise limitation for G4 (LOG 13.4; Saad, 2026-12-14) | none | none |
+
+**Limitations (Saad, LOG 13.5):** one participant; order fixed; no telemetry; seeds and equivalence not recorded;
+participant-reported outcomes. **Pending Saad:** consent text and reader; launch configuration. See also the
+SPK-DEATH row in section 5.
+
+### 4.5 CS-1, 2026-12-14, informal cold-start session: consent **pending Saad**
+
+| Field | Value (source) |
+| --- | --- |
+| Hypothesis | None stated. [`COLD_START_NOTES.md`](COLD_START_NOTES.md) says it is "not a P-numbered playtest record". |
+| Consent | **Pending Saad.** None found. |
+| Participant | CS-1 (anonymous code proposed). The source note uses a first name; whether the participant agreed to being named, and whether to anonymise in the final record, is **Saad to confirm**. |
+| Build and configuration | "A build from before the end-of-duel popup, so earlier than `gold-end-screen` (exact build not recorded)." Date 2026-12-14. No recording, questionnaire or telemetry. |
+
+**Observations (Saad's account, quoted in the note; the observed behaviour itself is not described beyond this):** the
+participant "cold started and tried playing the game". There is no further description of what they did on screen.
+
+**Findings (the participant's two recommendations, as Saad reports them):** (1) an end screen that makes it easy to go
+back; (2) a separate tutorial, because there are many different mechanics. "Its fine for a slow start, but not a quick
+cold start."
+
+| Observation | Finding | Student decision | Implementation | Verification |
+| --- | --- | --- | --- | --- |
+| Cold start without introduction | 1. End screen should make going back easy | Saad finished it and added it to the Gold release ([note](COLD_START_NOTES.md)) | End-of-duel popup with Rematch and Main menu: dev PR #99 `2841d2a`, build `37566ffd`, tag `gold-end-screen` | CI (4746 passed, Python 3.11 and 3.12); no dedicated QA report found, task G5-QA-UI is a new check |
+| Cold start without introduction | 2. A separate tutorial is needed | Saad: "a bug fix or polish before G5" ([note](COLD_START_NOTES.md)) | TUT-1 tutorial mode: dev PR #103 `ff4bd4a` (2026-12-15) | QA `c735322`, Eval `ad6f628`; TUT-1-c1 QA `0d59365`, Eval `d05440b` (4790 passed, 72 skipped, 49 xfailed); Saad's browser check "Tutorial looks good!" (section 5, V1) |
+
+**Future recommendation:** none beyond the two items. **Pending Saad:** consent; anonymisation; exact build.
+
+## 5. Saad's own play: post-Gold verification and earlier personal playtests
+
+These are single-player or developer sessions. They carry no consent field. Hypothesis: the records state **none** for
+any of them; the change under verification is named instead.
+
+### 5.1 Post-Gold sessions (REVIEW_LOG, 2026-12-15 to 2026-12-16)
+
+| Code | Date | Build and configuration (as recorded) | Saad's words (verbatim from the record) | Chain (Observation to Verification) |
+| --- | --- | --- | --- | --- |
+| V1 | 2026-12-15 | browser, `origin/task/TUT-1` @ `37b94fa` | "Tutorial looks good!" ([REVIEW_LOG](../orchestration/REVIEW_LOG.md), TUT-1 Saad play-through row) | CS-1 recommendation 2, then TUT-1 PR #103, QA and Eval (section 4.5). The tutorial was not opened in a browser by QA or Evaluation ("Not opened in a browser", "Not clicked in a browser", Gate 3 rows); V1 is the human browser evidence. |
+| V2 | 2026-12-15 | online server `--lan --port 8766`, Baseline mode, seed 0; trace `evidence/SPK-DEATH/duel-VEPF-001-seed0.json` (rival `baseline`, won:A at 87 frames, 0 fallbacks) | "There is an issue or bug with the existing baseline, it dies almost immediately by being pushed into spikes when fighting the guard"; after playing the spike-aware build: "Yes the spike aware is still dying immediately" ([`tasks/SPK-DEATH.md`](../orchestration/tasks/SPK-DEATH.md)) | Observation (V2) to Finding (QA reproduction: death at frame 86 against an idle seat, seeds 0 to 11) to decision (Saad: name it "Default", keep the lobby label "Baseline", edit the tests; Gate 2 waived, #349) to PR #105 `f5b339b` (`web/spike_backed.py` GuardWaryFieldView; `tests/test_spk_death_guard.py`, 10 new tests) to verification (`reports/SPK-DEATH-qa.md`, gate commit `903c27f`: 0 spike deaths in 90 runs; caveat: early sword losses against an active opponent). Saad did not record a post-fix play of Default in a session; his 12-16 statement below covers it. |
+| V3 | 2026-12-16 | local server (port not recorded), after playing Hunter, Skirmisher, Disarmer and Default | "Okay the three baselines are good, and the default" (recorded in REVIEW_LOG 2026-12-17, #347) | Saad's request (BL3) to PR #104 `6b3f840` to QA `a3753e3`, `e9b02d3`; Eval `e5ef082`, `c65a3a7` (4839 passed). A statement of approval of the implementation, not a claim about comparative strength. |
+| V4 | 2026-12-16 | local server port 8768 on `2c31b21` | "I played all three and its good, aggressive isn't necessarily the hardest, but different which is what I was going for. A different play style that makes user try to adapt to throwing swords" | Saad's request (AI3) to PR #106 `24a0452` to QA `cf6e4d5`, Eval `3bbb102` (46-14, 70-12, 50-26 of 96 pairwise; all beat Default about 90-6; Easy weakest head to head). TR-4 was not evaluated on the held-out test set (#359). |
+| V5 | 2026-12-16 | WEB-PARITY page at 127.0.0.1:8790, built from `task/WEB-PARITY` (commit not recorded), after he asked why it was slower than the Cloudflare server | "Okay this is fine then, you can merge it, it is running normal now" (#347) | Saad's complaint (the hosted page looked different and could not pick baselines or AI models) to PR #107 `851241a` to QA `f5288ec` (real Chromium and Pyodide), Eval `393da2d` (21 of 21 parity games identical; 0 over budget at 1x and 4x CPU throttle) (4933 passed). |
+
+Saad's 2026-12-17 statement that he approved all post-Gold changes, and his stated reason ("to improve onboarding,
+provide greater opponent variety, and address gameplay issues"), are in
+[`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md) (#347). **Not found in the records:** a post-fix
+play-through of Default or of the Hunter, Skirmisher and Disarmer pickers on the Pages build, a dated play-through of
+the Pages page beyond V5, and whether V4 also covered the hosted build (it covers a local server at `2c31b21`).
+**Saad to provide** these if he wants them cited.
+
+### 5.2 Pre-Gold personal playtests (verbatim quotations are in the cited records)
+
+| Code | Date as recorded | Build | Observation (Saad's words, in the record) | Decision, change and verification |
+| --- | --- | --- | --- | --- |
+| S1 | 2026-12-05 | `experiment/scroll` c604be6 vs TR-2 | PT-1 side-scroll visibility; PT-2 jump over opponent interrupted; PT-3 request (opponent health) ([findings section 1](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md)) | #226, #227, #228 to #231; PT-2 PR #56 `afddd45`; PT-3 PR #57 `8f0560d`; QA and Evaluation reports named in [`PT-ISSUE-DRAFTS.md`](../orchestration/g5/PT-ISSUE-DRAFTS.md) |
+| S2 | 2026-12-06 | candidate `b3f84ac` | "I reject PT-1's current visual design" ([section 3](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md)); screenshot referenced, not attached | #240 to #246; PT-1R PR #62 `4568dbf` |
+| S3 | 2026-12-09 as recorded (see section 9, item 6) | RC3 `cb15ff2` | "The side-scrolling and full-screen visibility are acceptable for now"; PT-4 sword drops in front; PT-5 gate flip; PT-6 spikes; PT-7 knockdown (section 4 of the findings) | #247 to #251, #254, #258, #259, #264 to #281; PRs #71, #72/#73, #74, #75, #76, #79 (see `PT-ISSUE-DRAFTS.md`) |
+| S4 | 2026-12-08 | RC4 engine `25f7f06`, TR-2, `spk4` | Throw animation stops at the winding frame; heart loss should happen when the sword hits; dive kick "stops midway and does a roundhouse kick" ([RC4 record](../orchestration/PLAYTEST-RC4-2026-12-08.md)) | #289, #290-RC4; RC4-THROW and RC4-DK work, PR #82 `967f9d9`; QA `RC4-THROW-fix2-qa` ACCEPT, `RC4-DK-qa` |
+| S5 | 2026-12-09 | RC5 `d312a56` | No issues reported; "I have completed RC5 human playtesting and am satisfied with the gameplay" ([RC5 record](../orchestration/PLAYTEST-RC5-2026-12-09.md)) | #295: human playtest gate passed (old dive-kick strip used) |
+
+Other personal sessions exist in the decision records (online playtest 2026-11-25, decision #94; scrolling builds
+2026-11-30 and 12-01, #173, #178). They are not summarised here; **Saad to say** whether to include them.
+
+## 6. Three assigned classmates' Gold builds (decision #351: Saad provides the content)
+
+No record of these sessions exists in the repository, REVIEW_LOG, the decisions, the issues or the course-repository
+copy ([`g5/C-playtest-evidence.md`](../orchestration/g5/C-playtest-evidence.md), (b)). The structure below is ready.
+Every value is **Saad to provide**. Peer feedback to classmates was to be kept anonymous (midterm rule); say whether
+each may be quoted.
+
+Repeat this block for each of the three classmates (A, B, C):
+
+| Field | Value |
+| --- | --- |
+| Anonymous code (not the classmate's name) | **Saad to provide** |
+| Classmate game name; build tag, URL or commit | **Saad to provide** |
+| Assignment source and date (CourseWorks message or list) | **Saad to provide** |
+| Session date and length | **Saad to provide** |
+| Build and configuration used (browser or local, agents, settings) | **Saad to provide** |
+| Hypothesis or focus | **Saad to provide** |
+| Consent and anonymity treatment | **Saad to provide** |
+| Observations (behaviour, before interpretation) | **Saad to provide** |
+| Findings | **Saad to provide** |
+| What he took from it, and any change it caused to Shadow Masque (the chain Observation to Finding to Student decision to Implementation to Verification, or the resulting decision) | **Saad to provide** |
+| How feedback reached the classmate; whether it may be quoted | **Saad to provide** |
+
+## 7. Showcase feedback on Shadow Masque (decision #351: Saad provides the content)
+
+No showcase feedback, attendee comment or Braintrust reply about Shadow Masque dated after 2026-12-14 exists in the
+repository. The records disagree on the showcase date (the project plan shows 2026-12-14; the course requirements list
+2026-12-18, 21 or 22), and whether it has happened is **Saad to provide**. The G4 recording script and discussion post
+are Saad's own G4 outputs, not showcase feedback.
+
+| Field | Value |
+| --- | --- |
+| Date and format of the showcase | **Saad to provide** |
+| Who gave feedback (anonymised) | **Saad to provide** |
+| Sources (CourseWorks, Zoom chat, Braintrust replies) | **Saad to provide** |
+| Verbatim comments, or a summary he approves | **Saad to provide** |
+| Observations before interpretation | **Saad to provide** |
+| What he decided to change or not change, and why | **Saad to provide** |
+| Any resulting change, with its verification | **Saad to provide** |
+| Permission to publish the feedback | **Saad to provide** |
+
+## 8. Automated QA and evaluation (kept apart; not human playtests)
+
+These verify code and behaviour; they are not participant evidence and are not counted in sections 4 or 5. The log
+reports them only where a chain needs a verification link.
+
+- Gate reports by task: [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) and `docs/final/orchestration/reports/`.
+- Post-Gold: TUT-1 and TUT-1-c1, BL3 and BL3-EVAL-1, SPK-DEATH, AI3 and WEB-PARITY rows (2026-12-15 to 2026-12-17).
+- CI for Gold and successors: run 49094967543 (Gold `eb997e6`, 4745 passed, 72 skipped, 49 xfailed); 49211981243
+  (`c19f500`, 4746 passed); WEB-PARITY 4933 passed (REVIEW_LOG).
+- The pre-Gold sessions S1 to S5 are Saad's own play; the QA and Evaluation reports that followed them are listed in
+  [`PT-ISSUE-DRAFTS.md`](../orchestration/g5/PT-ISSUE-DRAFTS.md).
+- Internal QA verification is a different kind of evidence from external playtest verification (LOG 11.7 makes the
+  same point).
+
+## 9. Corrections and discrepancies in historical records (shown, not rewritten)
+
+[`LOG.md`](LOG.md) is kept exactly as it is (v1.4). Where this log differs from it, the difference is listed here. No
+earlier record has been edited. Items marked **pending Saad** change nothing until he clarifies.
+
+| # | Record | Issue | Treatment here |
+| --- | --- | --- | --- |
+| 1 | LOG 11.1 and 11.3 versus the TLTB host logs | P02 "eventually defeating the rival" has no matching logged win | Both shown (4.2). **Pending Saad (#352)**; the Telemetry Analyst is investigating whether the logs cover the whole session. |
+| 2 | P02 consent "Option A" versus [`CONSENT.md`](CONSENT.md) options (a) and (b); launch record "not recorded" | wording ambiguous; telemetry was collected | Shown (4.2). **Pending Saad.** |
+| 3 | LOG 11.7 ("Changes made because of P02: none") versus LOG 7 (Controls panel from P02 feedback) | the log states both | Chain in 4.2 gives the panel as the change; the contradiction is named. Saad decides the wording. |
+| 4 | LOG 11.2 attributes TLTB-001 to P02; the earlier launch record says the duels are not attributed | attribution unclear | Shown (4.2). **Pending Saad.** |
+| 5 | LOG 6 "P01 (confirm)" | Saad's own marker | Kept; **Saad to confirm** the code. |
+| 6 | Dates of the RC3 playtest and findings PT-4 to PT-7: the findings file and decisions say 2026-12-09; the GitHub issues for them were created 2026-12-06 and decisions #265 to #274 are dated 2026-12-07 and 12-08 | the dates cannot all be right | Quoted as recorded; **Saad to say** the date. |
+| 7 | P04's opponent identity | LOG 13 already carries a correction note: the opponent was `baseline-4-spk1`, not `versus-baseline` and not Gold's default playable baseline | Kept; this log adds the SPK-DEATH caveat (4.4) as an inference. |
+| 8 | [`PLAYTEST-P04-COMPARATIVE.md`](../orchestration/PLAYTEST-P04-COMPARATIVE.md) "Release" line still reads "candidate release; confirm session build" | stale header | The correction note and LOG 13.1 supply the confirmed build. |
+| 9 | `G4_EVALUATION_SUMMARY.md` sentence "Both P04 opponents avoid spikes" | qualified by the later SPK-DEATH finding | Not edited. **Saad decides** whether to amend it. |
+| 10 | `baseline-4-spk1` after SPK-DEATH-c1 means only the TR-3 and evaluation opponent; the playable scripted baseline is now **Default** | name drift | P04 keeps its historical name; readers should not equate it with Default. |
+| 11 | LOG section 3 lists XGJT as the only 2026-11-27 session | the local telemetry holds seven rooms from that date | Appendix A. |
+| 12 | GitHub issues PT-1 to PT-9 all open although gates closed long ago | stale issue state | Not a playtest record; closure drafts are in [`PT-ISSUE-DRAFTS.md`](../orchestration/g5/PT-ISSUE-DRAFTS.md). |
+
+## 10. Future recommendations (only those already in a record)
+
+| Recommendation | Source |
+| --- | --- |
+| Investigate counterstrategies to the PPO rival's disarm and attack sequences (open question) | LOG 9 (P01) |
+| Monitor excessive avoidance and match pacing alongside the TR-3 evaluation | LOG 11.6 and 11.7 (P02) |
+| Investigate the reduced perceived advantage of disguising | LOG 11.5 (P02), 13 (P04) |
+| Monitor dive-kick timing | LOG 11.5 (P02) |
+| Retain and monitor difficulty variation across players | LOG 12.4 (P03) |
+| Further testing with more than one participant and a fixed order; record seeds and telemetry | LOG 13.5 (P04 limitations) |
+| TR-4 styles are additional opponents; TR-3 remains the default; TR-4 was not evaluated on the held-out test set; no claim that they outperform TR-3 or that Aggressive is the hardest | decision #359; V4 |
+
+## 11. What Saad still has to supply or confirm
+
+1. **P02:** which consent option was read; whether a recording exists; which logged duel is P02's and where the
+   winning round is; whether the telemetry covers the whole session; his decision after the Telemetry Analyst reports.
+2. **P03:** consent option read; whether telemetry or a recording existed; server or hosted page; start time;
+   relationship to the developer.
+3. **P04:** who read the consent text and which text; whether the participant played any other session; launch
+   configuration; hardware; his view of the SPK-DEATH caveat; whether to amend "Both P04 opponents avoid spikes".
+4. **CS-1:** whether the participant agreed to be named; the anonymous code; the exact build; whether to add the
+   session to the log and how to count it (not a distinct-player count); consent.
+5. **P01:** confirm the code; explain the five unpublished 2026-11-27 rooms (appendix A).
+6. **Hypotheses:** which of H1 to H3 and M1 to M3 each of P02 to P04 addressed.
+7. **Classmates (three):** every field in section 6.
+8. **Showcase:** every field in section 7.
+9. **Post-Gold:** whether he played the fixed Default, the three-baseline picker and the Pages page himself and when
+   (V2 to V5 cover part); whether V4 also covered the hosted build; dates and comments to cite.
+10. **Wording:** approve the LOG version bump (a v1.5 that points here) or keep this file as the G5 log;
+    approve every interpretation (this draft adds none of its own: interpretations are Saad's quoted words, and the two
+    inferences that are not his, the P04 caveat and the P04 to SPK-DEATH link, are labelled).
+11. **RC3 playtest date** (section 9, item 6).
+
+## Appendix A: Unclassified telemetry (excluded from all findings, decision D8)
+
+The repository publishes two rooms from 2026-11-27: XGJT (1 duel, P01) and XUKM (6 duels, human against human)
+([`telemetry/2026-11-27/README.md`](telemetry/2026-11-27/README.md); `summary.md` counts 13 seat logs). Saad's local,
+git-ignored `traces/playtest/` directory holds seven rooms from that date (37 files): CKUM, EDGX, KTYV, SRRV, XGJT,
+XRBW, XUKM. **The five unexplained rooms are CKUM, EDGX, KTYV, SRRV and XRBW.** Their provenance (who played, whether
+anyone consented, which build) is not recorded anywhere, so they are not P-coded, not counted as sessions, and used in no
+finding or tally. They are listed only so the discrepancy with LOG section 3 is visible. Who played XUKM is also
+not stated in [`LOG.md`](LOG.md). **Saad to provide** the provenance if he wants any of these promoted to a session.
+
+## Appendix B: Sources
+
+[`LOG.md`](LOG.md) v1.4; [`PROTOCOL.md`](PROTOCOL.md); [`CONSENT.md`](CONSENT.md); [`COLD_START_NOTES.md`](COLD_START_NOTES.md);
+[`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md); the P02, P03, P04, RC4 and RC5 records and
+[`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) in `docs/final/orchestration/`;
+[`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md); [`DECISIONS-2026-11-28.md`](../orchestration/DECISIONS-2026-11-28.md) and
+[`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md); task briefs `tasks/SPK-DEATH.md`,
+`SPK-DEATH-c1.md`, `TUT-1-c1.md`, `BL3.md`, `AI3.md`, `WEB-PARITY.md`; and the read-only audit
+[`g5/C-playtest-evidence.md`](../orchestration/g5/C-playtest-evidence.md) (2026-12-17), whose headline findings 1 to 9
+this document follows.

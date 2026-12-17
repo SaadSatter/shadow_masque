@@ -1,0 +1,502 @@
+[
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T19:38:46Z",
+  "createdAt": "2026-11-27T17:23:28Z",
+  "headRefName": "g23-migration",
+  "mergeCommit": {
+   "oid": "a25133570e07b39a42e7fc13a948b046704893c2"
+  },
+  "mergedAt": "2026-11-27T19:38:46Z",
+  "number": 2,
+  "state": "MERGED",
+  "title": "G2/G3: Shadow Masque game under game/, agent team, README",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/2"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T22:25:31Z",
+  "createdAt": "2026-11-27T22:25:19Z",
+  "headRefName": "scope-lock-t34",
+  "mergeCommit": {
+   "oid": "3e6c769ec5e2b9d8f3c7aa780dbba15e526b3e36"
+  },
+  "mergedAt": "2026-11-27T22:25:31Z",
+  "number": 3,
+  "state": "MERGED",
+  "title": "Scope lock: external playtest row (decision #137)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/3"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-29T01:42:42Z",
+  "createdAt": "2026-11-29T01:42:30Z",
+  "headRefName": "g23-final",
+  "mergeCommit": {
+   "oid": "39cbb58eba0c524e114113a1abd46c9ff4c81b1a"
+  },
+  "mergedAt": "2026-11-29T01:42:42Z",
+  "number": 4,
+  "state": "MERGED",
+  "title": "G2/G3 final refresh: tracker, PPP, risk register, Final G3 plan",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/4"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-29T01:50:01Z",
+  "createdAt": "2026-11-29T01:49:58Z",
+  "headRefName": "g23-close",
+  "mergeCommit": {
+   "oid": "089285ceb98aaf10b1a68e975b4e2b302de6ee6f"
+  },
+  "mergedAt": "2026-11-29T01:50:01Z",
+  "number": 5,
+  "state": "MERGED",
+  "title": "G2/G3 close-out: README deliverables map; audit fixes (decision #149)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/5"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjg5NDUwNDg=",
+   "is_bot": false,
+   "login": "bgarakani",
+   "name": "Behrang Garakani"
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-05T04:00:27Z",
+  "createdAt": "2026-12-05T03:34:19Z",
+  "headRefName": "g4-dates-fix",
+  "mergeCommit": {
+   "oid": "939a445993ad9b93fbcf16fef6307cab676a013a"
+  },
+  "mergedAt": "2026-12-05T04:00:26Z",
+  "number": 6,
+  "state": "MERGED",
+  "title": "team: fix the failing serve tests and move to the new G4 dates",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/6"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-13T10:09:48Z",
+  "createdAt": "2026-12-13T10:04:27Z",
+  "headRefName": "release/g4-gold",
+  "mergeCommit": {
+   "oid": "f5c2cc064372c4e64ae502b97bb06498396e8bf8"
+  },
+  "mergedAt": "2026-12-13T10:09:48Z",
+  "number": 7,
+  "state": "MERGED",
+  "title": "G4 Gold candidate: game/ = dev gold eb997e6; team files",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/7"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-13T23:05:08Z",
+  "createdAt": "2026-12-13T20:44:11Z",
+  "headRefName": "docs/g4-final",
+  "mergeCommit": {
+   "oid": "17863b36cbf54605263bda3b166a513e83c48e3f"
+  },
+  "mergedAt": "2026-12-13T23:05:08Z",
+  "number": 8,
+  "state": "MERGED",
+  "title": "G4 documentation PR: corrected documentation on main (decision #341)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/8"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T00:41:50Z",
+  "createdAt": "2026-12-14T00:24:07Z",
+  "headRefName": "docs/p02-consolidated",
+  "mergeCommit": {
+   "oid": "b65675ad50dad7bec5282563ff57b43983e785f6"
+  },
+  "mergedAt": "2026-12-14T00:41:50Z",
+  "number": 9,
+  "state": "MERGED",
+  "title": "docs(G4): consolidated P02 release playtest record",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/9"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T05:07:21Z",
+  "createdAt": "2026-12-14T04:49:42Z",
+  "headRefName": "sync/gold-controls-panel",
+  "mergeCommit": {
+   "oid": "d6cb1ec51746511c0bfabf8a669ea7126a4568bc"
+  },
+  "mergedAt": "2026-12-14T05:07:20Z",
+  "number": 10,
+  "state": "MERGED",
+  "title": "Sync game/ to successor Gold candidate gold-controls-panel",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/10"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T05:29:00Z",
+  "createdAt": "2026-12-14T05:13:04Z",
+  "headRefName": "docs/g4-official-refs",
+  "mergeCommit": {
+   "oid": "3bb3e9cb3ef1ddf9857794dab6c9fd8153ad9415"
+  },
+  "mergedAt": "2026-12-14T05:28:59Z",
+  "number": 11,
+  "state": "MERGED",
+  "title": "docs(G4): official merge commit and CI references",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/11"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T06:01:21Z",
+  "createdAt": "2026-12-14T05:47:52Z",
+  "headRefName": "docs/g4-weekly-ppp",
+  "mergeCommit": {
+   "oid": "9c84ce0409c1c886bb07a8f608b4b535857837f5"
+  },
+  "mergedAt": "2026-12-14T06:01:21Z",
+  "number": 12,
+  "state": "MERGED",
+  "title": "docs(G4): weekly PPP, Nov 29 to Dec 14",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/12"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T06:40:47Z",
+  "createdAt": "2026-12-14T06:19:14Z",
+  "headRefName": "docs/g4-rubric",
+  "mergeCommit": {
+   "oid": "8f09b8f0630c24300a050136d7ba1a4c2e7d7fb4"
+  },
+  "mergedAt": "2026-12-14T06:40:47Z",
+  "number": 13,
+  "state": "MERGED",
+  "title": "docs(G4): evaluation summary, release triage, rubric corrections",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/13"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T07:38:56Z",
+  "createdAt": "2026-12-14T07:22:28Z",
+  "headRefName": "docs/g4-p04",
+  "mergeCommit": {
+   "oid": "1865674eb4add131f95ba8ff5374d853201bdc34"
+  },
+  "mergedAt": "2026-12-14T07:38:56Z",
+  "number": 14,
+  "state": "MERGED",
+  "title": "docs(G4): P04 comparative release playtest",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/14"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T18:53:42Z",
+  "createdAt": "2026-12-14T18:36:49Z",
+  "headRefName": "docs/g4-p04-baseline",
+  "mergeCommit": {
+   "oid": "30d188707545642de0511a0deee6de10bc83d79c"
+  },
+  "mergedAt": "2026-12-14T18:53:42Z",
+  "number": 15,
+  "state": "MERGED",
+  "title": "docs(G4): P04 opponent is the spike-aware baseline-4-spk1",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/15"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T19:27:28Z",
+  "createdAt": "2026-12-14T19:10:11Z",
+  "headRefName": "docs/g4-p04-date",
+  "mergeCommit": {
+   "oid": "9425d7fdbc9dbcd3ff2ac1cc6257b7402b48daa7"
+  },
+  "mergedAt": "2026-12-14T19:27:28Z",
+  "number": 16,
+  "state": "MERGED",
+  "title": "docs(G4): P04 session date and build (confirmed by Saad)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/16"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T21:56:59Z",
+  "createdAt": "2026-12-14T21:41:19Z",
+  "headRefName": "docs/g4-evidence-audit",
+  "mergeCommit": {
+   "oid": "cb1fe202cf7b25ad6ce4ecc9d65694de25923fa8"
+  },
+  "mergedAt": "2026-12-14T21:56:59Z",
+  "number": 17,
+  "state": "MERGED",
+  "title": "docs(G4): restore session 29 record; historical link audit",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/17"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T22:20:22Z",
+  "createdAt": "2026-12-14T22:07:59Z",
+  "headRefName": "docs/g4-signed-labels",
+  "mergeCommit": {
+   "oid": "c6897757a7b799ad41400e238778d43c738646d1"
+  },
+  "mergedAt": "2026-12-14T22:20:22Z",
+  "number": 18,
+  "state": "MERGED",
+  "title": "docs(G4): label signed texts as Saad's; publisher line",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/18"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T22:51:13Z",
+  "createdAt": "2026-12-14T22:36:57Z",
+  "headRefName": "docs/g4-triage-versions",
+  "mergeCommit": {
+   "oid": "100ce029c1f3bec734e813cf1b6d2882cfac63ea"
+  },
+  "mergedAt": "2026-12-14T22:51:13Z",
+  "number": 19,
+  "state": "MERGED",
+  "title": "docs(G4): accepted issue - baseline and model versions",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/19"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T23:46:27Z",
+  "createdAt": "2026-12-14T23:31:10Z",
+  "headRefName": "docs/g4-recording-link",
+  "mergeCommit": {
+   "oid": "688572411116e3a0ebd64d85564735e67db4b0ec"
+  },
+  "mergedAt": "2026-12-14T23:46:27Z",
+  "number": 20,
+  "state": "MERGED",
+  "title": "docs(G4): add the G4 recording link",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/20"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T01:46:38Z",
+  "createdAt": "2026-12-15T01:31:10Z",
+  "headRefName": "sync/gold-end-screen",
+  "mergeCommit": {
+   "oid": "d6772d02c6ed35ed52b7d89284c5360db380e51b"
+  },
+  "mergedAt": "2026-12-15T01:46:38Z",
+  "number": 21,
+  "state": "MERGED",
+  "title": "sync(G4): Gold candidate gold-end-screen",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/21"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T03:30:13Z",
+  "createdAt": "2026-12-15T03:21:52Z",
+  "headRefName": "docs/cold-start-notes",
+  "mergeCommit": {
+   "oid": "e09eca8bbc9f28a2a44f15b2d644d9e4972a3445"
+  },
+  "mergedAt": "2026-12-15T03:30:13Z",
+  "number": 22,
+  "state": "MERGED",
+  "title": "docs(playtest): Cold Start Notes (Noah)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/22"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T21:33:33Z",
+  "createdAt": "2026-12-15T21:24:17Z",
+  "headRefName": "task/TUT-1",
+  "mergeCommit": {
+   "oid": "84c7955b69eb5cce38b9af16b25e5f3c30b2a2d6"
+  },
+  "mergedAt": "2026-12-15T21:33:33Z",
+  "number": 23,
+  "state": "MERGED",
+  "title": "Web tutorial mode (TUT-1)",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/23"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-16T23:00:48Z",
+  "createdAt": "2026-12-16T00:41:10Z",
+  "headRefName": "task/BL3-SPK",
+  "mergeCommit": {
+   "oid": "7983011f10cbe7b5a474bfa51b75028f773f06f2"
+  },
+  "mergedAt": "2026-12-16T23:00:48Z",
+  "number": 24,
+  "state": "MERGED",
+  "title": "Three selectable baselines and Default spike fix",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/24"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-16T23:12:07Z",
+  "createdAt": "2026-12-16T23:03:38Z",
+  "headRefName": "task/AI3",
+  "mergeCommit": {
+   "oid": "2616ef0c7725c7f2715fc953ea8cefb0cf5625f4"
+  },
+  "mergedAt": "2026-12-16T23:12:07Z",
+  "number": 25,
+  "state": "MERGED",
+  "title": "AI difficulty picker and TR-4 rivals",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/25"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-17T02:39:01Z",
+  "createdAt": "2026-12-17T02:29:20Z",
+  "headRefName": "task/WEB-PARITY",
+  "mergeCommit": {
+   "oid": "291978a61bd107db7342d9583c2a615971845137"
+  },
+  "mergedAt": "2026-12-17T02:39:01Z",
+  "number": 26,
+  "state": "MERGED",
+  "title": "Browser-only page matches the online lobby",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/26"
+ }
+]

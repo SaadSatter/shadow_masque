@@ -1,0 +1,24 @@
+repo,number,title,state,author,created,closed,labels,url
+SaadSatter/shadow_masque,5,T10a: bring final-project docs in line with the decisions in force,CLOSED,SaadSatter,2026-11-24T18:40:38Z,2026-11-27T17:13:37Z,,https://github.com/SaadSatter/shadow_masque/issues/5
+SaadSatter/shadow_masque,7,T05-fix1: macro reachability (CLIMB both ways) and baseline fixes,OPEN,SaadSatter,2026-11-24T19:19:35Z,,,https://github.com/SaadSatter/shadow_masque/issues/7
+SaadSatter/shadow_masque,8,"T04-fix3: runner refuses a shared controller (QA-5), keyed seed (eval-1), in-flight race (GATE-w2)",OPEN,SaadSatter,2026-11-24T20:27:23Z,,,https://github.com/SaadSatter/shadow_masque/issues/8
+SaadSatter/shadow_masque,9,T15: declare numpy as an optional train extra (decision #34),OPEN,SaadSatter,2026-11-24T20:39:44Z,,,https://github.com/SaadSatter/shadow_masque/issues/9
+SaadSatter/shadow_masque,10,"T13: online play — authoritative server on the LAN, one browser per rival, game-styled rematch",OPEN,SaadSatter,2026-11-24T21:01:15Z,,,https://github.com/SaadSatter/shadow_masque/issues/10
+SaadSatter/shadow_masque,20,ARCH-2 migration: native agents and protocol v2 (review),CLOSED,SaadSatter,2026-12-03T02:19:23Z,2026-12-03T02:39:17Z,orchestration,https://github.com/SaadSatter/shadow_masque/issues/20
+SaadSatter/shadow_masque,21,T43: disguise-specialist scripted baseline,OPEN,SaadSatter,2026-12-03T02:19:24Z,,feature,https://github.com/SaadSatter/shadow_masque/issues/21
+SaadSatter/shadow_masque,22,M1: PPO audit (read-only),OPEN,SaadSatter,2026-12-03T02:19:26Z,,ml,https://github.com/SaadSatter/shadow_masque/issues/22
+SaadSatter/shadow_masque,23,AUD-ROLES: friction evidence for ML Agent and Bug Fix course roles,OPEN,SaadSatter,2026-12-03T02:19:27Z,,orchestration,https://github.com/SaadSatter/shadow_masque/issues/23
+SaadSatter/shadow_masque,26,A2: orchestrator Agent allowlist omits ml-agent and bug-fix (ARCH-2 migration defect),CLOSED,SaadSatter,2026-12-03T03:38:40Z,2026-12-03T03:51:04Z,orchestration,https://github.com/SaadSatter/shadow_masque/issues/26
+SaadSatter/shadow_masque,29,M3: training diagnostics,OPEN,SaadSatter,2026-12-03T04:31:13Z,,ml,https://github.com/SaadSatter/shadow_masque/issues/29
+SaadSatter/shadow_masque,30,M4: greedy stalemate investigation,OPEN,SaadSatter,2026-12-03T04:31:15Z,,ml,https://github.com/SaadSatter/shadow_masque/issues/30
+SaadSatter/shadow_masque,33,T44: weapon-specialist scripted baseline,OPEN,SaadSatter,2026-12-03T06:02:17Z,,feature,https://github.com/SaadSatter/shadow_masque/issues/33
+SaadSatter/shadow_masque,35,M2: configurable opponent sampling (default = sealed),OPEN,SaadSatter,2026-12-03T06:15:51Z,,ml,https://github.com/SaadSatter/shadow_masque/issues/35
+SaadSatter/shadow_masque,37,E1-P: revised E1 evaluation protocol proposal (needs Saad),OPEN,SaadSatter,2026-12-03T06:56:12Z,,eval,https://github.com/SaadSatter/shadow_masque/issues/37
+SaadSatter/shadow_masque,52,PT-1: continuous side-scroll visibility when stationary (playtest),OPEN,SaadSatter,2026-12-05T23:55:10Z,,,https://github.com/SaadSatter/shadow_masque/issues/52
+SaadSatter/shadow_masque,53,PT-2: jump over opponent interrupted mid-jump (playtest),OPEN,SaadSatter,2026-12-05T23:55:12Z,,,https://github.com/SaadSatter/shadow_masque/issues/53
+SaadSatter/shadow_masque,54,PT-3: opponent health HUD (student-requested feature),OPEN,SaadSatter,2026-12-05T23:55:13Z,,,https://github.com/SaadSatter/shadow_masque/issues/54
+SaadSatter/shadow_masque,63,PT-4: thrown sword sometimes drops in front instead of travelling (playtest),OPEN,SaadSatter,2026-12-06T20:49:23Z,,,https://github.com/SaadSatter/shadow_masque/issues/63
+SaadSatter/shadow_masque,64,PT-5: TR-2 appears to flip through a closed gate (playtest),OPEN,SaadSatter,2026-12-06T20:49:24Z,,,https://github.com/SaadSatter/shadow_masque/issues/64
+SaadSatter/shadow_masque,65,PT-6: TR-2 appears to stand or walk over spikes unharmed (playtest),OPEN,SaadSatter,2026-12-06T20:49:25Z,,,https://github.com/SaadSatter/shadow_masque/issues/65
+SaadSatter/shadow_masque,66,"PT-7: knockdown combat balance — stabbing a downed player (playtest, design)",OPEN,SaadSatter,2026-12-06T20:49:26Z,,,https://github.com/SaadSatter/shadow_masque/issues/66
+SaadSatter/shadow_masque,67,PT-9: gameplay instructions panel on the web page,OPEN,SaadSatter,2026-12-06T23:25:17Z,,,https://github.com/SaadSatter/shadow_masque/issues/67

@@ -1,0 +1,1666 @@
+[
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-23T22:57:47Z",
+  "createdAt": "2026-11-17T04:41:27Z",
+  "headRefName": "final/art-pixellab",
+  "mergeCommit": {
+   "oid": "57fd450d34b491ef8e1e4d1e4d8a9e68adb9e926"
+  },
+  "mergedAt": "2026-11-23T22:57:47Z",
+  "number": 1,
+  "state": "MERGED",
+  "title": "Generated dungeon art (OQ-8) and six-room arena (OQ-4)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/1"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-23T22:57:53Z",
+  "createdAt": "2026-11-17T17:15:48Z",
+  "headRefName": "final/versus-engine",
+  "mergeCommit": {
+   "oid": "a48622b04badf4d779b9ed27e05922bd2dda262a"
+  },
+  "mergedAt": "2026-11-23T22:57:53Z",
+  "number": 2,
+  "state": "MERGED",
+  "title": "Versus engine: two rivals, swordplay, guards, disguise (VERSUS_SPEC stages 1-4)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/2"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-23T22:57:29Z",
+  "createdAt": "2026-11-23T22:57:26Z",
+  "headRefName": "final/g1-shadow-masque",
+  "mergeCommit": {
+   "oid": "e765293a17b90a51be1f447b8f867226c65e3bb4"
+  },
+  "mergedAt": "2026-11-23T22:57:29Z",
+  "number": 3,
+  "state": "MERGED",
+  "title": "G1: Shadow Masque concept, GDD and playtest notes",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/3"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-23T22:57:35Z",
+  "createdAt": "2026-11-23T22:57:31Z",
+  "headRefName": "final/agent-setup-online",
+  "mergeCommit": {
+   "oid": "cb9dab79a5f8858763bc8e22bd28940f25d7b30e"
+  },
+  "mergedAt": "2026-11-23T22:57:35Z",
+  "number": 4,
+  "state": "MERGED",
+  "title": "Agent setup for online play (decided 2026-11-16)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/4"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T17:13:35Z",
+  "createdAt": "2026-11-24T18:53:03Z",
+  "headRefName": "orch/T10a",
+  "mergeCommit": {
+   "oid": "580b01a67b721305593fdfb9dcc449954cbadf89"
+  },
+  "mergedAt": "2026-11-27T17:13:35Z",
+  "number": 6,
+  "state": "MERGED",
+  "title": "T10a: final-project docs in line with decisions #1-#30 (Changes since G1)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/6"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-26T03:18:59Z",
+  "createdAt": "2026-11-25T01:41:22Z",
+  "headRefName": "orch/pr-main",
+  "mergeCommit": {
+   "oid": "a93d36a94c78745db5a43d9a2398e9db70d4ea2c"
+  },
+  "mergedAt": "2026-11-26T03:18:59Z",
+  "number": 11,
+  "state": "MERGED",
+  "title": "Shadow Masque G2/G3 integration: reviewed gameplay (T01\u2013T19), online play, trained PPO rival, evaluation",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/11"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T17:02:49Z",
+  "createdAt": "2026-11-26T05:58:08Z",
+  "headRefName": "orch/reviewed",
+  "mergeCommit": {
+   "oid": "4e20b83bde342da56f62af73aabe8257fe039935"
+  },
+  "mergedAt": "2026-11-27T17:02:49Z",
+  "number": 12,
+  "state": "MERGED",
+  "title": "G2/G3: reviewed gameplay T24-T25 (orch/reviewed dfe2d90) into main",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/12"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T17:13:35Z",
+  "createdAt": "2026-11-26T15:11:10Z",
+  "headRefName": "gate/T10b-fix1-qa",
+  "mergeCommit": {
+   "oid": "271d1ee0e64cb285612075f9776b76292ad3586c"
+  },
+  "mergedAt": "2026-11-27T17:13:35Z",
+  "number": 13,
+  "state": "MERGED",
+  "title": "G2/G3 docs current (T10b + fix1): Changes since 2026-11-26, tracker, scope-lock draft",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/13"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T18:20:25Z",
+  "createdAt": "2026-11-27T18:10:26Z",
+  "headRefName": "orch/T30",
+  "mergeCommit": {
+   "oid": "68cee7cafbcc8fe12f6cf0bec146279d432d0d28"
+  },
+  "mergedAt": "2026-11-27T18:20:24Z",
+  "number": 14,
+  "state": "MERGED",
+  "title": "SCOPE_LOCK.md approved for G2/G3 (T30, decisions #123, #126, #127)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/14"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T19:21:17Z",
+  "createdAt": "2026-11-27T18:32:26Z",
+  "headRefName": "orch/T32",
+  "mergeCommit": {
+   "oid": "803092f4d9f35b163b4eab902261b4f76d2b83ae"
+  },
+  "mergedAt": "2026-11-27T19:21:17Z",
+  "number": 15,
+  "state": "MERGED",
+  "title": "Playtest kit approved (T32, decision #126)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/15"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-27T22:25:11Z",
+  "createdAt": "2026-11-27T22:04:26Z",
+  "headRefName": "gate/T34-qa",
+  "mergeCommit": {
+   "oid": "ce5b60c57542a3520d46ede80c71f7a63b090ab5"
+  },
+  "mergedAt": "2026-11-27T22:25:11Z",
+  "number": 16,
+  "state": "MERGED",
+  "title": "SCOPE_LOCK.md: external playtest row (T34, decision #137)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/16"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-11-27T22:17:25Z",
+  "headRefName": "orch/T33",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 17,
+  "state": "OPEN",
+  "title": "G2/G3 presentation deck, replay video and runbook (T33)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/17"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-29T01:42:10Z",
+  "createdAt": "2026-11-29T01:41:58Z",
+  "headRefName": "orch/T35",
+  "mergeCommit": {
+   "oid": "a1d6e64a561658d2887626cb52975595c3debf66"
+  },
+  "mergedAt": "2026-11-29T01:42:10Z",
+  "number": 18,
+  "state": "MERGED",
+  "title": "Tracker, PPP, risk register, Final G3 plan (T35)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/18"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-11-29T01:47:44Z",
+  "createdAt": "2026-11-29T01:47:41Z",
+  "headRefName": "task/T37",
+  "mergeCommit": {
+   "oid": "a181bd844807f8c2b18b60fdfa0680065656419b"
+  },
+  "mergedAt": "2026-11-29T01:47:44Z",
+  "number": 19,
+  "state": "MERGED",
+  "title": "T37: four AUDIT-G23-final fixes (decision #149)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/19"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T18:02:52Z",
+  "createdAt": "2026-12-03T02:39:10Z",
+  "headRefName": "task/T43",
+  "mergeCommit": {
+   "oid": "6d0a2e32512ed7905af0b7c3a6da2964e4ff93e5"
+  },
+  "mergedAt": "2026-12-03T18:02:51Z",
+  "number": 24,
+  "state": "MERGED",
+  "title": "T43: disguise-specialist scripted baseline (draft)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/24"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-03T02:39:12Z",
+  "headRefName": "audit/AUD-ROLES",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 25,
+  "state": "OPEN",
+  "title": "AUD-ROLES: friction evidence report (draft, record only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/25"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-03T03:51:03Z",
+  "createdAt": "2026-12-03T03:40:29Z",
+  "headRefName": "task/A2",
+  "mergeCommit": {
+   "oid": "5f9d08e5f5dace1290a3ac951b5c492a8ebcb939"
+  },
+  "mergedAt": "2026-12-03T03:51:03Z",
+  "number": 27,
+  "state": "MERGED",
+  "title": "A2: orchestrator allowlist adds ml-agent, bug-fix; agent registration test (draft)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/27"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-03T03:42:46Z",
+  "headRefName": "audit/AUD-ROLES-2",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 28,
+  "state": "OPEN",
+  "title": "AUD-ROLES-2: Saad's requests as friction evidence; course-tool registration options (draft, record only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/28"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-03T04:57:12Z",
+  "headRefName": "ml/M4",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 31,
+  "state": "OPEN",
+  "title": "M4: greedy stalemate investigation and proposal (read-only, draft)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/31"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T18:02:57Z",
+  "createdAt": "2026-12-03T05:36:18Z",
+  "headRefName": "ml/M3",
+  "mergeCommit": {
+   "oid": "6790855e6674fd008667e1ad0fad692318407263"
+  },
+  "mergedAt": "2026-12-03T18:02:57Z",
+  "number": 32,
+  "state": "MERGED",
+  "title": "M3: training diagnostics (logging only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/32"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T18:03:06Z",
+  "createdAt": "2026-12-03T06:12:10Z",
+  "headRefName": "task/T44",
+  "mergeCommit": {
+   "oid": "852d1d7fe4033541f81807b50ce34bf9e723276b"
+  },
+  "mergedAt": "2026-12-03T18:03:06Z",
+  "number": 34,
+  "state": "MERGED",
+  "title": "T44: baseline-weapon, weapon-specialist scripted opponent",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/34"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T18:03:02Z",
+  "createdAt": "2026-12-03T06:18:41Z",
+  "headRefName": "ml/M2",
+  "mergeCommit": {
+   "oid": "06cb7fcfefddce97fd452d4372ddf7cebcd449d4"
+  },
+  "mergedAt": "2026-12-03T18:03:02Z",
+  "number": 36,
+  "state": "MERGED",
+  "title": "M2: configurable opponent sampling (default = sealed)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/36"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": null,
+  "createdAt": "2026-12-03T18:12:54Z",
+  "headRefName": "ml/M4-T",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 38,
+  "state": "OPEN",
+  "title": "M4-T: stalemate decision table A-G (proposal only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/38"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T19:06:01Z",
+  "createdAt": "2026-12-03T18:13:27Z",
+  "headRefName": "ml/M3-F",
+  "mergeCommit": {
+   "oid": "0fef4a57db8b811ede36de7cf4fb479d65b5b7b7"
+  },
+  "mergedAt": "2026-12-03T19:06:01Z",
+  "number": 39,
+  "state": "MERGED",
+  "title": "M3-F: M3 diagnostic follow-ups (logging only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/39"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T19:15:26Z",
+  "createdAt": "2026-12-03T18:14:41Z",
+  "headRefName": "task/E1-I",
+  "mergeCommit": {
+   "oid": "dfdfa23d84acc69927a67ada95b8053f0eb44a4b"
+  },
+  "mergedAt": "2026-12-03T19:15:26Z",
+  "number": 40,
+  "state": "MERGED",
+  "title": "E1-I: revised E1 protocol, D6 one-claim guard, BL-4, reporting helpers, R2/R3 generators",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/40"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": null,
+  "createdAt": "2026-12-03T18:31:56Z",
+  "headRefName": "task/D1-cP",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 41,
+  "state": "OPEN",
+  "title": "D1-cP: weapon specialist throw-rule proposal (proposal only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/41"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T19:27:40Z",
+  "createdAt": "2026-12-03T19:10:09Z",
+  "headRefName": "ml/M4-FA",
+  "mergeCommit": {
+   "oid": "59420158b8235a5ced0e9712f6d6a624bef64ac9"
+  },
+  "mergedAt": "2026-12-03T19:27:40Z",
+  "number": 42,
+  "state": "MERGED",
+  "title": "M4-FA: seeded policy sampler (experimental, off by default) and Option F gap",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/42"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-03T19:36:36Z",
+  "createdAt": "2026-12-03T19:13:46Z",
+  "headRefName": "ml/M5",
+  "mergeCommit": {
+   "oid": "03ead03f4a9d267d2037b72a09c7d9b6f2982d4a"
+  },
+  "mergedAt": "2026-12-03T19:36:36Z",
+  "number": 43,
+  "state": "MERGED",
+  "title": "M5: specialists as training opponents; explicit no-snapshot rule",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/43"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-04T01:07:29Z",
+  "createdAt": "2026-12-03T19:40:58Z",
+  "headRefName": "task/TR-XR",
+  "mergeCommit": {
+   "oid": "d0c6b8674e566aa26a4e6cb31b585f1c8c0ffaa9"
+  },
+  "mergedAt": "2026-12-04T01:07:29Z",
+  "number": 44,
+  "state": "MERGED",
+  "title": "TR-XR: greedy-vs-sampled experiment runner (Option 1, baseline-4 only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/44"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-04T17:52:25Z",
+  "createdAt": "2026-12-04T07:32:10Z",
+  "headRefName": "ml/ML-SD1-6",
+  "mergeCommit": {
+   "oid": "8e35b97a2437a81a9d2a5a3bed8675dd2b8204af"
+  },
+  "mergedAt": "2026-12-04T17:52:25Z",
+  "number": 45,
+  "state": "MERGED",
+  "title": "ML-SD1-6: reproducible self-play logging",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/45"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-05T18:33:50Z",
+  "createdAt": "2026-12-05T03:57:11Z",
+  "headRefName": "ml/TR-2-I",
+  "mergeCommit": {
+   "oid": "d046f33aa1dbfe64241c2dd787b3868b049539f1"
+  },
+  "mergedAt": "2026-12-05T18:33:50Z",
+  "number": 46,
+  "state": "MERGED",
+  "title": "TR-2-I: lurker, WAIT-only seat, TR-2 criteria tool, proposal r2",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/46"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-05T23:21:42Z",
+  "createdAt": "2026-12-05T07:58:38Z",
+  "headRefName": "task/CI-T",
+  "mergeCommit": {
+   "oid": "0c705c054d5f790e072f587c555279dc2a48417a"
+  },
+  "mergedAt": "2026-12-05T23:21:42Z",
+  "number": 47,
+  "state": "MERGED",
+  "title": "CI-T: dev CI timeout and extras",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/47"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "task/CI-T",
+  "closedAt": "2026-12-05T21:08:03Z",
+  "createdAt": "2026-12-05T19:37:20Z",
+  "headRefName": "fix/CI-T-c1",
+  "mergeCommit": {
+   "oid": "3442743a0a86a37bc4024abfb21853faf4979916"
+  },
+  "mergedAt": "2026-12-05T21:08:03Z",
+  "number": 48,
+  "state": "MERGED",
+  "title": "CI-T-c1: portable M3 golden tests (#217)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/48"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-05T21:08:26Z",
+  "createdAt": "2026-12-05T19:52:29Z",
+  "headRefName": "gate/INSTR-1-c1-qa",
+  "mergeCommit": {
+   "oid": "a99b5a9d07da824c71885b1101d80518fb3f1423"
+  },
+  "mergedAt": "2026-12-05T21:08:26Z",
+  "number": 49,
+  "state": "MERGED",
+  "title": "INSTR-1: agent identity policy (#220)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/49"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-05T21:07:33Z",
+  "createdAt": "2026-12-05T21:02:39Z",
+  "headRefName": "gate/INT-I-eval",
+  "mergeCommit": {
+   "oid": "c604be68137cb625c309f7a2b06ff4922d6ba533"
+  },
+  "mergedAt": "2026-12-05T21:07:32Z",
+  "number": 50,
+  "state": "MERGED",
+  "title": "INT-I: TR-2 playable candidate (#213\u2013#224)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/50"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T03:25:51Z",
+  "createdAt": "2026-12-05T21:13:15Z",
+  "headRefName": "gate/DOCS-TR2-qa",
+  "mergeCommit": {
+   "oid": "989c09125ffcbab20f7f59a6505fcd45c6abf342"
+  },
+  "mergedAt": "2026-12-06T03:25:51Z",
+  "number": 51,
+  "state": "MERGED",
+  "title": "DOCS-TR2: docs name TR-2 as current rival (#225)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/51"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T07:10:02Z",
+  "createdAt": "2026-12-06T01:35:16Z",
+  "headRefName": "gate/PT-1-fix-eval",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 55,
+  "state": "CLOSED",
+  "title": "PT-1: render-only exit-flight extrapolation and unseen-column shading (#52)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/55"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T03:14:29Z",
+  "createdAt": "2026-12-06T02:27:07Z",
+  "headRefName": "gate/PT-2-c1-qa",
+  "mergeCommit": {
+   "oid": "afddd45ddbd619d28ac53fb2113389d33646360c"
+  },
+  "mergedAt": "2026-12-06T03:14:29Z",
+  "number": 56,
+  "state": "MERGED",
+  "title": "PT-2: rival lunge misses a jumping rival from move frame 7 (#53)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/56"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T03:19:22Z",
+  "createdAt": "2026-12-06T03:19:02Z",
+  "headRefName": "gate/PT-3-c1-qa",
+  "mergeCommit": {
+   "oid": "8f0560dbcafc7911f61f99477d92e6e2f92d70c8"
+  },
+  "mergedAt": "2026-12-06T03:19:22Z",
+  "number": 57,
+  "state": "MERGED",
+  "title": "PT-3: opponent health HUD (#54)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/57"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T03:24:36Z",
+  "createdAt": "2026-12-06T03:21:52Z",
+  "headRefName": "gate/PT-2-DOC-eval",
+  "mergeCommit": {
+   "oid": "8070bb201fabe3283ff3adff02b32ed0239c3ab3"
+  },
+  "mergedAt": "2026-12-06T03:24:36Z",
+  "number": 58,
+  "state": "MERGED",
+  "title": "PT-2-DOC: old-rule labels, PT-2 impact record, H7 disclosures 7-9 (#234)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/58"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T06:49:01Z",
+  "createdAt": "2026-12-06T03:25:40Z",
+  "headRefName": "gate/T22-TR2-eval",
+  "mergeCommit": {
+   "oid": "cf0028cc1d8646b72ed6b85fb4f95a212d217aa8"
+  },
+  "mergedAt": "2026-12-06T06:49:01Z",
+  "number": 59,
+  "state": "MERGED",
+  "title": "T22-TR2: game-vs-evaluation parity tests for TR-2 (#235)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/59"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T06:48:57Z",
+  "createdAt": "2026-12-06T03:27:51Z",
+  "headRefName": "gate/E1-AMD-r2-eval",
+  "mergeCommit": {
+   "oid": "77bcf9be2c9d4c4ab2a105f8d68c68bada93b9bc"
+  },
+  "mergedAt": "2026-12-06T06:48:57Z",
+  "number": 60,
+  "state": "MERGED",
+  "title": "E1-AMD: H7 ledger append-only exemption, numstat-only check, narrow H7.frozen_commit exemption (#225, #235, #236)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/60"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T07:10:14Z",
+  "createdAt": "2026-12-06T07:10:04Z",
+  "headRefName": "gate/PT-1-INT-qa",
+  "mergeCommit": {
+   "oid": "b3f84ac140ae0e316367a2cdec561deb09fb823e"
+  },
+  "mergedAt": "2026-12-06T07:10:14Z",
+  "number": 61,
+  "state": "MERGED",
+  "title": "PT-1: render-only exit extrapolation and unseen-column shading, integrated (#52)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/61"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-06T20:49:19Z",
+  "createdAt": "2026-12-06T20:26:43Z",
+  "headRefName": "task/PT-1R-DOC",
+  "mergeCommit": {
+   "oid": "4568dbff5a10e0ce5e3db8bee5fe8a70dc24be36"
+  },
+  "mergedAt": "2026-12-06T20:49:19Z",
+  "number": 62,
+  "state": "MERGED",
+  "title": "PT-1R: full-viewport human visibility, 11 columns (#52)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/62"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-07T03:43:35Z",
+  "createdAt": "2026-12-07T03:19:08Z",
+  "headRefName": "gate/PT-DK-qa5",
+  "mergeCommit": {
+   "oid": "11dea446a3d2a06fbef9ebf5616e0b60b587e9cd"
+  },
+  "mergedAt": "2026-12-07T03:43:35Z",
+  "number": 68,
+  "state": "MERGED",
+  "title": "PT-8 (PT-DK): dive kick reachable with jump keys held; no follow-up attack (#252\u2013#257)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/68"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-07T06:00:00Z",
+  "createdAt": "2026-12-07T05:59:56Z",
+  "headRefName": "gate/PT-9-qa2",
+  "mergeCommit": {
+   "oid": "9b551c86cb6e8c0ff8c57ce8ce6a5beffb9495c2"
+  },
+  "mergedAt": "2026-12-07T06:00:00Z",
+  "number": 69,
+  "state": "MERGED",
+  "title": "PT-9: gameplay instructions panel (#258, #260, #261)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/69"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-07T23:46:38Z",
+  "createdAt": "2026-12-07T21:12:06Z",
+  "headRefName": "fix/INT-89-c1",
+  "mergeCommit": {
+   "oid": "239f2cf092e0ce5a95a6b390aff1f2eda8bb8142"
+  },
+  "mergedAt": "2026-12-07T23:46:38Z",
+  "number": 70,
+  "state": "MERGED",
+  "title": "INT-89: PT-8/PT-9 integration fix (stale dive-kick assertion)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/70"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-07T23:47:09Z",
+  "createdAt": "2026-12-07T22:57:57Z",
+  "headRefName": "gate/PT-5-impl-eval",
+  "mergeCommit": {
+   "oid": "a94303f2d297226fa2d81367133d491d3692e197"
+  },
+  "mergedAt": "2026-12-07T23:47:09Z",
+  "number": 71,
+  "state": "MERGED",
+  "title": "PT-5: gate cut stops at the last open cell",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/71"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T00:51:11Z",
+  "createdAt": "2026-12-07T23:38:19Z",
+  "headRefName": "gate/PT-4-impl-eval",
+  "mergeCommit": {
+   "oid": "614b9b16a261bb95f0fbaee913c3fac82a5d94d1"
+  },
+  "mergedAt": "2026-12-08T00:51:11Z",
+  "number": 72,
+  "state": "MERGED",
+  "title": "PT-4: thrown sword crosses into the next room",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/72"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T00:51:09Z",
+  "createdAt": "2026-12-08T00:50:51Z",
+  "headRefName": "gate/INT-PT4-merge-qa",
+  "mergeCommit": {
+   "oid": "8f8072b98ba61ff5c01837817bad882b660f1cf7"
+  },
+  "mergedAt": "2026-12-08T00:51:09Z",
+  "number": 73,
+  "state": "MERGED",
+  "title": "PT-4 integrated onto PT-5 (supersedes #72)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/73"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T06:50:55Z",
+  "createdAt": "2026-12-08T04:08:41Z",
+  "headRefName": "gate/PT-6-eval",
+  "mergeCommit": {
+   "oid": "be6afaf34eab72812b3ba3859148f11289a7d875"
+  },
+  "mergedAt": "2026-12-08T06:50:55Z",
+  "number": 74,
+  "state": "MERGED",
+  "title": "PT-6: lethal spikes + spike-aware bots (spk1)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/74"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T16:48:12Z",
+  "createdAt": "2026-12-08T08:21:39Z",
+  "headRefName": "gate/PT-7-p1-eval",
+  "mergeCommit": {
+   "oid": "8babd41fc93a017b3ac550cd5e0300f92d188eb9"
+  },
+  "mergedAt": "2026-12-08T16:48:12Z",
+  "number": 75,
+  "state": "MERGED",
+  "title": "PT-7 part 1: knockdown protection, 25% disarm roll, spk2/spk3 bots",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/75"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T21:03:43Z",
+  "createdAt": "2026-12-08T16:48:51Z",
+  "headRefName": "gate/PT-7-pickup-eval",
+  "mergeCommit": {
+   "oid": "a7f34ff77ed649a7889879c8b15b67356ffb643e"
+  },
+  "mergedAt": "2026-12-08T21:03:43Z",
+  "number": 76,
+  "state": "MERGED",
+  "title": "PT-7 follow-up: picking up a sword breaks the disguise (#277)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/76"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T20:49:23Z",
+  "createdAt": "2026-12-08T17:16:32Z",
+  "headRefName": "gate/T14-HIDDEN-qa",
+  "mergeCommit": {
+   "oid": "ead29597a374bfb8ce86cc196c3beb1cba3feee0"
+  },
+  "mergedAt": "2026-12-08T20:49:23Z",
+  "number": 77,
+  "state": "MERGED",
+  "title": "T14: un-hide the web-bridge tests; fix stale seat-B assertion",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/77"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-08T20:49:21Z",
+  "createdAt": "2026-12-08T20:35:06Z",
+  "headRefName": "gate/INT-76-qa",
+  "mergeCommit": {
+   "oid": "90045f820f3cd872a0f8e1db1dd54a258773fc05"
+  },
+  "mergedAt": "2026-12-08T20:49:21Z",
+  "number": 78,
+  "state": "MERGED",
+  "title": "Integrate #76 (pickup) + #77 (T14) with CI test fix",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/78"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-09T01:35:48Z",
+  "createdAt": "2026-12-08T23:07:02Z",
+  "headRefName": "gate/INT-P2-qa",
+  "mergeCommit": {
+   "oid": "25f7f068d7137f6ef22757a4fc60ebed5f9d15c3"
+  },
+  "mergedAt": "2026-12-09T01:35:48Z",
+  "number": 79,
+  "state": "MERGED",
+  "title": "PT-7 part 2: guard combat + spk4 (integrated)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/79"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-09T09:11:43Z",
+  "createdAt": "2026-12-09T02:34:55Z",
+  "headRefName": "gate/DOCS-PT9-qa2",
+  "mergeCommit": {
+   "oid": "1d2583dc7a33527e7b19ad5d044a19885ab6b68f"
+  },
+  "mergedAt": "2026-12-09T09:11:43Z",
+  "number": 80,
+  "state": "MERGED",
+  "title": "PT-9 docs sync: final mechanics in VERSUS_SPEC, GDD, rule map and help panel",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/80"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-11T05:20:31Z",
+  "createdAt": "2026-12-11T05:20:26Z",
+  "headRefName": "task/P02-TR3-BUILD",
+  "mergeCommit": {
+   "oid": "f3fe8e1d7dbfa8362760c1eddd1d906a31e494af"
+  },
+  "mergedAt": "2026-12-11T05:20:31Z",
+  "number": 81,
+  "state": "MERGED",
+  "title": "P02-TR3-BUILD: TR-3 as selectable trained rival (opt-in SM_RIVAL=tr3)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/81"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "experiment/scroll",
+  "closedAt": "2026-12-12T07:34:18Z",
+  "createdAt": "2026-12-12T07:23:58Z",
+  "headRefName": "fix/RC4-DK-ART-c1",
+  "mergeCommit": {
+   "oid": "967f9d90b451d38059a7d1463432f2fee9927fc8"
+  },
+  "mergedAt": "2026-12-12T07:34:18Z",
+  "number": 82,
+  "state": "MERGED",
+  "title": "RC4-DK-ART: 4-frame diagonal dive-kick strip (#290-RC4.3)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/82"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-13T09:21:46Z",
+  "createdAt": "2026-12-13T08:27:14Z",
+  "headRefName": "release/G4-RC-pr",
+  "mergeCommit": {
+   "oid": "58b25619085087bf4283655e85d1047cf67e0a74"
+  },
+  "mergedAt": "2026-12-13T09:21:46Z",
+  "number": 83,
+  "state": "MERGED",
+  "title": "G4 release: verified RC 02b58ac (TR-3 default) into main",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/83"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-13T09:51:28Z",
+  "createdAt": "2026-12-13T09:29:27Z",
+  "headRefName": "docs/G4-URL",
+  "mergeCommit": {
+   "oid": "eb997e601fb676e5cc77caccb87e4e5129586c1c"
+  },
+  "mergedAt": "2026-12-13T09:51:28Z",
+  "number": 84,
+  "state": "MERGED",
+  "title": "G4-URL: release alignment record uses the github.io Pages URL (#333)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/84"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-13T23:05:05Z",
+  "createdAt": "2026-12-13T20:44:01Z",
+  "headRefName": "docs/G4-PUB",
+  "mergeCommit": {
+   "oid": "dd003b9837f1178063cfa8612c833c40d28f647f"
+  },
+  "mergedAt": "2026-12-13T23:05:05Z",
+  "number": 85,
+  "state": "MERGED",
+  "title": "G4-PUB: documentation PR (dev): discussion post by eight categories, identity section, README (decision #341)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/85"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T00:41:47Z",
+  "createdAt": "2026-12-14T00:24:03Z",
+  "headRefName": "docs/p02-consolidated",
+  "mergeCommit": {
+   "oid": "25b729093cc99af551517150ffa30a463b122692"
+  },
+  "mergedAt": "2026-12-14T00:41:47Z",
+  "number": 86,
+  "state": "MERGED",
+  "title": "docs(G4): consolidated P02 release playtest record",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/86"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T04:23:39Z",
+  "createdAt": "2026-12-14T04:09:31Z",
+  "headRefName": "feature/online-controls-panel",
+  "mergeCommit": {
+   "oid": "c19f5004f76c183b127e99c331769c67a5fbc2c2"
+  },
+  "mergedAt": "2026-12-14T04:23:39Z",
+  "number": 87,
+  "state": "MERGED",
+  "title": "Add accessible Controls panel to online gameplay",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/87"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T05:07:17Z",
+  "createdAt": "2026-12-14T04:49:46Z",
+  "headRefName": "docs/g4-successor",
+  "mergeCommit": {
+   "oid": "25cdb58b63b49aa280f21e4a2ca7fe7ca071db60"
+  },
+  "mergedAt": "2026-12-14T05:07:17Z",
+  "number": 88,
+  "state": "MERGED",
+  "title": "docs(G4): successor Gold candidate gold-controls-panel and P03",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/88"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T05:28:56Z",
+  "createdAt": "2026-12-14T05:13:09Z",
+  "headRefName": "docs/g4-official-refs",
+  "mergeCommit": {
+   "oid": "4d1b9c4176b615fcaa989a63f44817a94328f74c"
+  },
+  "mergedAt": "2026-12-14T05:28:56Z",
+  "number": 89,
+  "state": "MERGED",
+  "title": "docs(G4): official merge commit and CI references",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/89"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T06:01:17Z",
+  "createdAt": "2026-12-14T05:47:49Z",
+  "headRefName": "docs/g4-weekly-ppp",
+  "mergeCommit": {
+   "oid": "fa6207b624a8e2abe5d5b4295b05943c57cefb5f"
+  },
+  "mergedAt": "2026-12-14T06:01:17Z",
+  "number": 90,
+  "state": "MERGED",
+  "title": "docs(G4): weekly PPP, Nov 29 to Dec 14",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/90"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T06:40:44Z",
+  "createdAt": "2026-12-14T06:19:04Z",
+  "headRefName": "docs/g4-rubric",
+  "mergeCommit": {
+   "oid": "4f7fad7da8451d1e11e866407aa19aace6b92d15"
+  },
+  "mergedAt": "2026-12-14T06:40:44Z",
+  "number": 91,
+  "state": "MERGED",
+  "title": "docs(G4): evaluation summary, release triage, rubric corrections",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/91"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T07:38:53Z",
+  "createdAt": "2026-12-14T07:22:24Z",
+  "headRefName": "docs/g4-p04",
+  "mergeCommit": {
+   "oid": "10c88880937fdbcf2fa54c3bf107dbbf1c74128e"
+  },
+  "mergedAt": "2026-12-14T07:38:52Z",
+  "number": 92,
+  "state": "MERGED",
+  "title": "docs(G4): P04 comparative release playtest",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/92"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T18:53:38Z",
+  "createdAt": "2026-12-14T18:36:45Z",
+  "headRefName": "docs/g4-p04-baseline",
+  "mergeCommit": {
+   "oid": "d93b737939e045c781079d649e8ccdbc0353ee07"
+  },
+  "mergedAt": "2026-12-14T18:53:38Z",
+  "number": 93,
+  "state": "MERGED",
+  "title": "docs(G4): P04 opponent is the spike-aware baseline-4-spk1",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/93"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T19:27:24Z",
+  "createdAt": "2026-12-14T19:10:08Z",
+  "headRefName": "docs/g4-p04-date",
+  "mergeCommit": {
+   "oid": "189cf833848f6d1abe1e9ef953dc8a7fefcf1d4f"
+  },
+  "mergedAt": "2026-12-14T19:27:24Z",
+  "number": 94,
+  "state": "MERGED",
+  "title": "docs(G4): P04 session date and build (confirmed by Saad)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/94"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T21:56:56Z",
+  "createdAt": "2026-12-14T21:41:15Z",
+  "headRefName": "docs/g4-evidence-audit",
+  "mergeCommit": {
+   "oid": "111236d622ee7c142fa32c17fc63c51c7aeb6362"
+  },
+  "mergedAt": "2026-12-14T21:56:56Z",
+  "number": 95,
+  "state": "MERGED",
+  "title": "docs(G4): restore session 29 record; historical link audit",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/95"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T22:20:18Z",
+  "createdAt": "2026-12-14T22:07:56Z",
+  "headRefName": "docs/g4-signed-labels",
+  "mergeCommit": {
+   "oid": "f8f45ae758869680d15fd43720f5ea0e3ae2f3aa"
+  },
+  "mergedAt": "2026-12-14T22:20:18Z",
+  "number": 96,
+  "state": "MERGED",
+  "title": "docs(G4): label signed texts as Saad's; publisher line",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/96"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T22:51:09Z",
+  "createdAt": "2026-12-14T22:36:54Z",
+  "headRefName": "docs/g4-triage-versions",
+  "mergeCommit": {
+   "oid": "f0203b272e6fe51c1c67e0c95b2a22a08c1db103"
+  },
+  "mergedAt": "2026-12-14T22:51:09Z",
+  "number": 97,
+  "state": "MERGED",
+  "title": "docs(G4): accepted issue - baseline and model versions",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/97"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-14T23:46:23Z",
+  "createdAt": "2026-12-14T23:31:05Z",
+  "headRefName": "docs/g4-recording-link",
+  "mergeCommit": {
+   "oid": "5b104be626b65f6ef87aa4a55768257728134f45"
+  },
+  "mergedAt": "2026-12-14T23:46:23Z",
+  "number": 98,
+  "state": "MERGED",
+  "title": "docs(G4): add the G4 recording link",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/98"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T01:28:17Z",
+  "createdAt": "2026-12-15T01:14:04Z",
+  "headRefName": "fix/end-screen",
+  "mergeCommit": {
+   "oid": "2841d2a9f79fac4a93847b04fe07434448648bba"
+  },
+  "mergedAt": "2026-12-15T01:28:17Z",
+  "number": 99,
+  "state": "MERGED",
+  "title": "web: end-of-duel banner and Main menu button",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/99"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T01:46:42Z",
+  "createdAt": "2026-12-15T01:31:14Z",
+  "headRefName": "docs/g4-end-screen",
+  "mergeCommit": {
+   "oid": "86abb71a6dc03c3c45ad92fd542f6c1887d0ec51"
+  },
+  "mergedAt": "2026-12-15T01:46:42Z",
+  "number": 100,
+  "state": "MERGED",
+  "title": "docs(G4): current Gold candidate is gold-end-screen",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/100"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T03:37:28Z",
+  "createdAt": "2026-12-15T03:21:47Z",
+  "headRefName": "docs/cold-start-notes",
+  "mergeCommit": {
+   "oid": "d9347c5f6265c357a004ce0e2edd21af7b8fc3df"
+  },
+  "mergedAt": "2026-12-15T03:37:28Z",
+  "number": 101,
+  "state": "MERGED",
+  "title": "docs(playtest): Cold Start Notes (Noah)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/101"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T19:25:19Z",
+  "createdAt": "2026-12-15T17:39:21Z",
+  "headRefName": "orch/TUT-1-brief",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 102,
+  "state": "CLOSED",
+  "title": "TUT-1 task brief: web tutorial mode",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/102"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-15T21:22:59Z",
+  "createdAt": "2026-12-15T18:22:48Z",
+  "headRefName": "task/TUT-1",
+  "mergeCommit": {
+   "oid": "ff4bd4adf115dd70ba182d229aaba8036d35c9a6"
+  },
+  "mergedAt": "2026-12-15T21:22:59Z",
+  "number": 103,
+  "state": "MERGED",
+  "title": "TUT-1: web tutorial mode (guided practice room)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/103"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-16T00:12:16Z",
+  "createdAt": "2026-12-15T23:55:20Z",
+  "headRefName": "task/TUT-1",
+  "mergeCommit": {
+   "oid": "6b3f840fb9cf64598341b387e5652354dad5169e"
+  },
+  "mergedAt": "2026-12-16T00:12:16Z",
+  "number": 104,
+  "state": "MERGED",
+  "title": "BL3: three selectable baseline rivals (Hunter, Skirmisher, Disarmer)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/104"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-16T00:28:16Z",
+  "createdAt": "2026-12-16T00:10:35Z",
+  "headRefName": "fix/SPK-DEATH",
+  "mergeCommit": {
+   "oid": "f5b339be378146fc46bd2adaf762a448779eb742"
+  },
+  "mergedAt": "2026-12-16T00:28:16Z",
+  "number": 105,
+  "state": "MERGED",
+  "title": "Default baseline: stop dying to spikes beside the guard (SPK-DEATH)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/105"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-16T22:59:43Z",
+  "createdAt": "2026-12-16T20:07:42Z",
+  "headRefName": "training/tr4-five-opponent-rl",
+  "mergeCommit": {
+   "oid": "24a0452b4f2e268b8e2577e0f1fa5bc60115c53b"
+  },
+  "mergedAt": "2026-12-16T22:59:43Z",
+  "number": 106,
+  "state": "MERGED",
+  "title": "AI3: selectable AI rivals (Aggressive TR-4 Pressure, Average TR-4 Tactics, Easy TR-3) and TR-4 weights",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/106"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-17T02:23:06Z",
+  "createdAt": "2026-12-17T01:38:32Z",
+  "headRefName": "task/WEB-PARITY",
+  "mergeCommit": {
+   "oid": "851241a60ed4f6a1af862d3fec2298d1116ca3f2"
+  },
+  "mergedAt": "2026-12-17T02:23:06Z",
+  "number": 107,
+  "state": "MERGED",
+  "title": "WEB-PARITY: GitHub Pages page matches the online lobby",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/107"
+ }
+]
