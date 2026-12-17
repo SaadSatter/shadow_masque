@@ -438,3 +438,7 @@ I personally played all three classmates' games before writing my Braintrust rep
 - Do not claim these playtests directly caused changes to Shadow Masque unless there is evidence establishing that connection.
 - Do not invent additional gameplay observations or feedback.
 - Update the G5 readiness checklist and Section 11 accordingly, then report any remaining rubric-critical gaps.
+- (G5-PEER follow-up) "1. The exact build I played for The Last Source is tagged https://github.com/columbia-university-ai-games/final-rogerwangdev/tree/gold latest commit you can use there.
+2. The Braintrust replies were submitted on the G4 Braintrust discussion on Canvas (CourseWorks).
+3. You may use my words any way, no need to quote, or paraphrase if not necessary. Don't mention the braintrust replies by name. Feel free to use it verbatum or take note using it since its my own words"
+  Orchestrator check 2026-12-17: tag `gold` of final-rogerwangdev resolves to e0bfc84d7a8304f31a496a21e4beba9040f66242 (2026-12-15T02:29:06Z).
