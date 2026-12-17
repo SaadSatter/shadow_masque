@@ -46,3 +46,6 @@ Build (browser-only page, no server):
   `test_play_py_is_untouched_by_the_tutorial`. No other existing test edits are approved.
 - Browser AI time limit, quoted answer: "Yes, that's fine". In the browser, a move that takes over 0.04 s is
   finished and then replaced by a labelled WAIT fallback (`"source": "fallback"`); no pre-emption.
+- AI3 pin test, quoted answer (2026-12-16): "Yes, move its base". In `tests/test_ai3_difficulty.py`, change
+  `test_frozen_files_and_existing_tests_are_unchanged` to compare against `24a0452` (main after PR #106)
+  instead of `d0c6623`. No other change to that test.
