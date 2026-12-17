@@ -391,3 +391,6 @@ Saad's statement that he approved all post-Gold changes (#347).
 Recorded facts only. Consent was verbal; no written consent record exists.
 The GitHub Pages sessions left no logs (browser-only build, no server).
 - (G5-FPT, after the telemetry report 6e5e882) "GKTY was him but he was trying to beat the guard"
+- (G5-FPT) "1. GKTY Playtester opened the room and was seat A. Same with RNRH and VSVY. The four empty rooms you can ignore. 
+2. During the github pages he played the tutorial which got him a quick handle on things. The End screen allowed for a quick fall back to the main menu to try different play options. He couldn't beat the guards so didn't use disguises 
+3. He tried laying traps which was an interesting addition in the game that no one else tried"
