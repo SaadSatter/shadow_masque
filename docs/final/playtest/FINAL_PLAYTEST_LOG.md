@@ -60,9 +60,9 @@ where an H or M defined above matches is a mapping noted; otherwise it is "Saad'
 | Code | Saad's stated question | Mapping to H1 to H3, M1 to M3 |
 | --- | --- | --- |
 | P02 | "how quickly can someone beat a baseline vs AI, baseline was very easy in comparison and AI was too difficult" | Saad's stated question; no matching H or M above |
-| P03 | "can an easier AI and Controls Panel help guide a smoother transition into the game" | Saad's stated question; closest to H3 (follow the core loop without help), but not mapped by Saad |
+| P03 | "can an easier AI and Controls Panel help guide a smoother transition into the game" | Saad's stated question; no mapping given |
 | P04 | "Compared a stronger baseline against the AI" | Saad's stated question; no matching H or M above |
-| P05 | "does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game" | Saad's stated question; closest to H3, but not mapped by Saad |
+| P05 | "does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game" | Saad's stated question; no mapping given |
 
 These are Saad's words from 2026-12-17, written after the sessions; they are not the frozen 2026-11-27 hypotheses and
 do not replace the objectives recorded at the time (below, per session). The wording about P02 ("baseline was very easy
@@ -81,7 +81,7 @@ in comparison and AI was too difficult") is his statement of the question; it is
 | V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
 | S1 to S5 | 2026-12-05 to 2026-12-10 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
 | Classmates (3) | 2026-12-14 to 12-15 (reply window) | peer playtests of their Gold builds, Saad as player | Saad | The Ninth Life, The Last Source, Gnome Heist | see section 6.1; configuration not recorded | not applicable (Saad); duration not recorded | section 6 |
-| Showcase (SF-1 to SF-3) | 2026-12-17 (SF-1 date not shown) | three written comments on CourseWorks | commenters, by code only | n/a | build stated only by SF-2 (browser build) | public written comments addressed to Saad; not a consent record | section 7 |
+| Showcase (SF-1 to SF-3) | 2026-12-17 (SF-1 date not shown) | three written comments on the course site (CourseWorks) | commenters, by code only | n/a | build stated only by SF-2 (browser build) | written comments addressed to Saad on the course site; not a consent record | section 7 |
 
 ## 4. External and participant playtests
 
@@ -391,9 +391,9 @@ GitHub API only and posted nothing. Commit dates are UTC committer dates.
 Source and channel: three written comments on Shadow Masque posted to the course site on CourseWorks (Canvas), pasted by
 Saad on 2026-12-17 ([`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md), "Showcase feedback, consent,
 hypotheses, P05 traps (G5-SHOW)"). Commenters appear by code only (SF-1 to SF-3); their names are not in this log.
-Timestamps are as shown in the paste (time zone not stated). The comments are public written comments addressed to Saad
-on the course site. This log does not treat them as a consent record. The comments are Saad's to use in his own words
-and are quoted verbatim here (Saad, 2026-12-17).
+Timestamps are as shown in the paste (time zone not stated). The comments are written comments addressed to Saad
+on the course site. This log does not treat them as a consent record. Saad's permission to use words verbatim covers his own
+words (G5-PEER follow-up); the commenters' text is quoted here as feedback addressed to him.
 
 Disposition of every item, from Saad: "any issues here we will call out future work due to not enough time". Each item
 below is therefore **future work, not addressed before G5**. No Student decision was written for any item, nothing was
@@ -423,8 +423,9 @@ learning experience even more enjoyable."
 
 **Finding (restating the comment):** the Controls panel keeps its previous scroll position when reopened, so the
 warning that the match keeps running was not visible on the second opening; the commenter lost a match while the panel
-was open. The panel's warning is part of PR #87 (section 4.2). Whether the scroll position is the cause is the
-commenter's account; it was not reproduced for this log.
+was open. The Controls panel is described in section 4.3. The commenter attributes the missed warning to the remembered scroll
+position; the lost match is the commenter's account of events while the panel was open. Neither was reproduced for
+this log.
 
 **Disposition (Saad):** future work, not addressed before G5.
 
@@ -459,8 +460,7 @@ it and leave the extra text on the right for later."
 
 **Finding (restating the comment):** the on-page instructions at the top were missed at the start, and the label
 "careful-step key" was not understood to mean Shift. The comment refers to a "Done!" message when a move is performed
-correctly, which matches the tutorial (TUT-1, section 4.5), but the comment does not say which mode it saw; this log
-does not assume one.
+correctly; it does not say which mode it saw, and this log does not assume one.
 
 **Disposition (Saad):** future work, not addressed before G5.
 

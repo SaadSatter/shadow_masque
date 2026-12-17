@@ -65,3 +65,13 @@ Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
 
 ## Student decision required
 None.
+
+## Corrective round
+Consumed: `docs/final/orchestration/reports/G5-SHOW-qa.md@486e1c6` (ACCEPT WITH NOTES). All six notes applied in
+`FINAL_PLAYTEST_LOG.md`; docs only, no suite run.
+- N1: removed "closest to H3" for P03 and P05 (section 2.1 now says "no mapping given").
+- N2: "public" removed; "written comments on the course site (CourseWorks)" in section 3 and section 7.
+- N3: section 7 intro now says Saad's verbatim permission covers his own words; commenters' text is quoted as feedback addressed to him.
+- N4: wrong section reference and the unquoted "part of PR #87" claim removed; 7.1 points to the Controls panel in 4.3.
+- N5: the "matches the tutorial (TUT-1)" clause removed from 7.3.
+- N6: 7.1 now says the commenter attributes the missed warning to the remembered scroll position; the loss is the commenter's account.
