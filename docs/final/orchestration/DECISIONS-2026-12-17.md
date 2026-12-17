@@ -29,3 +29,16 @@ Effect: a low-stance block of a sweep requires the defender to face the sweeper
 (same test as the lunge block). Unchanged (orchestrator default, Saad may override):
 being airborne avoids a sweep from any direction; knocked-down protection (R-V12);
 the same rule applies to guards as defenders.
+
+## #348 GH1 withdrawn: guards keep two hearts
+
+Context: GH1 (task/GH1, code c2d34af, report 5415c37) set GUARD_HEARTS = 1 and broke
+41 existing tests outside the edit list, about 22 of them frozen evaluation pins
+(TR-3 final, M3, baselines, held-out ledger, T43/T44). Options offered: A re-pin, B
+gate to live play, C keep two hearts.
+
+Saad, verbatim: "C. Keep the guard hearts and drop the change, this would require
+retraining the models as well"
+
+Effect: #346 is reversed; R-V59 (two hearts, #264.3) stays in force. task/GH1 is not
+merged; the branch is kept (deletion needs Saad's approval).
