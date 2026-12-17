@@ -18,7 +18,7 @@ student_decision_required: no
 
 # WEB-PARITY: tech-lead report
 
-Status: done, except one existing pin test that still fails after the approved base move (below)
+Status: done; full suite green
 
 ## Work completed
 Unblocked by Saad (brief at 1a8757a): "Yes, edit the test" and "Yes, that's fine" (time limit measured after the fact).
@@ -73,6 +73,14 @@ FAILED tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_un
 1 failed, 4932 passed, 72 skipped, 49 xfailed, 30 warnings in 1041.09s (0:17:21)
 ```
 The test still fails, for the same reasons, because it diffs the working tree against its base: `git diff 24a0452 -- tools/web/build.py` is non-empty (the picker build) and `git diff --name-status 24a0452 -- tests` lists `M tests/test_tut1_tutorial.py` (the approved edit), and it requires additions only. Moving the base to 24a0452 cannot pass while this task's own approved changes sit on top of it. Options for Saad: base it on `dd82207` (this task's work commit), or have the test ignore `tools/web/build.py` and the one approved test. I made no further edit.
+
+## Final update: AI3 pin test allow-list (Saad, "Allow the approved edits (Recommended)", brief at 2043e59)
+In `test_frozen_files_and_existing_tests_are_unchanged` I kept `BASE = "24a0452"` and the guard, and added `ALLOWED_EDITS = ("tools/web/build.py", "tests/test_tut1_tutorial.py", "tests/test_ai3_difficulty.py")`; only those three paths are exempt (commit `29995a4`). Full suite on the clean tree at that commit:
+```
+uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider
+4933 passed, 72 skipped, 49 xfailed, 30 warnings in 858.74s (0:14:18)
+```
+This supersedes the earlier failing result lines above.
 
 ## Known limitations
 - Browser time limit is measured after the fact (approved): a slow answer is dropped after it ran, so a very slow device may stall a frame for the rival's think time; the server pre-empts, the page cannot.
