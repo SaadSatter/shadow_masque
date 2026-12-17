@@ -71,3 +71,14 @@ Touches the knowledge boundary or AI seat: no (Gate 2 does not apply)
 
 ## Student decision required
 Saad must supply or confirm: P02 consent option, recording, which duel is his, whole-session coverage; P03 consent, telemetry, host, start time, relationship; P04 consent reader and text, launch config, SPK-DEATH caveat, whether to amend "Both P04 opponents avoid spikes"; CS-1 naming consent, code, exact build; P01 code and the five unpublished rooms; H/M mapping for P02 to P04; three classmates' fields (code, game, build, assignment source, date, config, focus, consent, observations, findings, takeaways, change, feedback quotability); showcase fields (date, format, givers, sources, comments, decisions, changes, permission); post-Gold play-throughs he wants cited; LOG v1.5 wording; RC3 playtest date; whether to post and close PT issues.
+
+## Addendum 2026-12-17: fixes after QA (gate/G5-TRK-qa f182ded, ACCEPT WITH NOTES)
+Merged `origin/g5/closure` (07b6d8a or later) first. Docs only.
+- Finding 2: `PT-ISSUE-DRAFTS.md` now cites the preserved `reports/PT-4-qa.md`, `PT-5-qa.md`, `PT-6-qa.md`, `PT-456-ML.md` and
+  `PT-456-eval.md` instead of "gate branch, not on main". The log cites `reports/G5-P02-telemetry.md` (f8b9543).
+- Finding 3: P02 section adds the 8 min 50 s of about 30 min coverage, no decision row for LOG.md:172, no spike rows, and
+  precise TLTB-002 wording (disconnect and rematch false; rematch pressed after TLTB-001). Still "pending Saad (#352)".
+- Finding 5: RC5 dated 2026-12-10 per decision #295 (the record file name keeps 12-09, noted).
+- Finding 1 (participant name in verbatim PR titles): not acted on, Saad's decision; export unchanged. Finding 4:
+  snapshot rerun with `--refresh-gh` is left for the end.
+- Touched tests: none are affected by these text-only edits; `tests/test_frontend.py tests/test_staged_image_check.py`: 65 passed, 2 skipped.

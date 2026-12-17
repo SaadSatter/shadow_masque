@@ -64,7 +64,7 @@ section 11).
 | P04 | 2026-12-14 about 01:00 ET | comparative, one participant | anonymous | `baseline-4-spk1`, then TR-3 | Gold plus one local change | anonymized observations only | [LOG 13](LOG.md#13-version-14-update-g4-2026-12-14-p04-comparative-human-playtest) |
 | CS-1 | 2026-12-14 | informal cold start | anonymous code proposed | none recorded | before `gold-end-screen`, exact build not recorded | **pending Saad** | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) |
 | V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
-| S1 to S5 | 2026-12-05 to 2026-12-09 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
+| S1 to S5 | 2026-12-05 to 2026-12-10 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
 | Classmates (3) | not recorded | peer playtests of their Gold builds | classmates | their games | **Saad to provide** | **Saad to provide** | section 6 |
 | Showcase | not recorded | feedback on Shadow Masque | attendees | n/a | **Saad to provide** | **Saad to provide** | section 7 |
 
@@ -116,8 +116,9 @@ dive kick "difficult to time and took some getting used to"; guards and traps ma
 
 | Statement | Source | Conflicting evidence |
 | --- | --- | --- |
-| The player "eventually defeat[ed] the rival once" | Saad's record, LOG 11.1 and 11.3 | Local host logs for room TLTB show two duels, both lost by seat A (TLTB-001 813 frames; TLTB-002 257 frames, 1 disconnect, 1 rematch event). **No logged duel is a P02 win** (audit `g5/C-playtest-evidence.md`, headline 5). Whether the logs cover the whole session, or only part of it, is the open question the Telemetry Analyst (task G5-P02) is investigating. |
-| "Duel TLTB-001 ... is P02's (Saad, 2026-12-13)" | LOG 11.2 | The launch record, written earlier (12-13), says the duels are not attributed ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). |
+| The player "eventually defeat[ed] the rival once" | Saad's record, LOG 11.1 and 11.3 | Telemetry Analyst report [`G5-P02-telemetry.md`](../orchestration/reports/G5-P02-telemetry.md) (f8b9543): room TLTB holds two duels, both lost by seat A (TLTB-001 813 frames; TLTB-002 257 frames), confirmed by the engine's own duel traces; no other log of any room exists on the machine for 2026-12-10 to 12-14. **No logged duel is a P02 win.** Telemetry covers about 00:16:40 to 00:25:30 on 2026-12-11, about 8 min 50 s, against Saad's "approximately 30 minutes"; whether the session was one continuous block is not shown. |
+| "Duel TLTB-001 ... is P02's (Saad, 2026-12-13)" | LOG 11.2 (`LOG.md:172`) | The launch record, written earlier (12-13), says no duel is attributed ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). The analyst found no decision row or quoted Saad text for the LOG.md:172 sentence. |
+| Telemetry detail | `G5-P02-telemetry.md` | No spike row exists in the telemetry schema, so "died to spikes early" is neither supported nor contradicted by the logs. For TLTB-002, the seat logged a disconnect and `rematch pressed:false` about 432 s after the duel ended; the rematch was pressed after TLTB-001 (`rematch pressed:true`). |
 | "Changes made because of P02: none" | LOG 11.7 and 11.6 | LOG section 7 lists the Controls panel (PR #87) as a change prompted by P02's onboarding and dive-kick feedback, and LOG section 12 verifies it with P03. Both statements are in the log. See the chain below and section 9. |
 
 **Findings (Saad, LOG 11.5 triage):** early spike deaths, learnability, retain and monitor; difficulty defeating TR-3,
@@ -135,8 +136,9 @@ future monitoring. "No reproducible software defects were identified."
 advantage; monitor dive-kick timing.
 
 **Pending Saad:** which consent option was read; whether a recording exists; which logged duel (if any) is P02's and
-where the winning round is; whether the telemetry covers the whole session. The Telemetry Analyst's findings will be
-attached to this section when they arrive; this section does not change until Saad clarifies (#352).
+where the winning round is; whether the telemetry covers the whole session. The Telemetry Analyst's report is
+[`G5-P02-telemetry.md`](../orchestration/reports/G5-P02-telemetry.md) (f8b9543), summarised in the table above; this
+section does not change until Saad clarifies (#352).
 
 ### 4.3 P03, 2026-12-13, Controls-panel verification: consent **pending Saad**
 
@@ -259,7 +261,7 @@ the Pages page beyond V5, and whether V4 also covered the hosted build (it cover
 | S2 | 2026-12-06 | candidate `b3f84ac` | "I reject PT-1's current visual design" ([section 3](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md)); screenshot referenced, not attached | #240 to #246; PT-1R PR #62 `4568dbf` |
 | S3 | 2026-12-09 as recorded (see section 9, item 6) | RC3 `cb15ff2` | "The side-scrolling and full-screen visibility are acceptable for now"; PT-4 sword drops in front; PT-5 gate flip; PT-6 spikes; PT-7 knockdown (section 4 of the findings) | #247 to #251, #254, #258, #259, #264 to #281; PRs #71, #72/#73, #74, #75, #76, #79 (see `PT-ISSUE-DRAFTS.md`) |
 | S4 | 2026-12-08 | RC4 engine `25f7f06`, TR-2, `spk4` | Throw animation stops at the winding frame; heart loss should happen when the sword hits; dive kick "stops midway and does a roundhouse kick" ([RC4 record](../orchestration/PLAYTEST-RC4-2026-12-08.md)) | #289, #290-RC4; RC4-THROW and RC4-DK work, PR #82 `967f9d9`; QA `RC4-THROW-fix2-qa` ACCEPT, `RC4-DK-qa` |
-| S5 | 2026-12-09 | RC5 `d312a56` | No issues reported; "I have completed RC5 human playtesting and am satisfied with the gameplay" ([RC5 record](../orchestration/PLAYTEST-RC5-2026-12-09.md)) | #295: human playtest gate passed (old dive-kick strip used) |
+| S5 | 2026-12-10 (decision #295; the record file is named 2026-12-09) | RC5 `d312a56` | No issues reported; "I have completed RC5 human playtesting and am satisfied with the gameplay" ([RC5 record](../orchestration/PLAYTEST-RC5-2026-12-09.md)) | #295: human playtest gate passed (old dive-kick strip used) |
 
 Other personal sessions exist in the decision records (online playtest 2026-11-25, decision #94; scrolling builds
 2026-11-30 and 12-01, #173, #178). They are not summarised here; **Saad to say** whether to include them.
@@ -326,7 +328,7 @@ earlier record has been edited. Items marked **pending Saad** change nothing unt
 
 | # | Record | Issue | Treatment here |
 | --- | --- | --- | --- |
-| 1 | LOG 11.1 and 11.3 versus the TLTB host logs | P02 "eventually defeating the rival" has no matching logged win | Both shown (4.2). **Pending Saad (#352)**; the Telemetry Analyst is investigating whether the logs cover the whole session. |
+| 1 | LOG 11.1 and 11.3 versus the TLTB host logs | P02 "eventually defeating the rival" has no matching logged win | Both shown (4.2). **Pending Saad (#352)**; the Telemetry Analyst's report (`G5-P02-telemetry.md`) finds the logs cover about 8 min 50 s of about 30 min. |
 | 2 | P02 consent "Option A" versus [`CONSENT.md`](CONSENT.md) options (a) and (b); launch record "not recorded" | wording ambiguous; telemetry was collected | Shown (4.2). **Pending Saad.** |
 | 3 | LOG 11.7 ("Changes made because of P02: none") versus LOG 7 (Controls panel from P02 feedback) | the log states both | Chain in 4.2 gives the panel as the change; the contradiction is named. Saad decides the wording. |
 | 4 | LOG 11.2 attributes TLTB-001 to P02; the earlier launch record says the duels are not attributed | attribution unclear | Shown (4.2). **Pending Saad.** |
@@ -354,7 +356,7 @@ earlier record has been edited. Items marked **pending Saad** change nothing unt
 ## 11. What Saad still has to supply or confirm
 
 1. **P02:** which consent option was read; whether a recording exists; which logged duel is P02's and where the
-   winning round is; whether the telemetry covers the whole session; his decision after the Telemetry Analyst reports.
+   winning round is; whether the telemetry covers the whole session; his decision after the Telemetry Analyst's report (`G5-P02-telemetry.md`).
 2. **P03:** consent option read; whether telemetry or a recording existed; server or hosted page; start time;
    relationship to the developer.
 3. **P04:** who read the consent text and which text; whether the participant played any other session; launch

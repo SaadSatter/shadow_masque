@@ -32,11 +32,10 @@ evidence for that is stated, not assumed.
 Evidence limits that apply to the whole set: (a) **REVIEW_LOG.md has Gate 3 rows only for PT-1, PT-2, PT-3, PT-1R,
 PT-DK**; for PT-4 to PT-7 and PT-9 the gate record is `STATUS.md` (2026-12-07 to 2026-12-09 entries) and the QA and
 Evaluation reports, which are on `main` under `docs/final/orchestration/reports/`. (b) Reports cited by file name are on the
-repository's `main` at base e2b5098. Four early reports exist only as commits on gate branches and are cited by commit
-and marked "gate branch, not on `main`": PT-4 QA `5e40037`, PT-5 QA `6938f37`, PT-6 QA `0294fd1` and PT-456-ML
-`89056f8`. Decision #358 asks that the submission not depend on temporary branches, so the orchestrator should preserve
-those four under `g5/` or accept the gap. This task does not copy them. (c) Saad's own later playtests
-RC4 (2026-12-08) and RC5 (2026-12-09, "satisfied", decision #295) exercised these mechanics on the integrated build
+repository's `main` at base e2b5098. Four early reports were on gate branches only and are now preserved unchanged on `g5/closure`
+(#358; commits 07b6d8a and 2c1db6e): `reports/PT-4-qa.md` (from `5e40037`), `reports/PT-5-qa.md` (from `6938f37`),
+`reports/PT-6-qa.md` (from `0294fd1`) and `reports/PT-456-ML.md` (from `89056f8`), with `reports/PT-456-eval.md`. (c) Saad's own later playtests
+RC4 (2026-12-08) and RC5 (decision #295, 2026-12-10, "satisfied") exercised these mechanics on the integrated build
 `d312a56`; they are cited as human evidence where they cover the item. (d) Each fix was verified by automated QA and
 Evaluation; the only human verification is Saad's own playtests, and P02 and P03 (different external players) at
 session level. Nothing was re-tested by a new human playtest for the whole set after the final rules.
@@ -109,13 +108,13 @@ Open question for Saad: keep his "for now" in the close comment, or leave the is
 >
 > **Observation (Saad, 2026-12-09, verbatim):** "Sometimes when I throw my sword, it simply drops directly in front of me instead of traveling forward." Recorded as an observation, not a confirmed root cause (#247).
 >
-> **Finding (QA reproduction, commit `5e40037`, ACCEPT WITH NOTES; on a gate branch, not on `main`):** no engine defect; the sword stops at the room edge (R-V08), which looks wrong on the continuous viewport, and flight was visible for only about 2 ticks (`STATUS.md`, 2026-12-07 entry for PT-4 QA).
+> **Finding (QA reproduction, `reports/PT-4-qa.md`, from commit `5e40037`, ACCEPT WITH NOTES):** no engine defect; the sword stops at the room edge (R-V08), which looks wrong on the continuous viewport, and flight was visible for only about 2 ticks (`STATUS.md`, 2026-12-07 entry for PT-4 QA).
 >
 > **Decisions:** #247, #249 (PT-4: "(b) Cross into next room": a thrown sword continues into the linked room, a rule change), #267, #269, #271 (merge order). Saad later asked for further throw-timing work after RC4 (decisions #289, #290-RC4: throw release frame, heart loss synchronised with the visible hit, victory overlay delayed until the death animation completes).
 >
 > **Implementation:** PR #72 `614b9b1`, superseded by the integrated PR #73 `8f8072b` (PT-4 onto PT-5); throw timing and death animation in RC4-THROW (`reports/RC4-THROW-*.md`, merged into `experiment/scroll` and shipped in `gold`).
 >
-> **Verification:** `reports/PT-4-impl-qa.md` ACCEPT WITH NOTES, `PT-4-impl-eval.md` ACCEPT WITH NOTES (no leak; TR-2 never throws), `INT-PT4-merge-qa.md` ACCEPT, `RC4-THROW-qa.md` and `RC4-THROW-fix2-qa.md` ACCEPT, `RC4-THROW-eval.md` ACCEPT WITH NOTES. Human: Saad's RC5 playtest (2026-12-09 and 10) "satisfied", no issues reported (#295); P02 reported that sword throws were a successful tactic.
+> **Verification:** `reports/PT-4-impl-qa.md` ACCEPT WITH NOTES, `PT-4-impl-eval.md` ACCEPT WITH NOTES (no leak; TR-2 never throws), `INT-PT4-merge-qa.md` ACCEPT, `RC4-THROW-qa.md` and `RC4-THROW-fix2-qa.md` ACCEPT, `RC4-THROW-eval.md` ACCEPT WITH NOTES. Human: Saad's RC5 playtest (decision #295, 2026-12-10) "satisfied", no issues reported (#295); P02 reported that sword throws were a successful tactic.
 >
 > **Remaining limitation:** a thrown sword can come to rest on a tower tile (`QA` note, "design call", `STATUS.md` 2026-12-07); Saad decided sword-on-tower handling in #269.
 >
@@ -129,13 +128,13 @@ Open question for Saad: keep his "for now" in the close comment, or leave the is
 >
 > **Observation (Saad, 2026-12-09, verbatim):** "When the trained AI attempts to avoid traps, it sometimes appears to flip through a closed gate." Observation, not a confirmed root cause (#247).
 >
-> **Finding (QA reproduction, commit `6938f37`; on a gate branch, not on `main`):** engine defect reproduced: moves were validated only at planning, so flips and runs could cross a gate that slammed after planning.
+> **Finding (QA reproduction, `reports/PT-5-qa.md`, from commit `6938f37`):** engine defect reproduced: moves were validated only at planning, so flips and runs could cross a gate that slammed after planning.
 >
 > **Decisions:** #249 ("(a) Stop at last open cell": a move crossed by a closing gate ends at the last cell before the barred gate, no damage), #267, #269 (merge order).
 >
 > **Implementation:** PR #71 merged `a94303f` (Bug Fix Agent, `reports/PT-5-impl-bug-fix.md`).
 >
-> **Verification:** `PT-5-impl-qa.md` ACCEPT WITH NOTES (full suite 3936 passed, +12 new tests), `PT-5-impl-eval.md` ACCEPT WITH NOTES (V7-1/B and V7-7/B re-measured, as ML Agent's `PT-456-ML` (commit `89056f8`, gate branch) showed TR-2 exploited the gate crossing in 71 of 2,208 games). Human: RC4, RC5 and P02 and P03 reported no gate-crossing finding.
+> **Verification:** `PT-5-impl-qa.md` ACCEPT WITH NOTES (full suite 3936 passed, +12 new tests), `PT-5-impl-eval.md` ACCEPT WITH NOTES (V7-1/B and V7-7/B re-measured, as ML Agent's `reports/PT-456-ML.md` (commit `89056f8`; Gate 2 `reports/PT-456-eval.md`) showed TR-2 exploited the gate crossing in 71 of 2,208 games). Human: RC4, RC5 and P02 and P03 reported no gate-crossing finding.
 >
 > **Remaining limitations (documented by QA, not defects in the reported behaviour):** a rival shoved into an open gate cell can walk out; hang climbs and hit pushes are not cut by a slamming gate (`PT-5-impl-eval.md` note F8, QA N1 and N2). They matter for the policy only on a new layout.
 >
@@ -149,7 +148,7 @@ Open question for Saad: keep his "for now" in the close comment, or leave the is
 >
 > **Observation (Saad, 2026-12-09, verbatim):** "The trained AI sometimes appears to stand or walk over spikes without suffering the expected consequences." Observation, not a confirmed root cause (#247).
 >
-> **Finding (QA reproduction, commit `0294fd1`, ACCEPT WITH NOTES; on a gate branch, not on `main`):** a careful step over spikes was legitimate under R-C13, and a push-back onto sprung spikes did not impale (a rule gap; 432 frames alive on spikes in 6 baseline seeds); no render defect.
+> **Finding (QA reproduction, `reports/PT-6-qa.md`, from commit `0294fd1`, ACCEPT WITH NOTES):** a careful step over spikes was legitimate under R-C13, and a push-back onto sprung spikes did not impale (a rule gap; 432 frames alive on spikes in 6 baseline seeds); no render defect.
 >
 > **Decisions:** #249 ("Push impales"), then Saad's revision #258 ("Careful stepping currently grants spike immunity under R-C13. I do not want this mechanic in Shadow Masque": active spikes kill either rival regardless of movement type; guards immune), #259 (guards spring spikes; any occupancy of a spike cell kills; protected hits on a downed rival have no push), #264 (valid hits can push a rival onto spikes; "Accept and disclose the weakness. Do not add hardcoded movement restrictions ... or retrain at this stage"), #267, #268 (Option C: new spike-aware bot subclasses, TR-2 untouched), #270, #271, #274.
 >
