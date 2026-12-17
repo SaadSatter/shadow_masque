@@ -242,7 +242,7 @@ and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orche
 | --- | --- |
 | Hypothesis | None recorded for this session. **Pending Saad.** |
 | Consent | Verbal, asked by Saad; no written record. Saad: "I verbally asked for consent, all the rooms the tester played, the human vs human rooms, I also played." Anonymisation is not treated as consent. |
-| Participant | Anonymous "P05" (next free code). The playtester opened the room and was seat A in VSVY, RNRH and GKTY (Saad). Saad played the human seat in VSVY. |
+| Participant | Anonymous "P05" (next free code). The playtester opened the room and was seat A in VSVY, RNRH and GKTY (Saad). Saad played the human seat in VSVY (seat B, inferred: the tester was seat A). |
 | Build and configuration | Cloudflare-hosted server, course commit `291978a`, build `0378fa32` (from `server.log`, `verify.py` and `local-manifest.json`, not from the traces; not independently confirmed by the analyst). The server ran without `--playtest`: no per-seat telemetry, only 14 input traces. Seed 0 in all 14. GitHub Pages sessions (below): observed only, no logs, build not recorded (the release notes record a Pages deploy of `851241a`, but not which deploy was live at the time of these sessions). |
 | Excluded | Four zero-frame files (KLKJ, NMTZ, NHEL, PJNW) are excluded; Saad: "The four empty rooms you can ignore." |
 
@@ -250,7 +250,7 @@ and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orche
 
 | Room | Duels | Opponent of seat A | Seat A wins | Seat B wins | Frames per duel (12 = 1 s) |
 | --- | ---: | --- | ---: | ---: | --- |
-| VSVY | 3 | seat B keyboard (Saad) | 2 (006, 007) | 1 (005) | 908, 68, 856 |
+| VSVY | 3 | seat B keyboard (Saad, inferred) | 2 (006, 007) | 1 (005) | 908, 68, 856 |
 | RNRH | 3 | `baseline-skirmisher` | 1 (010) | 2 (008, 009) | 603, 482, 527 |
 | GKTY | 4 | `ai-easy` | 0 | 4 (011 to 014) | 166, 459, 398, 282 |
 
@@ -274,9 +274,9 @@ and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orche
 - "During the github pages he played the tutorial which got him a quick handle on things. The End screen allowed for a quick fall back to the main menu to try different play options. He couldn't beat the guards so didn't use disguises"
 - "He tried laying traps which was an interesting addition in the game that no one else tried"
 - "He also used the github pages for more platesting before I figures out the logs." The Pages sessions left no logs
-  (browser-only build, no server); Saad says GitHub Pages does not allow playing against another person in a room.
+  (browser-only build, no server); Saad: "The github pages doesn't allow for a room being used to play against someone".
 
-**Difference to show, not resolve:** Saad's statement that the tester laid traps and "no one else tried" does not match
+**Difference to show, not resolve:** Saad's statement that the tester "tried laying traps" and "no one else tried" does not match
 the traces on one point: they show `RIG` started by seat A in VSVY-007 and by seat B (the seat Saad played) in VSVY-005,
 and none in the three RNRH or four GKTY duels the tester played against an automated rival. Which person laid which trap
 is not recorded in the traces. **Saad to reconcile.**
