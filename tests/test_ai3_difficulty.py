@@ -24,7 +24,7 @@ from pop.versus_runner import VersusLimits, VersusRunner
 ROOT = Path(__file__).resolve().parent.parent
 IDS = ("ai-aggressive", "ai-average", "ai-easy")
 LABELS = {"ai-aggressive": "Aggressive", "ai-average": "Average", "ai-easy": "Easy"}
-BASE = "d0c6623"
+BASE = "24a0452"
 
 # The pinned files, spelled out here so that a changed pin in the module is caught.
 PINS = {
