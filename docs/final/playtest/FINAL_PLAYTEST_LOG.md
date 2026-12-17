@@ -1,6 +1,6 @@
 # Shadow Masque: Final Playtest Log (G5 draft, structure first)
 
-**Status: draft v0.1, 2026-12-17, prepared by the Tech Lead (task G5-TRK) for Saad's review. Not approved.**
+**Status: draft v0.2, 2026-12-17 (G5-SHOW: showcase section 7, verbal consent, objectives, P05 traps), prepared by the Tech Lead (task G5-TRK) for Saad's review. Not approved.**
 Base: `g5/closure` @ e2b5098. Delivered game-code commit: dev `851241a`. Gold: tag `gold` (`eb997e6`).
 
 This is the G5 version of the playtest log (rubric criterion 5, 10 points). It is **structure-first**: every field is in
@@ -22,7 +22,7 @@ agent summarised, it says so.
 | Verification | "Verification" column of each chain |
 | Future recommendations | per playtest, and section 10 |
 | The three assigned classmates' Gold builds | section 6 (three completed peer playtests, verified in 6.1; durations and configurations not recorded; replies are on CourseWorks) |
-| Showcase feedback on Shadow Masque | section 7 (every field **Saad to provide**) |
+| Showcase feedback on Shadow Masque | section 7 (three written comments SF-1 to SF-3, verbatim, with Saad's disposition: future work) |
 | Observable behaviour before interpretation | each playtest lists observations first, then findings |
 
 ## 1. Conventions and what is not in this log
@@ -31,7 +31,8 @@ agent summarised, it says so.
   session is given the anonymous code **CS-1** here (proposed; Saad to confirm). Its source note
   ([`COLD_START_NOTES.md`](COLD_START_NOTES.md)) names the participant by first name; this log does not repeat the
   name. Anonymising a participant is **not** evidence that they consented (decision D8, #352). Where consent is not
-  recorded, the row says **pending Saad**.
+  recorded, the row says so. On 2026-12-17 Saad answered "Verbal consent" for the sessions that were pending; the
+  rows now say "verbal, no written record".
 - **Human playtests only.** Sections 4 and 5 hold sessions in which a human played the game. Automated QA, Evaluation
   runs, CI and the headless browser checks are a different kind of evidence and are listed apart in section 8 and
   never counted as playtests.
@@ -50,24 +51,37 @@ the policy rival are rated more tense. H3: players can follow the core loop with
 (competition): rematch within 30 s. M2 (mastery): after a loss, a different approach. M3 (thrill): a spoken reveal
 reaction per round with an encounter.
 
-The later sessions (P02 to P04) record an **objective** rather than a mapping to H1 to H3 or M1 to M3. This log states
-each objective as the record gives it. Which H or M each session addressed is **Saad to provide** (item 6 of
-section 11).
+The later sessions (P02 to P05) record an **objective** rather than a mapping to H1 to H3 or M1 to M3. This log states
+each objective as the record gives it, and, for P02 to P05, the question Saad stated on 2026-12-17 (section 2.1). Only
+where an H or M defined above matches is a mapping noted; otherwise it is "Saad's stated question".
+
+### 2.1 Questions Saad stated for P02 to P05 (Saad, 2026-12-17, verbatim)
+
+| Code | Saad's stated question | Mapping to H1 to H3, M1 to M3 |
+| --- | --- | --- |
+| P02 | "how quickly can someone beat a baseline vs AI, baseline was very easy in comparison and AI was too difficult" | Saad's stated question; no matching H or M above |
+| P03 | "can an easier AI and Controls Panel help guide a smoother transition into the game" | Saad's stated question; closest to H3 (follow the core loop without help), but not mapped by Saad |
+| P04 | "Compared a stronger baseline against the AI" | Saad's stated question; no matching H or M above |
+| P05 | "does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game" | Saad's stated question; closest to H3, but not mapped by Saad |
+
+These are Saad's words from 2026-12-17, written after the sessions; they are not the frozen 2026-11-27 hypotheses and
+do not replace the objectives recorded at the time (below, per session). The wording about P02 ("baseline was very easy
+in comparison and AI was too difficult") is his statement of the question; it is not a result from the logs.
 
 ## 3. Index of playtests
 
 | Code | Date | Kind | Participant | Opponent | Build | Consent | Record |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | P01 | 2026-11-27 | external, online server | anonymous | trained PPO (`ppo-run-1`) | `main` cca7002 | option (b), #130 | [LOG section 3 and 4](LOG.md#3-sessions-and-consent) |
-| P02 | 2026-12-11 | external, remote | anonymous | TR-3 | e7a3145 | **pending Saad (#352)**, conflict shown | [LOG 11](LOG.md#11-version-11-update-g4-2026-12-13-session-p02) |
-| P03 | 2026-12-13 | external, release verification | anonymous | TR-3 | `1023d542` | **pending Saad** | [LOG 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) |
+| P02 | 2026-12-11 | external, remote | anonymous | TR-3 | e7a3145 | verbal, no written record (Saad, 2026-12-17); conflict with the saved files shown | [LOG 11](LOG.md#11-version-11-update-g4-2026-12-13-session-p02) |
+| P03 | 2026-12-13 | external, release verification | anonymous | TR-3 | `1023d542` | verbal, no written record (Saad, 2026-12-17) | [LOG 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) |
 | P04 | 2026-12-14 about 01:00 ET | comparative, one participant | anonymous | `baseline-4-spk1`, then TR-3 | Gold plus one local change | anonymized observations only | [LOG 13](LOG.md#13-version-14-update-g4-2026-12-14-p04-comparative-human-playtest) |
-| CS-1 | 2026-12-14 | informal cold start | anonymous code proposed | none recorded | before `gold-end-screen`, exact build not recorded | **pending Saad** | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) |
+| CS-1 | 2026-12-14 | informal cold start | anonymous code proposed | none recorded | before `gold-end-screen`, exact build not recorded | verbal, no written record (Saad, 2026-12-17) | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) |
 | P05 | 2026-12-17 | external, hosted server (3 rooms, 10 duels) plus observed-only GitHub Pages sessions | anonymous | `baseline-skirmisher`, `ai-easy`, and Saad (human seat) | Cloudflare server, course commit `291978a`, build `0378fa32`; Pages build not recorded | verbal, asked by Saad; no written record | section 4.6 |
 | V1 to V5 | 2026-12-15 to 2026-12-16 | Saad's post-Gold verification play | Saad | Default, three baselines, three AIs | see section 5 | not applicable (Saad) | [`REVIEW_LOG.md`](../orchestration/REVIEW_LOG.md) |
 | S1 to S5 | 2026-12-05 to 2026-12-10 | Saad's pre-Gold personal playtests | Saad | TR-2, `spk4` | see section 5 | not applicable (Saad) | [`PLAYTEST-FINDINGS-2026-12-05.md`](../orchestration/PLAYTEST-FINDINGS-2026-12-05.md) |
 | Classmates (3) | 2026-12-14 to 12-15 (reply window) | peer playtests of their Gold builds, Saad as player | Saad | The Ninth Life, The Last Source, Gnome Heist | see section 6.1; configuration not recorded | not applicable (Saad); duration not recorded | section 6 |
-| Showcase | not recorded | feedback on Shadow Masque | attendees | n/a | **Saad to provide** | **Saad to provide** | section 7 |
+| Showcase (SF-1 to SF-3) | 2026-12-17 (SF-1 date not shown) | three written comments on CourseWorks | commenters, by code only | n/a | build stated only by SF-2 (browser build) | public written comments addressed to Saad; not a consent record | section 7 |
 
 ## 4. External and participant playtests
 
@@ -97,12 +111,12 @@ combat frustrating; investigate counterstrategies or balancing.
 (PT-7, knockdown protection, 2026-12-08 and 09) are his own, from his own playtests (section 5), not recorded as
 arising from P01.
 
-### 4.2 P02, 2026-12-11: **pending Saad (#352)**. The record is shown as it stands, with its conflicts.
+### 4.2 P02, 2026-12-11: verbal consent (Saad, 2026-12-17); the record's conflicts are shown as they stand.
 
 | Field | Value (source) |
 | --- | --- |
-| Hypothesis | Stated objective: "combat learnability, environmental hazards, and the gameplay experience against TR-3" ([P02 record](../orchestration/PLAYTEST-P02-2026-12-11.md)). No H or M mapping recorded. |
-| Consent | **Pending Saad.** Saad's record: "I verbally explained consent Option A. The participant consented to the documentation of anonymized observations, gameplay recording and telemetry collection." [`CONSENT.md`](CONSENT.md) has options (a) (nothing saved by the game) and (b) (a per-round file); "Option A" is ambiguous, and the launch record says the option read is "not recorded" ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). Telemetry was collected. A recording is not recorded as existing. |
+| Hypothesis | Stated objective (record): "combat learnability, environmental hazards, and the gameplay experience against TR-3" ([P02 record](../orchestration/PLAYTEST-P02-2026-12-11.md)). Saad's stated question (2026-12-17): "how quickly can someone beat a baseline vs AI, baseline was very easy in comparison and AI was too difficult" (section 2.1). No H or M mapping. |
+| Consent | Verbal consent, no written record (Saad, 2026-12-17: "2. Verbal consent"). Recorded discrepancy, not resolved: Saad's record "I verbally explained consent Option A. The participant consented to the documentation of anonymized observations, gameplay recording and telemetry collection." [`CONSENT.md`](CONSENT.md) has options (a) (nothing saved by the game) and (b) (a per-round file); "Option A" is ambiguous, and the launch record says the option read is "not recorded" ([`P02-LAUNCH-RECORD.md`](P02-LAUNCH-RECORD.md)). Telemetry was collected. A recording is not recorded as existing. Saad's "verbal consent" answer does not say which option was read, so the discrepancy stands. |
 | Participant | P02, a friend of the developer, first-time player, remote. |
 | Build and configuration | commit `e7a3145a`; banner build `d4d9b110`; `SM_RIVAL=tr3`; TR-3 weights SHA-256 `7723bcee...f7ab`; seed 0; 3,600 frames; local server `--playtest --neutral`, reached through a tunnel (not the hosted page). |
 
@@ -136,17 +150,17 @@ future monitoring. "No reproducible software defects were identified."
 **Future recommendations (Saad, LOG 11.7):** monitor excessive avoidance and match pacing; investigate reduced disguise
 advantage; monitor dive-kick timing.
 
-**Pending Saad:** which consent option was read; whether a recording exists; which logged duel (if any) is P02's and
+**Pending Saad:** which consent option was read (consent is recorded as verbal only); whether a recording exists; which logged duel (if any) is P02's and
 where the winning round is; whether the telemetry covers the whole session. The Telemetry Analyst's report is
 [`G5-P02-telemetry.md`](../orchestration/reports/G5-P02-telemetry.md) (f8b9543), summarised in the table above; this
 section does not change until Saad clarifies (#352).
 
-### 4.3 P03, 2026-12-13, Controls-panel verification: consent **pending Saad**
+### 4.3 P03, 2026-12-13, Controls-panel verification: verbal consent (Saad, 2026-12-17)
 
 | Field | Value (source) |
 | --- | --- |
-| Hypothesis | The change under evaluation is the Controls panel (PR #87); the record states which findings it addresses (table below). No H or M mapping recorded. |
-| Consent | **Pending Saad.** Neither [LOG section 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) nor [`PLAYTEST-P03-2026-12-13.md`](../orchestration/PLAYTEST-P03-2026-12-13.md) contains a consent line. |
+| Hypothesis | The change under evaluation is the Controls panel (PR #87); the record states which findings it addresses (table below). Saad's stated question (2026-12-17): "can an easier AI and Controls Panel help guide a smoother transition into the game" (section 2.1). No H or M mapping. |
+| Consent | Verbal consent, no written record (Saad, 2026-12-17: "2. Verbal consent"). Neither [LOG section 12](LOG.md#12-version-13-update-g4-2026-12-14-session-p03) nor [`PLAYTEST-P03-2026-12-13.md`](../orchestration/PLAYTEST-P03-2026-12-13.md) contains a consent line; which text was read is not recorded. |
 | Participant | P03, "new external player"; relationship to the developer not recorded. |
 | Build and configuration | `1023d542`, tag `gold-controls-panel`, dev commit `c19f500`; TR-3 weights unchanged (`7723bcee...`). Server or hosted page: not recorded. Session length about 15 to 25 minutes (Saad's figure). No telemetry found for this session. |
 
@@ -164,7 +178,7 @@ because P02 and P03 are different players (LOG 12.4).
 | P02 needed an explanation and found dive kick hard; needed several attempts (section 4.2) | Panel should improve access to instructions | Retain the Controls panel and the existing mechanics; retain TR-3 (LOG 12.5) | PR #87 `c19f500` | P03 session (this section): pass at session level; not attributable to the panel alone |
 
 **Future recommendation (Saad):** retain and monitor difficulty variation across players (LOG 12.4). **Pending Saad:**
-consent, telemetry or recording, session host, start time, relationship to the developer.
+telemetry or recording, session host, start time, relationship to the developer.
 
 ### 4.4 P04, 2026-12-14 about 01:00 ET, comparative playtest
 
@@ -178,7 +192,7 @@ Saad's finding. Saad confirms or rejects the caveat (item 3 of section 11).
 
 | Field | Value (source) |
 | --- | --- |
-| Hypothesis | Stated objective: does the trained PPO rival offer a distinctive experience compared with the scripted baseline ([P04 record](../orchestration/PLAYTEST-P04-COMPARATIVE.md) section 1). No H or M mapping recorded. |
+| Hypothesis | Stated objective (record): does the trained PPO rival offer a distinctive experience compared with the scripted baseline ([P04 record](../orchestration/PLAYTEST-P04-COMPARATIVE.md) section 1). Saad's stated question (2026-12-17): "Compared a stronger baseline against the AI" (section 2.1). No H or M mapping. |
 | Consent | "Anonymized observations only." Who read the consent text and which version: not recorded. |
 | Participant | Anonymous "P04"; previous participation unconfirmed; not counted as a distinct external player. |
 | Build and configuration | as the caveat above. Launch configuration, seeds, starting conditions, server or hosted page: not recorded. Telemetry: none. Duration 20 minutes. Order fixed: baseline first, then TR-3. |
@@ -209,12 +223,12 @@ accepted for G4).
 participant-reported outcomes. **Pending Saad:** consent text and reader; launch configuration. See also the
 SPK-DEATH row in section 5.
 
-### 4.5 CS-1, 2026-12-14, informal cold-start session: consent **pending Saad**
+### 4.5 CS-1, 2026-12-14, informal cold-start session: verbal consent (Saad, 2026-12-17)
 
 | Field | Value (source) |
 | --- | --- |
 | Hypothesis | None stated. [`COLD_START_NOTES.md`](COLD_START_NOTES.md) says it is "not a P-numbered playtest record". |
-| Consent | **Pending Saad.** None found. |
+| Consent | Verbal consent, no written record (Saad, 2026-12-17: "2. Verbal consent"). No consent line in [`COLD_START_NOTES.md`](COLD_START_NOTES.md). |
 | Participant | CS-1 (anonymous code proposed). The source note uses a first name; whether the participant agreed to being named, and whether to anonymise in the final record, is **Saad to confirm**. |
 | Build and configuration | "A build from before the end-of-duel popup, so earlier than `gold-end-screen` (exact build not recorded)." Date 2026-12-14. No recording, questionnaire or telemetry. |
 
@@ -230,7 +244,7 @@ cold start."
 | Cold start without introduction | 1. End screen should make going back easy | Saad finished it and added it to the Gold release ([note](COLD_START_NOTES.md)) | End-of-duel popup with Rematch and Main menu: dev PR #99 `2841d2a`, build `37566ffd`, tag `gold-end-screen` | CI (4746 passed, Python 3.11 and 3.12); no dedicated QA report found, task G5-QA-UI is a new check |
 | Cold start without introduction | 2. A separate tutorial is needed | Saad: "a bug fix or polish before G5" ([note](COLD_START_NOTES.md)) | TUT-1 tutorial mode: dev PR #103 `ff4bd4a` (2026-12-15) | QA `c735322`, Eval `ad6f628`; TUT-1-c1 QA `0d59365`, Eval `d05440b` (4790 passed, 72 skipped, 49 xfailed); Saad's browser check "Tutorial looks good!" (section 5, V1) |
 
-**Future recommendation:** none beyond the two items. **Pending Saad:** consent; anonymisation; exact build.
+**Future recommendation:** none beyond the two items. **Pending Saad:** anonymisation; exact build.
 
 ### 4.6 P05, 2026-12-17, final external playtest (G5-FPT)
 
@@ -240,7 +254,7 @@ and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orche
 
 | Field | Value (source) |
 | --- | --- |
-| Hypothesis | None recorded for this session. **Pending Saad.** |
+| Hypothesis | Saad's stated question (2026-12-17): "does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game" (section 2.1). No H or M mapping. |
 | Consent | Verbal, asked by Saad; no written record. Saad: "I verbally asked for consent, all the rooms the tester played, the human vs human rooms, I also played." Anonymisation is not treated as consent. |
 | Participant | Anonymous "P05" (next free code). The playtester opened the room and was seat A in VSVY, RNRH and GKTY (Saad). Saad played the human seat in VSVY (seat B, inferred: the tester was seat A). |
 | Build and configuration | Cloudflare-hosted server, course commit `291978a`, build `0378fa32` (from `server.log`, `verify.py` and `local-manifest.json`, not from the traces; not independently confirmed by the analyst). The server ran without `--playtest`: no per-seat telemetry, only 14 input traces. Seed 0 in all 14. GitHub Pages sessions (below): observed only, no logs, build not recorded (the release notes record a Pages deploy of `851241a`, but not which deploy was live at the time of these sessions). |
@@ -276,16 +290,18 @@ and Saad's statements, quoted verbatim from [`DECISIONS-2026-12-17.md`](../orche
 - "He also used the github pages for more platesting before I figures out the logs." The Pages sessions left no logs
   (browser-only build, no server); Saad: "The github pages doesn't allow for a room being used to play against someone".
 
-**Difference to show, not resolve:** Saad's statement that the tester "tried laying traps" and "no one else tried" does not match
-the traces on one point: they show `RIG` started by seat A in VSVY-007 and by seat B (the seat Saad played) in VSVY-005,
-and none in the three RNRH or four GKTY duels the tester played against an automated rival. Which person laid which trap
-is not recorded in the traces. **Saad to reconcile.**
+**Trap placement (Saad's clarification, 2026-12-17, replaces the earlier "Saad to reconcile" note):** Saad: "I meant no
+other play tester except P05 tried placing traps before." That is, among the play testers, P05 was the only one who had
+tried placing traps. This is consistent with the traces: `RIG` was started by seat A (P05) in VSVY-007 and by seat B in
+VSVY-005, and seat B in VSVY is the human seat Saad played as host; none in the three RNRH or four GKTY duels the
+tester played against an automated rival. The seat-B reading rests on the trace (the tester was seat A) and Saad's
+statement that he played the human seat in the rooms with two humans; the traces do not name persons.
 
 **Findings, Student decision, implementation, verification:** none written. This log adds no finding or Student decision
 for P05. No changes were made to the game after this playtest, so there is no observation, finding, decision,
 implementation or verification chain for it.
 
-**Pending Saad:** hypotheses addressed; any findings and interpretation; the reconciliation above; the Pages build.
+**Pending Saad:** any findings and interpretation; the Pages build.
 
 ## 5. Saad's own play: post-Gold verification and earlier personal playtests
 
@@ -370,23 +386,89 @@ GitHub API only and posted nothing. Commit dates are UTC committer dates.
 | Reply URLs and timestamps | On CourseWorks (Canvas), not publicly linkable; location per Saad. They are not in any of the three repositories (Discussions are disabled in all three and in `game-dev-f26`; no issue or comment by Saad's account exists in them). |
 | Assignment source (CourseWorks list or message) | Not verified; not in any repository. |
 
-## 7. Showcase feedback on Shadow Masque (decision #351: Saad provides the content)
+## 7. Showcase feedback on Shadow Masque (decision #351; content from Saad, 2026-12-17)
 
-No showcase feedback, attendee comment or peer-review reply about Shadow Masque dated after 2026-12-14 exists in the
-repository. The records disagree on the showcase date (the project plan shows 2026-12-14; the course requirements list
-2026-12-18, 21 or 22), and whether it has happened is **Saad to provide**. The G4 recording script and discussion post
-are Saad's own G4 outputs, not showcase feedback.
+Source and channel: three written comments on Shadow Masque posted to the course site on CourseWorks (Canvas), pasted by
+Saad on 2026-12-17 ([`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026-12-17.md), "Showcase feedback, consent,
+hypotheses, P05 traps (G5-SHOW)"). Commenters appear by code only (SF-1 to SF-3); their names are not in this log.
+Timestamps are as shown in the paste (time zone not stated). The comments are public written comments addressed to Saad
+on the course site. This log does not treat them as a consent record. The comments are Saad's to use in his own words
+and are quoted verbatim here (Saad, 2026-12-17).
 
-| Field | Value |
-| --- | --- |
-| Date and format of the showcase | **Saad to provide** |
-| Who gave feedback (anonymised) | **Saad to provide** |
-| Sources (CourseWorks, Zoom chat, peer-review replies) | **Saad to provide** |
-| Verbatim comments, or a summary he approves | **Saad to provide** |
-| Observations before interpretation | **Saad to provide** |
-| What he decided to change or not change, and why | **Saad to provide** |
-| Any resulting change, with its verification | **Saad to provide** |
-| Permission to publish the feedback | **Saad to provide** |
+Disposition of every item, from Saad: "any issues here we will call out future work due to not enough time". Each item
+below is therefore **future work, not addressed before G5**. No Student decision was written for any item, nothing was
+implemented, and no change to Shadow Masque is claimed to arise from them. The findings are paraphrases of the comment,
+not interpretation beyond it.
+
+| Code | Posted | Build stated | Gameplay evidence given |
+| --- | --- | --- | --- |
+| SF-1 | not shown in the paste | not stated | a rematch against the Aggressive AI (the commenter's account) |
+| SF-2 | Dec 17, 4:25am | browser build | a backtrack near a gap (the commenter's account) |
+| SF-3 | Dec 17, 3:23pm | not stated | the start of play, the instructions at the top of the page (the commenter's account) |
+
+### 7.1 SF-1
+
+**Observation (the commenter's account, verbatim):** "During a rematch against the Aggressive AI, I opened the Controls
+panel to figure out how to perform a dive kick. I had all three hearts at the time, but when I closed the panel, I was
+already looking at the "You Lost" screen. The first time I opened the panel, I noticed the warning that the match
+would keep running. However, when I reopened it, the panel remembered my previous scrolling position, so the warning
+was no longer visible."
+
+**What the commenter liked, verbatim:** "I really appreciate the variety of moves available in the game".
+
+**Commenter's own statement of effect, verbatim:** "This made me a little hesitant to check the controls during combat."
+
+**Commenter's suggestion, verbatim:** "I think making it easier for new players to explore those moves could make the
+learning experience even more enjoyable."
+
+**Finding (restating the comment):** the Controls panel keeps its previous scroll position when reopened, so the
+warning that the match keeps running was not visible on the second opening; the commenter lost a match while the panel
+was open. The panel's warning is part of PR #87 (section 4.2). Whether the scroll position is the cause is the
+commenter's account; it was not reproduced for this log.
+
+**Disposition (Saad):** future work, not addressed before G5.
+
+### 7.2 SF-2
+
+**Observation (the commenter's account, verbatim):** "I tried the browser build, and I think the idea of disguising
+yourself as a guard in a duel was really cool. What I noticed is that when I backtracked near a gap, the screen briefly
+flashed and the platform next to my character looked different. I couldn't tell whether I'd dropped to another floor or
+whether the platform itself had changed."
+
+**Commenter's suggestion, verbatim:** "A clearer camera transition around drops would help me keep track of where I am."
+
+**Finding (restating the comment):** around a drop near a gap the screen flashed and the platform looked different,
+and the commenter could not tell whether they had dropped to another floor. Not reproduced for this log; no build
+other than "browser build" is given.
+
+**Disposition (Saad):** future work, not addressed before G5.
+
+### 7.3 SF-3
+
+**Observation (the commenter's account, verbatim):** "At the start my eyes went straight to the game window so I missed
+the instructions at the top and for a moment I thought there wasn't anything telling me what to do. When I did look up
+I got a little confused by 'careful-step key' because I didn't realise it meant Shift."
+
+**Positive remarks, verbatim:** "I liked the little 'Done!' message when I got a move right." "What I liked about the
+idea is that it's a duel where you don't always want the other person to know you're there. Being able to disguise
+yourself as a guard makes me think about when to blend in and when to make a move, which feels like a fun twist on a
+sword fight. Good work overall!"
+
+**Commenter's suggestion, verbatim:** "Perhaps you could show 'Hold Shift + D' near the character when the player needs
+it and leave the extra text on the right for later."
+
+**Finding (restating the comment):** the on-page instructions at the top were missed at the start, and the label
+"careful-step key" was not understood to mean Shift. The comment refers to a "Done!" message when a move is performed
+correctly, which matches the tutorial (TUT-1, section 4.5), but the comment does not say which mode it saw; this log
+does not assume one.
+
+**Disposition (Saad):** future work, not addressed before G5.
+
+### 7.4 What is not recorded
+
+Date and format of the showcase event; whether the three comments are all the showcase comments or a selection (the
+paste holds three); the SF-1 posting time; the builds for SF-1 and SF-3; any Student decision beyond "future work".
+These are not invented here.
 
 ## 8. Automated QA and evaluation (kept apart; not human playtests)
 
@@ -432,30 +514,40 @@ earlier record has been edited. Items marked **pending Saad** change nothing unt
 | Monitor dive-kick timing | LOG 11.5 (P02) |
 | Retain and monitor difficulty variation across players | LOG 12.4 (P03) |
 | Further testing with more than one participant and a fixed order; record seeds and telemetry | LOG 13.5 (P04 limitations) |
+| Showcase comments SF-1 to SF-3 (Controls-panel scroll position and match-running warning; camera transition around drops; start-of-play instruction placement and the "careful-step key" label): future work, not addressed before G5 | Saad, 2026-12-17; section 7 |
 | TR-4 styles are additional opponents; TR-3 remains the default; TR-4 was not evaluated on the held-out test set; no claim that they outperform TR-3 or that Aggressive is the hardest | decision #359; V4 |
 
 ## 11. What Saad still has to supply or confirm
 
-1. **P02:** which consent option was read; whether a recording exists; which logged duel is P02's and where the
-   winning round is; whether the telemetry covers the whole session; his decision after the Telemetry Analyst's report (`G5-P02-telemetry.md`).
-2. **P03:** consent option read; whether telemetry or a recording existed; server or hosted page; start time;
-   relationship to the developer.
+Answered on 2026-12-17 (Saad): verbal consent for P02, P03 and CS-1 (recorded as "verbal, no written record"); the
+questions for P02 to P05 (section 2.1); the P05 trap statement (section 4.6); the showcase comments and their
+disposition (section 7: future work).
+
+1. **P02:** which consent option was read (the discrepancy with the saved files stands); whether a recording exists;
+   which logged duel is P02's and where the winning round is; whether the telemetry covers the whole session; his
+   decision after the Telemetry Analyst's report (`G5-P02-telemetry.md`).
+2. **P03:** whether telemetry or a recording existed; server or hosted page; start time; relationship to the developer;
+   which consent text was read.
 3. **P04:** who read the consent text and which text; whether the participant played any other session; launch
    configuration; hardware; his view of the SPK-DEATH caveat; whether to amend "Both P04 opponents avoid spikes".
 4. **CS-1:** whether the participant agreed to be named; the anonymous code; the exact build; whether to add the
-   session to the log and how to count it (not a distinct-player count); consent.
+   session to the log and how to count it (not a distinct-player count); which consent text was read.
 5. **P01:** confirm the code; explain the five unpublished 2026-11-27 rooms (appendix A).
-6. **Hypotheses:** which of H1 to H3 and M1 to M3 each of P02 to P04 addressed.
+6. **Hypotheses:** whether Saad wants his 2026-12-17 questions for P02 to P05 (section 2.1) mapped to any of H1 to H3
+   and M1 to M3 (none is mapped here).
 7. **Classmates (three):** the reply timestamps, the assignment source, session lengths and configurations. Content is in section 6; none of these is invented.
-8. **Showcase:** every field in section 7.
+8. **Showcase (section 7.4):** the event date and format; whether the three comments are all of them; the SF-1 posting
+   time; the builds for SF-1 and SF-3. His disposition (future work) is recorded.
 9. **Post-Gold:** whether he played the fixed Default, the three-baseline picker and the Pages page himself and when
    (V2 to V5 cover part); whether V4 also covered the hosted build; dates and comments to cite.
 10. **Wording:** approve the LOG version bump (a v1.5 that points here) or keep this file as the G5 log;
     approve every interpretation (this draft adds none of its own: interpretations are Saad's quoted words, and the two
     inferences that are not his, the P04 caveat and the P04 to SPK-DEATH link, are labelled).
 11. **RC3 playtest date** (section 9, item 6).
-12. **P05:** hypotheses addressed; findings and interpretation (none written here); the trap statement versus the traces
-    (section 4.6); the GitHub Pages build; whether to add a written consent record.
+12. **P05:** findings and interpretation (none written here); the GitHub Pages build; whether to add a written consent
+    record.
+13. **Written consent:** consent for P02, P03, P05 and CS-1 is verbal with no written record; whether to add a
+    written note, and to which text each was read, is Saad's choice.
 
 ## Appendix A: Unclassified telemetry (excluded from all findings, decision D8)
 
