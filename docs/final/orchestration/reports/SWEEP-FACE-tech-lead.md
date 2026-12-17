@@ -18,7 +18,7 @@ student_decision_required: no
 
 # SWEEP-FACE: tech-lead report
 
-Status: partial (3 existing tests encode the old rule or pin the old file; not edited, per the brief)
+Status: blocked at addendum r1 (4 failures caused by the change; at least one is a frozen evaluation-result pin, TR-3 final)
 
 ## Work completed
 Tests first (b3 commit "failing tests"): `tests/test_sweep_face.py`, 5 tests (low+facing blocks;
@@ -73,3 +73,26 @@ Touches the knowledge boundary or AI seat: yes (combat outcome seen by baselines
 
 ## Student decision required
 none
+
+## Addendum r1 (decision #349) results
+Re-pinned only the `pop/versus.py` expectations in the 3 named tests (commit "SWEEP-FACE r1"):
+`tests/test_t44_qa.py` and `tests/test_t44c1_qa.py` `VERSUS_REPIN` 888172a -> 82af510 (the engine commit
+on this branch); `tests/test_eval_pt7_p1_eval.py` normalises the new `facing_me` clause out before counting
+the frozen diagnostic hunk (`evaluation/pt7_p1_eval.py` is not editable here). Those 3 files pass (41 passed, 3 skipped).
+
+Full suite, once, with `-rf` (command: `uv run --extra train --extra online --extra play pytest -q -rf -p no:cacheprovider`):
+```
+4 failed, 4943 passed, 72 skipped, 49 xfailed, 30 warnings in 998.45s (0:16:38)
+FAILED tests/test_TR3_FINAL.py::test_the_committed_manifest_is_the_regeneration_of_the_committed_tree
+FAILED tests/test_TR3_WIRE.py::test_the_engine_in_the_protocol_is_the_last_commit_that_changed_pop
+FAILED tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_unchanged
+FAILED tests/test_bl3_baselines.py::test_agents_tree_is_untouched
+```
+Classification: I ran these 4 files in a clean detached worktree of origin/main: 114 passed. So none is
+pre-existing; all 4 are caused by the change (each pins `pop/versus.py`: TR-3 manifest sha256 of
+pop/versus.py af5e1b19... vs 4907b780..., TR3_WIRE last-commit-that-changed-pop, ai3 and bl3 frozen-tree checks).
+The ledger failures (test_eval_suite, test_qa_T08_probes) seen in the first run did not recur; they appear environment- or load-dependent.
+
+**Stop condition met:** `tests/test_TR3_FINAL.py` is a frozen evaluation-result pin (TR-3 final manifest) failing because of the change.
+Per the addendum I did not touch it, nor the other three. They need an orchestrator/Saad decision (re-pin or re-run the
+TR-3 evaluation under the new rule).
