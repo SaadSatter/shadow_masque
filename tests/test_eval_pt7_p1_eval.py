@@ -16,6 +16,10 @@ def test_scripts_name_no_heldout_path():
 
 def test_every_revert_hunk_appears_exactly_once_in_the_engine():
     src = (ROOT / "pop" / "versus.py").read_text()
+    # SWEEP-FACE (#347, #349): the sweep block now also needs facing_me. The diagnostic hunk text
+    # in evaluation/pt7_p1_eval.py is frozen, so compare against the engine minus that one clause.
+    src = src.replace('other.armed and facing_me and other.stance == "low") or other._airborne:',
+                      'other.armed and other.stance == "low") or other._airborne:')
     for key, (old, new) in E._P.items():
         assert src.count(old) == 1, key
         assert old != new

@@ -29,7 +29,8 @@ BASE = "07a141e"
 # RC4-THROW-r1: re-pinned 5b7b54b -> ddcbd86 (THROW_RELEASE 4, display-only epilogue state; #289).
 # RC4-DK-r1 (#290.2): re-pinned 5b7b54b -> 14e4f2a (R-V10 dive kick from the flip position). History: ... e38c39c, 5b7b54b.
 # RC4-INT: one combined pin, 5b7b54b -> 888172a (merge of RC4-THROW and RC4-DK onto experiment/scroll; the pop/versus.py of that merge; replaces ddcbd86 and 14e4f2a).
-VERSUS_REPIN = "888172a"
+# SWEEP-FACE (#347, #349): re-pinned 888172a -> 82af510 (a low-stance sweep block needs facing).
+VERSUS_REPIN = "82af510"
 FROZEN = ("agents/versus_baseline.py", "agents/disguise_baseline.py", "agents/baseline.py",
           "agents/macros.py", "pop/seats.py", "pop/versus.py", "pop/observation.py",
           "pop/interface.py", "pop/versus_runner.py")
