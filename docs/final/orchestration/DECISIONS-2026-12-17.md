@@ -42,3 +42,12 @@ retraining the models as well"
 
 Effect: #346 is reversed; R-V59 (two hearts, #264.3) stays in force. task/GH1 is not
 merged; the branch is kept (deletion needs Saad's approval).
+
+## #349 SWEEP-FACE continues; re-pin the three blocking tests
+
+Asked: continue (re-pin the three text/byte pins on pop/versus.py, then a clean QA
+full suite; stop if any frozen-result pin fails) or drop. Saad, verbatim: "continue"
+
+Effect: Tech Lead may update the expected text/bytes in tests/test_eval_pt7_p1_eval.py,
+tests/test_t44_qa.py and tests/test_t44c1_qa.py for pop/versus.py only. No other test
+edits. Any frozen evaluation-result pin failure is a stop.

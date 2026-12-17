@@ -24,3 +24,11 @@ Baselines and TR-3 run with 0 fallbacks; note behaviour shift; replays match.
 
 ## Report
 reports/SWEEP-FACE.md on task/SWEEP-FACE with the real `uv run pytest -q` line.
+
+## Addendum r1 (decision #349)
+Update only the pop/versus.py expectations in tests/test_eval_pt7_p1_eval.py,
+tests/test_t44_qa.py and tests/test_t44c1_qa.py. Then run the full suite once, keeping
+the full list of failures (`-rf`). Classify every failure as pre-existing on base
+(verify on origin/main) or caused by the change. If any frozen evaluation-result pin
+(TR-3 final, M3, baselines, held-out ledger, T43/T44 keys) fails because of the change,
+stop and report. Update reports/SWEEP-FACE-tech-lead.md.
