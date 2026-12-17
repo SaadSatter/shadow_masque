@@ -1,3 +1,13 @@
+# Orchestration status: 2026-12-17 (G5 closure)
+
+- **G5 due Fri 18 Dec 2026, 7:00 p.m.** (#215, Saad 2026-12-17). Five rubric criteria, 10 points each (#361).
+- **Delivered game code:** dev `main` 851241a = official `main` 291978a `game/` (byte-identical). Pages run 49958823059. Default rival TR-3; AI picker (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3); baselines Default, Hunter, Skirmisher, Disarmer; Tutorial.
+- **Post-Gold closed tasks:** TUT-1 (#103), BL3 (#104), SPK-DEATH (#105, Eval waived), AI3 + TR-4 (#106), WEB-PARITY (#107); course PRs #23 to #26 merged.
+- **G5 branch:** `g5/closure` holds the records and the gate evidence. Workers: G5-REL and G5-TRK (tech-lead), G5-QA-UI (qa), G5-P02 (telemetry-analyst). Waiting on Saad: AAR reflections (batches), classmate builds, showcase feedback, P02, P03 and cold-start consent.
+- **Not authorised without Saad:** merging final PRs, the `g5-final` tag, publishing releases, posting issue comments (#362). No training, no new evaluation (#359).
+
+---
+
 # Orchestration status: 2026-12-15 (TUT-1 tutorial)
 
 - **TUT-1 and TUT-1-c1 closed at Gate 3** on `task/TUT-1` (web tutorial, a guided practice room, with Skip and Back). PR #103 is open; Saad merges later.
