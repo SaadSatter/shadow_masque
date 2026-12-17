@@ -390,3 +390,4 @@ Saad's statement that he approved all post-Gold changes (#347).
 
 Recorded facts only. Consent was verbal; no written consent record exists.
 The GitHub Pages sessions left no logs (browser-only build, no server).
+- (G5-FPT, after the telemetry report 6e5e882) "GKTY was him but he was trying to beat the guard"
