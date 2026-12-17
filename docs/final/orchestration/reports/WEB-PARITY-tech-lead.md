@@ -18,7 +18,7 @@ student_decision_required: no
 
 # WEB-PARITY: tech-lead report
 
-Status: done, with one existing test that fails by design (below)
+Status: done, except one existing pin test that still fails after the approved base move (below)
 
 ## Work completed
 Unblocked by Saad (brief at 1a8757a): "Yes, edit the test" and "Yes, that's fine" (time limit measured after the fact).
@@ -64,6 +64,15 @@ Not run: the Playwright smoke (no browser or Pyodide here; it needs the CDN). In
 1. `tools/web/build.py` must be unchanged. The picker needs the build to ship the new code and weights; I could not avoid editing it.
 2. `git diff --name-status d0c6623 -- tests` must list additions only. The one edit Saad approved (`tests/test_tut1_tutorial.py`) is a modification.
 I did not edit that test (no approval). Proposed, for Saad: move its `BASE` to the WEB-PARITY base (24a0452), or drop `tools/web/build.py` from its list and let it ignore the approved tutorial test edit. Every other test passes.
+
+## Update: AI3 pin test base moved (Saad, "Yes, move its base", brief at 16032d8)
+Changed only `BASE` in `tests/test_ai3_difficulty.py` from `d0c6623` to `24a0452` (commit `e38249e`). Full suite re-run on the clean tree after that commit:
+```
+uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider
+FAILED tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_unchanged
+1 failed, 4932 passed, 72 skipped, 49 xfailed, 30 warnings in 1041.09s (0:17:21)
+```
+The test still fails, for the same reasons, because it diffs the working tree against its base: `git diff 24a0452 -- tools/web/build.py` is non-empty (the picker build) and `git diff --name-status 24a0452 -- tests` lists `M tests/test_tut1_tutorial.py` (the approved edit), and it requires additions only. Moving the base to 24a0452 cannot pass while this task's own approved changes sit on top of it. Options for Saad: base it on `dd82207` (this task's work commit), or have the test ignore `tools/web/build.py` and the one approved test. I made no further edit.
 
 ## Known limitations
 - Browser time limit is measured after the fact (approved): a slow answer is dropped after it ran, so a very slow device may stall a frame for the rival's think time; the server pre-empts, the page cannot.
