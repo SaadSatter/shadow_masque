@@ -31,7 +31,7 @@ LUNGE_COOLDOWN = 16              # R-V15
 ALERT_DRAW_FRAMES = 3            # draws like a rival (R-V02)
 PATROL_FRAMES = P.STEP           # R-V13: step speed
 CHASE_FRAMES = P.RUN             # implementation choice: run pace
-GUARD_HEARTS = 2                 # R-V16 (#264.3); private, never observed or in a snapshot
+GUARD_HEARTS = 1                 # R-V16, R-V59 (#346: one heart, was 2 by #264.3); private, never observed or in a snapshot
 
 
 @dataclass

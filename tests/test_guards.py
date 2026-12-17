@@ -131,16 +131,13 @@ def test_guards_are_hostile_to_both_rivals():
 
 
 # R-V16 -------------------------------------------------------------------
-def test_two_clean_lunges_down_a_guard_for_good():
-    # PT-7 p2 (#264.3): was one lunge; a guard has two hearts. The first leaves it standing.
+def test_one_clean_lunge_downs_a_guard_for_good():
+    # GH1 (#346): a guard has one heart again, so one lunge downs it (PT-7 p2 had two).
     ep = episode(posts={"g": (2, 0, (5, 8))}, a=(2, 0, 4, +1))   # behind a guard walking away
     draw_sword(ep, "A")
     ep.step("A", "LUNGE")
     run(ep, V.LUNGE_WINDUP + 1)
     g = ep._duel.guards["g"]
-    assert not g.downed
-    run(ep, V.INVULNERABLE_FRAMES + 1)
-    ep._duel._hit_guard(g, +1)                                   # the second hit, after the window
     assert g.downed and g.uniform
     run(ep, 300)
     assert g.downed
@@ -157,16 +154,13 @@ def test_a_matching_guard_blocks_the_lunge():
     assert not guard(ep).downed
 
 
-def test_a_thrown_sword_costs_a_guard_a_heart_and_two_down_it():
-    # PT-7 p2 (#264.3): one throw is one heart; the last heart downs it.
+def test_a_thrown_sword_downs_a_guard():
+    # GH1 (#346): one throw is the guard's one heart.
     ep = episode(a=(4, 2, 7, -1))
     draw_sword(ep, "A")
     ep._duel.rivals["A"].stance = "low"
     ep.step("A", "THROW")
     run(ep, V.THROW_RELEASE + 4)
-    assert not guard(ep).downed
-    run(ep, V.INVULNERABLE_FRAMES + 1)
-    ep._duel._hit_guard(guard(ep), -1)
     assert guard(ep).downed
 
 

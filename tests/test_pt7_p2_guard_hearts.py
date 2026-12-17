@@ -23,8 +23,13 @@ def episode(a=None, b=None, posts=None, seed=0) -> VersusEpisode:
         starts["A"] = a
     if b:
         starts["B"] = b
-    return VersusEpisode(arena.situation("A"), starts, seed,
-                         guard_posts=arena.GUARD_POSTS if posts is None else posts)
+    ep = VersusEpisode(arena.situation("A"), starts, seed,
+                       guard_posts=arena.GUARD_POSTS if posts is None else posts)
+    # GH1 (#346): the default is one heart now. These tests exercise the multi-heart
+    # hit mechanism (push, turn, recovery), which stays in the engine, so give two.
+    for g in ep._duel.guards.values():
+        g._hearts = 2
+    return ep
 
 
 def run(ep, n):
@@ -45,10 +50,10 @@ def lunge_from_behind(posts=None, g_name="g"):
     return ep, ep._duel.guards[g_name]
 
 
-def test_default_is_two_hearts():
-    assert G.GUARD_HEARTS == 2
-    ep = episode()
-    assert all(g._hearts == 2 for g in ep._duel.guards.values())
+def test_default_is_one_heart():
+    assert G.GUARD_HEARTS == 1                # GH1 (#346); was 2 (#264.3)
+    ep = VersusEpisode(arena.situation("A"), dict(AWAY), 0, guard_posts=arena.GUARD_POSTS)
+    assert all(g._hearts == 1 for g in ep._duel.guards.values())
 
 
 def test_one_standing_hit_costs_a_heart_pushes_and_turns_the_guard():
