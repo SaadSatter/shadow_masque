@@ -60,7 +60,23 @@ AGENT_MODULES = ("__init__.py", "baseline.py", "macros.py", "versus_baseline.py"
 # agents.modes / make_rl_rival, which refuses a file whose SHA-256 is not the pinned one.
 RL_FILES = ("__init__.py", "encoder.py", "policy.py", "weights/ppo-scroll-run-3.json")
 TR3_FILES = ("tr3.py",)
-PAGE_FILES = ("main.js", "keys.js", "draw.js", "ui.js", "online.js")
+PAGE_FILES = ("main.js", "keys.js", "draw.js", "ui.js", "online.js", "lobby.js")
+# WEB-PARITY: what the browser-only page needs for the online lobby's picks (AI picker, baseline styles,
+# tutorial). Shipped by every build except `tr2`, whose archive stays as it was (it has no sm_playtest).
+# The server's own modules are copied byte for byte under web/srv/ (the archive may hold no server/ path,
+# tests/test_qa_T22_probes.py); web/browser_play.py runs them in the page.
+PICKER_WEB = ("browser_play.py", "fallback_count.py")
+PICKER_SERVER = ("__init__.py", "ai_trio.py", "baseline_trio.py", "match.py", "rival.py", "telemetry.py",
+                 "trace.py", "tutorial.py", "tutorial_room.py")
+PICKER_AGENTS = ("lunge_aware.py", "hold_aware.py", "protected_aware.py")
+PICKER_ROOT = ("sm_playtest.py", "sm_tr4.py", "sm_tactics.py", "sm_pressure.py")
+# Weights a pick loads, in the order the server loads them (server/ai_trio.py WEIGHTS).
+PICKER_WEIGHTS = {
+    "ai-aggressive": ("tr4-run-1.json", "tr4-pressure.json", "tr4-throw.json"),
+    "ai-average": ("tr4-run-1.json", "tr4-melee.json", "tr4-throw.json"),
+    "ai-easy": ("tr3-run-1.json",),
+    "baseline-hunter": (), "baseline-skirmisher": (), "baseline-disarmer": (), "tutorial": (),
+}
 ZIP_TIME = (1980, 1, 1, 0, 0, 0)
 
 
@@ -96,6 +112,15 @@ def python_files(rival: str = "tr3") -> list[tuple[str, bytes]]:
         files.append(("sm_playtest.py", (ROOT / "sm_playtest.py").read_bytes()))
     elif rival != "tr2":
         raise SystemExit(f"unknown rival {rival!r}: tr2, tr3, tr4, tr4-tactics or tr4-pressure")
+    if rival != "tr2":
+        files += [(f"web/{n}", (WEB / n).read_bytes()) for n in PICKER_WEB]
+        files += [(f"web/srv/{n}", (ROOT / "server" / n).read_bytes()) for n in PICKER_SERVER]
+        files += [(f"agents/{n}", (ROOT / "agents" / n).read_bytes()) for n in PICKER_AGENTS]
+        files += [(n, (ROOT / n).read_bytes()) for n in PICKER_ROOT]
+        seen: dict[str, bytes] = {}
+        for n, d in files:                                   # a tr4 build already holds some of these
+            seen[n] = d
+        files = list(seen.items())
     files += [(f"agents/rl/{n}", (ROOT / "agents" / "rl" / n).read_bytes()) for n in rl_files]
     art = json.dumps(webart.art_meta(PACK), sort_keys=True, separators=(",", ":"))
     files.append(("web/art.json", art.encode()))
@@ -138,6 +163,16 @@ def page(v: dict, name: str = "index.html") -> bytes:
     return html.encode()
 
 
+def lazy_files(archive_names: set[str], rival: str) -> tuple[dict[str, list[str]], list[str]]:
+    """(picker, lazy): for each pick the weights files it loads, and the ones the archive does not
+    hold (written beside the page and fetched only when picked)."""
+    if rival == "tr2":
+        return {}, []
+    picker = {c: [f"rival_weights/{n}" for n in names] for c, names in PICKER_WEIGHTS.items()}
+    lazy = sorted({n for names in picker.values() for n in names if n not in archive_names})
+    return picker, lazy
+
+
 def build_hash(file_hashes: dict[str, str]) -> str:
     """Short id of a build: the first 8 hex digits of the hash of every file's hash."""
     text = "".join(f"{h}  {n}\n" for n, h in sorted(file_hashes.items()))
@@ -156,7 +191,10 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
     files: list[tuple[str, bytes]] = [("index.html", page(v)),
                                       ("online.html", page(v, "online.html"))]
     files += [(n, (WEB / n).read_bytes()) for n in PAGE_FILES]
-    files.append(("game.zip", game_zip(python_files(rival))))
+    pyfiles = python_files(rival)
+    files.append(("game.zip", game_zip(pyfiles)))
+    picker, lazy = lazy_files({n for n, _ in pyfiles}, rival)
+    files += [(n, (ROOT / n).read_bytes()) for n in lazy]       # WEB-PARITY: fetched only when picked
     files += art_files()
     for name, data in files:
         p = out / name
@@ -200,7 +238,18 @@ def build(out: Path = DEFAULT_OUT, rival: str | None = None) -> dict:
         "sheets": sheets,
         "modes": modes.manifest_modes(),           # the one mode list both pages read (T22)
         "weights_sha256": weights_sha,
+        "picker": picker,                          # WEB-PARITY: pick id -> the weights files it loads
+        "lazy_files": lazy,                        # the subset that is not in game.zip
     }
+    if lazy:
+        import sm_playtest as _pin
+        pins = {"rival_weights/" + p.name: sha for p, sha in (
+            (_pin.TR3_WEIGHTS, _pin.TR3_SHA256), (_pin.TR4_WEIGHTS, _pin.TR4_SHA256),
+            (_pin.TR4_MELEE_WEIGHTS, _pin.TR4_MELEE_SHA256), (_pin.TR4_PRESSURE_WEIGHTS, _pin.TR4_PRESSURE_SHA256),
+            (_pin.TR4_THROW_WEIGHTS, _pin.TR4_THROW_SHA256))}
+        for n in lazy:
+            if hashes[n] != pins[n]:               # refuse to build around a wrong file
+                raise SystemExit(f"{n}: SHA-256 {hashes[n]} is not the pinned {pins[n]}")
     if rival in ("tr4-tactics", "tr4-pressure"):
         manifest["melee_weights_sha256"] = melee_sha
         manifest["throw_weights_sha256"] = sm_playtest.TR4_THROW_SHA256

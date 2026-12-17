@@ -13,10 +13,18 @@
   #outcome { font-size: 18px; color: #f0c040; min-height: 1.4em; }
   #label { color: #e08040; }
   .keys { color: #9a968c; font-size: 13px; }
-  #modes { margin: 8px 0; }
-  #modes a.mode { display: inline-block; margin-right: 12px; padding: 6px 12px; color: #d8d4c8;
-    background: #3a4256; text-decoration: none; box-shadow: inset 2px 2px 0 #8a93a8, inset -2px -2px 0 #1a1d28; }
-  #modes a.mode.current { color: #f0c040; outline: 2px solid #f0c040; }
+  /* WEB-PARITY: the lobby looks as online.html's: the stone button (.sm-rematch-btn, web/ui.js). The
+     mode and pick buttons are links, so a pick is a plain address (?play=ai&choice=ai-easy). */
+  #lobby { margin: 12px 0; max-width: 360px; }
+  #lobby h2 { font-size: 16px; color: #f0c040; margin: 0 0 12px; letter-spacing: 1px; }
+  #modes a.mode, #ai-pick a, #baseline-pick a, #tutorial-button { display: block; box-sizing: border-box;
+    width: 100%; margin: 12px 0; text-align: center; text-decoration: none; }
+  #modes a.mode.current, #modes a.mode[aria-pressed="true"] { color: #fff; outline: 4px solid #f0c040; outline-offset: 4px; }
+  #ai-pick a, #baseline-pick a { margin: 8px auto; }
+  #ai-pick .blurb, #baseline-pick .blurb { display: block; font-size: 12px; font-weight: normal; opacity: 0.8;
+    text-transform: none; letter-spacing: 0; }
+  #tutorial-button { margin-top: 24px; }
+  #menu-link { display: none; margin: 4px 0; }
   a { color: #a0b0ff; }
   /* PT-9 (#258): the instructions panel sits beside the game when there is room and wraps below it
      when there is not. The game column never shrinks (flex 0 0 auto, width from the canvas), so the
@@ -41,6 +49,40 @@
   #help .help-note { color: #9a968c; font-size: 12px; }
   #help .help-pending { border-left: 3px solid #e08040; padding-left: 8px; }
   @media (min-width: 1420px) { #help { position: sticky; top: 0; max-height: 100vh; overflow-y: auto; } }
+  header { display: flex; align-items: center; gap: 24px; margin-bottom: 12px; }
+  #controls-button { position: relative; z-index: 11; }
+  #controls-button, #controls-close { min-width: 0; font-size: 14px; padding: 12px 18px; }
+  #controls-panel { box-sizing: border-box; width: min(620px, calc(100vw - 24px));
+    max-height: calc(100dvh - 24px); overflow-y: auto; background: #151720; color: #d8d4c8;
+    border: 2px solid #8a93a8; padding: 16px; font-size: 13px; }
+  #controls-panel::backdrop { background: rgb(0 0 0 / 35%); }
+  .controls-heading { position: sticky; top: -16px; padding: 8px 0; background: #151720; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  #controls-panel h2 { color: #f0c040; margin: 0; }
+  #controls-content h2, #controls-content > p:first-of-type { display: none; }
+  #controls-content table { width: 100%; border-collapse: collapse; }
+  #controls-content th, #controls-content td { text-align: left; vertical-align: top; padding: 4px; overflow-wrap: anywhere; }
+  #controls-content .help-group th { color: #a0b0ff; padding-top: 12px; }
+  #controls-content .help-note { font-size: 12px; color: #b8b4a8; }
+  #controls-content td:not(:first-child) { font-family: monospace; }
+  /* TUT-1: the tutorial's lesson panel sits above the game; the menu button and the Controls link
+     reuse the stone button look. */
+  #tutorial-button { margin-top: 24px; }
+  #controls-tutorial { display: inline-block; text-decoration: none; min-width: 0; font-size: 14px; padding: 12px 18px; margin: 8px 0 12px; }
+  #tutorial-panel { box-sizing: border-box; max-width: 1056px; margin: 0 0 8px; padding: 8px 12px;
+    background: #151720; border-left: 4px solid #f0c040; }
+  #tutorial-panel[hidden] { display: none; }
+  #tutorial-panel #tut-progress { color: #9a968c; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  #tutorial-panel h2 { font-size: 18px; margin: 2px 0 4px; color: #f0c040; }
+  #tutorial-panel p { margin: 2px 0; }
+  #tut-keys { font-family: monospace; color: #a0b0ff; }
+  #tut-note { color: #b8b4a8; font-size: 12px; }
+  #tut-done { color: #70d070; font-weight: bold; min-height: 1.4em; }
+  #tut-recap h3 { color: #f0c040; font-size: 14px; margin: 8px 0 2px; }
+  #tut-recap h4 { font-size: 13px; margin: 6px 0 2px; }
+  .tut-buttons { display: flex; gap: 8px; margin-top: 6px; }
+  .tut-buttons button { cursor: pointer; background: #1a1d28; color: #d8d4c8; border: 2px solid #8a93a8;
+    padding: 4px 12px; font: 13px system-ui, sans-serif; }
+  .tut-buttons button:disabled { color: #5a574f; border-color: #3a4256; cursor: default; }
 </style>
 <!-- Versions are pinned in web/versions.json; tools/web/build.py fills these in. -->
 <script>window.SM_CONFIG = { pyodideUrl: "{{PYODIDE_URL}}" };</script>
@@ -48,15 +90,45 @@
 <script src="{{PHASER_URL}}"></script>
 <script src="keys.js"></script>
 <script src="ui.js"></script>
+<script src="lobby.js"></script>
 </head>
 <body>
-<h1>Shadow Masque</h1>
+<header><h1>Shadow Masque</h1>
+<button type="button" id="controls-button" class="sm-rematch-btn" aria-haspopup="dialog" aria-controls="controls-panel">Controls</button></header>
+<dialog id="controls-panel" aria-labelledby="controls-title">
+<div class="controls-heading"><h2 id="controls-title">Controls</h2>
+<button type="button" id="controls-close" class="sm-rematch-btn">Close</button></div>
+<p>Your match keeps running while you read. Your controls are released; your rival can keep playing.</p>
+<p id="controls-tutorial-row">New here? <a id="controls-tutorial" class="sm-rematch-btn" href="?play=tutorial">Try the tutorial</a></p>
+<div id="controls-content"></div>
+</dialog>
 <div id="layout">
 <div id="stage">
 <div id="status" data-state="loading">loading</div>
-<div id="modes"></div>
+<div id="lobby">
+<h2>Pick a game mode</h2>
+<div id="modes" role="group" aria-label="Game mode"></div>
+<div id="ai-pick" role="group" aria-label="AI rival" style="display: none"></div>
+<div id="baseline-pick" role="group" aria-label="Baseline rival" style="display: none"></div>
+<a id="tutorial-button" class="sm-rematch-btn" href="?play=tutorial">Tutorial</a>
+</div>
+<a id="menu-link" href="?">Main menu</a>
 <div id="label"></div>
 <div id="rival"></div>
+<div id="tutorial-panel" hidden aria-live="polite" aria-label="Tutorial">
+  <div id="tut-progress"></div>
+  <h2 id="tut-title"></h2>
+  <p id="tut-keys"></p>
+  <p id="tut-note"></p>
+  <p id="tut-tip"></p>
+  <p id="tut-done"></p>
+  <div id="tut-recap"></div>
+  <div class="tut-buttons">
+    <button type="button" id="tut-back">Back</button>
+    <button type="button" id="tut-skip">Skip</button>
+    <button type="button" id="tut-exit">Exit tutorial</button>
+  </div>
+</div>
 <div id="game"></div>
 <div id="hud"></div>
 <div id="outcome"></div>

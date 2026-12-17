@@ -184,6 +184,30 @@
     return AI_CHOICES.some(function (c) { return c.id === id; }) ? id : null;
   }
 
+  // WEB-PARITY: the browser-only page's own pickers. The same fixed id lists as the online lobby
+  // (AI_CHOICES, BASELINE_CHOICES above), as links: a pick reloads the page with ?play=<mode>&choice=<id>,
+  // so Python and the heavy weights load only after a pick. Baseline also lists the default.
+  const PICKER_AI = Object.freeze(AI_CHOICES.map(function (c) {
+    return Object.freeze({ id: c.id, label: c.label, blurb: c.blurb, href: "?play=ai&choice=" + c.id });
+  }));
+  const PICKER_BASELINES = Object.freeze([
+    Object.freeze({ id: "baseline", label: "Default (scripted)",
+      blurb: "The scripted rival that finds its way, fights and avoids spikes", href: "?play=baseline" }),
+  ].concat(BASELINE_CHOICES.map(function (c) {
+    return Object.freeze({ id: c.id, label: c.label, blurb: c.blurb, href: "?play=baseline&choice=" + c.id });
+  })));
+
+  // The pick named by the address, or null. Only ids on the fixed lists count; the tutorial has none.
+  function parsePick(search) {
+    const q = new URLSearchParams(search || "");
+    const play = q.get("play");
+    const choice = q.get("choice");
+    if (play === "tutorial") { return { kind: "tutorial", choice: null }; }
+    if (play === "ai" && aiChoiceId(choice) !== null) { return { kind: "ai", choice: choice }; }
+    if (play === "baseline" && baselineChoiceId(choice) !== null) { return { kind: "baseline", choice: choice }; }
+    return null;
+  }
+
   // PT-9 (#258): the instructions panel. Data only; every key is looked up from SCHEMES, and
   // tests/test_pt9_help_panel.py checks SCHEMES against web/bridge.py (KEY_MAP, RIG_KEYS) and
   // play.VERSUS_KEYS, and every control row against web/bridge.py seat_input (`held` are
@@ -394,6 +418,9 @@
     AI_CHOICES: AI_CHOICES,
     opensAiChoice: opensAiChoice,
     aiChoiceId: aiChoiceId,
+    PICKER_AI: PICKER_AI,
+    PICKER_BASELINES: PICKER_BASELINES,
+    parsePick: parsePick,
     keyHints: keyHints,
     currentPlay: currentPlay,
     needsChooser: needsChooser,

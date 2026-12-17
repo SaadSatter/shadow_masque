@@ -1,0 +1,8 @@
+{"link":"?play=ai&choice=ai-aggressive","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (Aggressive)","errs":[]}
+{"link":"?play=ai&choice=ai-average","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (Average)","errs":[]}
+{"link":"?play=ai&choice=ai-easy","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (Easy)","errs":[]}
+{"link":"?play=baseline&choice=baseline-hunter","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Hunter (scripted)","errs":[]}
+{"link":"?play=baseline&choice=baseline-skirmisher","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Skirmisher (scripted)","errs":[]}
+{"link":"?play=baseline&choice=baseline-disarmer","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Disarmer (scripted)","errs":[]}
+{"link":"?play=ai&choice=ai-bogus","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (trained)","errs":[]}
+{"link":"?play=baseline&choice=nope","throttle":1,"secs":20,"frames":240,"fps":12,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Baseline (scripted)","errs":[]}

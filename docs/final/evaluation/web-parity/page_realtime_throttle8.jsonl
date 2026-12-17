@@ -1,0 +1,8 @@
+{"link":"?play=ai&choice=ai-aggressive","throttle":8,"secs":20,"frames":235,"fps":11.8,"state":"ready","fallback_warnings":9,"reasons":["reason: slow_answer_replaced_by_wait"],"text_mentions_fallback":false,"label":"AI Model (Aggressive)","errs":[]}
+{"link":"?play=ai&choice=ai-average","throttle":8,"secs":20,"frames":234,"fps":11.7,"state":"ready","fallback_warnings":9,"reasons":["reason: slow_answer_replaced_by_wait"],"text_mentions_fallback":false,"label":"AI Model (Average)","errs":[]}
+{"link":"?play=ai&choice=ai-easy","throttle":8,"secs":20,"frames":232,"fps":11.6,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (Easy)","errs":[]}
+{"link":"?play=baseline&choice=baseline-hunter","throttle":8,"secs":20,"frames":235,"fps":11.8,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Hunter (scripted)","errs":[]}
+{"link":"?play=baseline&choice=baseline-skirmisher","throttle":8,"secs":20,"frames":236,"fps":11.8,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Skirmisher (scripted)","errs":[]}
+{"link":"?play=baseline&choice=baseline-disarmer","throttle":8,"secs":20,"frames":235,"fps":11.8,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Disarmer (scripted)","errs":[]}
+{"link":"?play=ai&choice=ai-bogus","throttle":8,"secs":20,"frames":235,"fps":11.8,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"AI Model (trained)","errs":[]}
+{"link":"?play=baseline&choice=nope","throttle":8,"secs":20,"frames":235,"fps":11.8,"state":"ready","fallback_warnings":0,"reasons":[],"text_mentions_fallback":false,"label":"Baseline (scripted)","errs":[]}
