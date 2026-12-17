@@ -6,8 +6,8 @@ Recorded by the orchestrator from Saad's words in the orchestrator session.
 
 Context: in playtest room GKTY (traces/playtest/final-2026-12-17, duels 011 to 014,
 seed 0, rival `ai-easy`) all 10 hearts the player lost went to guards, and no guard
-was downed. Four standing hits (three of them thrown swords, the frame-314 hit in
-duel 013 unverified as a throw) each took a guard from 2 to 1 heart (R-V59, #264.3).
+was downed. Four standing hits (at least two of them thrown swords: duel 011 frame 122, duel 012 frame 290; the hits in
+duels 013 and 014 not classified) each took a guard from 2 to 1 heart (R-V59, #264.3).
 Orchestrator options offered: a thrown sword downs a guard; show guard hurt; return
 guards to 1 heart; no change.
 
