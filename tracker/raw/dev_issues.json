@@ -1,0 +1,417 @@
+[
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": "2026-11-27T17:13:37Z",
+  "createdAt": "2026-11-24T18:40:38Z",
+  "labels": [],
+  "number": 5,
+  "state": "CLOSED",
+  "title": "T10a: bring final-project docs in line with the decisions in force",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/5"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-11-24T19:19:35Z",
+  "labels": [],
+  "number": 7,
+  "state": "OPEN",
+  "title": "T05-fix1: macro reachability (CLIMB both ways) and baseline fixes",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/7"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-11-24T20:27:23Z",
+  "labels": [],
+  "number": 8,
+  "state": "OPEN",
+  "title": "T04-fix3: runner refuses a shared controller (QA-5), keyed seed (eval-1), in-flight race (GATE-w2)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/8"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-11-24T20:39:44Z",
+  "labels": [],
+  "number": 9,
+  "state": "OPEN",
+  "title": "T15: declare numpy as an optional train extra (decision #34)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/9"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-11-24T21:01:15Z",
+  "labels": [],
+  "number": 10,
+  "state": "OPEN",
+  "title": "T13: online play \u2014 authoritative server on the LAN, one browser per rival, game-styled rematch",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/10"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": "2026-12-03T02:39:17Z",
+  "createdAt": "2026-12-03T02:19:23Z",
+  "labels": [
+   {
+    "color": "FBCA04",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUn1Q",
+    "name": "orchestration"
+   }
+  ],
+  "number": 20,
+  "state": "CLOSED",
+  "title": "ARCH-2 migration: native agents and protocol v2 (review)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/20"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T02:19:24Z",
+  "labels": [
+   {
+    "color": "E99695",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmMg",
+    "name": "feature"
+   }
+  ],
+  "number": 21,
+  "state": "OPEN",
+  "title": "T43: disguise-specialist scripted baseline",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/21"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T02:19:26Z",
+  "labels": [
+   {
+    "color": "0E8A16",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmcQ",
+    "name": "ml"
+   }
+  ],
+  "number": 22,
+  "state": "OPEN",
+  "title": "M1: PPO audit (read-only)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/22"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T02:19:27Z",
+  "labels": [
+   {
+    "color": "FBCA04",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUn1Q",
+    "name": "orchestration"
+   }
+  ],
+  "number": 23,
+  "state": "OPEN",
+  "title": "AUD-ROLES: friction evidence for ML Agent and Bug Fix course roles",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/23"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": "2026-12-03T03:51:04Z",
+  "createdAt": "2026-12-03T03:38:40Z",
+  "labels": [
+   {
+    "color": "FBCA04",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUn1Q",
+    "name": "orchestration"
+   }
+  ],
+  "number": 26,
+  "state": "CLOSED",
+  "title": "A2: orchestrator Agent allowlist omits ml-agent and bug-fix (ARCH-2 migration defect)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/26"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T04:31:13Z",
+  "labels": [
+   {
+    "color": "0E8A16",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmcQ",
+    "name": "ml"
+   }
+  ],
+  "number": 29,
+  "state": "OPEN",
+  "title": "M3: training diagnostics",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/29"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T04:31:15Z",
+  "labels": [
+   {
+    "color": "0E8A16",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmcQ",
+    "name": "ml"
+   }
+  ],
+  "number": 30,
+  "state": "OPEN",
+  "title": "M4: greedy stalemate investigation",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/30"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T06:02:17Z",
+  "labels": [
+   {
+    "color": "E99695",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmMg",
+    "name": "feature"
+   }
+  ],
+  "number": 33,
+  "state": "OPEN",
+  "title": "T44: weapon-specialist scripted baseline",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/33"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T06:15:51Z",
+  "labels": [
+   {
+    "color": "0E8A16",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUmcQ",
+    "name": "ml"
+   }
+  ],
+  "number": 35,
+  "state": "OPEN",
+  "title": "M2: configurable opponent sampling (default = sealed)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/35"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-03T06:56:12Z",
+  "labels": [
+   {
+    "color": "C5DEF5",
+    "description": "",
+    "id": "LA_kwDOVXcRbM8AAAADGgUnDA",
+    "name": "eval"
+   }
+  ],
+  "number": 37,
+  "state": "OPEN",
+  "title": "E1-P: revised E1 evaluation protocol proposal (needs Saad)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/37"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-05T23:55:10Z",
+  "labels": [],
+  "number": 52,
+  "state": "OPEN",
+  "title": "PT-1: continuous side-scroll visibility when stationary (playtest)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/52"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-05T23:55:12Z",
+  "labels": [],
+  "number": 53,
+  "state": "OPEN",
+  "title": "PT-2: jump over opponent interrupted mid-jump (playtest)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/53"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-05T23:55:13Z",
+  "labels": [],
+  "number": 54,
+  "state": "OPEN",
+  "title": "PT-3: opponent health HUD (student-requested feature)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/54"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-06T20:49:23Z",
+  "labels": [],
+  "number": 63,
+  "state": "OPEN",
+  "title": "PT-4: thrown sword sometimes drops in front instead of travelling (playtest)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/63"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-06T20:49:24Z",
+  "labels": [],
+  "number": 64,
+  "state": "OPEN",
+  "title": "PT-5: TR-2 appears to flip through a closed gate (playtest)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/64"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-06T20:49:25Z",
+  "labels": [],
+  "number": 65,
+  "state": "OPEN",
+  "title": "PT-6: TR-2 appears to stand or walk over spikes unharmed (playtest)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/65"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-06T20:49:26Z",
+  "labels": [],
+  "number": 66,
+  "state": "OPEN",
+  "title": "PT-7: knockdown combat balance \u2014 stabbing a downed player (playtest, design)",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/66"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "closedAt": null,
+  "createdAt": "2026-12-06T23:25:17Z",
+  "labels": [],
+  "number": 67,
+  "state": "OPEN",
+  "title": "PT-9: gameplay instructions panel on the web page",
+  "url": "https://github.com/SaadSatter/shadow_masque/issues/67"
+ }
+]

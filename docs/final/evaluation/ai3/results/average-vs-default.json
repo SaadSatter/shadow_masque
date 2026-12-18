@@ -1,0 +1,1701 @@
+{
+ "summary": {
+  "x": "average",
+  "y": "default",
+  "games": 96,
+  "x_wins": 90,
+  "y_wins": 6,
+  "draws": 0,
+  "timeouts": 0,
+  "fallbacks": 0,
+  "aborted": 0,
+  "reasons": {
+   "won:A": 48,
+   "won:B": 48
+  }
+ },
+ "pairs": [
+  [
+   [
+    1,
+    2,
+    4,
+    1
+   ],
+   [
+    3,
+    0,
+    7,
+    -1
+   ]
+  ],
+  [
+   [
+    5,
+    0,
+    5,
+    -1
+   ],
+   [
+    1,
+    1,
+    8,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    0,
+    5,
+    1
+   ],
+   [
+    3,
+    0,
+    7,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    8,
+    -1
+   ],
+   [
+    1,
+    1,
+    8,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    8,
+    -1
+   ],
+   [
+    6,
+    0,
+    9,
+    -1
+   ]
+  ],
+  [
+   [
+    4,
+    0,
+    2,
+    -1
+   ],
+   [
+    3,
+    0,
+    5,
+    -1
+   ]
+  ],
+  [
+   [
+    1,
+    0,
+    5,
+    1
+   ],
+   [
+    3,
+    1,
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    1,
+    6,
+    1
+   ],
+   [
+    3,
+    0,
+    8,
+    -1
+   ]
+  ],
+  [
+   [
+    3,
+    1,
+    4,
+    -1
+   ],
+   [
+    2,
+    0,
+    1,
+    1
+   ]
+  ],
+  [
+   [
+    6,
+    0,
+    4,
+    -1
+   ],
+   [
+    4,
+    0,
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    0,
+    5,
+    1
+   ],
+   [
+    2,
+    0,
+    8,
+    1
+   ]
+  ],
+  [
+   [
+    6,
+    0,
+    4,
+    -1
+   ],
+   [
+    1,
+    2,
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    4,
+    1
+   ],
+   [
+    1,
+    1,
+    4,
+    -1
+   ]
+  ],
+  [
+   [
+    6,
+    0,
+    3,
+    1
+   ],
+   [
+    4,
+    0,
+    2,
+    1
+   ]
+  ],
+  [
+   [
+    2,
+    1,
+    2,
+    -1
+   ],
+   [
+    3,
+    0,
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    5,
+    -1
+   ],
+   [
+    1,
+    2,
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    0,
+    1,
+    -1
+   ],
+   [
+    5,
+    0,
+    5,
+    -1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    7,
+    -1
+   ],
+   [
+    2,
+    0,
+    8,
+    -1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    5,
+    -1
+   ],
+   [
+    2,
+    0,
+    1,
+    -1
+   ]
+  ],
+  [
+   [
+    3,
+    2,
+    3,
+    -1
+   ],
+   [
+    4,
+    0,
+    4,
+    1
+   ]
+  ],
+  [
+   [
+    3,
+    0,
+    8,
+    -1
+   ],
+   [
+    4,
+    0,
+    2,
+    -1
+   ]
+  ],
+  [
+   [
+    4,
+    0,
+    2,
+    1
+   ],
+   [
+    2,
+    0,
+    5,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    1,
+    7,
+    1
+   ],
+   [
+    2,
+    1,
+    6,
+    1
+   ]
+  ],
+  [
+   [
+    1,
+    1,
+    8,
+    -1
+   ],
+   [
+    3,
+    0,
+    7,
+    -1
+   ]
+  ]
+ ],
+ "games": [
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337001,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 99,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0d3b5abbf009"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337001,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 111,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "35a07733c2c1"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337001,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 99,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "e33b506f2873"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337001,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 111,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0fcf83db8d68"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337002,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 165,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "770e6fdb7ae4"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337002,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 291,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "f60d8fb2da64"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337002,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 165,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "1e291e8f6cbf"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337002,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 291,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "3ea6bbd156fe"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337003,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2f06abc1c43e"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337003,
+   "outcome": "Y",
+   "reason": "won:B",
+   "frames": 141,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d0118688fa0a"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337003,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2496c87fd8ad"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337003,
+   "outcome": "Y",
+   "reason": "won:A",
+   "frames": 141,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "bfd04312ca13"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337004,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 207,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "eac09aeba8fb"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337004,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 273,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b7e79dc3812e"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337004,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 207,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "57d3dae150fd"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337004,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 273,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "29726d63d031"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337005,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 197,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "30685b8539c3"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337005,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "548c58e40745"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337005,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 197,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "a4bab0da3580"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337005,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "1c303bebacda"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337006,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 504,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "9fa2865119ee"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337006,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 79,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "ccadb8dc933c"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337006,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 504,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "28505c2df25c"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337006,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 79,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2a35d391227c"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337007,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 861,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "4feb7099c3df"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337007,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 279,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "318ed0d742c2"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337007,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 861,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "28daa6adee18"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337007,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 279,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d6ee7917e325"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337008,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 882,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "01b566166a65"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337008,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 741,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "4dee3e3fb522"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337008,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 882,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0474a5b9d02e"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337008,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 741,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d05d4329b4ce"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337009,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 435,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "fffb097dc24f"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337009,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 585,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d9e2ee46e60c"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337009,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 435,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "aa0a191b5894"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337009,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 585,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "920459efcfc1"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337010,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 375,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "a3e578aa5ac4"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337010,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 253,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "9335ef43cdcc"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337010,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 375,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "50c4994f5c79"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337010,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 253,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "93a8f1d975c8"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337011,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2f06abc1c43e"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337011,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 279,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2a2be43f4d54"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337011,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2496c87fd8ad"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337011,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 279,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "27e9da22df2f"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337012,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 159,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "4cbab3dd70f2"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337012,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 723,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "8ace6d386827"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337012,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 159,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d8864fa3f035"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337012,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 723,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "8f9956e0039b"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337013,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 715,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "74f461fa0888"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337013,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 279,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "977dd6a680cb"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337013,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 715,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "98947ca1ea4d"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337013,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 279,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "4a7610a8a99d"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337014,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 79,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b3bfb1df02ef"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337014,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 285,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "63ca4c9f13cf"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337014,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 79,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b362492994eb"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337014,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 285,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "90a652887b1c"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337015,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "75068445596c"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337015,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 117,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "1a6bb1dd8162"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337015,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "e351095c70ed"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337015,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 117,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "69bf793e9af1"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337016,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 111,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "35a07733c2c1"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337016,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 99,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0d3b5abbf009"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337016,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 111,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0fcf83db8d68"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337016,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 99,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "e33b506f2873"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337017,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 297,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "3bd4fdefc0b6"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337017,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 435,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "49858d806266"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337017,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 297,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b4eea00b9b70"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337017,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 435,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "ba696c87cb98"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337018,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "514eb5dffa87"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337018,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 129,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b267c8ea71ae"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337018,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "447f50d9d4f6"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337018,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 129,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "8c9f65b217e0"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337019,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "dc7ec2273cdb"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337019,
+   "outcome": "Y",
+   "reason": "won:B",
+   "frames": 350,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b0773e4da9f0"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337019,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "86ea8bd7c39e"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337019,
+   "outcome": "Y",
+   "reason": "won:A",
+   "frames": 350,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "0932a60a59e1"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337020,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 319,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "d6cd87b9859e"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337020,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 111,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "caf919d6408b"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337020,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 319,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "b2bad6f0f43d"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337020,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 111,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "2b0658859b59"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337021,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 79,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "185b45d6fb0d"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337021,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 315,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "04f60d14966f"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337021,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 79,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "c583afad9a6b"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337021,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 315,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "e4ef7f7b434e"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337022,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 759,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "81b7ce3f0361"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337022,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 79,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "fdc8825a9bfe"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337022,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 759,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "43a7c2e40fc3"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337022,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 79,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "bbe5a1198ea4"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337023,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 861,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "c4922f9f8f3b"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337023,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 237,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "50aa362c46e7"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337023,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 861,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "1479d9748bc1"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337023,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 237,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "abb2be39c0c0"
+  },
+  {
+   "x_seat": "A",
+   "x_first": true,
+   "seed": 31337024,
+   "outcome": "X",
+   "reason": "won:A",
+   "frames": 105,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "5606345f9e02"
+  },
+  {
+   "x_seat": "A",
+   "x_first": false,
+   "seed": 31337024,
+   "outcome": "Y",
+   "reason": "won:B",
+   "frames": 129,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "59211f470ea6"
+  },
+  {
+   "x_seat": "B",
+   "x_first": true,
+   "seed": 31337024,
+   "outcome": "X",
+   "reason": "won:B",
+   "frames": 105,
+   "status": "won:B",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "f1a986fa6705"
+  },
+  {
+   "x_seat": "B",
+   "x_first": false,
+   "seed": 31337024,
+   "outcome": "Y",
+   "reason": "won:A",
+   "frames": 129,
+   "status": "won:A",
+   "fallbacks": {
+    "A": 0,
+    "B": 0
+   },
+   "trace": "be9e33e0bb6e"
+  }
+ ]
+}

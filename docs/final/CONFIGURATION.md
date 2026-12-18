@@ -9,6 +9,22 @@
 
 The configuration below is also unchanged in the current Gold candidate `gold-end-screen` (commit `2841d2a`, PR #99, web build `37566ffd`), whose only runtime change is the end-of-duel popup (`web/ui.js`, `web/online.js`, `web/main.js`). It was unchanged in the successor Gold candidate `gold-controls-panel` (commit `c19f500`, PR #87, web build `1023d542`): the only runtime change is the browser Controls panel (`web/online.html`, `web/online.js`, `web/keys.js`). No file changed under `pop/`, `agents/`, `server/`, `rival_weights/`, `evaluation/` or `tools/rl/`; TR-3 weights SHA-256 `7723bcee…7ab` and `game.zip` SHA-256 `c5e16318…` are identical to the original `gold` (`eb997e6`). Full suite on `c19f500`: CI run https://github.com/SaadSatter/shadow_masque/actions/runs/49211981243, Python 3.11 and 3.12, each 4746 passed, 72 skipped, 49 xfailed. Identity: [`RELEASE_ALIGNMENT.md`](RELEASE_ALIGNMENT.md), "Successor Gold candidate".
 
+## Update 2026-12-17 (G5-REL): deployed agents at development `851241a`
+
+Dated note; it adds to the G4 entries below and supersedes them only where they differ. No value of the G4
+configuration changed (default rival TR-3, 0.04 s online answer budget, six-frame cadence, labelled `WAIT` fallback).
+
+| Item | Value | Locator |
+|---|---|---|
+| Default AI rival | TR-3, `rival_weights/tr3-run-1.json`, SHA-256 `7723bceea4995154048b45f0fd9061cf72999aafbbc060ff124b768baf0de7ab` | `sm_playtest.py:31` |
+| AI picker | Aggressive = TR-4 Pressure (`tr4-run-1` + `tr4-pressure` + `tr4-throw`); Average = TR-4 Tactics (`tr4-run-1` + `tr4-melee` + `tr4-throw`); Easy = TR-3. SHA-256 pins: [`RELEASE_NOTES_G5.md`](RELEASE_NOTES_G5.md) section 3. TR-3 stays the default; TR-4 is not claimed stronger and was not evaluated on the held-out set | `server/ai_trio.py`; `web/browser_play.py` |
+| Baseline picker | Default (`default`, guard-wary spike-aware), Hunter, Skirmisher, Disarmer; all scripted and labelled "Baseline (scripted)" | `server/baseline_trio.py`; `web/spike_backed.py` |
+| Tutorial | Solo guided practice room; no rival, no duel result, never recorded | `server/tutorial.py`, `server/tutorial_room.py` |
+| Fallback on the picked controllers | A failing, illegal or over-budget answer is no input and a `"source": "fallback"` entry, online (0.04 s) and in the browser page (console only) | `server/rival.py`; `web/browser_play.py` `MeasuredRival`; `tests/test_ai3_difficulty.py:188` |
+
+The "Runtime baseline update, 2026-12-14, unmerged branch" section below is kept as history: that work merged as
+PR #105 in changed form (the playable Default is the guard-wary controller, not plain `baseline-4-spk1`).
+
 ## Changes since the last gate (G2/G3 → G4) — 2026-12-12
 
 Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **It supersedes every earlier entry in this file wherever they differ**; the 2026-11-26 and 2026-11-24 entries and the G1 text (Part A, A1 to A9) are kept as history, with a dated correction marker where a value was wrong against the code. Every value below was checked against the code on `release/G4-RC` (now tag `gold`, commit eb997e6; integrated; head commit in `orchestration/reports/G4-RC-tech-lead.md`) with a file and line locator; where a value is a decision rather than code, the decision number says so. The two dependency markers (TR3-DEFAULT, cloudflare-default) are resolved on `release/G4-RC`. Remaining markers: `PENDING (external playtest evidence)`. The `PENDING (Saad's art session)` marker is retired: the dive-kick art was delivered (PR #82, #313). The game-design changes are in [`GDD.md`](GDD.md) (same date).
