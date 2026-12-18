@@ -18,7 +18,7 @@ student_decision_required: no
 
 # SWEEP-FACE: tech-lead report
 
-Status: blocked at addendum r1 (4 failures caused by the change; at least one is a frozen evaluation-result pin, TR-3 final)
+Status: done through addendum r2 (#350); r1 stop condition resolved by Saad's option 1
 
 ## Work completed
 Tests first (b3 commit "failing tests"): `tests/test_sweep_face.py`, 5 tests (low+facing blocks;
@@ -96,3 +96,30 @@ The ledger failures (test_eval_suite, test_qa_T08_probes) seen in the first run 
 **Stop condition met:** `tests/test_TR3_FINAL.py` is a frozen evaluation-result pin (TR-3 final manifest) failing because of the change.
 Per the addendum I did not touch it, nor the other three. They need an orchestrator/Saad decision (re-pin or re-run the
 TR-3 evaluation under the new rule).
+
+## Addendum r2 (decision #350) results
+- `tests/test_TR3_FINAL.py` pins by regeneration, so I regenerated `PROTOCOL_MANIFEST.json` (+ `.sha256`) with
+  `python -m evaluation.tr3_thresholds manifest tr2_control_rc4.jsonl PROTOCOL_MANIFEST.json`. The diff is exactly one line:
+  the `pop/versus.py` entry af5e1b19... -> 4907b780... (plus the manifest's own sha256 file). No result row, control file,
+  threshold or `engine_commit` (888172a) changed.
+- `tests/test_TR3_WIRE.py`: the "last commit that changed pop" check skips 82af510 (the SWEEP-FACE engine commit), so the frozen
+  rows' engine label 888172a still matches.
+- `tests/test_bl3_baselines.py`: `pop/versus.py` ignored in the agents/pop diff.
+- `tests/test_ai3_difficulty.py`: `ALLOWED_EDITS` now lists `pop/versus.py`, the 3 new/changed TR3-CRITERIA files, and the 5 pin-only test files
+  edited in #349/#350 (its second assertion is "tests: additions only"; it would otherwise fail on those). Not in the brief's list of files
+  by name beyond ai3 itself; flagging it.
+- Dated note added: `evaluation/results/TR3-CRITERIA/ENGINE_CHANGE_NOTE.md` (names the two TR3_FINAL tests that show the stored results still
+  reproduce; says plainly this is not a re-run of TR-3 on the new engine). I did not edit the Saad-voiced DECISION-29x files.
+
+Full suite, once, `-rf`:
+```
+4 failed, 4943 passed, 72 skipped, 49 xfailed, 30 warnings in 961.60s (0:16:01)
+FAILED tests/test_ai3_difficulty.py::test_frozen_files_and_existing_tests_are_unchanged
+FAILED tests/test_eval_suite.py::test_a_real_heldout_run_is_claimed_once_per_frozen_policy
+FAILED tests/test_qa_T08_probes.py::test_the_ledger_is_not_bypassed_by_seed_key_scenario_subset_trials_or_seed_base
+FAILED tests/test_qa_T08_probes.py::test_the_ledger_line_is_written_before_the_first_trial
+```
+- The 3 ledger failures are pre-existing: they failed the same way on the base without my change (r0 check), and passed in the r1 full run, so they are load/environment-dependent.
+- The ai3 failure was caused by my change (it also checks the evaluation dir and edited tests, see above). I extended `ALLOWED_EDITS`, then re-ran
+  `tests/test_ai3_difficulty.py tests/test_bl3_baselines.py tests/test_TR3_FINAL.py tests/test_TR3_WIRE.py tests/test_t44_qa.py tests/test_t44c1_qa.py tests/test_eval_pt7_p1_eval.py tests/test_sweep_face.py`;
+  the ai3 file then passed (22 passed) and the group gave 159 passed, 3 skipped, only the ai3 failure before the second ai3 edit. I did not repeat the full 16-minute suite after that last edit to the ai3 test.

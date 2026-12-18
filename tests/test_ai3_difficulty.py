@@ -246,7 +246,15 @@ def test_decisions_stay_well_inside_the_budget():
 
 # --- nothing frozen changed ---------------------------------------------------------------------
 # WEB-PARITY (Saad, 2026-12-16: "Allow the approved edits"): exactly these paths may differ from BASE.
-ALLOWED_EDITS = ("tools/web/build.py", "tests/test_tut1_tutorial.py", "tests/test_ai3_difficulty.py")
+# pop/versus.py: SWEEP-FACE (#347, #350), a low-stance sweep block needs facing.
+ALLOWED_EDITS = ("tools/web/build.py", "tests/test_tut1_tutorial.py", "tests/test_ai3_difficulty.py", "pop/versus.py",
+                 # the re-pinned manifest and its dated note (#350)
+                 "evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json",
+                 "evaluation/results/TR3-CRITERIA/PROTOCOL_MANIFEST.json.sha256",
+                 "evaluation/results/TR3-CRITERIA/ENGINE_CHANGE_NOTE.md",
+                 # the pin-only test edits approved in #349 and #350
+                 "tests/test_TR3_WIRE.py", "tests/test_bl3_baselines.py", "tests/test_eval_pt7_p1_eval.py",
+                 "tests/test_t44_qa.py", "tests/test_t44c1_qa.py")
 
 
 def test_frozen_files_and_existing_tests_are_unchanged():
