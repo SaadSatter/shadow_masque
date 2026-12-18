@@ -10,9 +10,9 @@
 # Orchestration status: 2026-12-17 (G5 closure)
 
 - **G5 due Fri 18 Dec 2026, 7:00 p.m.** (#215, Saad 2026-12-17). Five rubric criteria, 10 points each (#361).
-- **Delivered game code:** dev `main` 851241a = official `main` 291978a `game/` (byte-identical). Pages run 49958823059. Default rival TR-3; AI picker (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3); baselines Default, Hunter, Skirmisher, Disarmer; Tutorial.
+- **Delivered game code:** `g5-final`: dev 851241a = official 291978a `game/`; `g5-final-v2`: dev f1f1adab (851241a + #108). Pages run 49958823059. Default rival TR-3; AI picker (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3); baselines Default, Hunter, Skirmisher, Disarmer; Tutorial.
 - **Post-Gold closed tasks:** TUT-1 (#103), BL3 (#104), SPK-DEATH (#105, Eval waived), AI3 + TR-4 (#106), WEB-PARITY (#107); course PRs #23 to #26 merged.
-- **G5 game build stays `851241a`** (Saad, option B, 2026-12-17). PR #108 (dev `main` `4d6b6ac`, merged 2026-12-18T00:27Z) changed the GitHub Pages site afterwards (live build `fc7b14e1`) and is not part of G5. #109 and #110 deferred.
+- **Superseded (was option B, 2026-12-17):** `g5-final` used game build `851241a` without PR #108. Saad then included #108 in the successor release `g5-final-v2` (game code `f1f1adab`). #109 and #110 deferred.
 - **G5 branch:** `g5/closure` holds the records and the gate evidence. AAR (`1ee22a3`, `66b03301`, `e64945dc`), Final Playtest Log v1.0 (`2cc62afd`, approved by Saad) and tracker (`5259e670`, `9412962b`) are committed; G5-FINAL-AUDIT is recorded. G5-FINAL-FIX (docs, minor audit items) is in progress; then QA. Proposed submission URL: <https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final>.
 - **Not authorised without Saad:** merging final PRs, the `g5-final` tag, publishing releases, posting issue comments (#362). No training, no new evaluation (#359).
 

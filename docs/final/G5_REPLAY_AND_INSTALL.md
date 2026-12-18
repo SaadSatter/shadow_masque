@@ -84,16 +84,16 @@ uv run --extra online python -m server                  # public play via Cloudf
 Without `--lan` the server needs `cloudflared` (`brew install cloudflared`) and prints a public URL.
 Open the printed `This machine:` URL in a browser. The lobby offers **Tutorial**, **Controls**,
 **AI** (Aggressive, Average, Easy), **Baseline** (Default, Hunter, Skirmisher, Disarmer) and
-**Human vs Human** (Create or Join with a room code). The page shows the build hash (`0378fa32` for this commit). Details:
+**Human vs Human** (Create or Join with a room code). The page shows the build hash (`d97d98f3` for the `g5-final-v2` archive; `0378fa32` for `g5-final`). Details:
 [`ONLINE_PLAY.md`](ONLINE_PLAY.md), [`GAME_MODES.md`](GAME_MODES.md). To stop the server press Ctrl-C.
 
 ## 5. Play in the browser only (no server)
 
 **Deployed page:** <https://saadsatter.github.io/shadow_masque/>. It is rebuilt from development `main`
-by `.github/workflows/pages.yml`. Its build hash was `0378fa32` on 2026-12-17, the same as a clean
-build of `851241a` (checked by the release script). **Later change:** PR #108 (dev `main` `4d6b6ac`, merged
-2026-12-18T00:27Z) changed the page and it now reports `fc7b14e1`. It is not part of G5 (Saad, option B); the G5 game build is
-`851241a`, and the archive and the steps below reproduce `0378fa32`. Picks are addresses, for example
+by `.github/workflows/pages.yml`. Its build hash was `0378fa32` on 2026-12-17 (`g5-final`, game code `851241a`). PR #108 (dev `main` `4d6b6ac`, merged
+2026-12-18T00:27Z) is included in `g5-final-v2` (Saad, 2026-12-17, superseding option B); its game code is `f1f1adab`.
+The deployed page reports `fc7b14e1` because Pages is built with the repository's online-server setting; the archive and the
+steps below are built without it and reproduce `d97d98f3`. Picks are addresses, for example
 `?play=ai&choice=ai-aggressive`, `?play=baseline&choice=baseline-hunter`, `?play=tutorial`. The page
 needs internet for the pinned Pyodide and Phaser files (CDN) and downloads the TR-4 weights
 (about 2.8 MB) only if you pick Aggressive or Average.
@@ -105,7 +105,7 @@ python3 tools/web/build.py                      # writes web/dist/ and prints ev
 cd web/dist && python3 -m http.server 8000      # then open http://localhost:8000/
 ```
 
-The page also needs the CDN files, so this needs internet. The archive's `shadow-masque-web-0378fa32.zip`
+The page also needs the CDN files, so this needs internet. The `g5-final-v2` archive's `shadow-masque-web-d97d98f3.zip` (`g5-final`: `shadow-masque-web-0378fa32.zip`)
 is the same `web/dist` folder, ready to serve (unzip, then `python3 -m http.server` inside it).
 
 ## 6. Replay a recorded duel
