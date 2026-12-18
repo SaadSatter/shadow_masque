@@ -1,5 +1,7 @@
 # Agent session evidence
 
+- [Session 34 — GitHub Pages online rooms](34-pages-online-rooms.md) records the hosted multiplayer entry point and deployment configuration.
+
 - [Session 33 — TR-4 five-opponent RL rival](33-tr4-five-opponent-rl.md):
   local PPO fine-tuning, desktop and LAN opt-in, and a six-opponent benchmark that includes Lurk.
 

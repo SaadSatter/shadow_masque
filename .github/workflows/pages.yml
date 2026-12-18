@@ -27,7 +27,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Build web/dist (reproducible; prints every file's SHA-256)
-        run: python3 tools/web/build.py
+        env:
+          SHADOW_MASQUE_ONLINE_ORIGIN: ${{ vars.SHADOW_MASQUE_ONLINE_ORIGIN }}
+        run: python3 tools/web/build.py --online-origin "$SHADOW_MASQUE_ONLINE_ORIGIN"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: web/dist

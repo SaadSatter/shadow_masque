@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: '22'
       - name: Build web/dist
-        run: python3 tools/web/build.py
+        run: python3 tools/web/build.py --online-origin https://rooms.example.com
       - name: Page JavaScript parses and its unit tests pass
         run: |
           node --check web/main.js

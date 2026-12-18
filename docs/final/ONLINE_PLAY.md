@@ -5,6 +5,15 @@ Two people on two computers play one arena duel: by default through a public Clo
 extra), #38 (pause 15 s, then forfeit), #41 (a Rematch button in the game's
 style), #25 (rematch keeps the seed). The server holds the only `GameState`.
 
+## Human vs Human on GitHub Pages
+
+The Pages build opens the online server's Create room and Join room screen
+from its **Human vs Human** button. Set the repository Actions variable
+`SHADOW_MASQUE_ONLINE_ORIGIN` to the online server's public HTTPS origin and
+run the Pages workflow. Use a stable hostname for the published build.
+After a Quick Tunnel restarts, update the variable and run the workflow again
+to point the button at the new URL.
+
 ## Default: public play through Cloudflare Tunnel
 
 Install `cloudflared` once (`brew install cloudflared` on macOS), then run:
