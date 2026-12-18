@@ -1,12 +1,12 @@
 # Final comment for course issue #1 (Saad posts it himself; agents never post)
 
-Prepared 2026-12-18 for the corrective successor `g5-final-v2` (G5-V2), from the `g5-final` comment. **Not posted; nothing is tagged or published for v2.** `g5-final` stays published. Everything below the rule is the comment. Items marked TO FILL are known only after merge, tagging and publication.
+Prepared 2026-12-18 for the corrective successor `g5-final-v2` (G5-V2), from the `g5-final` comment. **Not posted (Saad posts it himself).** `g5-final-v2` was tagged and published on 2026-12-18 with Saad's approval; `g5-final` stays published. Everything below the rule is the comment.
 
 ---
 
-## G5 Gate decisions comment (proposed)
+## G5 Gate decisions comment
 
-**Shadow Masque, G5 closure, 2026-12-17.** Release: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final-v2 (successor of `g5-final`, which remains published and unchanged). Repositories: development `SaadSatter/shadow_masque`, official
+**Shadow Masque, G5 closure, 2026-12-18.** Release: https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final-v2 (successor of `g5-final`, which remains published and unchanged). Repositories: development `SaadSatter/shadow_masque`, official
 `columbia-university-ai-games/final-saadsatter`.
 
 ### 1. Gold identity
@@ -37,7 +37,7 @@ assumption by the student, not a record of an instructor decision, and nothing b
 | Spike-death fix (SPK-DEATH) | **corrective** | #105 (`f5b339b`, 2026-12-15) | #24 |
 | AI picker, TR-4 Pressure and Tactics (AI3) | AI opponent addition | #106 (`24a0452`, 2026-12-16) | #25 |
 | Browser-only page parity (WEB-PARITY) | feature | #107 (`851241a`, 2026-12-16) | #26 (`291978a`) |
-| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, port and docs-sync head `9c83e928`, CI run 50227516044 passed; unchanged port; merge TO FILL) |
+| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, port and docs-sync head `9c83e928`, CI run 50227516044 passed; unchanged port; merged as `0f3fc38`; CI runs 50227516044, 50228669708, 50229643824 passed) |
 | G4 documentation and records | documentation | #85, #86, #88 to #98, #100, #101 | #8 to #22 other than the code syncs #10 and #21 |
 
 Full table with QA and Evaluation links: `docs/final/RELEASE_NOTES_G5.md` sections 2 and 7. TR-3 stays the default
@@ -58,7 +58,7 @@ From `docs/final/orchestration/REVIEW_LOG.md` and `docs/final/orchestration/DECI
 
 ### 5. QA and CI evidence
 
-- #108 evidence: no separate QA or Evaluation report exists for #108 (it was merged with CI and deployed to Pages). For v2 the Tech Lead ran, on the `f1f1adab` candidate, the full suite (`5091 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 990.84s (0:16:30)` (`uv run --all-extras pytest -q`)), the five fallback tests from the unpacked archive (`5 passed`), and a static-serve browser load of the web zip (Chrome: ready, frames advance, no console errors); independent QA (Gate 1) and the rubric reassessment are recorded separately. v2 CI runs: TO FILL.
+- #108 evidence: no separate QA or Evaluation report exists for #108 (it was merged with CI and deployed to Pages). For v2 the Tech Lead ran, on the `f1f1adab` candidate, the full suite (`5091 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 990.84s (0:16:30)` (`uv run --all-extras pytest -q`)), the five fallback tests from the unpacked archive (`5 passed`), and a static-serve browser load of the web zip (Chrome: ready, frames advance, no console errors); the web and room tests from the unpacked archive gave 126 passed, 1 skipped, 1 failed (`tests/test_web_build.py::test_dist_is_gitignored`, which checks git ignore rules and fails only because an unpacked archive has no `.git`; it passes in a git checkout and does not affect gameplay, installation or replay). Independent QA (Gate 1, ACCEPT WITH NOTES) and the rubric reassessment are recorded in `docs/final/orchestration/reports/G5-V2-qa.md` and `G5-V2-AUDIT.md` (development repository). v2 course CI on PR #28: runs 50227516044, 50228669708 and 50229643824 (final head `fe31577`), all passed.
 - Development CI on `851241a`: run 49958823017, Python 3.11 and 3.12 each `4942 passed, 72 skipped, 49 xfailed`; Pages deploy run 49958823059 (site build `0378fa32`). Branch protection requires `pytest (Python 3.11)`, `pytest (Python 3.12)` and `smoke`.
 - Official CI on `291978a`: run 49961055622 (fast subset, `579 passed, 21 skipped, 1 xfailed`).
 - QA and Evaluation reports for the Tutorial, the baselines, the spike fix (QA only), the AI picker and the browser-page parity: `docs/final/RELEASE_NOTES_G5.md` section 7 (paths on `main`).
@@ -77,7 +77,7 @@ Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived 
 
 | Item | Where | State 2026-12-17 |
 | --- | --- | --- |
-| Runnable game archive | `shadow-masque-f1f1ada-source.tar.gz` and `shadow-masque-web-d97d98f3.zip`, built by `tools/release/build_archive.py --commit f1f1adab` (two runs identical) | proposed `g5-final-v2` assets, not yet published; SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` (source) and `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` (web). The `g5-final` assets (`ae08401c...64e4`, `475e76bf...e64b`) stay as published |
+| Runnable game archive | `shadow-masque-f1f1ada-source.tar.gz` and `shadow-masque-web-d97d98f3.zip`, built by `tools/release/build_archive.py --commit f1f1adab` (two runs identical) | published as `g5-final-v2` assets, downloaded and hash-verified; SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` (source) and `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` (web). The `g5-final` assets (`ae08401c...64e4`, `475e76bf...e64b`) stay as published |
 | Replay and installation instructions | `docs/final/G5_REPLAY_AND_INSTALL.md` | written; commands run from the archive |
 | Deployed in-game agent configurations | `docs/final/RELEASE_NOTES_G5.md` section 3 (SHA-256 pins) | written |
 | CI evidence | section 5 above | written |
@@ -93,7 +93,7 @@ Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived 
 ### 8. G5 release identity
 
 - `g5-final` (published, unchanged): official commit `62dd7ea5ffca636a536951bb2c6286975568f03f`, game code of development `851241a`.
-- **`g5-final-v2` (proposed corrective successor):** includes development PR #108. Game-code commit: development `4d6b6ac67340c05587026b95a83ad766a3547ff4`; archive source commit `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (adds only documentation, tracker and QA tests). Official release commit: TO FILL (merge of course PR #28 and the documentation sync; port and documentation-sync head `9c83e928c9d881cb2024c1b37244518effb10aa9` (later commits on the PR change documentation only)). Web build `d97d98f3` (no online origin; the hosted page links the lobby through the Pages variable `SHADOW_MASQUE_ONLINE_ORIGIN`).
+- **`g5-final-v2` (published corrective successor, https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final-v2):** includes development PR #108. Game-code commit: development `4d6b6ac67340c05587026b95a83ad766a3547ff4`; archive source commit `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (adds only documentation, tracker and QA tests). Official release commit (tag target): `0f3fc381fd29caadc348ec92ac10554589729fe4`, the merge of course PR #28 (port of #108 plus documentation). Archives: `shadow-masque-f1f1ada-source.tar.gz` SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5`; `shadow-masque-web-d97d98f3.zip` SHA-256 `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8`. Web build `d97d98f3` (no online origin; the hosted page links the lobby through the Pages variable `SHADOW_MASQUE_ONLINE_ORIGIN`).
 - PR #108 is the only runtime change after `851241a`. The final AAR, Final Playtest Log v1.0 and the tracker prose were not edited; tracker CSVs were regenerated.
 - Not part of either release: #109 (SWEEP-FACE) and #110 (GUARD-DISARM), deferred.
 - `gold`, `gold-controls-panel`, `gold-end-screen` and `g5-final` are unchanged in both repositories.
