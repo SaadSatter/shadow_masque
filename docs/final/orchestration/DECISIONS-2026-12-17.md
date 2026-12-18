@@ -525,3 +525,11 @@ Once corrected, verify the evidence links and report the final diff. Do not expa
 "Still die on spikes add clarification, dies on spikes if pushed on spike during fighting a guard."
 
 - (P04 third sentence) "Leave it as is"
+
+## Final clarifications and approvals (G5-FINAL), Saad, 2026-12-17
+
+Saad's full message is recorded verbatim in `inputs/SAAD-2026-12-17-G5-FINAL.md`, sections 1 to 15. It
+supersedes earlier uncertainty where it says so: P01 to P05, the Cold G4 Playtest (now gold-controls-panel
+c19f500, which replaces the earlier `gold` eb997e6 reading), classmates' playtimes, showcase builds,
+post-Gold verification, the RC3 date of Dec 9, hypotheses, consent, approval of the Final Playtest Log
+subject to corrections and the independent review, tracker regeneration, and the final rubric review.
