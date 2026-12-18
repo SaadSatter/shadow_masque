@@ -519,3 +519,7 @@ Once corrected, verify the evidence links and report the final diff. Do not expa
 2. What makes the most sense?
 3. Yes you can name replace it"
 (1 = keep #259 for spike crossing; 3 = replace the first name with "Cold G4 Playtest" in RULE_SOURCE_MAP.md R-T01 and the three g5 evidence maps; committed QA reports untouched.)
+
+## AAR P04 spike clarification, Saad, 2026-12-17 (verbatim)
+
+"Still die on spikes add clarification, dies on spikes if pushed on spike during fighting a guard."
