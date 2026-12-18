@@ -563,3 +563,29 @@ GitHub Pages sessions happen before 00:27 UTC Dec 18 (7:27 p.m. ET); (3) approve
 > Approved. Create the g5-final tag on course repository commit 62dd7ea and publish the release with both archives.
 >
 > I am selecting 62dd7ea because it contains the finalized G5 documentation alongside the unchanged game code corresponding to development commit 851241a.
+
+## Release-scope revision: include PR #108 (G5-V2), Saad, 2026-12-17 (verbatim)
+
+> I am revising my G5 release-scope decision to include PR #108.
+>
+> Since PR #108 is already implemented, merged, and deployed to GitHub Pages, I want the final G5 release to include it so that the archived game and hosted game are consistent.
+>
+> Keep this a narrowly scoped release correction.
+>
+> 1. Verify that PR #108 is the only additional gameplay or runtime change being included.
+> 2. Port the existing implementation to the official course repository if it is not already present. Do not reimplement it.
+> 3. Preserve the finalized AAR, Final Playtest Log, and production tracker.
+> 4. Reuse the existing QA and Evaluation evidence for PR #108 where applicable. Run the necessary regression, CI, browser, and fallback checks against the updated release candidate.
+> 5. Rebuild the source and web archives and verify their hashes.
+> 6. Update the release notes, replay instructions, tracker, release records, and Gate decisions comment to reflect the inclusion of PR #108 and the new build identity.
+> 7. Preserve all original Gold tags and the already-published g5-final tag. Prepare a corrective successor release, g5-final-v2.
+> 8. Keep PR #109 SWEEP-FACE and PR #110 GUARD-DISARM deferred.
+> 9. Run the final independent rubric reassessment against the updated release candidate.
+>
+> Do not introduce additional gameplay changes, retrain models, or reopen completed documentation unnecessarily.
+>
+> Return the exact candidate commit, verification results, archive hashes, updated Gate decisions comment, and proposed submission URL for my final publication approval.
+>
+> Prioritize completing this correction efficiently before the submission deadline.
+
+Supersedes option B (G5 game build 851241a) for the successor release only; `g5-final` stays as published.
