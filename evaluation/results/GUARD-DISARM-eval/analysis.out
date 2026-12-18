@@ -1,0 +1,53 @@
+NEW 899c1f7 (deeb1b3a) games 4000 aborted/non-terminal 0 status {'won:A': 1982, 'won:B': 1850, 'draw:time_up': 168} fallbacks 0 replay Counter({'True': 50}) wall_s 150
+  sweep counters
+    drop_via_swept 1678
+    gate_met_def_guard 24
+  reasons {'won:A': 1982, 'won:B': 1850, 'draw:time_up': 168}
+OLD 6df17609 games 4000 aborted/non-terminal 0 status {'won:A': 1982, 'won:B': 1850, 'draw:time_up': 168} fallbacks 0 replay Counter({'True': 50}) wall_s 149
+  sweep counters
+    drop_via_disarm 24
+    drop_via_swept 1678
+    gate_met_def_guard 24
+  reasons {'won:A': 1982, 'won:B': 1850, 'draw:time_up': 168}
+
+focal-vs-opp win% (draw%) new | old | games identical (final hash)
+default    v default    n=160 new W50.0% [0.42,0.58] D 0.0% L50.0% | old W50.0% [0.42,0.58] D 0.0% L50.0% | identical 160/160
+default    v hunter     n=160 new W28.7% [0.22,0.36] D 0.0% L71.2% | old W28.7% [0.22,0.36] D 0.0% L71.2% | identical 160/160
+default    v disarmer   n=160 new W40.0% [0.33,0.48] D 0.0% L60.0% | old W40.0% [0.33,0.48] D 0.0% L60.0% | identical 160/160
+default    v skirmisher n=160 new W31.9% [0.25,0.39] D 0.0% L68.1% | old W31.9% [0.25,0.39] D 0.0% L68.1% | identical 160/160
+default    v tr3        n=160 new W 9.4% [0.06,0.15] D 0.0% L90.6% | old W 9.4% [0.06,0.15] D 0.0% L90.6% | identical 160/160
+hunter     v default    n=160 new W71.2% [0.64,0.78] D 0.0% L28.7% | old W71.2% [0.64,0.78] D 0.0% L28.7% | identical 160/160
+hunter     v hunter     n=160 new W50.0% [0.42,0.58] D 0.0% L50.0% | old W50.0% [0.42,0.58] D 0.0% L50.0% | identical 160/160
+hunter     v disarmer   n=160 new W63.7% [0.56,0.71] D 0.0% L36.2% | old W63.7% [0.56,0.71] D 0.0% L36.2% | identical 154/160
+hunter     v skirmisher n=160 new W58.8% [0.51,0.66] D 0.0% L41.2% | old W58.8% [0.51,0.66] D 0.0% L41.2% | identical 160/160
+hunter     v tr3        n=160 new W30.6% [0.24,0.38] D 0.0% L69.4% | old W30.6% [0.24,0.38] D 0.0% L69.4% | identical 160/160
+disarmer   v default    n=160 new W60.0% [0.52,0.67] D 0.0% L40.0% | old W60.0% [0.52,0.67] D 0.0% L40.0% | identical 160/160
+disarmer   v hunter     n=160 new W36.2% [0.29,0.44] D 0.0% L63.7% | old W36.2% [0.29,0.44] D 0.0% L63.7% | identical 154/160
+disarmer   v disarmer   n=160 new W43.8% [0.36,0.51] D12.5% L43.8% | old W43.8% [0.36,0.51] D12.5% L43.8% | identical 160/160
+disarmer   v skirmisher n=160 new W50.6% [0.43,0.58] D 0.0% L49.4% | old W50.6% [0.43,0.58] D 0.0% L49.4% | identical 154/160
+disarmer   v tr3        n=160 new W50.0% [0.42,0.58] D 1.2% L48.8% | old W50.0% [0.42,0.58] D 1.2% L48.8% | identical 160/160
+skirmisher v default    n=160 new W68.1% [0.61,0.75] D 0.0% L31.9% | old W68.1% [0.61,0.75] D 0.0% L31.9% | identical 160/160
+skirmisher v hunter     n=160 new W41.2% [0.34,0.49] D 0.0% L58.8% | old W41.2% [0.34,0.49] D 0.0% L58.8% | identical 160/160
+skirmisher v disarmer   n=160 new W49.4% [0.42,0.57] D 0.0% L50.6% | old W49.4% [0.42,0.57] D 0.0% L50.6% | identical 154/160
+skirmisher v skirmisher n=160 new W50.0% [0.42,0.58] D 0.0% L50.0% | old W50.0% [0.42,0.58] D 0.0% L50.0% | identical 160/160
+skirmisher v tr3        n=160 new W28.1% [0.22,0.36] D 1.2% L70.6% | old W28.1% [0.22,0.36] D 1.2% L70.6% | identical 160/160
+tr3        v default    n=160 new W90.6% [0.85,0.94] D 0.0% L 9.4% | old W90.6% [0.85,0.94] D 0.0% L 9.4% | identical 160/160
+tr3        v hunter     n=160 new W69.4% [0.62,0.76] D 0.0% L30.6% | old W69.4% [0.62,0.76] D 0.0% L30.6% | identical 160/160
+tr3        v disarmer   n=160 new W48.8% [0.41,0.56] D 1.2% L50.0% | old W48.8% [0.41,0.56] D 1.2% L50.0% | identical 160/160
+tr3        v skirmisher n=160 new W70.6% [0.63,0.77] D 1.2% L28.1% | old W70.6% [0.63,0.77] D 1.2% L28.1% | identical 160/160
+tr3        v tr3        n=160 new W 6.2% [0.03,0.11] D87.5% L 6.2% | old W 6.2% [0.03,0.11] D87.5% L 6.2% | identical 160/160
+
+disarm counters per focal controller (rows where that controller is focal; counter is both seats)
+new default {'games': 800, 'drop_via_swept': 165}
+new hunter {'games': 800, 'drop_via_swept': 455, 'gate_met_def_guard': 6}
+new disarmer {'games': 800, 'drop_via_swept': 463, 'gate_met_def_guard': 12}
+new skirmisher {'games': 800, 'drop_via_swept': 317, 'gate_met_def_guard': 6}
+new tr3 {'games': 800, 'drop_via_swept': 278, 'gate_met_def_guard': 0}
+old default {'games': 800, 'drop_via_swept': 165}
+old hunter {'games': 800, 'drop_via_swept': 455, 'gate_met_def_guard': 6, 'drop_via_disarm': 6}
+old disarmer {'games': 800, 'drop_via_swept': 463, 'gate_met_def_guard': 12, 'drop_via_disarm': 12}
+old skirmisher {'games': 800, 'drop_via_swept': 317, 'gate_met_def_guard': 6, 'drop_via_disarm': 6}
+old tr3 {'games': 800, 'drop_via_swept': 278, 'gate_met_def_guard': 0, 'drop_via_disarm': 0}
+games with different final hash: 24 of 4000
+  by pair: {('hunter', 'disarmer'): 6, ('disarmer', 'hunter'): 6, ('disarmer', 'skirmisher'): 6, ('skirmisher', 'disarmer'): 6}
+  result flips: 0
