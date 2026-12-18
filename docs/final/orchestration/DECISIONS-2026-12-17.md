@@ -484,3 +484,13 @@ Please resend Batch 1 (Process), along with the remaining four AAR batches and t
 I want to focus on completing the AAR now. Do not begin additional implementation, training or evaluation work.
 
 Keep final playtest log approval, merging, tagging, release publication and the course issue comment pending my explicit approval."
+
+## AAR delivered by Saad (G5-AAR), 2026-12-17 (verbatim)
+
+Saad: "Made the AAR here /Users/saadsatter/Downloads/AAR.md" — committed unchanged as `docs/final/AAR.md` (Saad's own text; agents never reword his reflections).
+
+"I would also have Claude verify the exact agent roster, replace broad evidence links with specific commits or handoffs wherever possible, and update branch-dependent links once G5 is merged. In particular, the supporting reviewer roles should be distinguished from your formally configured production agents.
+
+I intentionally preserved the TR-3 evaluation failure, release exception and playtesting limitations rather than presenting every outcome as a success. Those are valuable AAR material and demonstrate critical reflection.
+
+Suggested repository location: docs/final/AAR.md, mirrored into game/docs/final/AAR.md in the official course repository."
