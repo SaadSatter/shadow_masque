@@ -512,3 +512,10 @@ Suggested repository location: docs/final/AAR.md, mirrored into game/docs/final/
 These are factual and attribution corrections. Preserve the overall structure, personal reflections, and Top Three Lessons of the AAR.
 
 Once corrected, verify the evidence links and report the final diff. Do not expand the scope of the AAR unnecessarily."
+
+## AAR follow-up and name replacement (G5-ANON-2), Saad, 2026-12-17 (verbatim)
+
+"1. Sure keep it.
+2. What makes the most sense?
+3. Yes you can name replace it"
+(1 = keep #259 for spike crossing; 3 = replace the first name with "Cold G4 Playtest" in RULE_SOURCE_MAP.md R-T01 and the three g5 evidence maps; committed QA reports untouched.)
