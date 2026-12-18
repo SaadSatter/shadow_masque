@@ -54,7 +54,9 @@
   let latest = null;
   let stopped = false;
   let everJoined = false;
-  let chosenMode = new URLSearchParams(window.location.search).get("mode") === "human" ? "human" : null;
+  // The public link can open the human room chooser. It cannot select a rival policy.
+  const requestedLobby = new URL(window.location.href).searchParams.get("mode");
+  let chosenMode = requestedLobby === "human" ? "human" : null;
   let roomMode = null; // the mode of the room this tab is in (decides whether its code is shown)
   let starting = false; // a one-click AI or Baseline start is on its way: ignore a second click
   const humanLobbyEl = document.getElementById("human-lobby");

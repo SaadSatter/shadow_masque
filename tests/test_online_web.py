@@ -126,9 +126,7 @@ def test_the_key_hints_cover_both_seats_in_online_mode():
 
 
 def test_the_page_cannot_choose_or_learn_the_rival_kind():
-    """The room link may select the human lobby. Rival selection stays off the URL."""
+    """E1: the server picks the rival (--rival); the page passes no query option through."""
     js = (WEB / "online.js").read_text()
-    human_lobby = 'new URLSearchParams(window.location.search).get("mode") === "human" ? "human" : null'
-    assert "location.search" not in js.replace(human_lobby, "", 1)
-    assert "parseOptions" not in js
+    assert "location.search" not in js and "parseOptions" not in js
     assert "agents/" not in js and ".zip" not in js
