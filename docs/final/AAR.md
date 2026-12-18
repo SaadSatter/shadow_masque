@@ -25,7 +25,7 @@ The underlying problem was not simply agent accuracy: I had sometimes defined co
 
 I would establish release-level acceptance criteria at the beginning of a future project, including an actual browser or packaged-build test where relevant. I would keep the production records proportional to the risk of each task and reserve additional review gates for changes that affect gameplay, evaluation validity or release integrity.
 
-**Evidence:** [Three-role handoff and QA revision](https://github.com/columbia-university-ai-games/final-saadsatter/blob/291978a61bd107db7342d9583c2a615971845137/agent-team/COVERAGE-MAP-EXTENDED.md#L31-L48); [production tracker](https://github.com/SaadSatter/shadow_masque/blob/01f86f700ee468c0cfc1195a7d6c7175e5afec0c/tracker/README.md).
+**Evidence:** [Three-role handoff and QA revision](https://github.com/columbia-university-ai-games/final-saadsatter/blob/291978a61bd107db7342d9583c2a615971845137/agent-team/COVERAGE-MAP-EXTENDED.md#L31-L48); [production tracker](https://github.com/SaadSatter/shadow_masque/blob/983b1cc10ee468c0cfc1195a7d6c7175e5afec0c/tracker/README.md).
 
 ## 2. Production
 
@@ -111,7 +111,7 @@ The cause was a mismatch between the properties rewarded or selected during trai
 
 I would define evaluation criteria around player-facing behavior earlier, including engagement, pacing, tactical variety and match completion, alongside wins and survival. I would reserve opponents or situations from tuning and use multiple training seeds where resources permit. I would also preserve evaluation identities when changing engine mechanics, distinguishing regression checks from a fresh policy evaluation.
 
-**Evidence:** [G5 AI selection](https://github.com/SaadSatter/shadow_masque/pull/106); [development CI](https://github.com/SaadSatter/shadow_masque/actions/runs/49958823017); [official CI](https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49961055622); [archive and replay instructions](https://github.com/SaadSatter/shadow_masque/blob/01f86f700ee468c0cfc1195a7d6c7175e5afec0c/docs/final/G5_REPLAY_AND_INSTALL.md); decision #300 ([row](https://github.com/SaadSatter/shadow_masque/blob/851241a60ed4f6a1af862d3fec2298d1116ca3f2/docs/final/orchestration/DECISIONS-2026-11-28.md#L218)).
+**Evidence:** [G5 AI selection](https://github.com/SaadSatter/shadow_masque/pull/106); [development CI](https://github.com/SaadSatter/shadow_masque/actions/runs/49958823017); [official CI](https://github.com/columbia-university-ai-games/final-saadsatter/actions/runs/49961055622); [archive and replay instructions](https://github.com/SaadSatter/shadow_masque/blob/983b1cc10ee468c0cfc1195a7d6c7175e5afec0c/docs/final/G5_REPLAY_AND_INSTALL.md); decision #300 ([row](https://github.com/SaadSatter/shadow_masque/blob/851241a60ed4f6a1af862d3fec2298d1116ca3f2/docs/final/orchestration/DECISIONS-2026-11-28.md#L218)).
 
 ## 5. Playtesting & QA
 
@@ -133,7 +133,7 @@ Some historical playtest sessions also lacked complete build or configuration me
 
 I would conduct cold-start playtests much earlier, without explaining controls unless the participant requests help. I would record consent, hypotheses, build identity, opponent configuration, observable actions and outcomes before interpreting them. Each change would link to the finding that motivated it, and verification would distinguish a regression test from a new human playtest. Automated QA and human playtesting answer different questions; both are necessary.
 
-**Evidence:** [Final Playtest Log](https://github.com/SaadSatter/shadow_masque/blob/01f86f700ee468c0cfc1195a7d6c7175e5afec0c/docs/final/playtest/FINAL_PLAYTEST_LOG.md), [P04 comparative playtest](https://github.com/columbia-university-ai-games/final-saadsatter/blob/291978a61bd107db7342d9583c2a615971845137/game/docs/final/orchestration/PLAYTEST-P04-COMPARATIVE.md), [tutorial](https://github.com/SaadSatter/shadow_masque/pull/103), [controls panel](https://github.com/SaadSatter/shadow_masque/pull/87). The Final Playtest Log separately records the three classmates' Gold builds and showcase feedback.
+**Evidence:** [Final Playtest Log](https://github.com/SaadSatter/shadow_masque/blob/983b1cc10ee468c0cfc1195a7d6c7175e5afec0c/docs/final/playtest/FINAL_PLAYTEST_LOG.md), [P04 comparative playtest](https://github.com/columbia-university-ai-games/final-saadsatter/blob/291978a61bd107db7342d9583c2a615971845137/game/docs/final/orchestration/PLAYTEST-P04-COMPARATIVE.md), [tutorial](https://github.com/SaadSatter/shadow_masque/pull/103), [controls panel](https://github.com/SaadSatter/shadow_masque/pull/87). The Final Playtest Log separately records the three classmates' Gold builds and showcase feedback.
 
 ## 6. Top Three Lessons
 
