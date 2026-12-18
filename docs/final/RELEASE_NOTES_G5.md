@@ -12,11 +12,18 @@ any paraphrase here).
 | --- | --- | --- | --- |
 | **Gold** | The original G4 Gold build. Tag `gold` in the development repository, annotated tag object `579cd8f`; official tag `gold` (tag object `02f224a`) on official commit `f5c2cc0`. Never moved, never touched by G5. | development `eb997e601fb676e5cc77caccb87e4e5129586c1c`; official `f5c2cc064372c4e64ae502b97bb06498396e8bf8` | Preserved. Two later tags are also preserved: `gold-controls-panel` (`c19f500`) and `gold-end-screen` (`2841d2a`) |
 | **Delivered game-code commit** | The complete game as currently delivered to players: tutorial, additional baselines, the spike fix, the AI picker, TR-4 variants, the updated website. | development `851241a60ed4f6a1af862d3fec2298d1116ca3f2` (PR #107 merge, 2026-12-16 21:23 -0500); official `main` `game/` at `291978a` is byte-identical to it (2098 files each, checked 2026-12-17 by `tools/release/build_archive.py`) | Frozen. G5 documentation does not change it |
-| **Final submission commit** | The commit that merges the G5 documentation (AAR, Final Playtest Log, tracker export, these notes) on top of the delivered code. | **to be named** after Saad approves and merges the package | Pending. Proposed identity `g5-final` |
+| **Final submission commit** | The commit that merges the G5 documentation (AAR, Final Playtest Log, tracker export, these notes) on top of the delivered code. | **to be named** when Saad merges the package and tags it | Proposed identity `g5-final`; proposed submission URL <https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final>. Built from the package that already exists (AAR, log and tracker are committed; section 8) |
 
 The deployed website (<https://saadsatter.github.io/shadow_masque/>) served build `0378fa32` on 2026-12-17
 (Pages run `49958823059`, commit `851241a`). A clean build of `851241a` from the release archive gives the
 same hash, `0378fa32` (section 6).
+
+**PR #108 is not part of G5 (Saad, option B, 2026-12-17).** The G5 game build stays `851241a`. After it, PR #108
+"Open online rooms from GitHub Pages" (dev `main` `4d6b6ac`, merged 2026-12-18T00:27Z) changed `web/main.js`,
+`web/online.js`, `web/index.html`, `tools/web/build.py` and the Pages and web-smoke workflows, and Pages was redeployed.
+The live page now reports build `fc7b14e1`, not `0378fa32`. Hash `0378fa32` therefore identifies the tagged
+`851241a` build and the archive, not the live page. Issues #109 (SWEEP-FACE) and #110 (GUARD-DISARM) are deferred
+and are not in G5.
 
 ## 2. Post-Gold changelog (`gold` to `851241a`)
 
@@ -125,7 +132,7 @@ The P04 playtest (2026-12-14) ran before this fix; see the dated note in
 | Official `main` `291978a`, workflow "Final" | `49961055622` | success; fast subset `579 passed, 21 skipped, 1 xfailed` (the full suite runs in development CI only, README) |
 | Official PRs | `49959694461` (WEB-PARITY), `49927450990` (AI3) | success |
 | Earlier candidates | `49211981243` (push on `c19f500`, `gold-controls-panel`), `49436636849` (PR #99 run on head `a02058f`, an ancestor of the `gold-end-screen` merge `2841d2a`), `49094967543` (`eb997e6`, Gold) | success; 4745 or 4746 passed |
-| **CI on the final G5 documentation PR** | **pending** (to be filled in after the PR is opened) | |
+| **CI on the final G5 documentation PR** | recorded after merge (the PR does not exist yet; the run id is added to the release notes once Saad merges it) | |
 
 Development `main` requires `pytest (Python 3.11)`, `pytest (Python 3.12)` and `smoke` to pass before merge.
 The suite run for this task (clean tree, `uv run --extra train --extra online --extra play pytest -q -p no:cacheprovider`) is in
@@ -187,9 +194,9 @@ Gate 3 verdicts and Saad's quotes: [`orchestration/REVIEW_LOG.md`](orchestration
 
 | Deliverable | Path | State at the time of writing |
 | --- | --- | --- |
-| After-Action Review | `docs/final/AAR.md` | **pending**; not in the repository |
-| Final Playtest Log | `docs/final/playtest/FINAL_PLAYTEST_LOG.md` | **pending**; not in the repository |
-| Tracker export | `tracker/` | **pending**; not in the repository |
+| After-Action Review | `docs/final/AAR.md` | committed on `g5/closure` (commit-pinned links in the final repin commit); ported with the package |
+| Final Playtest Log | `docs/final/playtest/FINAL_PLAYTEST_LOG.md` | committed on `g5/closure` (commit-pinned links in the final repin commit); ported with the package |
+| Tracker export | `tracker/` | committed on `g5/closure` (commit-pinned links in the final repin commit); ported with the package |
 | Replay and installation instructions | [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md) | this change |
 | Gate decisions comment draft (for Saad to post) | [`orchestration/g5/ISSUE1-DRAFT.md`](orchestration/g5/ISSUE1-DRAFT.md) | this change; nothing posted |
 | Readiness report and audits | [`orchestration/g5/`](orchestration/g5/G5-READINESS.md) | committed |

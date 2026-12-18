@@ -1,6 +1,6 @@
 # Shadow Masque: Final Playtest Log (G5)
 
-**Version 1.0, 2026-12-17. Approved by Saad subject to the independent rubric review (his G5-FINAL clarifications,
+**Version 1.0, 2026-12-17. Approved by Saad (v1.0, 2026-12-17; his G5-FINAL clarifications,
 [`SAAD-2026-12-17-G5-FINAL.md`](../orchestration/inputs/SAAD-2026-12-17-G5-FINAL.md), sections 1 to 12).**
 Base: `g5/closure`. Delivered game-code commit: dev `851241a`. Gold: tag `gold` (`eb997e6`).
 
@@ -258,6 +258,8 @@ Saad's statements in [`DECISIONS-2026-12-17.md`](../orchestration/DECISIONS-2026
 | Hypothesis | Session question: section 2.2. |
 | Consent | Verbal, obtained by Saad: anonymous observations, telemetry and gameplay recording (Saad, 2026-12-17). |
 | Participant | P05, external; the tester opened the room and was seat A in VSVY, RNRH and GKTY. Saad played the human seat B in VSVY. |
+
+Timing of the GitHub Pages sessions: they took place before PR #108 (merged to dev `main` at 2026-12-18T00:27Z, 7:27 p.m. ET on 17 Dec) changed the site, so they ran on the G5 build `851241a` (Saad, 2026-12-17, [decision](../orchestration/DECISIONS-2026-12-17.md)).
 | Build and configuration | **GitHub Pages sessions (unlogged):** the latest deployed G5 build, associated with dev commit `851241a` (Saad); browser-only build, so no server logs. **Online-server matches (recorded):** Cloudflare-hosted server, course commit `291978a`, build `0378fa32` (from `server.log`, `verify.py` and `local-manifest.json`); run without `--playtest`, so no per-seat telemetry, only 14 input traces; seed 0 in all 14. |
 | Excluded | Four zero-frame files (KLKJ, NMTZ, NHEL, PJNW); Saad: "The four empty rooms you can ignore." |
 
