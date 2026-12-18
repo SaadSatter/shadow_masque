@@ -20,6 +20,9 @@ def test_every_revert_hunk_appears_exactly_once_in_the_engine():
     # in evaluation/pt7_p1_eval.py is frozen, so compare against the engine minus that one clause.
     src = src.replace('other.armed and facing_me and other.stance == "low") or other._airborne:',
                       'other.armed and other.stance == "low") or other._airborne:')
+    # GUARD-DISARM (#351, R-V07): the disarm gate also requires the defender to be a Rival.
+    src = src.replace("isinstance(att, Rival) and isinstance(other, Rival) and other.armed and facing_me\n                        and not other.knocked_down and",
+                      "isinstance(att, Rival) and other.armed and facing_me and not other.knocked_down\n                        and")
     for key, (old, new) in E._P.items():
         assert src.count(old) == 1, key
         assert old != new

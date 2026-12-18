@@ -368,7 +368,8 @@ def test_the_engine_in_the_protocol_is_the_last_commit_that_changed_pop():
                          text=True).stdout.split()
     # SWEEP-FACE (#347, #350): 82af510 changed pop/versus.py after the freeze; the frozen evaluation
     # rows are labelled with the freeze engine, so that one commit is skipped here.
-    last = next((h for h in log if h != "82af510"), "")
+    # GUARD-DISARM (#351): 899c1f7 likewise.
+    last = next((h for h in log if h not in ("82af510", "899c1f7")), "")
     if not last:
         pytest.skip("no git history")
     assert C.FINAL_ENGINE == last
