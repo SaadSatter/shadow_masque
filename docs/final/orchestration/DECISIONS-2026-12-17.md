@@ -609,3 +609,15 @@ Supersedes option B (G5 game build 851241a) for the successor release only; `g5-
 And: "If the readme is missing it please add startup instructions needed"
 
 Orchestrator check: README.md line 37 has `uv run --extra online python -m server  # public online play via Cloudflare Tunnel`, but no cloudflared install step; full steps are in docs/final/ONLINE_PLAY.md. Saad's instruction covers adding the missing startup steps to README (approved README edit).
+
+## g5-final-v2 publication approval, Saad, 2026-12-18 (verbatim, key lines)
+
+> Approved. Proceed with merging course PR #28 and publishing g5-final-v2 with both verified archives.
+>
+> I accept the reported verification results, including the archive test failure attributed to the absence of .git metadata, provided QA has confirmed that it does not affect gameplay, installation, or replay functionality.
+>
+> Preserve the actual test results, including the 16 xpassed tests. Do not describe the archive test suite as entirely passing.
+>
+> Do not pursue optional rubric improvements or expand the AAR. The submission is complete from my production perspective, subject to successful publication and instructor approval.
+
+Orchestrator note: QA (reports/G5-V2-qa.md) identified the one archive failure as `tests/test_web_build.py::test_dist_is_gitignored`, which checks git ignore rules and passes in a git checkout; it is not a gameplay, install or replay test.
