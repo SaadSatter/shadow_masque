@@ -549,3 +549,11 @@ subject to corrections and the independent review, tracker regeneration, and the
 > Continue with tracker regeneration, QA, and the independent final rubric review. Bring any substantive findings to me before merging or publishing.
 >
 > No additional gameplay or documentation expansion is necessary unless required to address a rubric gap.
+
+## Release scope and approvals after G5-FINAL-AUDIT, Saad, 2026-12-17 (verbatim)
+
+Questions: (1) #108 option (a) tag 4d6b6ac or (b) keep 851241a and note #108 as a later Pages change; (2) did P05's
+GitHub Pages sessions happen before 00:27 UTC Dec 18 (7:27 p.m. ET); (3) approve minor fixes and opening the G5 PR;
+(4) merges.
+
+> Option B. 2. Yes before 7:27, 3. Approved. 4. Merge them in
