@@ -43,7 +43,11 @@ uv run pytest -q tests/test_tracker_redaction.py
 uv run --all-extras pytest -q   (uncommitted tree)
 3 failed, 5086 passed, 71 skipped, 55 xfailed, 16 xpassed in 973.32s
 ```
-The 3 failures are in tests/test_qa_T08_probes.py ("a real held-out run needs a clean tree", decision #64); they fail only while the tree is dirty. Clean-tree rerun result is in the final message and below.
+The 3 failures are in tests/test_qa_T08_probes.py ("a real held-out run needs a clean tree", decision #64); they fail only while the tree is dirty. Clean-tree rerun at 5259e670:
+```
+uv run --all-extras pytest -q
+5089 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 986.23s (0:16:26)
+```
 
 ## Findings
 - [minor] Plain `uv run pytest -q` errors at collection (numpy missing, train extra); `--all-extras` is needed. Not changed.
