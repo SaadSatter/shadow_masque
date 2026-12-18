@@ -1,4 +1,11 @@
-# Shadow Masque G5 release notes (`g5-final` published; corrective successor `g5-final-v2` proposed)
+# Shadow Masque G5 release notes (`g5-final` published; corrective successor `g5-final-v2` published)
+
+> **Status update 2026-12-18 (G5-DOCS-SYNC; documentation only).** Both releases are published on the course repository:
+> `g5-final` (tag commit `62dd7ea5ffca636a536951bb2c6286975568f03f`, superseded, unchanged) and `g5-final-v2` (tag commit
+> `0f3fc381fd29caadc348ec92ac10554589729fe4`, **current**). Their assets match the hashes in section 0 and section 6
+> (GitHub release digests, checked 2026-12-18). Wherever the text below says "proposed", "not tagged", "not published" or
+> "nothing is tagged", it is the 2026-12-17 wording and is superseded by this note. The Retrospective is in the course
+> repository at `game/docs/retrospective/README.md`. No tag, release asset or runtime file was changed by this update.
 
 Prepared 2026-12-17 by the Tech Lead worker for task G5-REL. **Nothing here is tagged or published.** The
 tag name `g5-final` is a proposal (decision #348: no tag and no publication until Saad approves the

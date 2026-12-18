@@ -6,7 +6,9 @@ Written 2026-12-17 (task G5-REL). The delivered game-code commit is development 
 release archive and, for sections 2, 5 and the fallback tests, also from a fresh clone of `851241a`
 (both in a scratch folder, not a working checkout). The table at the end says what was and was not run.
 
-> **Update 2026-12-18 (G5-V2, proposed release `g5-final-v2`).** The successor release includes PR #108. Its game-code
+> **Status 2026-12-18 (G5-DOCS-SYNC):** `g5-final-v2` is published and is the current release; `g5-final` is superseded. Read "proposed" in the next note as "published".
+>
+> **Update 2026-12-18 (G5-V2, release `g5-final-v2`).** The successor release includes PR #108. Its game-code
 > commit is development `4d6b6ac`; the archive is built from `f1f1adab`: `shadow-masque-f1f1ada-source.tar.gz`
 > (SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5`) and `shadow-masque-web-d97d98f3.zip`
 > (`e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8`). For that release use these names and the hash

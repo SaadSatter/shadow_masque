@@ -1,4 +1,6 @@
-# Shadow Masque — final project (G1 Concept; G2/G3 updates dated 2026-11-26; G4 Gold 2026-12-13, see the root README)
+# Shadow Masque — final project (G1 Concept; G2/G3 updates dated 2026-11-26; G4 Gold 2026-12-13; G5 Final 2026-12-18, see the root README)
+
+**Latest milestone: G5.** Current release `g5-final-v2` (corrective successor of `g5-final`). Start with [`RELEASE_NOTES_G5.md`](RELEASE_NOTES_G5.md), [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md), [`AAR.md`](AAR.md) and [`playtest/FINAL_PLAYTEST_LOG.md`](playtest/FINAL_PLAYTEST_LOG.md). The G2/G3 tables below are history.
 
 Working title: *Shadow Masque*. A two-player versus game built on this repository's Prince of Persia–style engine (the midterm).
 
