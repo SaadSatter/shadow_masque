@@ -589,3 +589,23 @@ GitHub Pages sessions happen before 00:27 UTC Dec 18 (7:27 p.m. ET); (3) approve
 > Prioritize completing this correction efficiently before the submission deadline.
 
 Supersedes option B (G5 game build 851241a) for the successor release only; `g5-final` stays as published.
+
+## G5-V2 Cloudflare and section 9, Saad, 2026-12-17 (verbatim)
+
+> Clarification regarding Cloudflare:
+>
+> Do not start a Cloudflare tunnel, publish a temporary server address, or leave any server running.
+>
+> Simply state that online multiplayer requires a running game server and that users can configure their own Cloudflare tunnel by following the README instructions, if those instructions are already present.
+>
+> Verify that the README supports this statement. If the instructions are absent, do not claim otherwise.
+>
+> Keep the release independently runnable without relying on my personal server or a temporary endpoint.
+>
+> I approve updating section 9 to explicitly request approval of g5-final-v2.
+>
+> Continue with the existing QA, CI, and independent rubric reassessment. No additional gameplay changes are authorized.
+
+And: "If the readme is missing it please add startup instructions needed"
+
+Orchestrator check: README.md line 37 has `uv run --extra online python -m server  # public online play via Cloudflare Tunnel`, but no cloudflared install step; full steps are in docs/final/ONLINE_PLAY.md. Saad's instruction covers adding the missing startup steps to README (approved README edit).
