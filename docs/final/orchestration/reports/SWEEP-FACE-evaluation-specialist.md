@@ -63,7 +63,7 @@ Reward and training method: not touched; no training run. TR-3 weights file hash
 Checkpoint reproducibility: SHA-256 verified `7723bcee...7ab`; the TR-3 pin tests pass (TR3_FINAL, TR3_WIRE).
 Train / held-out separation: not touched; the held-out set was not read or run.
 Evaluation validity and confounds: tuning starts only (8 pairs), 5 seeds, seat-swapped, fresh controllers, deterministic engine so seed repeats are not independent samples; intervals are indicative. Because the rule never triggers, the identical results are expected and say only "no change for these controllers". Not a TR-3 re-run on the frozen protocol (the ENGINE_CHANGE_NOTE already says so); the stored TR-3-EVAL rows still describe engine 888172a.
-Local inference performance: not re-measured (policy and encoder unchanged). Wall time of the harness is 175 s for 4,000 games with TR-3 in 1,600 of them (measured, this machine); no per-decision latency claim.
+Local inference performance: not re-measured (policy and encoder unchanged). Wall time of the harness is 175 s for 4,000 games with TR-3 in 1,440 of them (measured, this machine); no per-decision latency claim.
 Replay and fallback: 50 of 50 replays match on both engines; 0 fallbacks, 0 policy errors surfaced as fallbacks, 0 aborted. The fallback path is untouched.
 Training-run readiness: not applicable (no training requested). Retraining would not be forced by this rule for the current policy, since TR-3 never uses the low stance; a policy that learned to use it would be a new evaluation.
 
