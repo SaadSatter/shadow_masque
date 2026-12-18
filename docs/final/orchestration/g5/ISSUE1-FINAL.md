@@ -37,7 +37,7 @@ assumption by the student, not a record of an instructor decision, and nothing b
 | Spike-death fix (SPK-DEATH) | **corrective** | #105 (`f5b339b`, 2026-12-15) | #24 |
 | AI picker, TR-4 Pressure and Tactics (AI3) | AI opponent addition | #106 (`24a0452`, 2026-12-16) | #25 |
 | Browser-only page parity (WEB-PARITY) | feature | #107 (`851241a`, 2026-12-16) | #26 (`291978a`) |
-| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, head `721fa1c`, unchanged port; merge TO FILL) |
+| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, port and docs-sync head `9c83e928`, CI run 50227516044 passed; unchanged port; merge TO FILL) |
 | G4 documentation and records | documentation | #85, #86, #88 to #98, #100, #101 | #8 to #22 other than the code syncs #10 and #21 |
 
 Full table with QA and Evaluation links: `docs/final/RELEASE_NOTES_G5.md` sections 2 and 7. TR-3 stays the default
@@ -93,14 +93,14 @@ Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived 
 ### 8. G5 release identity
 
 - `g5-final` (published, unchanged): official commit `62dd7ea5ffca636a536951bb2c6286975568f03f`, game code of development `851241a`.
-- **`g5-final-v2` (proposed corrective successor):** includes development PR #108. Game-code commit: development `4d6b6ac67340c05587026b95a83ad766a3547ff4`; archive source commit `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (adds only documentation, tracker and QA tests). Official release commit: TO FILL (merge of course PR #28 and the documentation sync; port head `721fa1c79a437d995796ad03cebc3a2e24867bf1`). Web build `d97d98f3` (no online origin; the hosted page links the lobby through the Pages variable `SHADOW_MASQUE_ONLINE_ORIGIN`).
+- **`g5-final-v2` (proposed corrective successor):** includes development PR #108. Game-code commit: development `4d6b6ac67340c05587026b95a83ad766a3547ff4`; archive source commit `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (adds only documentation, tracker and QA tests). Official release commit: TO FILL (merge of course PR #28 and the documentation sync; port and documentation-sync head `9c83e928c9d881cb2024c1b37244518effb10aa9` (later commits on the PR change documentation only)). Web build `d97d98f3` (no online origin; the hosted page links the lobby through the Pages variable `SHADOW_MASQUE_ONLINE_ORIGIN`).
 - PR #108 is the only runtime change after `851241a`. The final AAR, Final Playtest Log v1.0 and the tracker prose were not edited; tracker CSVs were regenerated.
 - Not part of either release: #109 (SWEEP-FACE) and #110 (GUARD-DISARM), deferred.
 - `gold`, `gold-controls-panel`, `gold-end-screen` and `g5-final` are unchanged in both repositories.
 
 ### 9. Request for approval
 
-I am requesting instructor approval of the `g5-final` release, including the corrective SPK-DEATH patch and the documented post-Gold improvements.
+I am requesting instructor approval of the `g5-final-v2` release, including the corrective SPK-DEATH patch and the documented post-Gold improvements.
 
 I consider Shadow Masque complete for G5. The core gameplay mechanics are implemented, and the game supports Human vs Human, scripted opponents, and trained AI opponents. The additional playtesting after G4 motivated improvements to onboarding, navigation, opponent variety, and gameplay reliability.
 

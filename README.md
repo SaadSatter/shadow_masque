@@ -49,6 +49,14 @@ PY
 uv run --frozen --extra online --extra train --extra play pytest -q   # the full test suite
 ```
 
+**Online play: run your own server.** Online multiplayer needs a running game server; nothing is hosted for you. Steps (facts from [`docs/final/ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md)):
+
+1. Install `cloudflared` once (`brew install cloudflared` on macOS; see Cloudflare's documentation for other systems). No Cloudflare account is needed.
+2. Run `uv run --extra online python -m server`. It starts the server on localhost, opens a temporary Cloudflare Tunnel and prints a public HTTPS URL to share. Each restart prints a new URL; Ctrl-C stops both processes.
+3. On the same Wi-Fi you can skip the tunnel: `uv run --extra online python -m server --lan`.
+
+The browser build in the release archive has no online server configured, so its local modes (Tutorial, Baseline, AI Model) work on their own. Details, options and limits: [`docs/final/ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md).
+
 **Fallback taxonomy (G4-DOCS, 2026-12-12; one table, the same text in the GDD, Configuration, RL policy, game modes and README).** The word "fallback" names seven different things. Rows 1, 2 and 5 are choices someone makes; row 3 is the only runtime fallback; row 4 is a refusal, not a fallback.
 
 | # | What it is | When and what happens | Label, limit and locator | G4 role |

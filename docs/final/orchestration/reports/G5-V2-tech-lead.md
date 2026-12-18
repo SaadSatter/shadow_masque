@@ -23,7 +23,7 @@ Status: done (nothing merged, tagged or published)
 ## Work completed
 1. Confirmed #108 is the only runtime change between `851241a` and `f1f1adab`: `git diff --name-only` outside `docs/` lists only the two workflows, `web/{index.html,main.js,online.js}`, `tools/web/build.py`, `tests/test_web_parity.py` (all #108), plus tracker, QA tests, `tools/release`, `tools/tracker`, README (docs). Nothing in `pop/ agents/ render/ server/ play.py`, weights, `pyproject.toml`, `uv.lock`.
 2. Ported #108 unchanged: official branch `g5/pr108-port` from `62dd7ea`, `git diff --binary 851241a 4d6b6ac -- tools web tests | git apply --directory=game` (commit `a4b1fb3c`), plus the same for `.github` (official `game/.github/workflows/` has pages.yml and web-smoke.yml; commit `721fa1c7`). PR https://github.com/columbia-university-ai-games/final-saadsatter/pull/28, not merged.
-3. Online origin: the Pages workflow passes repository variable `SHADOW_MASQUE_ONLINE_ORIGIN` as `--online-origin`. Its value now (read-only `gh api`, not a secret) is a temporary `trycloudflare.com` URL, which is the live page's `online-room-config`. The archive web zip is built with no origin: `content=""`, so Human vs Human shows "No online server is configured". No server URL was invented.
+3. Online origin: the Pages workflow passes repository variable `SHADOW_MASQUE_ONLINE_ORIGIN` as `--online-origin`. Its value is a temporary tunnel address that I do not quote (Saad, round 2). The archive web zip is built with no origin: `content=""`, so Human vs Human shows "No online server is configured". No server URL was invented.
 4. Archives: `build_archive.py --commit f1f1adab` (not `4d6b6ac`: that commit lacks the tracker and G5 docs, so the content check against official would list the tracker files as missing; `4d6b6ac` also builds identical web zip `d97d98f3`, source `b3f748ec...1af0`, if Saad prefers it). Two runs byte-identical. Content check against official port head: no runtime file differs; the 10 archive-only files are dev QA tests, `tools/release/build_archive.py`, one agent-session note; 4 doc files differ until docs are synced to official.
 5. Docs: RELEASE_NOTES_G5 (new section 0, superseded note), G5_REPLAY_AND_INSTALL (update box), STATUS top block, new `g5/ISSUE1-FINAL.md` (the file existed only on orch/g5-release-records; section 9 verbatim, checked by diff), tracker CSVs regenerated with `--refresh-gh` (redaction test passes). AAR and Final Playtest Log untouched.
 
@@ -43,7 +43,7 @@ Web zip: unzipped, served with `http.server`, loaded in Chrome via Playwright (`
 `tests/test_tracker_redaction.py` on the regenerated tracker: 4 passed. The suite ran before the docs commit; docs and tracker CSVs changed afterwards.
 
 ## Findings / for Saad
-- Pages variable points at a quick-tunnel (`trycloudflare.com`) URL: the live "Human vs Human" link works only while that tunnel is up. Not a release artifact; decide whether to say so.
+- Online play: resolved in round 2 (README steps added; no temporary address quoted).
 - Section 9 of ISSUE1-FINAL is verbatim and still says "`g5-final` release"; v2 wording is Saad's call.
 - The official docs sync (release notes, replay, ISSUE tracker, tracker CSVs into official `game/`) is not done; PR #28 holds only the #108 port. Official-side `game/docs` tests differences (4 docs) remain until then.
 - No QA or Eval exists for #108; this report reuses none and adds only the checks above. `tracker/` has no G5-V2 task row and `decisions.csv` lacks the 2026-12-17 post-audit decisions (they live on orch/g5-release-records).

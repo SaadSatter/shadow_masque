@@ -16,7 +16,7 @@ and unchanged; `g5-final-v2` is a **proposed** corrective successor. Nothing in 
 | --- | --- |
 | Game-code commit | development `4d6b6ac67340c05587026b95a83ad766a3547ff4` (PR #108 merge). Between `851241a` and `f1f1adab` the only runtime change is #108 (`web/index.html`, `web/main.js`, `web/online.js`, `tools/web/build.py`, `tests/test_web_parity.py`, `.github/workflows/pages.yml`, `web-smoke.yml`); every other changed path is documentation, tracker, QA tests or `tools/release`/`tools/tracker`. `pop/`, `agents/`, `render/`, `server/`, `play.py`, weights, `pyproject.toml` and `uv.lock` are unchanged since `851241a` |
 | Release archive source commit | development `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (game code of `4d6b6ac` plus the G5 documentation, tracker and QA tests of PR #111) |
-| Official port of #108 | course PR #28, branch `g5/pr108-port` head `721fa1c79a437d995796ad03cebc3a2e24867bf1` (on `62dd7ea`; `git diff --binary 851241a 4d6b6ac` applied under `game/`, unchanged; not merged). The release commit is named when Saad merges |
+| Official port of #108 | course PR #28, branch `g5/pr108-port` port and documentation-sync head `9c83e928c9d881cb2024c1b37244518effb10aa9` (on `62dd7ea`; official CI run 50227516044 passed on it; any later commit on the PR changes documentation only and is named on the PR; `git diff --binary 851241a 4d6b6ac` applied under `game/`, unchanged; not merged). The release commit is named when Saad merges |
 | Web build (archive) | `d97d98f3` (built without an online origin, see below) |
 | `shadow-masque-f1f1ada-source.tar.gz` | `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` |
 | `shadow-masque-web-d97d98f3.zip` | `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` |
@@ -28,14 +28,13 @@ official port branch: 2215 archive files, 2205 in `game/`; the 10 files only in 
 `docs/agent-sessions/34-pages-online-rooms.md`; 4 files differ, all documentation (`README.md`, `docs/agent-sessions/README.md`,
 `docs/final/EVIDENCE_INDEX.md`, `docs/final/ONLINE_PLAY.md`) until the v2 documentation is synced. No runtime file differs.
 
-**Online origin.** The hosted lobby link is built from the repository variable `SHADOW_MASQUE_ONLINE_ORIGIN` (a GitHub
-Actions variable, not a secret; the Pages workflow passes it as `--online-origin`). The archive's web zip is built
-without it: `index.html` carries an empty `online-room-config`, and "Human vs Human" shows "unavailable. No online server is
-configured." in the zip. Human vs Human, the Tutorial, Baselines and AI opponents still run locally from the archive
-(`python3 -m server`, `play.py`, instructions in [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md)). The live page's
-build `fc7b14e1` differs from `d97d98f3` only because the variable was set when Pages was deployed. At the time of this
-record the variable pointed at a temporary `trycloudflare.com` tunnel, which may stop working; that is a hosting
-condition, not part of the archive.
+**Online play.** Online multiplayer needs a running game server. Users can set up their own Cloudflare Tunnel by
+following the README ("Online play: run your own server", which points to [`ONLINE_PLAY.md`](ONLINE_PLAY.md)). The release does
+not depend on any personal server or temporary endpoint. The hosted page's lobby link is built from a Pages build setting
+(`SHADOW_MASQUE_ONLINE_ORIGIN`, passed as `--online-origin`); the archive's web zip is built without it, so `index.html`
+carries an empty `online-room-config`, "Human vs Human" shows "unavailable. No online server is configured." in the zip,
+and the zip's local play (Tutorial, Baselines, AI opponents) works on its own. The live page's build `fc7b14e1` differs from
+`d97d98f3` only because that setting was present when Pages was deployed.
 
 The sections below describe the `g5-final` build (`851241a`) and are kept as published, except where marked.
 

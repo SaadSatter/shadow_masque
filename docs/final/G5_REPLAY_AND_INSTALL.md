@@ -12,9 +12,9 @@ release archive and, for sections 2, 5 and the fallback tests, also from a fresh
 > (`e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8`). For that release use these names and the hash
 > `d97d98f3` wherever this page says `shadow-masque-851241a-source.tar.gz`, `shadow-masque-web-0378fa32.zip` or `0378fa32`,
 > `cd shadow-masque-f1f1ada`, and `--commit f1f1adab`. Everything else is unchanged. The web zip is built with no online
-> origin, so its Human vs Human link says no online server is configured; run `python3 -m server` (section 4) for
-> online-style Human vs Human, or `play.py` for local play. The live page links the lobby through the Pages variable
-> `SHADOW_MASQUE_ONLINE_ORIGIN`. Checked 2026-12-18 from the unpacked `f1f1adab` archive: the five fallback tests (`5 passed`) and the
+> origin, so its Human vs Human link says no online server is configured and its local play works on its own.
+> Online multiplayer needs a running game server: follow the README ("Online play: run your own server") to run your own
+> server and Cloudflare Tunnel, or use `--lan` (section 4). The release does not depend on any personal server or temporary endpoint. Checked 2026-12-18 from the unpacked `f1f1adab` archive: the five fallback tests (`5 passed`) and the
 > web zip served statically and loaded in Chrome (status `ready`, frames advanced, no console errors, Baseline Hunter).
 > The text below is the `g5-final` (`851241a`) version as written on 2026-12-17.
 
