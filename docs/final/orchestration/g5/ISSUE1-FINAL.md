@@ -37,7 +37,7 @@ assumption by the student, not a record of an instructor decision, and nothing b
 | Spike-death fix (SPK-DEATH) | **corrective** | #105 (`f5b339b`, 2026-12-15) | #24 |
 | AI picker, TR-4 Pressure and Tactics (AI3) | AI opponent addition | #106 (`24a0452`, 2026-12-16) | #25 |
 | Browser-only page parity (WEB-PARITY) | feature | #107 (`851241a`, 2026-12-16) | #26 (`291978a`) |
-| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, port and docs-sync head `9c83e928`, CI run 50227516044 passed; unchanged port; merged as `0f3fc38`; CI runs 50227516044, 50228669708, 50229643824 passed) |
+| Open online rooms from GitHub Pages (#108) | feature (hosting; the only runtime change after `851241a`) | #108 (`4d6b6ac`, merged 2026-12-18T00:27Z) | #28 (`g5/pr108-port`, unchanged port; merged as `0f3fc38`; CI runs 50227516044, 50228669708, 50229643824 passed) |
 | G4 documentation and records | documentation | #85, #86, #88 to #98, #100, #101 | #8 to #22 other than the code syncs #10 and #21 |
 
 Full table with QA and Evaluation links: `docs/final/RELEASE_NOTES_G5.md` sections 2 and 7. TR-3 stays the default
@@ -71,11 +71,11 @@ Defect: the scripted Default baseline died on spikes beside a guard (a guard's h
 `web/spike_backed.py`, dev PR #105. Regression tests: `tests/test_spk_death_guard.py` (7 of 10 failed before the fix) and
 `tests/test_runtime_spike_default.py`. QA: `docs/final/orchestration/reports/SPK-DEATH-qa.md` (0 spike deaths in 90 runs with the patch, 90 of 90 without).
 Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived by Saad at the time and the waiver is kept as history**
-(REVIEW_LOG row documented 2026-12-17). The fix ships in `g5-final`; no separate tag is created unless the course requires one.
+(REVIEW_LOG row documented 2026-12-17). The fix ships in `g5-final` and `g5-final-v2`; no separate tag is created unless the course requires one.
 
 ### 7. Archive checklist
 
-| Item | Where | State 2026-12-17 |
+| Item | Where | State 2026-12-18 |
 | --- | --- | --- |
 | Runnable game archive | `shadow-masque-f1f1ada-source.tar.gz` and `shadow-masque-web-d97d98f3.zip`, built by `tools/release/build_archive.py --commit f1f1adab` (two runs identical) | published as `g5-final-v2` assets, downloaded and hash-verified; SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` (source) and `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` (web). The `g5-final` assets (`ae08401c...64e4`, `475e76bf...e64b`) stay as published |
 | Replay and installation instructions | `docs/final/G5_REPLAY_AND_INSTALL.md` | written; commands run from the archive |
