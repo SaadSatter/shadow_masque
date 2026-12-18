@@ -71,11 +71,11 @@ Defect: the scripted Default baseline died on spikes beside a guard (a guard's h
 Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived by Saad at the time and the waiver is kept as history**
 (REVIEW_LOG row documented 2026-12-17). The fix ships in `g5-final`; no separate tag is created unless the course requires one.
 
-### 7. Archive checklist (release evidence only; not represented as a graded requirement)
+### 7. Archive checklist
 
 | Item | Where | State 2026-12-17 |
 | --- | --- | --- |
-| Runnable game archive | `shadow-masque-851241a-source.tar.gz` and `shadow-masque-web-0378fa32.zip`, built by `tools/release/build_archive.py` | published as `g5-final` release assets; SHA-256 `ae08401c…64e4` (source) and `475e76bf…e64b` (web), verified after download |
+| Runnable game archive | `shadow-masque-851241a-source.tar.gz` and `shadow-masque-web-0378fa32.zip`, built by `tools/release/build_archive.py` | published as `g5-final` release assets; SHA-256 `ae08401c1a83f7bf52cad7c6d7e95cb4b115e875ab9d66ea73ec850e4af664e4` (source) and `475e76bfe04767469bc99fc65c856c33dd28e85be996f50613e6ae7d5131e64b` (web), verified after download |
 | Replay and installation instructions | `docs/final/G5_REPLAY_AND_INSTALL.md` | written; commands run from the archive |
 | Deployed in-game agent configurations | `docs/final/RELEASE_NOTES_G5.md` section 3 (SHA-256 pins) | written |
 | CI evidence | section 5 above | written |
@@ -95,6 +95,14 @@ Approval: Saad, 2026-12-15 (above). **The Evaluation Specialist gate was waived 
 - Not part of G5: development PR #108 (merged after this build; it later changed the live GitHub Pages site); #109 and #110 deferred.
 - `gold`, `gold-controls-panel` and `gold-end-screen` are unchanged in both repositories.
 
-### 9. Request
+### 9. Request for approval
 
-I request instructor review and approval of the `g5-final` release, including the corrective SPK-DEATH patch (section 6), per the corrective-release rule.
+I am requesting instructor approval of the `g5-final` release, including the corrective SPK-DEATH patch and the documented post-Gold improvements.
+
+I consider Shadow Masque complete for G5. The core gameplay mechanics are implemented, and the game supports Human vs Human, scripted opponents, and trained AI opponents. The additional playtesting after G4 motivated improvements to onboarding, navigation, opponent variety, and gameplay reliability.
+
+I have personally tested and approved these improvements. The remaining recommendations are opportunities for future development rather than changes I consider necessary for this submission.
+
+The original Gold tags remain unchanged, and the G5 release contains the playable game, final AAR, Final Playtest Log, production tracker, replay instructions, and supporting verification evidence.
+
+I am requesting formal approval of this release under the corrective-release requirements.
