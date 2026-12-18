@@ -38,3 +38,24 @@ Verdict: **ACCEPT WITH NOTES.** No code defect found. Notes are documentation st
 - **N4 (Info):** I did not exercise a live online room (needs a tunnel and two browsers); the link rendering is covered by the parity test and the static load above.
 
 No images committed. No production code or existing tests edited.
+
+---
+
+## Addendum, round 2 (docs only), reviewed dev aa105692 vs 5478e55d and official PR #28 head 05abe2a3 vs 9c83e928
+
+Verdict: ACCEPT WITH NOTES.
+
+| Check | Result |
+| --- | --- |
+| README online steps match `ONLINE_PLAY.md`, nothing invented | Met. Install cloudflared (brew on macOS, no account), `uv run --extra online python -m server` (localhost server plus temporary tunnel, new URL each restart, Ctrl-C stops both), `--lan` option, all in ONLINE_PLAY.md |
+| Release notes, replay doc, ISSUE1-FINAL, STATUS say online needs a running server, own tunnel per README, no dependence on Saad's server | Met in all four |
+| No specific trycloudflare subdomain in either repo | Met. `git grep -E '[A-Za-z0-9-]+\.trycloudflare\.com'` finds nothing at aa105692 or official 05abe2a3 (generic mentions remain in ONLINE_PLAY.md and server/__main__.py) |
+| Section 9 differs only by g5-final -> g5-final-v2 | Met, text identical to the approved paste otherwise |
+| No runtime file changed | Met. Dev diff names: README, 3 docs, STATUS, ISSUE1-FINAL, tech-lead report only. Official 9c83e928..05abe2a3 touches only docs and README |
+| Official game/ runtime equals dev f1f1adab | Met. Tree hashes of pop, render, agents, server, web, tools/rl, play.py, evaluate.py identical |
+| Official CI on PR #28 (head 05abe2a3) | NOT YET MET. `gh pr checks 28`: "Agent team and your tests" pending (run 50228669708). Earlier CI 50227516044 passed on 9c83e928. Re-check before merge |
+
+Findings
+- Note 1 (STATUS.md line 692): the redaction edits a historical record (P02-TR3 smoke-test entry), replacing a trycloudflare URL with "an address omitted from this record (G5-V2)". It is labelled and justified (temporary, dead URL), but it is a change to a historical record. Saad should know.
+- Note 2: RELEASE_NOTES_G5.md quotes the content check against PR head `2c3cd347` and dev tip `4b859dee`, while the PR head is now `05abe2a3` and the dev tip is `aa105692`. The files named differ from 2c3cd347 only in docs and README (no runtime file), and the text says later commits are documentation only, so it is accurate but stale. The notes also cite `9c83e928` as the "port and documentation-sync head".
+- Note 3: official CI pending, see above.
