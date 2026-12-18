@@ -21,12 +21,13 @@ and unchanged; `g5-final-v2` is a **proposed** corrective successor. Nothing in 
 | `shadow-masque-f1f1ada-source.tar.gz` | `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` |
 | `shadow-masque-web-d97d98f3.zip` | `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` |
 
-Two runs of `tools/release/build_archive.py --commit f1f1adab` gave byte-identical files. Full suite on the `f1f1adab` tree (`uv run --all-extras pytest -q`, 2026-12-18): `5091 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 990.84s (0:16:30)`; the five fallback tests from the unpacked archive: `5 passed`. Content check against the
-official port branch: 2215 archive files, 2205 in `game/`; the 10 files only in the archive are dev-side QA tests and
-`tools/release/build_archive.py` (`tests/g5_qa_ui_browser.cjs`, `test_ai3_qa_gate1.py`, `test_bl3_qa.py`,
-`test_g5_qa_ui.py`, `test_qa_SPK_DEATH_probes.py`, `test_tracker_redaction.py`, `test_tut1_qa.py`, `test_tut1c1_qa.py`) and
-`docs/agent-sessions/34-pages-online-rooms.md`; 4 files differ, all documentation (`README.md`, `docs/agent-sessions/README.md`,
-`docs/final/EVIDENCE_INDEX.md`, `docs/final/ONLINE_PLAY.md`) until the v2 documentation is synced. No runtime file differs.
+Two runs of `tools/release/build_archive.py --commit f1f1adab` gave byte-identical files. Full suite on the `f1f1adab` tree (`uv run --all-extras pytest -q`, 2026-12-18): `5091 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 990.84s (0:16:30)`; the five fallback tests from the unpacked archive: `5 passed`. Content check, re-run 2026-12-18 after the final documentation sync, against official PR #28 head `2c3cd347`
+(dev tip `4b859dee`, 2217 archive files, 2208 in `game/`): 0 differ, 0 only in official, 0 tolerated documentation
+differences; 9 files only in the archive, all dev-side: the QA tests `tests/g5_qa_ui_browser.cjs`, `test_ai3_qa_gate1.py`,
+`test_bl3_qa.py`, `test_g5_qa_ui.py`, `test_qa_SPK_DEATH_probes.py`, `test_tracker_redaction.py`, `test_tut1_qa.py`,
+`test_tut1c1_qa.py` and `tools/release/build_archive.py`. The tool therefore prints MISMATCH for those 9 files only. The
+hashed source archive is built from `f1f1adab`, which predates the documentation sync; against it the tool shows the
+documentation and tracker files as differing (they are newer in official) and no runtime file. No runtime file differs.
 
 **Online play.** Online multiplayer needs a running game server. Users can set up their own Cloudflare Tunnel by
 following the README ("Online play: run your own server", which points to [`ONLINE_PLAY.md`](ONLINE_PLAY.md)). The release does
