@@ -498,5 +498,43 @@
   "state": "MERGED",
   "title": "Browser-only page matches the online lobby",
   "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/26"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-18T04:09:10Z",
+  "createdAt": "2026-12-18T04:03:41Z",
+  "headRefName": "g5/closure-docs",
+  "mergeCommit": {
+   "oid": "62dd7ea5ffca636a536951bb2c6286975568f03f"
+  },
+  "mergedAt": "2026-12-18T04:09:10Z",
+  "number": 27,
+  "state": "MERGED",
+  "title": "G5 closure docs: final AAR, Final Playtest Log v1.0, tracker",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/27"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-18T04:35:12Z",
+  "headRefName": "g5/pr108-port",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 28,
+  "state": "OPEN",
+  "title": "G5-V2: port dev PR #108 (online lobby origin) into game/ unchanged",
+  "url": "https://github.com/columbia-university-ai-games/final-saadsatter/pull/28"
  }
 ]

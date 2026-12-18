@@ -1,10 +1,43 @@
-# Shadow Masque G5 release notes (proposed release `g5-final`)
+# Shadow Masque G5 release notes (`g5-final` published; corrective successor `g5-final-v2` proposed)
 
 Prepared 2026-12-17 by the Tech Lead worker for task G5-REL. **Nothing here is tagged or published.** The
 tag name `g5-final` is a proposal (decision #348: no tag and no publication until Saad approves the
 completed package). These notes describe; they do not approve. Decisions cited are in
 [`orchestration/DECISIONS-2026-12-17.md`](orchestration/DECISIONS-2026-12-17.md) (Saad's words win over
 any paraphrase here).
+
+## 0. Successor release `g5-final-v2` (G5-V2, Saad 2026-12-17)
+
+Saad revised the release scope to include development PR #108 so the archived game and the hosted page agree
+(`orchestration/DECISIONS-2026-12-17.md`, "Release-scope revision"). `g5-final` (official `62dd7ea`) stays published
+and unchanged; `g5-final-v2` is a **proposed** corrective successor. Nothing in v2 is tagged or published yet.
+
+| Identity | Value |
+| --- | --- |
+| Game-code commit | development `4d6b6ac67340c05587026b95a83ad766a3547ff4` (PR #108 merge). Between `851241a` and `f1f1adab` the only runtime change is #108 (`web/index.html`, `web/main.js`, `web/online.js`, `tools/web/build.py`, `tests/test_web_parity.py`, `.github/workflows/pages.yml`, `web-smoke.yml`); every other changed path is documentation, tracker, QA tests or `tools/release`/`tools/tracker`. `pop/`, `agents/`, `render/`, `server/`, `play.py`, weights, `pyproject.toml` and `uv.lock` are unchanged since `851241a` |
+| Release archive source commit | development `f1f1adab3b5b7643a765589ade0e74d7972ee27f` (game code of `4d6b6ac` plus the G5 documentation, tracker and QA tests of PR #111) |
+| Official port of #108 | course PR #28, branch `g5/pr108-port` head `721fa1c79a437d995796ad03cebc3a2e24867bf1` (on `62dd7ea`; `git diff --binary 851241a 4d6b6ac` applied under `game/`, unchanged; not merged). The release commit is named when Saad merges |
+| Web build (archive) | `d97d98f3` (built without an online origin, see below) |
+| `shadow-masque-f1f1ada-source.tar.gz` | `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5` |
+| `shadow-masque-web-d97d98f3.zip` | `e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8` |
+
+Two runs of `tools/release/build_archive.py --commit f1f1adab` gave byte-identical files. Full suite on the `f1f1adab` tree (`uv run --all-extras pytest -q`, 2026-12-18): `5091 passed, 71 skipped, 55 xfailed, 16 xpassed, 30 warnings in 990.84s (0:16:30)`; the five fallback tests from the unpacked archive: `5 passed`. Content check against the
+official port branch: 2215 archive files, 2205 in `game/`; the 10 files only in the archive are dev-side QA tests and
+`tools/release/build_archive.py` (`tests/g5_qa_ui_browser.cjs`, `test_ai3_qa_gate1.py`, `test_bl3_qa.py`,
+`test_g5_qa_ui.py`, `test_qa_SPK_DEATH_probes.py`, `test_tracker_redaction.py`, `test_tut1_qa.py`, `test_tut1c1_qa.py`) and
+`docs/agent-sessions/34-pages-online-rooms.md`; 4 files differ, all documentation (`README.md`, `docs/agent-sessions/README.md`,
+`docs/final/EVIDENCE_INDEX.md`, `docs/final/ONLINE_PLAY.md`) until the v2 documentation is synced. No runtime file differs.
+
+**Online origin.** The hosted lobby link is built from the repository variable `SHADOW_MASQUE_ONLINE_ORIGIN` (a GitHub
+Actions variable, not a secret; the Pages workflow passes it as `--online-origin`). The archive's web zip is built
+without it: `index.html` carries an empty `online-room-config`, and "Human vs Human" shows "unavailable. No online server is
+configured." in the zip. Human vs Human, the Tutorial, Baselines and AI opponents still run locally from the archive
+(`python3 -m server`, `play.py`, instructions in [`G5_REPLAY_AND_INSTALL.md`](G5_REPLAY_AND_INSTALL.md)). The live page's
+build `fc7b14e1` differs from `d97d98f3` only because the variable was set when Pages was deployed. At the time of this
+record the variable pointed at a temporary `trycloudflare.com` tunnel, which may stop working; that is a hosting
+condition, not part of the archive.
+
+The sections below describe the `g5-final` build (`851241a`) and are kept as published, except where marked.
 
 ## 1. Three identities (decision #360)
 
@@ -18,12 +51,12 @@ The deployed website (<https://saadsatter.github.io/shadow_masque/>) served buil
 (Pages run `49958823059`, commit `851241a`). A clean build of `851241a` from the release archive gives the
 same hash, `0378fa32` (section 6).
 
-**PR #108 is not part of G5 (Saad, option B, 2026-12-17).** The G5 game build stays `851241a`. After it, PR #108
+**Superseded for `g5-final-v2` (section 0): PR #108 is included there. For `g5-final`, as published: PR #108 is not part of it (Saad, option B, 2026-12-17).** The G5 game build stays `851241a`. After it, PR #108
 "Open online rooms from GitHub Pages" (dev `main` `4d6b6ac`, merged 2026-12-18T00:27Z) changed `web/main.js`,
 `web/online.js`, `web/index.html`, `tools/web/build.py` and the Pages and web-smoke workflows, and Pages was redeployed.
 The live page now reports build `fc7b14e1`, not `0378fa32`. Hash `0378fa32` therefore identifies the tagged
 `851241a` build and the archive, not the live page. Issues #109 (SWEEP-FACE) and #110 (GUARD-DISARM) are deferred
-and are not in G5.
+and are in neither release.
 
 ## 2. Post-Gold changelog (`gold` to `851241a`)
 

@@ -1,3 +1,12 @@
+# Orchestration status: 2026-12-18 (G5-V2, corrective successor `g5-final-v2`)
+
+- **Saad revised scope (2026-12-17): include PR #108.** `g5-final` (official `62dd7ea`) stays published and unchanged; `g5-final-v2` is proposed, not tagged. Brief `tasks/G5-V2.md` (orch/g5-release-records `791e3e7b`).
+- **Candidate (Tech Lead, G5-V2):** game-code commit dev `4d6b6ac`; archive source commit dev `f1f1adab`; official port PR #28 (`g5/pr108-port`, head `721fa1c7`, not merged). Web build `d97d98f3` (no online origin). Source `29a3d8ca...334c5`, web `e7671f6e...a014f8` (full hashes in `RELEASE_NOTES_G5.md` section 0); two runs identical.
+- **Only runtime change since `851241a` is #108.** #109 and #110 remain deferred. AAR, Final Playtest Log and tracker prose untouched; tracker CSVs regenerated (PR and review-log rows only).
+- **Open for Saad:** the Pages variable `SHADOW_MASQUE_ONLINE_ORIGIN` points at a temporary `trycloudflare.com` tunnel; the archive's web zip has no origin. No merge, tag or publication is done; QA (Gate 1) and the independent rubric reassessment follow.
+
+---
+
 # Orchestration status: 2026-12-17 (G5 closure)
 
 - **G5 due Fri 18 Dec 2026, 7:00 p.m.** (#215, Saad 2026-12-17). Five rubric criteria, 10 points each (#361).

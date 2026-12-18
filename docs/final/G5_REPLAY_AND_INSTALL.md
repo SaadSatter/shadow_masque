@@ -6,6 +6,18 @@ Written 2026-12-17 (task G5-REL). The delivered game-code commit is development 
 release archive and, for sections 2, 5 and the fallback tests, also from a fresh clone of `851241a`
 (both in a scratch folder, not a working checkout). The table at the end says what was and was not run.
 
+> **Update 2026-12-18 (G5-V2, proposed release `g5-final-v2`).** The successor release includes PR #108. Its game-code
+> commit is development `4d6b6ac`; the archive is built from `f1f1adab`: `shadow-masque-f1f1ada-source.tar.gz`
+> (SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5`) and `shadow-masque-web-d97d98f3.zip`
+> (`e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8`). For that release use these names and the hash
+> `d97d98f3` wherever this page says `shadow-masque-851241a-source.tar.gz`, `shadow-masque-web-0378fa32.zip` or `0378fa32`,
+> `cd shadow-masque-f1f1ada`, and `--commit f1f1adab`. Everything else is unchanged. The web zip is built with no online
+> origin, so its Human vs Human link says no online server is configured; run `python3 -m server` (section 4) for
+> online-style Human vs Human, or `play.py` for local play. The live page links the lobby through the Pages variable
+> `SHADOW_MASQUE_ONLINE_ORIGIN`. Checked 2026-12-18 from the unpacked `f1f1adab` archive: the five fallback tests (`5 passed`) and the
+> web zip served statically and loaded in Chrome (status `ready`, frames advanced, no console errors, Baseline Hunter).
+> The text below is the `g5-final` (`851241a`) version as written on 2026-12-17.
+
 Needs: `git`, Python 3.11 or newer, and [`uv`](https://docs.astral.sh/uv/). Nothing here needs a
 network key, an API key or a paid call. The original DOS level files are not needed and are not in the
 repository; the game runs without them.
