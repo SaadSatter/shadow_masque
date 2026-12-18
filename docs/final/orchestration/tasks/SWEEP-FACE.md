@@ -32,3 +32,11 @@ the full list of failures (`-rf`). Classify every failure as pre-existing on bas
 (verify on origin/main) or caused by the change. If any frozen evaluation-result pin
 (TR-3 final, M3, baselines, held-out ledger, T43/T44 keys) fails because of the change,
 stop and report. Update reports/SWEEP-FACE-tech-lead.md.
+
+## Addendum r2 (decision #350)
+Re-pin only the pop/versus.py checksum/commit expectations in tests/test_TR3_FINAL.py
+(regenerate the manifest only if that is how its pin works; change no result rows),
+tests/test_TR3_WIRE.py, tests/test_ai3_difficulty.py, tests/test_bl3_baselines.py.
+Add a dated note to the TR-3 evaluation record: engine changed after the freeze by
+#347 (sweep block needs facing); frozen results still reproduce (name the tests).
+Run the full suite once with -rf; report the real line. Any other failure: stop.

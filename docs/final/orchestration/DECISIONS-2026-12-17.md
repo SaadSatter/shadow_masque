@@ -51,3 +51,13 @@ full suite; stop if any frozen-result pin fails) or drop. Saad, verbatim: "conti
 Effect: Tech Lead may update the expected text/bytes in tests/test_eval_pt7_p1_eval.py,
 tests/test_t44_qa.py and tests/test_t44c1_qa.py for pop/versus.py only. No other test
 edits. Any frozen evaluation-result pin failure is a stop.
+
+## #350 SWEEP-FACE: re-pin the four pop/versus.py checksum pins (option 1)
+
+Context: addendum r1 (d0235a94) stopped on 4 failures, all checksum pins of
+pop/versus.py (test_TR3_FINAL manifest, test_TR3_WIRE, test_ai3_difficulty,
+test_bl3_baselines); every result pin (M3, baselines, T43/T44 keys) passed. Options:
+1 re-pin with a note, 2 drop, 3 re-run TR-3. Saad, verbatim: "Do option 1"
+
+Effect: re-pin those four to the new engine; the TR-3 record gets a note that the
+engine changed after the freeze (#347) and the frozen results still reproduce.
