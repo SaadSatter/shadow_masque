@@ -24,6 +24,11 @@ named in its `origin`, `source_file` or `raw_row` field.
 Repositories: development `SaadSatter/shadow_masque` (public) and the official course repository
 `columbia-university-ai-games/final-saadsatter` (private; its PRs #23 to #26 mirror the post-Gold dev PRs #103 to #107).
 
+**Titles are redacted.** The title of PR #101 (development) and PR #22 (official) named the cold-start participant by
+first name. In `raw/*_prs.json` and the PR CSVs it is replaced with `[participant]`; `tools/tracker/export.py` applies the
+same redaction, so `--refresh-gh` cannot bring the name back. Numbers, URLs, dates and all other fields are unchanged.
+The titles on GitHub and the Git history are not edited, so `raw/` is no longer the unmodified `gh` JSON for those two titles.
+
 ## Field notes
 
 - **Decisions.** Numbers are the repository's. #115 does not appear in any decisions file (a gap in the numbering, not

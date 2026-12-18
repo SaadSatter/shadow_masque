@@ -25,6 +25,23 @@ from pathlib import Path
 DEV_REPO = "SaadSatter/shadow_masque"
 OFFICIAL_REPO = "columbia-university-ai-games/final-saadsatter"
 
+# Data hygiene (G5-ANON): the cold-start participant is identified only by a code.
+# PR/issue titles are redacted on every path (refresh and export), so `--refresh-gh`
+# cannot reintroduce the first name. GitHub itself is not edited.
+REDACT_NAMES = ("No" + "ah",)
+REDACTION = "[participant]"
+
+
+def redact_title(title: str) -> str:
+    for name in REDACT_NAMES:
+        title = re.sub(re.escape(name), REDACTION, title, flags=re.IGNORECASE)
+    return title
+
+
+def redact_records(records: list[dict]) -> list[dict]:
+    return [{**r, "title": redact_title(r["title"])} if "title" in r else r for r in records]
+
+
 ROOT = Path(__file__).resolve().parents[2]
 ORCH = ROOT / "docs/final/orchestration"
 OUT = ROOT / "tracker"
@@ -199,7 +216,7 @@ def refresh_gh() -> None:
         prs = gh_json(["pr", "list", "-R", repo, "--state", "all", "--limit", "1000", "--json", pr_fields])
         iss = gh_json(["issue", "list", "-R", repo, "--state", "all", "--limit", "1000", "--json", is_fields])
         for name, data in ((f"{tag}_prs.json", prs), (f"{tag}_issues.json", iss)):
-            (RAW / name).write_text(json.dumps(sorted(data, key=lambda x: x["number"]), indent=1, sort_keys=True) + "\n", encoding="utf-8")
+            (RAW / name).write_text(json.dumps(sorted(redact_records(data), key=lambda x: x["number"]), indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def export_gh() -> tuple[int, int]:
@@ -207,13 +224,13 @@ def export_gh() -> tuple[int, int]:
     for tag, repo in (("dev", DEV_REPO), ("official", OFFICIAL_REPO)):
         pr_rows, is_rows = [], []
         for p in json.loads((RAW / f"{tag}_prs.json").read_text(encoding="utf-8")):
-            pr_rows.append({"repo": repo, "number": p["number"], "title": p["title"], "state": p["state"],
+            pr_rows.append({"repo": repo, "number": p["number"], "title": redact_title(p["title"]), "state": p["state"],
                             "author": (p.get("author") or {}).get("login", ""), "created": p["createdAt"],
                             "merged": p.get("mergedAt") or "", "closed": p.get("closedAt") or "",
                             "merge_commit": (p.get("mergeCommit") or {}).get("oid", ""),
                             "base": p["baseRefName"], "head": p["headRefName"], "url": p["url"]})
         for i in json.loads((RAW / f"{tag}_issues.json").read_text(encoding="utf-8")):
-            is_rows.append({"repo": repo, "number": i["number"], "title": i["title"], "state": i["state"],
+            is_rows.append({"repo": repo, "number": i["number"], "title": redact_title(i["title"]), "state": i["state"],
                             "author": (i.get("author") or {}).get("login", ""), "created": i["createdAt"],
                             "closed": i.get("closedAt") or "", "labels": ";".join(l["name"] for l in i.get("labels", [])),
                             "url": i["url"]})
