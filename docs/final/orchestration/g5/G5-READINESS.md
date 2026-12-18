@@ -1,5 +1,7 @@
 # Shadow Masque: G5 readiness report (2026-12-17)
 
+**Update after G5-FINAL-AUDIT (2026-12-17 evening).** The game build stays `851241a` (Saad, option B). PR #108 (dev `main` `4d6b6ac`, merged 2026-12-18T00:27Z) changed the GitHub Pages site afterwards (live build `fc7b14e1`) and is not part of G5; #109 and #110 are deferred. The AAR, Final Playtest Log v1.0 and tracker now exist on `g5/closure` (AAR `1ee22a3`; log `2cc62afd`; tracker `5259e670`, `9412962b`), so statements below that they do not exist describe the morning snapshot. Proposed submission URL: <https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final>.
+
 Orchestrator synthesis of three read-only audits, all written in the scratchpad and not yet committed:
 `A-release-audit.md` (requirements auditor), `B-aar-evidence.md` (requirements auditor),
 `C-playtest-evidence.md` (telemetry analyst). Nothing in either repository was changed.

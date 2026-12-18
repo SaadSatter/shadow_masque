@@ -79,7 +79,9 @@ Open the printed `This machine:` URL in a browser. The lobby offers **Tutorial**
 
 **Deployed page:** <https://saadsatter.github.io/shadow_masque/>. It is rebuilt from development `main`
 by `.github/workflows/pages.yml`. Its build hash was `0378fa32` on 2026-12-17, the same as a clean
-build of `851241a` (checked by the release script). Picks are addresses, for example
+build of `851241a` (checked by the release script). **Later change:** PR #108 (dev `main` `4d6b6ac`, merged
+2026-12-18T00:27Z) changed the page and it now reports `fc7b14e1`. It is not part of G5 (Saad, option B); the G5 game build is
+`851241a`, and the archive and the steps below reproduce `0378fa32`. Picks are addresses, for example
 `?play=ai&choice=ai-aggressive`, `?play=baseline&choice=baseline-hunter`, `?play=tutorial`. The page
 needs internet for the pinned Pyodide and Phaser files (CDN) and downloads the TR-4 weights
 (about 2.8 MB) only if you pick Aggressive or Average.
