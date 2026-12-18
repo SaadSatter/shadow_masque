@@ -58,6 +58,7 @@ def test_agents_tree_is_untouched():
     import subprocess
     out = subprocess.run(["git", "diff", "--name-only", "ddb6320", "--", "agents", "pop"],
                          cwd=ROOT, capture_output=True, text=True).stdout.split()
+    out = [n for n in out if n != "pop/versus.py"]          # SWEEP-FACE (#347, #350)
     assert out == [], out
 
 

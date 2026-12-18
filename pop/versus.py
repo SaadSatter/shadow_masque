@@ -1302,8 +1302,8 @@ class Duel:
             elif a["kind"] == "sweep" and a["phase"] == "active":
                 if other.knocked_down:
                     effects.append(("spent", att, other))            # R-V12: no re-knockdown
-                elif (other.armed and other.stance == "low") or other._airborne:
-                    effects.append(("blocked", att, other))
+                elif (other.armed and facing_me and other.stance == "low") or other._airborne:
+                    effects.append(("blocked", att, other))     # #347: a low block needs facing
                 else:
                     effects.append(("swept", att, other))            # R-V11
         for kind, att, other in effects:
