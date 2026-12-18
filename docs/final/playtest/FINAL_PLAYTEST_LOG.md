@@ -129,7 +129,7 @@ dive kick "difficult to time and took some getting used to"; guards and traps ma
 (Saad's figure).
 
 **Saad's explanation for the partial telemetry and the logged-result discrepancy (Saad, 2026-12-17, verbatim):**
-"P02 some playtest were not on this device." This is Saad's statement, recorded as given. It is the recorded explanation
+"P02 some playtest were not on this device." This is Saad's statement, recorded as given. The log reads it (Saad to confirm) as the explanation
 for why the telemetry on this device covers about 8 min 50 s of about 30 min and shows no P02 win. The counted facts in
 the table below are unchanged. This log does not claim the results of any session that was not on this device, and no
 record of those sessions was supplied.
