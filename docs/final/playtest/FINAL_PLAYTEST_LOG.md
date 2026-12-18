@@ -61,6 +61,8 @@ not new retrospective research questions, and they do not replace the objectives
 | P04 | "Compared a stronger baseline against the AI" | none; not mapped |
 | P05 | "does a tutorial + different types of baselines and AI models help make stepping stones to getting into the game" | related to H3 (onboarding); not a test of H3 as worded |
 
+Mapping approved by Saad on 2026-12-17 as his interpretation: P03 and P05 are related to H3 but do not directly test it as originally formulated; P02 and P04 stay unmapped ([decision](../orchestration/DECISIONS-2026-12-17.md#g5-final-follow-up-saad-2026-12-17-verbatim)).
+
 The P02 wording states the question; it is not a result from the logs (see 4.2 and 4.6 for what was observed).
 
 ## 3. Index of playtests

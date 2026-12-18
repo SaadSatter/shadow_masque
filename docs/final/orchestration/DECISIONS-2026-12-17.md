@@ -533,3 +533,19 @@ supersedes earlier uncertainty where it says so: P01 to P05, the Cold G4 Playtes
 c19f500, which replaces the earlier `gold` eb997e6 reading), classmates' playtimes, showcase builds,
 post-Gold verification, the RC3 date of Dec 9, hypotheses, consent, approval of the Final Playtest Log
 subject to corrections and the independent review, tracker regeneration, and the final rubric review.
+
+## G5-FINAL follow-up, Saad, 2026-12-17 (verbatim)
+
+> I approve the mapping of P03 and P05 to H3, with the existing qualification that they are related to H3 but do not directly test it as originally formulated. This is now my approved interpretation.
+>
+> Keep P02 and P04 unmapped.
+>
+> I also confirm:
+>
+> - Defer both #109 SWEEP-FACE and #110 GUARD-DISARM outside the G5 release.
+> - The remaining historical details marked "not recorded" are acceptable. Do not spend additional time reconstructing them unless the independent auditor identifies an explicit rubric requirement that remains unmet.
+> - I approve the final Playtest Log v1.0, subject to this minor attribution update and the independent rubric review.
+>
+> Continue with tracker regeneration, QA, and the independent final rubric review. Bring any substantive findings to me before merging or publishing.
+>
+> No additional gameplay or documentation expansion is necessary unless required to address a rubric gap.
