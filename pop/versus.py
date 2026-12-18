@@ -1280,9 +1280,9 @@ class Duel:
             facing_me = self._facing(other) == -self._facing(att)
             if a["kind"] == "lunge" and a["phase"] == "windup":
                 # #273 "Block it while down": a knocked-down body cannot disarm its attacker.
-                if (isinstance(att, Rival) and other.armed and facing_me and not other.knocked_down
-                        and other.stance == a["height"] and other.stance_landed == self.frames):
-                    effects.append(("disarm", att, other))           # R-V07 (guards cannot be disarmed)
+                if (isinstance(att, Rival) and isinstance(other, Rival) and other.armed and facing_me
+                        and not other.knocked_down and other.stance == a["height"] and other.stance_landed == self.frames):
+                    effects.append(("disarm", att, other))           # R-V07 (guards cannot be disarmed; a guard never disarms, #351)
             elif a["kind"] == "lunge" and a["phase"] == "active":
                 if other.knocked_down:
                     effects.append(("spent", att, other))            # R-V12 (PT-7 p1): protected
