@@ -66,3 +66,6 @@ QA Gate 1 on `task/G5-FINAL-PLG`.
 
 ## Student decision required
 None.
+
+## Corrective round
+Applied QA notes (qa report at 2953aea1): N1 section 1 now says the cold-start note identifies the participant only by the code; N2 two rows (12a, 12b) added to section 9 as noted distinctions, historical files unedited; N5 repeated sentence removed from section 6. N3 and N4 unchanged. Docs only, no suite run.

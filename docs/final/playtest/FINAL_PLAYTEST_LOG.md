@@ -28,8 +28,8 @@ them, and none is claimed.
 ## 1. Conventions
 
 - **Anonymous codes.** P01 to P05 are participant codes. The informal 2026-12-14 cold-start session uses the code
-  **Cold G4 Playtest**, chosen by Saad; its source note ([`COLD_START_NOTES.md`](COLD_START_NOTES.md)) names the
-  participant by first name, which this log does not repeat. Anonymising is not evidence of consent; each session's
+  **Cold G4 Playtest**, chosen by Saad; its source note ([`COLD_START_NOTES.md`](COLD_START_NOTES.md)) identifies the
+  participant only by this code, and no name is recorded in this log. Anonymising is not evidence of consent; each session's
   consent row states what Saad recorded.
 - **Human playtests only** in sections 4 to 7. Automated QA, Evaluation runs, CI and headless browser checks are a
   different kind of evidence and are listed apart in section 8.
@@ -370,7 +370,7 @@ player (and the reviewer), the classmates were not present as participants.
 
 Conventions for this section: the three peers are public course submissions, so they are named by game and repository,
 not given anonymous codes (the existing participant codes P01 to P05 and Cold G4 Playtest are unchanged). Feedback channel: Saad's
-written peer review, submitted on CourseWorks (Canvas), 2026-12-14 to 12-15. The classmates were assigned through the CourseWorks assignment/discussion. Saad confirms he personally played all three Gold builds; the configuration is "Gold", with approximate playtimes below. Browser or local, device and settings are not recorded; Saad is the player, so no participant consent applies.
+written peer review, submitted on CourseWorks (Canvas), 2026-12-14 to 12-15. The classmates were assigned through the CourseWorks assignment/discussion. The configuration is "Gold", with approximate playtimes below. Browser or local, device and settings are not recorded; Saad is the player, so no participant consent applies.
 Quotation: may quote: yes (Saad allows his words to be used verbatim or paraphrased). Observation, interpretation and recommendation are kept in separate fields. No field below
 says that a peer playtest caused a change to Shadow Masque, and no record establishes one.
 
@@ -524,6 +524,8 @@ listed here.
 | 9 | `G4_EVALUATION_SUMMARY.md` sentence "Both P04 opponents avoid spikes" | qualified by the later SPK-DEATH finding | Not edited; qualified in 4.4. |
 | 10 | `baseline-4-spk1` after SPK-DEATH-c1 means only the TR-3 and evaluation opponent; the playable scripted baseline is now **Default** | name drift | P04 keeps its historical name; do not equate it with Default. |
 | 11 | LOG section 3 lists XGJT as the only 2026-11-27 session | the local telemetry holds seven rooms from that date | Appendix A. |
+| 12a | LOG 13 header: P04 "not counted as an additional distinct external player (previous participation unconfirmed)" | Saad (2026-12-17) states P04 was a new participant | Shown as a distinction; LOG.md is not edited. This log uses Saad's statement (4.4). |
+| 12b | [`COLD_START_NOTES.md`](COLD_START_NOTES.md) Build row: "earlier than `gold-end-screen` (exact build not recorded)" | Saad (2026-12-17) states the build was `gold-controls-panel`, `c19f500` | Compatible with the note (`c19f500` precedes `gold-end-screen`); the note is not edited. This log uses Saad's statement (4.5). |
 | 12 | GitHub issues PT-1 to PT-9 all open although gates closed long ago | stale issue state | Not a playtest record; closure drafts: [`PT-ISSUE-DRAFTS.md`](../orchestration/g5/PT-ISSUE-DRAFTS.md). |
 
 ## 10. Future recommendations
