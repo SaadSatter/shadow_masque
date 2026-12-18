@@ -523,3 +523,5 @@ Once corrected, verify the evidence links and report the final diff. Do not expa
 ## AAR P04 spike clarification, Saad, 2026-12-17 (verbatim)
 
 "Still die on spikes add clarification, dies on spikes if pushed on spike during fighting a guard."
+
+- (P04 third sentence) "Leave it as is"
