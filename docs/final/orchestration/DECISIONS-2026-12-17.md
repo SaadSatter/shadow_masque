@@ -61,3 +61,9 @@ test_bl3_baselines); every result pin (M3, baselines, T43/T44 keys) passed. Opti
 
 Effect: re-pin those four to the new engine; the TR-3 record gets a note that the
 engine changed after the freeze (#347) and the frozen results still reproduce.
+
+## #351 GUARD-DISARM: fix the guard disarm defect after SWEEP-FACE
+
+Asked: send the guard-disarm bug to the Bug Fix agent as its own task, after
+SWEEP-FACE, with the same checksum re-pin approved for SWEEP-FACE (#350)?
+Saad, verbatim: "yes"
