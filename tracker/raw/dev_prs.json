@@ -1662,5 +1662,61 @@
   "state": "MERGED",
   "title": "WEB-PARITY: GitHub Pages page matches the online lobby",
   "url": "https://github.com/SaadSatter/shadow_masque/pull/107"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-18T00:27:52Z",
+  "createdAt": "2026-12-17T23:32:36Z",
+  "headRefName": "fix/pages-online-rooms",
+  "mergeCommit": {
+   "oid": "4d6b6ac67340c05587026b95a83ad766a3547ff4"
+  },
+  "mergedAt": "2026-12-18T00:27:51Z",
+  "number": 108,
+  "state": "MERGED",
+  "title": "Open online rooms from GitHub Pages",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/108"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-18T01:04:21Z",
+  "headRefName": "task/SWEEP-FACE",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 109,
+  "state": "OPEN",
+  "title": "SWEEP-FACE: a low stance blocks a sweep only when facing the sweeper (#347)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/109"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "task/SWEEP-FACE",
+  "closedAt": null,
+  "createdAt": "2026-12-18T01:24:48Z",
+  "headRefName": "fix/GUARD-DISARM",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 110,
+  "state": "OPEN",
+  "title": "GUARD-DISARM: a guard never disarms a rival (R-V07, #351)",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/110"
  }
 ]
