@@ -1,9 +1,18 @@
+# Orchestration status: 2026-12-18 (G5-V2, corrective successor `g5-final-v2`)
+
+- **Saad revised scope (2026-12-17): include PR #108.** `g5-final` (official `62dd7ea`) stays published and unchanged; `g5-final-v2` is proposed, not tagged. Brief `tasks/G5-V2.md` (orch/g5-release-records `791e3e7b`).
+- **Candidate (Tech Lead, G5-V2):** game-code commit dev `4d6b6ac`; archive source commit dev `f1f1adab`; official port PR #28 (`g5/pr108-port`, port and docs-sync head `9c83e928`, CI run 50227516044 passed, not merged). Web build `d97d98f3` (no online origin). Source `29a3d8ca...334c5`, web `e7671f6e...a014f8` (full hashes in `RELEASE_NOTES_G5.md` section 0); two runs identical.
+- **Only runtime change since `851241a` is #108.** #109 and #110 remain deferred. AAR, Final Playtest Log and tracker prose untouched; tracker CSVs regenerated (PR and review-log rows only).
+- **Online play:** needs a running game server; users follow the README to run their own Cloudflare Tunnel (README section added 2026-12-18, Saad approved). The release does not depend on a personal server or temporary endpoint; the archive's web zip has no origin. No merge, tag or publication is done; QA (Gate 1) and the independent rubric reassessment follow.
+
+---
+
 # Orchestration status: 2026-12-17 (G5 closure)
 
 - **G5 due Fri 18 Dec 2026, 7:00 p.m.** (#215, Saad 2026-12-17). Five rubric criteria, 10 points each (#361).
-- **Delivered game code:** dev `main` 851241a = official `main` 291978a `game/` (byte-identical). Pages run 49958823059. Default rival TR-3; AI picker (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3); baselines Default, Hunter, Skirmisher, Disarmer; Tutorial.
+- **Delivered game code:** `g5-final`: dev 851241a = official 291978a `game/`; `g5-final-v2`: dev f1f1adab (851241a + #108). Pages run 49958823059. Default rival TR-3; AI picker (Aggressive = TR-4 Pressure, Average = TR-4 Tactics, Easy = TR-3); baselines Default, Hunter, Skirmisher, Disarmer; Tutorial.
 - **Post-Gold closed tasks:** TUT-1 (#103), BL3 (#104), SPK-DEATH (#105, Eval waived), AI3 + TR-4 (#106), WEB-PARITY (#107); course PRs #23 to #26 merged.
-- **G5 game build stays `851241a`** (Saad, option B, 2026-12-17). PR #108 (dev `main` `4d6b6ac`, merged 2026-12-18T00:27Z) changed the GitHub Pages site afterwards (live build `fc7b14e1`) and is not part of G5. #109 and #110 deferred.
+- **Superseded (was option B, 2026-12-17):** `g5-final` used game build `851241a` without PR #108. Saad then included #108 in the successor release `g5-final-v2` (game code `f1f1adab`). #109 and #110 deferred.
 - **G5 branch:** `g5/closure` holds the records and the gate evidence. AAR (`1ee22a3`, `66b03301`, `e64945dc`), Final Playtest Log v1.0 (`2cc62afd`, approved by Saad) and tracker (`5259e670`, `9412962b`) are committed; G5-FINAL-AUDIT is recorded. G5-FINAL-FIX (docs, minor audit items) is in progress; then QA. Proposed submission URL: <https://github.com/columbia-university-ai-games/final-saadsatter/releases/tag/g5-final>.
 - **Not authorised without Saad:** merging final PRs, the `g5-final` tag, publishing releases, posting issue comments (#362). No training, no new evaluation (#359).
 
@@ -680,7 +689,7 @@ Gate 2 report gate/TR3-FT-RESULT-EVAL @ 8664d9b, read by orchestrator. Verdict R
 Build task/P02-TR3-BUILD @ e7a3145 (code a116662). Gate 1 QA ACCEPT WITH NOTES (gate/P02-TR3-BUILD-qa @ c608b65; suite 4644 passed/71 skipped/49 xfailed; headless Chromium page clean). Gate 2 ACCEPT WITH NOTES (gate/P02-TR3-BUILD-eval @ a013464): shipped TR-3 vs evaluated TR-3, 768 games, 45,176 picks, 0 mismatches, 0 errors/fallbacks. All three reports read by orchestrator. TR-2 remains default and immutable. Launch: `SM_RIVAL=tr3 uv run --frozen python -m server --port 8791 --rival ai --playtest`. Not merged; playtest-ready for P02 12-11 pending Saad's edits to drafts/P02-P03-PLAYTEST-DRAFTS.md. Notes: runtime rebinding in sm_playtest.py (freeze workaround); stray root rival.json would select TR-3; bad SM_RIVAL fails at import web.
 
 ## P02 setup (2026-12-10, #301)
-Worktree ../sm-play-rc4-tr3 @ e7a3145 (detached; no rival.json found). Server: `SM_RIVAL=tr3 uv run --frozen --extra online python -m server --host 127.0.0.1 --port 8791 --rival ai --playtest --neutral` (the online extra is required). manifest weights_sha256 = 7723bcee…7ab locally and via Cloudflare quick tunnel https://democracy-knife-like-convertible.trycloudflare.com (temporary account-less URL; changes on restart). Awaiting Saad's remote-browser smoke test before invitations.
+Worktree ../sm-play-rc4-tr3 @ e7a3145 (detached; no rival.json found). Server: `SM_RIVAL=tr3 uv run --frozen --extra online python -m server --host 127.0.0.1 --port 8791 --rival ai --playtest --neutral` (the online extra is required). manifest weights_sha256 = 7723bcee…7ab locally and via Cloudflare quick tunnel an address omitted from this record (G5-V2) (temporary account-less URL; changes on restart). Awaiting Saad's remote-browser smoke test before invitations.
 
 ## TR-3 finalized (2026-12-11, #302, #303)
 Saad smoke-tested the remote build and approved TR-3 as the AI trained rival. PR #81 merged into experiment/scroll as f3fe8e1 (merge commit; parents 1d2583d + e7a3145; tree identical to the reviewed e7a3145; TR-3 weights sha verified). TR-2 stays the default without SM_RIVAL and remains the immutable fallback. Safeguard: P02 (12-11) and P03 (12-12) can still return the policy to Saad under #235. main untouched. Playtest server on 8791 plus the tunnel are still running from ../sm-play-rc4-tr3.

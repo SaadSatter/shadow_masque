@@ -1718,5 +1718,43 @@
   "state": "OPEN",
   "title": "GUARD-DISARM: a guard never disarms a rival (R-V07, #351)",
   "url": "https://github.com/SaadSatter/shadow_masque/pull/110"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": "2026-12-18T04:19:18Z",
+  "createdAt": "2026-12-18T04:03:09Z",
+  "headRefName": "g5/closure",
+  "mergeCommit": {
+   "oid": "f1f1adab3b5b7643a765589ade0e74d7972ee27f"
+  },
+  "mergedAt": "2026-12-18T04:19:18Z",
+  "number": 111,
+  "state": "MERGED",
+  "title": "G5 closure: final AAR, Final Playtest Log v1.0, tracker, release docs",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/111"
+ },
+ {
+  "author": {
+   "id": "MDQ6VXNlcjY5MDI3MDMz",
+   "is_bot": false,
+   "login": "SaadSatter",
+   "name": ""
+  },
+  "baseRefName": "main",
+  "closedAt": null,
+  "createdAt": "2026-12-18T04:24:15Z",
+  "headRefName": "orch/g5-release-records",
+  "mergeCommit": null,
+  "mergedAt": null,
+  "number": 112,
+  "state": "OPEN",
+  "title": "Orchestration records: G5 merges, g5-final publication, issue #1 comment",
+  "url": "https://github.com/SaadSatter/shadow_masque/pull/112"
  }
 ]

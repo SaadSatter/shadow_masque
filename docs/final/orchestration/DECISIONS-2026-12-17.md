@@ -557,3 +557,67 @@ GitHub Pages sessions happen before 00:27 UTC Dec 18 (7:27 p.m. ET); (3) approve
 (4) merges.
 
 > Option B. 2. Yes before 7:27, 3. Approved. 4. Merge them in
+
+## Tag and release approval, Saad, 2026-12-17 (verbatim, opening)
+
+> Approved. Create the g5-final tag on course repository commit 62dd7ea and publish the release with both archives.
+>
+> I am selecting 62dd7ea because it contains the finalized G5 documentation alongside the unchanged game code corresponding to development commit 851241a.
+
+## Release-scope revision: include PR #108 (G5-V2), Saad, 2026-12-17 (verbatim)
+
+> I am revising my G5 release-scope decision to include PR #108.
+>
+> Since PR #108 is already implemented, merged, and deployed to GitHub Pages, I want the final G5 release to include it so that the archived game and hosted game are consistent.
+>
+> Keep this a narrowly scoped release correction.
+>
+> 1. Verify that PR #108 is the only additional gameplay or runtime change being included.
+> 2. Port the existing implementation to the official course repository if it is not already present. Do not reimplement it.
+> 3. Preserve the finalized AAR, Final Playtest Log, and production tracker.
+> 4. Reuse the existing QA and Evaluation evidence for PR #108 where applicable. Run the necessary regression, CI, browser, and fallback checks against the updated release candidate.
+> 5. Rebuild the source and web archives and verify their hashes.
+> 6. Update the release notes, replay instructions, tracker, release records, and Gate decisions comment to reflect the inclusion of PR #108 and the new build identity.
+> 7. Preserve all original Gold tags and the already-published g5-final tag. Prepare a corrective successor release, g5-final-v2.
+> 8. Keep PR #109 SWEEP-FACE and PR #110 GUARD-DISARM deferred.
+> 9. Run the final independent rubric reassessment against the updated release candidate.
+>
+> Do not introduce additional gameplay changes, retrain models, or reopen completed documentation unnecessarily.
+>
+> Return the exact candidate commit, verification results, archive hashes, updated Gate decisions comment, and proposed submission URL for my final publication approval.
+>
+> Prioritize completing this correction efficiently before the submission deadline.
+
+Supersedes option B (G5 game build 851241a) for the successor release only; `g5-final` stays as published.
+
+## G5-V2 Cloudflare and section 9, Saad, 2026-12-17 (verbatim)
+
+> Clarification regarding Cloudflare:
+>
+> Do not start a Cloudflare tunnel, publish a temporary server address, or leave any server running.
+>
+> Simply state that online multiplayer requires a running game server and that users can configure their own Cloudflare tunnel by following the README instructions, if those instructions are already present.
+>
+> Verify that the README supports this statement. If the instructions are absent, do not claim otherwise.
+>
+> Keep the release independently runnable without relying on my personal server or a temporary endpoint.
+>
+> I approve updating section 9 to explicitly request approval of g5-final-v2.
+>
+> Continue with the existing QA, CI, and independent rubric reassessment. No additional gameplay changes are authorized.
+
+And: "If the readme is missing it please add startup instructions needed"
+
+Orchestrator check: README.md line 37 has `uv run --extra online python -m server  # public online play via Cloudflare Tunnel`, but no cloudflared install step; full steps are in docs/final/ONLINE_PLAY.md. Saad's instruction covers adding the missing startup steps to README (approved README edit).
+
+## g5-final-v2 publication approval, Saad, 2026-12-18 (verbatim, key lines)
+
+> Approved. Proceed with merging course PR #28 and publishing g5-final-v2 with both verified archives.
+>
+> I accept the reported verification results, including the archive test failure attributed to the absence of .git metadata, provided QA has confirmed that it does not affect gameplay, installation, or replay functionality.
+>
+> Preserve the actual test results, including the 16 xpassed tests. Do not describe the archive test suite as entirely passing.
+>
+> Do not pursue optional rubric improvements or expand the AAR. The submission is complete from my production perspective, subject to successful publication and instructor approval.
+
+Orchestrator note: QA (reports/G5-V2-qa.md) identified the one archive failure as `tests/test_web_build.py::test_dist_is_gitignored`, which checks git ignore rules and passes in a git checkout; it is not a gameplay, install or replay test.
