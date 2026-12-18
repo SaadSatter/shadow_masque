@@ -472,3 +472,15 @@ Saad: " - any issues here we will call out future work due to not enough time
 "P02 some playtest were not on this device. Cold Start Player can have his own code (Cold G4 Playtest), and he played on the final G4 submission Gold build. Showcase wasn't a specific showcase, I posted the game and people played it between Dec16 to today. 
 Push the playtest log wording, I'll check it on git and send me the commits.
 Finish these first and then re-summarize remaining action items"
+
+## Anonymization and AAR focus (G5-ANON), Saad, 2026-12-17 (verbatim)
+
+"Please anonymize the cold-start player's first name in COLD_START_NOTES.md and the tracker export while preserving PR identifiers, links and original Git history.
+
+For the cold-start build and P02 telemetry explanation, retain the existing qualifications until I explicitly confirm them.
+
+Please resend Batch 1 (Process), along with the remaining four AAR batches and their respective evidence summaries. Consolidate overlapping questions where possible, while preserving coverage of all rubric requirements.
+
+I want to focus on completing the AAR now. Do not begin additional implementation, training or evaluation work.
+
+Keep final playtest log approval, merging, tagging, release publication and the course issue comment pending my explicit approval."
