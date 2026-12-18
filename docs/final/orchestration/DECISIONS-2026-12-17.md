@@ -494,3 +494,21 @@ Saad: "Made the AAR here /Users/saadsatter/Downloads/AAR.md" — committed uncha
 I intentionally preserved the TR-3 evaluation failure, release exception and playtesting limitations rather than presenting every outcome as a success. Those are valuable AAR material and demonstrate critical reflection.
 
 Suggested repository location: docs/final/AAR.md, mirrored into game/docs/final/AAR.md in the official course repository."
+
+## AAR corrections (G5-AAR-2), Saad, 2026-12-17 (verbatim)
+
+"My decisions on the AAR:
+
+1. Accept the corrected “TR-3 evaluation report” link label. Also include a direct reference to decision #300 from December 10, if available.
+
+2. Reword the Telemetry Analyst's contribution to: “The Telemetry Analyst extracted and quantified observable gameplay events, providing evidence that I used to interpret player behavior and make production decisions.” Interpretation and decision-making remained my responsibility.
+
+3. Correct the P04 build description. State that the recorded build was based on gold-controls-panel with one local modification.
+
+4. Add the spike-aware baseline caveat. Although the opponent incorporated spike-avoidance logic, subsequent testing revealed that it could still die on spikes beside a guard. This limits the extent to which P04's observed preference can be attributed solely to TR-3's tactical behavior. Preserve the participant's reported preference as qualitative evidence, not a controlled demonstration of learned-agent superiority.
+
+5. Replace the loosely associated decision links with more directly relevant evidence for visibility and dive-kick changes. If no stronger evidence exists, remove the weak links rather than implying they directly support those claims.
+
+These are factual and attribution corrections. Preserve the overall structure, personal reflections, and Top Three Lessons of the AAR.
+
+Once corrected, verify the evidence links and report the final diff. Do not expand the scope of the AAR unnecessarily."
