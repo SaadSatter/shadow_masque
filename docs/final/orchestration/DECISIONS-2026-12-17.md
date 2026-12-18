@@ -557,3 +557,9 @@ GitHub Pages sessions happen before 00:27 UTC Dec 18 (7:27 p.m. ET); (3) approve
 (4) merges.
 
 > Option B. 2. Yes before 7:27, 3. Approved. 4. Merge them in
+
+## Tag and release approval, Saad, 2026-12-17 (verbatim, opening)
+
+> Approved. Create the g5-final tag on course repository commit 62dd7ea and publish the release with both archives.
+>
+> I am selecting 62dd7ea because it contains the finalized G5 documentation alongside the unchanged game code corresponding to development commit 851241a.
