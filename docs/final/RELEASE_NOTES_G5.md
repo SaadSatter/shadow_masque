@@ -42,7 +42,8 @@ not depend on any personal server or temporary endpoint. The hosted page's lobby
 (`SHADOW_MASQUE_ONLINE_ORIGIN`, passed as `--online-origin`); the archive's web zip is built without it, so `index.html`
 carries an empty `online-room-config`, "Human vs Human" shows "unavailable. No online server is configured." in the zip,
 and the zip's local play (Tutorial, Baselines, AI opponents) works on its own. The live page's build `fc7b14e1` differs from
-`d97d98f3` only because that setting was present when Pages was deployed.
+`d97d98f3`. The documented explanation is that the online-lobby setting was present when Pages was deployed; this was not
+independently reproduced (no rebuild was run).
 
 The sections below describe the `g5-final` build (`851241a`) and are kept as published, except where marked.
 
