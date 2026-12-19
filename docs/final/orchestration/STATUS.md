@@ -1,3 +1,27 @@
+# Orchestration status: 2026-12-18 (G5-DOCS-SYNC closed; documentation correction after submission)
+
+- **Saad approved** merging course PR #30 and dev PR #114 once their automated checks passed, and softening two sentences in both repos ("This is the final documentation correction").
+- **Merged:** course PR #30 head `cebcfeea` → `dd176460`; dev PR #114 head `a681d3f7` → `3f8dbd40`. Both merges were pinned to the approved heads.
+- **CI on the merged heads:**
+  - course "Agent team and your tests" run 50418856810 passed;
+  - dev pytest 3.11 and 3.12 (run 50418850045) passed;
+  - dev smoke (run 50418849894) passed.
+- **Verified after merge:**
+  - The course root README opens with "Latest milestone: G5 Final Game (current)" and links the Retrospective (4 mentions).
+  - `RELEASE_NOTES_G5.md` and `G5_REPLAY_AND_INSTALL.md` are byte-identical across both mains (SHA-256 94ef112b…f378, e9b71437…969d).
+  - All five course tags are unchanged: gold f5c2cc06, gold-controls-panel d6cb1ec5, gold-end-screen d6772d02, g5-final 62dd7ea5, g5-final-v2 0f3fc381.
+  - The dev gold tags are unchanged: eb997e60, c19f5004, 2841d2a9.
+  - Both G5 releases are non-draft, and their asset digests are unchanged.
+- **Gates:** Tech Lead 10e5c880; QA bfe05ff2 (F1, F2); Bug Fix c1 2c93b097; QA r2 d33b09b5; c2 fc749f59 (build-hash wording, Saad's condition); QA r3 4a688686; c3 59e6ecbd; QA r4 53797076 ACCEPT. Gate 3 passed. Eval not required (docs only).
+- **Remaining limitations:**
+  - The cause of the live build fc7b14e1 versus zip d97d98f3 is documented but was not independently reproduced.
+  - There is no G5 recording link or instructor approval on record.
+  - Some "current" phrases remain in bannered historical G4 text.
+  - The full local pytest run was not completed; the changes are Markdown only and the CI above passed.
+- **Not done (as Saad instructed):** no tag, release, archive, deployment or runtime change; the Retrospective and historical records were not modified.
+
+---
+
 # Orchestration status: 2026-12-18 (G5-V2, corrective successor `g5-final-v2`)
 
 - **Saad revised scope (2026-12-17): include PR #108.** `g5-final` (official `62dd7ea`) stays published and unchanged; `g5-final-v2` is proposed, not tagged. Brief `tasks/G5-V2.md` (orch/g5-release-records `791e3e7b`).
