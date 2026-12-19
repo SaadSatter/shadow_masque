@@ -6,7 +6,9 @@ Written 2026-12-17 (task G5-REL). The delivered game-code commit is development 
 release archive and, for sections 2, 5 and the fallback tests, also from a fresh clone of `851241a`
 (both in a scratch folder, not a working checkout). The table at the end says what was and was not run.
 
-> **Update 2026-12-18 (G5-V2, proposed release `g5-final-v2`).** The successor release includes PR #108. Its game-code
+> **Status 2026-12-18 (G5-DOCS-SYNC):** `g5-final-v2` is published and is the current release; `g5-final` is superseded. Read "proposed" in the next note as "published".
+>
+> **Update 2026-12-18 (G5-V2, release `g5-final-v2`).** The successor release includes PR #108. Its game-code
 > commit is development `4d6b6ac`; the archive is built from `f1f1adab`: `shadow-masque-f1f1ada-source.tar.gz`
 > (SHA-256 `29a3d8caece2ee0a65db2d415d9850d6488d9b331a5ffaf656fbefd19e4334c5`) and `shadow-masque-web-d97d98f3.zip`
 > (`e7671f6e0a88cbde364e8bb703c4a56827a59091ca617393b9a5b2678fa014f8`). For that release use these names and the hash
@@ -92,8 +94,9 @@ Open the printed `This machine:` URL in a browser. The lobby offers **Tutorial**
 **Deployed page:** <https://saadsatter.github.io/shadow_masque/>. It is rebuilt from development `main`
 by `.github/workflows/pages.yml`. Its build hash was `0378fa32` on 2026-12-17 (`g5-final`, game code `851241a`). PR #108 (dev `main` `4d6b6ac`, merged
 2026-12-18T00:27Z) is included in `g5-final-v2` (Saad, 2026-12-17, superseding option B); its game code is `f1f1adab`.
-The deployed page reports `fc7b14e1` because Pages is built with the repository's online-server setting; the archive and the
-steps below are built without it and reproduce `d97d98f3`. Picks are addresses, for example
+The deployed page reports `fc7b14e1`, while the archive and the steps below are built without the repository's online-server
+setting and reproduce `d97d98f3`. The documented explanation for the difference is that setting; this was not independently
+reproduced (no rebuild was run). Picks are addresses, for example
 `?play=ai&choice=ai-aggressive`, `?play=baseline&choice=baseline-hunter`, `?play=tutorial`. The page
 needs internet for the pinned Pyodide and Phaser files (CDN) and downloads the TR-4 weights
 (about 2.8 MB) only if you pick Aggressive or Average.
