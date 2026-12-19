@@ -1,5 +1,7 @@
 # Release alignment plan (G4)
 
+> **Historical (G4).** This plan is the G4 record. Since 2026-12-18 the current release is `g5-final-v2` (superseding `g5-final`); see [`RELEASE_NOTES_G5.md`](RELEASE_NOTES_G5.md). "Current candidate" below means the 2026-12-14 G4 state.
+
 Dated 2026-12-12 (task G4-DOCS; decisions #305, #306, #308). **Current candidate (2026-12-14, later the same day): `gold-end-screen`, next section; `gold-controls-panel` before it.** Deadline: G4 recording Mon 2026-12-14 23:59 (#215).
 
 **Purpose.** Today five places claim to be "the game" and none of them is the build Saad approved

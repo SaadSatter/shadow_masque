@@ -9,7 +9,21 @@ See [scope](docs/GAME_SPEC.md), [rule/source map](docs/RULE_SOURCE_MAP.md),
 and [agent team](AGENT-TEAM.md). Original artwork is not licensed by the source
 code license; see the provenance document for the stated terms and attribution.
 
-## Final project: Shadow Masque (G2/G3, updated for G4)
+## Final project: Shadow Masque (G2/G3, updated for G4 and G5)
+
+**Current state (G5, updated 2026-12-18; this block wins wherever an older block below differs).** The current release is
+`g5-final-v2` (official tag object `3aa7500`, official commit `0f3fc381fd29caadc348ec92ac10554589729fe4`), the corrective
+successor of `g5-final` (official `62dd7ea5ffca636a536951bb2c6286975568f03f`); both are published on the course repository's
+releases page, and `g5-final` is superseded but unchanged. The game code is development `4d6b6ac` (archive built from
+`f1f1adab`); the deployed page https://saadsatter.github.io/shadow_masque/ reported build `fc7b14e1` on 2026-12-18. The
+G4 text below (the Gold candidate `gold-end-screen`, TR-3 as "the" AI rival, three modes) is the 2026-12-14 record and is kept
+as history. Release identities and checksums: [`docs/final/RELEASE_NOTES_G5.md`](docs/final/RELEASE_NOTES_G5.md) section 0.
+Install, play and replay: [`docs/final/G5_REPLAY_AND_INSTALL.md`](docs/final/G5_REPLAY_AND_INSTALL.md). G5 deliverables:
+[AAR](docs/final/AAR.md), [Final Playtest Log](docs/final/playtest/FINAL_PLAYTEST_LOG.md), [tracker export](tracker/README.md),
+and the [Retrospective](https://github.com/columbia-university-ai-games/final-saadsatter/blob/main/game/docs/retrospective/README.md) (in the course repository). The player now has a Tutorial,
+four scripted baselines (Default, Hunter, Skirmisher, Disarmer) and three learned AI styles (Easy = TR-3, Average = TR-4 Tactics,
+Aggressive = TR-4 Pressure); TR-3 stays the default AI rival, no claim is made that TR-4 outperforms it, and TR-4 was not
+evaluated on the held-out set. Online multiplayer needs your own server (below).
 
 The rest of this file is the midterm's audit quickstart. The final project, a
 two-rival versus game built on this engine, is documented in
@@ -27,7 +41,7 @@ and is shipped by Saad's documented exception (decision #300), not as a pass. TR
 (the deterministic failed-decision fallback is the labelled `WAIT`, not TR-2), and the scripted baseline is a selectable mode. No held-out (H7) result and no live-model trial exist. The rival makes
 no paid call.
 
-Play the released browser build: <https://saadsatter.github.io/shadow_masque/>
+Play the released browser build: <https://saadsatter.github.io/shadow_masque/> (G5 build; see the current-state block above)
 
 Launch and replay (details in [`GAME_MODES.md`](docs/final/GAME_MODES.md),
 [`ONLINE_PLAY.md`](docs/final/ONLINE_PLAY.md), [`VERSUS_RUNNER.md`](docs/final/VERSUS_RUNNER.md)):
@@ -104,6 +118,7 @@ Every artifact the G4 gate asks for, with one link each. Nothing here says Gold 
 - **Development `gold`** (tag on `eb997e601fb676e5cc77caccb87e4e5129586c1c`, in this repository) is the original Gold build, kept unchanged as history: the exact build whose `game.zip`, `SHA256SUMS` and source archive are on the development release. The tag never moves.
 - **Official `gold`** (tag on `f5c2cc064372c4e64ae502b97bb06498396e8bf8`, in the course repository) is the same build copied into the official repository's `game/` folder. It never moves.
 - **Official `main`** is what the course grades (the assignment grades the last push to official `main` before the deadline). It holds the same runtime code, assets, weights, evaluation results and release archives as `gold-controls-panel`, plus later **documentation-only** corrections to the GDD, Configuration Document, Playtest Log, tracker, Risk Register, README and agent files. It is therefore not byte-identical to that tag; it differs only in the documentation files listed in [`docs/final/G4_DOC_ALLOWLIST.md`](docs/final/G4_DOC_ALLOWLIST.md) and [`docs/final/RELEASE_ALIGNMENT.md`](docs/final/RELEASE_ALIGNMENT.md).
+- **Superseded again 2026-12-18 (G5-DOCS-SYNC).** `g5-final` and `g5-final-v2` are now published (official tags on `62dd7ea` and `0f3fc38`); the next bullet's "proposed final release" and "nothing is tagged yet" are out of date. The current release is `g5-final-v2`, and the live page reports build `fc7b14e1` (see the current-state block at the top of this section). The next bullet is the 2026-12-17 record.
 - **Superseded 2026-12-17 (G5-REL).** The bullets of this list name the 2026-12-14 state (current candidate `gold-end-screen`). The deployed build is now the web build of development `851241a` (the delivered game-code commit; build `0378fa32`, with the Tutorial, the Baseline and AI pickers and the spike-death fix); the proposed final release `g5-final` is described in [`docs/final/RELEASE_NOTES_G5.md`](docs/final/RELEASE_NOTES_G5.md) and nothing is tagged yet. Official `main` `game/` is byte-identical to `851241a` (official `291978a`, checked 2026-12-17), so "same runtime code as `gold-controls-panel`" below is no longer true of it. `gold`, `gold-controls-panel` and `gold-end-screen` are unchanged. Install and replay: [`docs/final/G5_REPLAY_AND_INSTALL.md`](docs/final/G5_REPLAY_AND_INSTALL.md).
 - **The deployed build** at https://saadsatter.github.io/shadow_masque/ is the web build of `gold-end-screen` (build `37566ffd`, same `game.zip` and weights as the release). The Pages workflow rebuilds from `main` on each push; documentation-only commits leave the build manifest and `game.zip` unchanged, so the build hash stays `1023d542`. (The original Gold web build was `140aa513`.)
 - **CI before merge.** Development `main` requires the `pytest (Python 3.11)`, `pytest (Python 3.12)` and `smoke` checks to pass before a pull request can merge (branch protection, administrators included, enabled 2026-12-14). Official `main` is course-owned: its ruleset `protect-main` (deletion and force-push only) is controlled by course staff. Our official merges were made only after official CI passed, but that repository does not enforce it.
