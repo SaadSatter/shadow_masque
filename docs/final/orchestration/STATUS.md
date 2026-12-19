@@ -1,4 +1,6 @@
-# Orchestration status: 2026-12-18 (G5-DOCS-SYNC closed; documentation correction after submission)
+# Orchestration status: 2026-12-18 (G5-DOCS-SYNC and G5-DOCS-SYNC-2 closed)
+
+- **G5-DOCS-SYNC-2 (Saad):** course README caveats removed and a "How to start playing" block added (GitHub Pages, or your own Cloudflare server). Course PR #31 head 72a2fb58 merged as 1d56635b after CI run 50424409176 passed; QA 57f6f062. Tags unchanged.
 
 - **Saad approved** merging course PR #30 and dev PR #114 once their automated checks passed, and softening two sentences in both repos ("This is the final documentation correction").
 - **Merged:** course PR #30 head `cebcfeea` → `dd176460`; dev PR #114 head `a681d3f7` → `3f8dbd40`. Both merges were pinned to the approved heads.
