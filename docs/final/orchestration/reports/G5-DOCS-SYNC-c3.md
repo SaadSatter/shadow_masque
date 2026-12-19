@@ -15,8 +15,8 @@ Scope: Saad approved softening exactly two sentences (QA r3 N1). Markdown only, 
 
 | PR | Branch | New head | Previous head |
 | --- | --- | --- | --- |
-| Course #30 | docs/G5-DOCS-SYNC | COURSE_SHA | 57633a91 |
-| Dev #114 | docs/G5-DOCS-SYNC | DEV_SHA | 6a03e06b |
+| Course #30 | docs/G5-DOCS-SYNC | cebcfeeac21c3ba45415be6f87a1f041429bdf96 | 57633a91 |
+| Dev #114 | docs/G5-DOCS-SYNC | a681d3f79a1c5e2e9e9e5f23dd077d291cb89e78 | 6a03e06b |
 
 Each PR changes only `RELEASE_NOTES_G5.md` (+2/-1) and `G5_REPLAY_AND_INSTALL.md` (+3/-2). Both files are byte-identical across the repositories (`cmp` clean; course paths under `game/docs/final/`, dev paths under `docs/final/`).
 
